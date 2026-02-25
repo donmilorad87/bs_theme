@@ -18,7 +18,7 @@ export default class AuthHeader {
         assert(typeof document !== 'undefined', 'document must exist');
         assert(typeof window !== 'undefined', 'window must exist');
 
-        this._authLinks = document.querySelector('.ct-auth-links');
+        this._authLinks = document.querySelector('.bs-al');
 
         if (!this._authLinks) {
             return;

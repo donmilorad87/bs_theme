@@ -13,7 +13,7 @@ const MAX_FORMS = 20;
 export default class ContactForm {
 
     constructor() {
-        const forms = document.querySelectorAll('.ct-contact-form');
+        const forms = document.querySelectorAll('.bs-cf');
 
         if (!forms.length) {
             return;
@@ -67,7 +67,7 @@ class ContactFormInstance {
             return;
         }
 
-        const fileFields = this._form.querySelectorAll('.ct-contact-form__field[data-field-type="file"]');
+        const fileFields = this._form.querySelectorAll('.bs-cf-f[data-field-type="file"]');
         fileFields.forEach((field) => {
             field.dataset.forceHidden = '1';
             this._setFieldVisibility(field, false);
@@ -75,18 +75,18 @@ class ContactFormInstance {
     }
 
     _initFilePreviews() {
-        const fileFields = this._form.querySelectorAll('.ct-contact-form__field[data-field-type="file"]');
+        const fileFields = this._form.querySelectorAll('.bs-cf-f[data-field-type="file"]');
         fileFields.forEach((field) => {
             const input = field.querySelector('input[type="file"]');
-            const preview = field.querySelector('.ct-contact-form__file-preview');
+            const preview = field.querySelector('.bs-cf-fp');
             if (!input || !preview) {
                 return;
             }
 
-            const image = preview.querySelector('.ct-contact-form__file-preview-image');
-            const video = preview.querySelector('.ct-contact-form__file-preview-video');
-            const name = preview.querySelector('.ct-contact-form__file-preview-name');
-            const placeholder = preview.querySelector('.ct-contact-form__file-preview-placeholder');
+            const image = preview.querySelector('.bs-cf-fp-img');
+            const video = preview.querySelector('.bs-cf-fp-vid');
+            const name = preview.querySelector('.bs-cf-fp-nm');
+            const placeholder = preview.querySelector('.bs-cf-fp-ph');
             const hide = (el) => {
                 if (el) {
                     el.classList.add('dn');
@@ -279,7 +279,7 @@ class ContactFormInstance {
     }
 
     _initConditionalLogic() {
-        const fields = this._form.querySelectorAll('.ct-contact-form__field[data-conditions]');
+        const fields = this._form.querySelectorAll('.bs-cf-f[data-conditions]');
         fields.forEach((field) => {
             const raw = field.getAttribute('data-conditions');
             if (!raw) {
@@ -482,10 +482,10 @@ class ContactFormInstance {
     }
 
     _initCaptcha() {
-        this._captchaCanvas = this._form.querySelector('.ct-contact-form__captcha-canvas');
+        this._captchaCanvas = this._form.querySelector('.bs-cf-cap-can');
         this._captchaInput = this._form.querySelector('input[name="captcha_value"]');
         this._captchaToken = this._form.querySelector('input[name="captcha_token"]');
-        this._captchaRefresh = this._form.querySelector('.ct-contact-form__captcha-refresh');
+        this._captchaRefresh = this._form.querySelector('.bs-cf-cap-ref');
 
         if (!this._captchaCanvas || !this._captchaInput || !this._captchaToken) {
             return;
@@ -743,7 +743,7 @@ class ContactFormInstance {
 
     _validate() {
         const errors = [];
-        const fields = this._form.querySelectorAll('.ct-contact-form__field');
+        const fields = this._form.querySelectorAll('.bs-cf-f');
 
         fields.forEach((field) => {
             if (field.classList.contains('is-hidden') || field.getAttribute('aria-hidden') === 'true') {
@@ -877,34 +877,35 @@ class ContactFormInstance {
     }
 
     _showMessage(type, text) {
-        const container = this._form.querySelector('.ct-contact-form__messages');
+        const container = this._form.querySelector('.bs-cf-msgs');
         if (!container) { return; }
 
         container.innerHTML = '';
 
         const msg = document.createElement('div');
-        msg.className = 'ct-contact-form__message fs14 ct-contact-form__message--' + type;
+        const typeClass = type === 'error' ? 'bs-cf-msg-e' : (type === 'success' ? 'bs-cf-msg-s' : '');
+        msg.className = 'bs-cf-msg fs14' + (typeClass ? (' ' + typeClass) : '');
         msg.textContent = text;
         container.appendChild(msg);
     }
 
     _clearMessages() {
-        const container = this._form.querySelector('.ct-contact-form__messages');
+        const container = this._form.querySelector('.bs-cf-msgs');
         if (container) {
             container.innerHTML = '';
         }
     }
 
     _setLoading(loading) {
-        const btn = this._form.querySelector('.ct-contact-form__submit');
+        const btn = this._form.querySelector('.bs-cf-sub');
         if (!btn) { return; }
 
         btn.disabled = loading;
 
         if (loading) {
-            btn.classList.add('ct-contact-form__submit--loading');
+            btn.classList.add('bs-cf-sub-l');
         } else {
-            btn.classList.remove('ct-contact-form__submit--loading');
+            btn.classList.remove('bs-cf-sub-l');
         }
     }
 }

@@ -16,7 +16,8 @@
     "FOOTER_WIDGETS": "Footer Widgets",
     "READ_MORE": "Read More",
     "CONTACT_US": {
-        "singular": "Contact Us"
+        "singular": "Contact Us srss",
+        "zero": "Contact Us ##krma## srb"
     },
     "SEND_MESSAGE": "Send Message",
     "NAME": "Name",
@@ -43,5 +44,6 @@
     },
     "COUNTER": {
         "singular": ""
-    }
+    },
+    "FILTER_POST": "Filtriraj postove"
 }

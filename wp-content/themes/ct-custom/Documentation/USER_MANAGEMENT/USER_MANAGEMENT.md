@@ -117,7 +117,7 @@ The global function `bs_jwt_or_cookie_permission_check()` tries JWT first, then 
 | File | Class/Export | Purpose |
 |------|-------------|---------|
 | `auth-page.js` | `AuthPage` | State machine controller for login/register page. Manages 6 panel states (LOGIN, REGISTER, FORGOT, ACTIVATION_CODE, RESET_CODE, RESET_PASSWORD). Handles tab switching, back bar, form submissions, flow data injection, loading overlays, `#register` hash navigation, and `redirect_to` query param. |
-| `auth-header.js` | `AuthHeader` | Logout handler for the header. Binds to `.ct-auth-links` container. Clears token from store, calls logout endpoint, reloads page. |
+| `auth-header.js` | `AuthHeader` | Logout handler for the header. Binds to `.bs-al` container. Clears token from store, calls logout endpoint, reloads page. |
 
 ### JavaScript — Auth Modules (`assets/frontend/vite/src/js/auth/`)
 
@@ -134,8 +134,8 @@ The global function `bs_jwt_or_cookie_permission_check()` tries JWT first, then 
 
 | File | Purpose |
 |------|---------|
-| `_auth.scss` | Auth links in topbar (`.ct-auth-links`, greeting, separator, links). Responsive adjustments. |
-| `_auth-page.scss` | Auth page layout (`.ct-auth-page`, `.ct-auth-card`), tab navigation, back bar, form panels, profile page layout (`.ct-profile-page`, `.ct-profile-card`). Responsive breakpoints for md/sm. |
+| `_auth.scss` | Auth links in bs-tb (`.bs-al`, greeting, separator, links). Responsive adjustments. |
+| `_auth-page.scss` | Auth page layout (`.bs-ap`, `.bs-ac`), tab navigation, back bar, form panels, profile page layout (`.ct-profile-page`, `.ct-profile-card`). Responsive breakpoints for md/sm. |
 
 ---
 
@@ -657,10 +657,10 @@ All three use `emptyOutDir: false` to avoid clearing sibling output files.
 
 | Attribute | Element | Purpose |
 |-----------|---------|---------|
-| `data-rest-url` | `.ct-auth-card` | REST API base URL (`/wp-json/ct-auth/v1/`) |
-| `data-nonce` | `.ct-auth-card` | WordPress REST nonce (`wp_rest`) |
-| `data-cache-version` | `.ct-auth-card` | Theme version for cache busting |
-| `data-home-url` | `.ct-auth-card` | Language-aware home URL for post-login redirect |
+| `data-rest-url` | `.bs-ac` | REST API base URL (`/wp-json/ct-auth/v1/`) |
+| `data-nonce` | `.bs-ac` | WordPress REST nonce (`wp_rest`) |
+| `data-cache-version` | `.bs-ac` | Theme version for cache busting |
+| `data-home-url` | `.bs-ac` | Language-aware home URL for post-login redirect |
 | `data-ct-auth-tab` | Tab buttons | Tab name: `login` or `register` |
 | `data-ct-auth-form` | Panel divs | Panel name: `login`, `register`, `forgot-password`, `activation-code`, `reset-code`, `reset-password` |
 | `data-ct-auth-action` | Buttons/links | Action name: `login`, `register`, `forgot`, `show-forgot`, `show-login`, `show-register`, `back-to-login`, `verify-activation`, `verify-reset-code`, `reset-password`, `resend-reset-code`, `resend-activation-code` |

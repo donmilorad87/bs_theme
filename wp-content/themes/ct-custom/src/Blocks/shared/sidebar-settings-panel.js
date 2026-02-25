@@ -224,7 +224,7 @@
 		return el(
 			PluginDocumentSettingPanel,
 			{
-				name:  'ct-sidebar-settings',
+				name:  'bs-sb-settings',
 				title: __('Page Configuration', 'ct-custom'),
 				icon:  'columns',
 			},
@@ -232,7 +232,7 @@
 		);
 	}
 
-	registerPlugin('ct-sidebar-settings', {
+	registerPlugin('bs-sb-settings', {
 		render: SidebarSettingsPanel,
 		icon:   null,
 	});

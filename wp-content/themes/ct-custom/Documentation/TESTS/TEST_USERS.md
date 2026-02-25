@@ -207,7 +207,7 @@ Mirror the actual PHP template HTML. Include all `data-ct-validate-*` attributes
 ```js
 function getFixtureHTML() {
     return `
-    <div class="ct-auth-card"
+    <div class="bs-ac"
          data-rest-url="http://test.local/wp-json/ct/v1/"
          data-nonce="test-nonce"
          data-cache-version="1"

@@ -372,6 +372,13 @@ class Translator {
             return self::$file_cache[ $path ];
         }
 
+        $has_table_data = $this->has_translation_row_in_table( $path );
+        $table_data     = $this->load_json_from_table( $path );
+        if ( $has_table_data ) {
+            self::$file_cache[ $path ] = $table_data;
+            return $table_data;
+        }
+
         if ( ! file_exists( $path ) || ! is_readable( $path ) ) {
             self::$file_cache[ $path ] = array();
             return array();
@@ -394,6 +401,52 @@ class Translator {
         self::$file_cache[ $path ] = $data;
 
         return $data;
+    }
+
+    /**
+     * Fallback: load translation payload from custom BS tables.
+     *
+     * @param string $path Translation file path.
+     * @return array
+     */
+    private function load_json_from_table( string $path ): array {
+        if ( ! class_exists( '\BSCustom\Storage\ThemeDataStore' ) ) {
+            return array();
+        }
+
+        $basename = basename( $path );
+        $lang_key = preg_replace( '/\.json$/', '', strtolower( $basename ) );
+
+        if ( ! is_string( $lang_key ) || '' === $lang_key ) {
+            return array();
+        }
+
+        $data = \BSCustom\Storage\ThemeDataStore::get_translation_payload( $lang_key );
+
+        return is_array( $data ) ? $data : array();
+    }
+
+    /**
+     * Check whether translation row exists in custom tables for this file path.
+     *
+     * @param string $path Translation file path.
+     * @return bool
+     */
+    private function has_translation_row_in_table( string $path ): bool {
+        if ( ! class_exists( '\BSCustom\Storage\ThemeDataStore' ) ) {
+            return false;
+        }
+
+        $basename = basename( $path );
+        $lang_key = preg_replace( '/\.json$/', '', strtolower( $basename ) );
+
+        if ( ! is_string( $lang_key ) || '' === $lang_key ) {
+            return false;
+        }
+
+        $row = \BSCustom\Storage\ThemeDataStore::get_row( 'translations', $lang_key, '' );
+
+        return is_array( $row ) && isset( $row['payload'] );
     }
 
     /**

@@ -11,10 +11,10 @@
 use BSCustom\Template\TemplateHooks;
 
 /**
- * Output breadcrumbs navigation HTML.
+ * Output breadcrumb navigation HTML.
  */
 function bs_custom_breadcrumbs() {
-	TemplateHooks::instance()->breadcrumbs();
+	TemplateHooks::instance()->bs_breadcrumbs();
 }
 
 /**

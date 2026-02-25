@@ -52,13 +52,13 @@ class CompanyInfoWidget extends WP_Widget {
             echo $args['before_title'] . esc_html( TranslationService::resolve_raw( $instance['title'] ) ) . $args['after_title'];
         }
 
-        echo '<div class="widget-company-info">';
+        echo '<div class="bs-wci">';
 
         if ( $logo_id > 0 ) {
             $logo_image = wp_get_attachment_image( $logo_id, 'medium', false, array( 'loading' => 'lazy' ) );
             if ( $logo_image ) {
                 $home_link = function_exists( 'bs_get_language_home_url' ) ? bs_get_language_home_url() : home_url( '/' );
-                echo '<div class="widget-company-info__logo mb16">';
+                echo '<div class="bs-wci-lg mb16">';
                 echo '<a href="' . esc_url( $home_link ) . '" rel="home">';
                 echo $logo_image;
                 echo '</a>';
@@ -67,20 +67,20 @@ class CompanyInfoWidget extends WP_Widget {
         }
 
         if ( $description ) {
-            echo '<p class="widget-company-info__description mb16">' . esc_html( TranslationService::resolve_raw( $description ) ) . '</p>';
+            echo '<p class="bs-wci-ds mb16">' . esc_html( TranslationService::resolve_raw( $description ) ) . '</p>';
         }
 
         if ( $pib || $mb ) {
-            echo '<dl class="widget-company-info__details m0 p0">';
+            echo '<dl class="bs-wci-dl m0 p0">';
 
             if ( $pib ) {
-                echo '<dt class="widget-company-info__label">' . esc_html__( 'PIB:', 'ct-custom' ) . '</dt>';
-                echo '<dd class="widget-company-info__value m0 mb4">' . esc_html( $pib ) . '</dd>';
+                echo '<dt class="bs-wci-lb">' . esc_html__( 'PIB:', 'ct-custom' ) . '</dt>';
+                echo '<dd class="bs-wci-v m0 mb4">' . esc_html( $pib ) . '</dd>';
             }
 
             if ( $mb ) {
-                echo '<dt class="widget-company-info__label">' . esc_html__( 'MB:', 'ct-custom' ) . '</dt>';
-                echo '<dd class="widget-company-info__value m0 mb4">' . esc_html( $mb ) . '</dd>';
+                echo '<dt class="bs-wci-lb">' . esc_html__( 'MB:', 'ct-custom' ) . '</dt>';
+                echo '<dd class="bs-wci-v m0 mb4">' . esc_html( $mb ) . '</dd>';
             }
 
             echo '</dl>';

@@ -33,8 +33,8 @@ $bs_cache_version = esc_attr( wp_get_theme()->get( 'Version' ) );
 $bs_auth_url      = esc_attr( bs_custom_get_auth_page_url() );
 ?>
 
-<section class="ct-profile-page df aic jcc">
-	<div class="ct-profile-card"
+<section class="bs-pr df aic jcc">
+	<div class="bs-pr-c"
 	     data-rest-url="<?php echo $bs_rest_url; ?>"
 	     data-nonce="<?php echo $bs_nonce; ?>"
 	     data-cache-version="<?php echo $bs_cache_version; ?>"

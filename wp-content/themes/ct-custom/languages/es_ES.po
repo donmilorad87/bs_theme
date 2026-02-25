@@ -454,7 +454,7 @@ msgstr "MB:"
 
 #: inc/widgets/class-ct-company-info-widget.php:116
 #: inc/widgets/class-ct-contact-point-widget.php:124
-#: inc/widgets/class-ct-social-icons-widget.php:107
+#: inc/widgets/class-ct-bs-si-widget.php:107
 msgid "Title:"
 msgstr "T&iacute;tulo:"
 
@@ -507,27 +507,27 @@ msgstr "Correo electr&oacute;nico:"
 msgid "Contact data is read from BS Custom Theme > Contact Point settings."
 msgstr "Los datos de contacto se leen desde Tema BS Custom > Ajustes de punto de contacto."
 
-#: inc/widgets/class-ct-social-icons-widget.php:18
+#: inc/widgets/class-ct-bs-si-widget.php:18
 msgid "BS Custom: Social Icons"
 msgstr "BS Custom: Iconos sociales"
 
-#: inc/widgets/class-ct-social-icons-widget.php:20
+#: inc/widgets/class-ct-bs-si-widget.php:20
 msgid "Displays social network icons from BS Custom Theme Settings."
 msgstr "Muestra los iconos de redes sociales desde los ajustes del tema BS Custom."
 
-#: inc/widgets/class-ct-social-icons-widget.php:43
+#: inc/widgets/class-ct-bs-si-widget.php:43
 #: template-admin/partials/add-social-networks.php:14
 #: template-admin/template-admin-main.php:24 template-functions/contact.php:237
 msgid "Social Networks"
 msgstr "Redes sociales"
 
-#: inc/widgets/class-ct-social-icons-widget.php:85
-#: inc/widgets/class-ct-social-icons-widget.php:87
+#: inc/widgets/class-ct-bs-si-widget.php:85
+#: inc/widgets/class-ct-bs-si-widget.php:87
 #: template-functions/contact.php:272 template-functions/contact.php:274
 msgid "Share with a friend"
 msgstr "Compartir con un amigo"
 
-#: inc/widgets/class-ct-social-icons-widget.php:118
+#: inc/widgets/class-ct-bs-si-widget.php:118
 msgid "Icons are managed in BS Custom Theme > Social Networks settings."
 msgstr "Los iconos se gestionan en Tema BS Custom > Ajustes de redes sociales."
 

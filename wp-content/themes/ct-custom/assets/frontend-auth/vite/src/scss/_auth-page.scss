@@ -3,12 +3,12 @@
 // --- Auth page layout ---
 // Extracted from frontend/vite/src/scss/_auth-page.scss (auth page specific styles).
 
-.ct-auth-page {
+.bs-ap {
     min-height: 60vh;
     padding: $space-xl $space-md;
 }
 
-.ct-auth-card {
+.bs-ac {
     width: 100%;
     max-width: 440px;
     background: var(--ct-header-bg-color);
@@ -18,13 +18,13 @@
 }
 
 // --- Tab navigation ---
-.ct-auth-card__tabs {
+.bs-ac-tabs {
     border-bottom: 2px solid var(--ct-form-input-border-color);
     margin-bottom: $space-lg;
     gap: 0;
 }
 
-.ct-auth-card__tab {
+.bs-ac-tab {
     flex: 1;
     padding: 10px 0;
     border: none;
@@ -43,18 +43,18 @@
     }
 }
 
-.ct-auth-card__tab--active {
+.bs-ac-tab-a {
     opacity: 1;
     color: var(--ct-topbar-bg-color);
     border-bottom-color: var(--ct-topbar-bg-color);
 }
 
 // --- Back bar ---
-.ct-auth-card__back-bar {
+.bs-ac-back {
     margin-bottom: $space-md;
 }
 
-.ct-auth-card__back-btn {
+.bs-ac-back-btn {
     gap: 6px;
     background: none;
     border: none;
@@ -75,24 +75,24 @@
 }
 
 // --- Form panels ---
-.ct-auth-card__panel {
+.bs-ac-pan {
     display: none;
 }
 
-.ct-auth-card__panel--active {
+.bs-ac-pan-a {
     display: block;
 }
 
 // --- Responsive ---
 @media screen and (max-width: $breakpoint-md) {
-    .ct-auth-card {
+    .bs-ac {
         max-width: calc(100% - 32px);
         padding: $space-lg $space-md;
     }
 }
 
 @media screen and (max-width: $breakpoint-sm) {
-    .ct-auth-card {
+    .bs-ac {
         padding: $space-md;
     }
 }

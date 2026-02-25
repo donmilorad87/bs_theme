@@ -22,7 +22,7 @@ export default class ProfilePage {
         assert(typeof document !== 'undefined', 'document must exist');
         assert(typeof window !== 'undefined', 'window must exist');
 
-        this._card = document.querySelector('.ct-profile-card');
+        this._card = document.querySelector('.bs-pr-c');
 
         if (!this._card) {
             return;
@@ -123,7 +123,7 @@ export default class ProfilePage {
             count++;
 
             const isActive = tab.getAttribute('data-ct-profile-tab') === tabName;
-            tab.classList.toggle('ct-auth-form__tab--active', isActive);
+            tab.classList.toggle('bs-af-tab-a', isActive);
             tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
 
@@ -136,7 +136,7 @@ export default class ProfilePage {
             count++;
 
             const isActive = panel.getAttribute('data-ct-profile-panel') === tabName;
-            panel.classList.toggle('ct-auth-form__tab-panel--active', isActive);
+            panel.classList.toggle('bs-af-pan-a', isActive);
             panel.style.display = isActive ? '' : 'none';
         });
 
@@ -187,10 +187,10 @@ export default class ProfilePage {
     /* ------------------------------------------------------------------ */
 
     _updateDisplayName(displayName) {
-        const authLinks = document.querySelector('.ct-auth-links');
+        const authLinks = document.querySelector('.bs-al');
         if (!authLinks) { return; }
 
-        const greeting = authLinks.querySelector('.ct-auth-links__greeting');
+        const greeting = authLinks.querySelector('.bs-al-gr');
         if (greeting) {
             greeting.textContent = displayName;
         }
@@ -199,13 +199,14 @@ export default class ProfilePage {
     _showMessage(container, type, text) {
         if (!container || !(container instanceof HTMLElement)) { return; }
 
-        const msgContainer = container.querySelector('.ct-auth-form__messages');
+        const msgContainer = container.querySelector('.bs-af-msgs');
         if (!msgContainer) { return; }
 
         msgContainer.innerHTML = '';
 
         const msg = document.createElement('div');
-        msg.className = 'ct-auth-form__message fs14 ct-auth-form__message--' + type;
+        const typeClass = type === 'error' ? 'bs-af-msg-e' : (type === 'success' ? 'bs-af-msg-s' : '');
+        msg.className = 'bs-af-msg fs14' + (typeClass ? (' ' + typeClass) : '');
         msg.textContent = text;
         msgContainer.appendChild(msg);
 
@@ -215,16 +216,16 @@ export default class ProfilePage {
     _setLoading(container, loading) {
         if (!container || !(container instanceof HTMLElement)) { return; }
 
-        const btn = container.querySelector('.ct-auth-form__submit');
+        const btn = container.querySelector('.bs-af-sub');
         if (!btn) { return; }
 
         btn.disabled = loading;
 
         if (loading) {
-            btn.classList.add('ct-auth-form__submit--loading');
+            btn.classList.add('bs-af-sub-l');
             this._blockPage();
         } else {
-            btn.classList.remove('ct-auth-form__submit--loading');
+            btn.classList.remove('bs-af-sub-l');
             this._unblockPage();
         }
     }

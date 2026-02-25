@@ -12,6 +12,7 @@ namespace BSCustom\RestApi\Endpoints;
 
 use BSCustom\RestApi\RestLogger;
 use BSCustom\Cpt\ContactMessageCpt;
+use BSCustom\Storage\ThemeDataStore;
 
 class ContactMessages {
 
@@ -76,6 +77,23 @@ class ContactMessages {
 		$page    = max( 1, (int) $request->get_param( 'page' ) );
 		$form_id = (int) $request->get_param( 'form_id' );
 		$status  = $request->get_param( 'status' );
+
+		if ( class_exists( ThemeDataStore::class ) ) {
+			$result = ThemeDataStore::get_contact_messages( $page, self::PER_PAGE, $form_id, (string) $status );
+
+			if ( isset( $result['messages'] ) && is_array( $result['messages'] ) ) {
+				return new \WP_REST_Response( array(
+					'success' => true,
+					'data'    => array(
+						'messages'     => $result['messages'],
+						'total'        => isset( $result['total'] ) ? (int) $result['total'] : 0,
+						'total_pages'  => isset( $result['total_pages'] ) ? (int) $result['total_pages'] : 0,
+						'current_page' => isset( $result['current_page'] ) ? (int) $result['current_page'] : $page,
+						'unread_count' => isset( $result['unread_count'] ) ? (int) $result['unread_count'] : 0,
+					),
+				), 200 );
+			}
+		}
 
 		$meta_query = array();
 

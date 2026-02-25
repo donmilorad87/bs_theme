@@ -46,11 +46,11 @@
         assert(typeof this._api === 'function', 'API required');
 
         return {
-            '--ct-topbar-bg-color': ['bs_topbar_bg_color', 'bs_topbar_bg_color_dark'],
-            '--ct-topbar-text1-color': ['bs_topbar_text1_color', 'bs_topbar_text1_color_dark'],
-            '--ct-topbar-text2-color': ['bs_topbar_text2_color', 'bs_topbar_text2_color_dark'],
-            '--ct-topbar-links-color': ['bs_topbar_links_color', 'bs_topbar_links_color_dark'],
-            '--ct-topbar-links-hover-color': ['bs_topbar_links_hover_color', 'bs_topbar_links_hover_color_dark'],
+            '--ct-bs-tb-bg-color': ['bs_topbar_bg_color', 'bs_topbar_bg_color_dark'],
+            '--ct-bs-tb-text1-color': ['bs_topbar_text1_color', 'bs_topbar_text1_color_dark'],
+            '--ct-bs-tb-text2-color': ['bs_topbar_text2_color', 'bs_topbar_text2_color_dark'],
+            '--ct-bs-tb-links-color': ['bs_topbar_links_color', 'bs_topbar_links_color_dark'],
+            '--ct-bs-tb-links-hover-color': ['bs_topbar_links_hover_color', 'bs_topbar_links_hover_color_dark'],
             '--ct-header-bg-color': ['bs_header_bg_color', 'bs_header_bg_color_dark'],
             '--ct-header-border-color': ['bs_header_border_color', 'bs_header_border_color_dark'],
             '--ct-site-title-color': ['bs_site_title_color', 'bs_site_title_color_dark'],
@@ -80,8 +80,8 @@
             '--ct-footer-link-color': ['bs_footer_link_color', 'bs_footer_link_color_dark'],
             '--ct-footer-link-hover-color': ['bs_footer_link_hover_color', 'bs_footer_link_hover_color_dark'],
             '--ct-social-bg-color': ['bs_social_bg_color', 'bs_social_bg_color_dark'],
-            '--ct-back-to-top-bg': ['bs_back_to_top_bg_color', 'bs_back_to_top_bg_color_dark'],
-            '--ct-back-to-top-border-color': ['bs_back_to_top_border_color', 'bs_back_to_top_border_color_dark'],
+            '--bs-btt-bg': ['bs_back_to_top_bg_color', 'bs_back_to_top_bg_color_dark'],
+            '--bs-btt-border-color': ['bs_back_to_top_border_color', 'bs_back_to_top_border_color_dark'],
         };
     };
 
@@ -147,13 +147,13 @@
         var textBindings = [
             ['blogname', '.site-title a, .site-title-text'],
             ['blogdescription', '.site-description'],
-            ['bs_topbar_text1_content', '.topbar__text1:not(.topbar__phone-link)'],
-            ['bs_contact_heading', '.ct-contact-heading'],
-            ['bs_contact_content', '.ct-contact-content'],
-            ['bs_hero_title', '.hero-section__title'],
-            ['bs_hero_description', '.hero-section__description'],
-            ['bs_section2_title', '.content-section__title'],
-            ['bs_section2_description', '.content-section__description'],
+            ['bs_topbar_text1_content', '.bs-tb-t1:not(.bs-tb-ph)'],
+            ['bs_contact_heading', '.bs-ct-hd'],
+            ['bs_contact_content', '.bs-ct-tx'],
+            ['bs_hero_title', '.bs-hr-t'],
+            ['bs_hero_description', '.bs-hr-d'],
+            ['bs_section2_title', '.bs-cs-t'],
+            ['bs_section2_description', '.bs-cs-d'],
         ];
 
         var count = 0;
@@ -177,7 +177,7 @@
 
         api('bs_topbar_text2_content', function (value) {
             value.bind(function (to) {
-                var $link = $('.topbar__phone-link');
+                var $link = $('.bs-tb-ph');
                 $link.text(to);
                 $link.attr('href', 'tel:' + to.replace(/[^0-9+.]/g, ''));
             });
@@ -187,7 +187,7 @@
             value.bind(function (to) {
                 var year = new Date().getFullYear().toString();
                 var rendered = to.replace(/\{year\}/g, year);
-                $('.ct-footer-copyright').html(rendered);
+                $('.bs-ft-copy-t').html(rendered);
             });
         });
     };
@@ -288,29 +288,29 @@
     CustomizerPreview.prototype._buildTopbarCSS = function (v, t1P, t2P, lnP) {
         assert(typeof v === 'object', 'Values must be an object');
 
-        var css = '.topbar { background-color:var(--ct-topbar-bg-color); }';
-        css += '.topbar__text1 {' +
-            'font-size:' + v.bs_topbar_text1_size + 'px;color:var(--ct-topbar-text1-color);' + t1P +
+        var css = '.bs-tb { background-color:var(--ct-bs-tb-bg-color); }';
+        css += '.bs-tb-t1 {' +
+            'font-size:' + v.bs_topbar_text1_size + 'px;color:var(--ct-bs-tb-text1-color);' + t1P +
             'margin:' + v.bs_topbar_text1_margin_top + 'px ' + v.bs_topbar_text1_margin_right + 'px 0 ' + v.bs_topbar_text1_margin_left + 'px;}';
-        css += '.topbar__phone-link { color:var(--ct-topbar-text2-color); }';
-        css += '.topbar__text2 {' +
-            'font-size:' + v.bs_topbar_text2_size + 'px;color:var(--ct-topbar-text2-color);' + t2P +
+        css += '.bs-tb-ph { color:var(--ct-bs-tb-text2-color); }';
+        css += '.bs-tb-t2 {' +
+            'font-size:' + v.bs_topbar_text2_size + 'px;color:var(--ct-bs-tb-text2-color);' + t2P +
             'margin:' + v.bs_topbar_text2_margin_top + 'px ' + v.bs_topbar_text2_margin_right + 'px 0 ' + v.bs_topbar_text2_margin_left + 'px;}';
-        css += '.topbar__right .menu li a {' +
-            'font-size:' + v.bs_topbar_links_size + 'px;color:var(--ct-topbar-links-color);' + lnP +
+        css += '.bs-tb-r .menu li a {' +
+            'font-size:' + v.bs_topbar_links_size + 'px;color:var(--ct-bs-tb-links-color);' + lnP +
             'margin:' + v.bs_topbar_links_margin_top + 'px ' + v.bs_topbar_links_margin_right + 'px 0 ' + v.bs_topbar_links_margin_left + 'px;}';
-        css += '.topbar__right .menu li a:hover { color:var(--ct-topbar-links-hover-color); }';
+        css += '.bs-tb-r .menu li a:hover { color:var(--ct-bs-tb-links-hover-color); }';
         return css;
     };
 
     CustomizerPreview.prototype._buildHeaderCSS = function (v) {
         assert(typeof v === 'object', 'Values must be an object');
 
-        var css = '.site-header { background-color:var(--ct-header-bg-color); border-bottom:1px solid var(--ct-header-border-color); }';
-        css += '.site-header__logo {' +
+        var css = '.bs-hd { background-color:var(--ct-header-bg-color); border-bottom:1px solid var(--ct-header-border-color); }';
+        css += '.bs-hd-lg {' +
             'margin:' + v.bs_header_logo_margin_top + 'px ' + v.bs_header_logo_margin_right + 'px ' + v.bs_header_logo_margin_bottom + 'px ' + v.bs_header_logo_margin_left + 'px;}';
-        css += '.site-header__logo img { width:' + v.bs_header_logo_width + 'px; height:auto; }';
-        css += '.site-header__logo .site-title-text { font-size:28px; font-weight:700; color:var(--ct-site-title-color); }';
+        css += '.bs-hd-lg img { width:' + v.bs_header_logo_width + 'px; height:auto; }';
+        css += '.bs-hd-lg .site-title-text { font-size:28px; font-weight:700; color:var(--ct-site-title-color); }';
         return css;
     };
 
@@ -318,19 +318,19 @@
         assert(typeof v === 'object', 'Values must be an object');
         assert(typeof subBorder === 'string', 'Sub border must be a string');
 
-        var css = '.main-navigation .menu > li > a {' +
+        var css = '.bs-nav .menu > li > a {' +
             'font-size:' + v.bs_menu_top_font_size + 'px;color:var(--ct-menu-top-color);' + tmP +
             'margin:' + v.bs_menu_top_margin_top + 'px ' + v.bs_menu_top_margin_right + 'px 0 ' + v.bs_menu_top_margin_left + 'px;}';
-        css += '.main-navigation .menu > li > a:hover,' +
-            '.main-navigation .menu > li.current-menu-item > a,' +
-            '.main-navigation .menu > li.current-menu-ancestor > a {' +
+        css += '.bs-nav .menu > li > a:hover,' +
+            '.bs-nav .menu > li.current-menu-item > a,' +
+            '.bs-nav .menu > li.current-menu-ancestor > a {' +
             'border-bottom-color:var(--ct-menu-active-underline-color);}';
-        css += '.main-navigation .sub-menu { background:var(--ct-menu-sub-bg-color); border:' + subBorder + '; box-shadow:0 2px 8px rgba(0,0,0,0.08); }';
-        css += '.main-navigation .sub-menu li a {' +
+        css += '.bs-nav .sub-menu { background:var(--ct-menu-sub-bg-color); border:' + subBorder + '; box-shadow:0 2px 8px rgba(0,0,0,0.08); }';
+        css += '.bs-nav .sub-menu li a {' +
             'font-size:' + v.bs_menu_sub_font_size + 'px;color:var(--ct-menu-sub-color);' + smP +
             'margin:' + v.bs_menu_sub_margin_top + 'px ' + v.bs_menu_sub_margin_right + 'px 0 ' + v.bs_menu_sub_margin_left + 'px;' +
             'border-bottom:' + subBorder + ';}';
-        css += '.main-navigation .sub-menu li a:hover { background:var(--ct-menu-sub-hover-bg-color); }';
+        css += '.bs-nav .sub-menu li a:hover { background:var(--ct-menu-sub-hover-bg-color); }';
         return css;
     };
 
@@ -340,10 +340,10 @@
 
         var bw = v.bs_mobile_menu_border_width;
         var css = '@media screen and (max-width:768px) {';
-        css += '.main-navigation .menu { background:var(--ct-mobile-menu-bg-color);' +
+        css += '.bs-nav .menu { background:var(--ct-mobile-menu-bg-color);' +
             'border:' + bw + 'px solid var(--ct-mobile-menu-border-color);' +
             'box-shadow:0 4px 12px rgba(0,0,0,0.1); }';
-        css += '.menu-toggle { border:' + bw + 'px solid var(--ct-mobile-menu-border-color); }';
+        css += '.bs-nav-tg { border:' + bw + 'px solid var(--ct-mobile-menu-border-color); }';
         css += '}';
         return css;
     };
@@ -354,11 +354,11 @@
         var bcFw = v.bs_breadcrumb_active_bold ? 'font-weight:700;' : 'font-weight:400;';
         var bcTd = v.bs_breadcrumb_active_underline ? 'text-decoration:underline;' : 'text-decoration:none;';
 
-        var css = '.breadcrumbs a, .breadcrumbs .breadcrumb-separator {' +
+        var css = '.bs-bc a, .bs-bc .breadcrumb-separator {' +
             'font-size:' + v.bs_breadcrumb_font_size + 'px;color:var(--ct-breadcrumb-color);' +
             'text-transform:' + v.bs_breadcrumb_transform + ';}';
-        css += '.breadcrumbs a:hover { color:var(--ct-breadcrumb-active-color); }';
-        css += '.breadcrumbs .breadcrumb-current {' +
+        css += '.bs-bc a:hover { color:var(--ct-breadcrumb-active-color); }';
+        css += '.bs-bc .breadcrumb-current {' +
             'font-size:' + v.bs_breadcrumb_font_size + 'px;color:var(--ct-breadcrumb-active-color);' +
             'text-transform:' + v.bs_breadcrumb_transform + ';' + bcFw + bcTd + '}';
         return css;
@@ -370,7 +370,7 @@
         var headings = [
             ['h1, .entry-title, .page-title', 'bs_h1'],
             ['h2', 'bs_h2'],
-            ['h3, .section-title', 'bs_h3'],
+            ['h3, .bs-sec-t', 'bs_h3'],
             ['h4', 'bs_h4'],
             ['h5', 'bs_h5'],
         ];
@@ -394,7 +394,7 @@
         var pMr = v.bs_paragraph_margin_right || 0;
         var pMb = v.bs_paragraph_margin_bottom || 16;
         var pMl = v.bs_paragraph_margin_left || 0;
-        css += '.ct-p {' +
+        css += '.bs-p {' +
             'font-size:' + v.bs_paragraph_font_size + 'px;color:var(--ct-paragraph-color);' +
             pFw + pFs + 'text-transform:' + v.bs_paragraph_transform + ';' +
             'line-height:' + pLh + ';' +
@@ -405,7 +405,7 @@
 
         var sFw = v.bs_special_bold ? 'font-weight:700;' : 'font-weight:400;';
         var sFs = v.bs_special_italic ? 'font-style:italic;' : 'font-style:normal;';
-        css += '.special-text, .reach-us__company, .reach-us__address, .reach-us__phone, .reach-us__fax, .reach-us__email {' +
+        css += '.special-text, .bs-ru-co, .bs-ru-ad, .bs-ru-ph, .bs-ru-fx, .bs-ru-em {' +
             'font-size:' + v.bs_special_font_size + 'px;color:var(--ct-special-color);' +
             sFw + sFs + 'text-transform:' + v.bs_special_transform + ';}';
 
@@ -415,15 +415,15 @@
     CustomizerPreview.prototype._buildFormCSS = function () {
         assert(typeof this._api === 'function', 'API required');
 
-        var css = '.contact-section .section-title::after {' +
-            'background:linear-gradient(to right, var(--ct-topbar-bg-color) 30%, #ccc 30%);}';
-        css += '.ct-contact-form input[type="text"], .ct-contact-form input[type="email"], .ct-contact-form input[type="tel"], .ct-contact-form textarea {' +
+        var css = '.bs-ct-sec .bs-sec-t::after {' +
+            'background:linear-gradient(to right, var(--ct-bs-tb-bg-color) 30%, #ccc 30%);}';
+        css += '.bs-cf input[type="text"], .bs-cf input[type="email"], .bs-cf input[type="tel"], .bs-cf textarea {' +
             'border:1px solid var(--ct-form-input-border-color);background:var(--ct-form-input-bg-color);color:var(--ct-paragraph-color);}';
-        css += '.ct-contact-form input:focus, .ct-contact-form textarea:focus { border-color:var(--ct-topbar-bg-color); }';
-        css += '.ct-contact-form__submit { background:var(--ct-topbar-bg-color); }';
-        css += '.ct-contact-form__submit:hover { background:var(--ct-form-submit-hover-color); }';
-        css += '.social-icons a:not(.customize-unpreviewable), .social-icons .share-button { }';
-        css += '.social-icons .share-button { background:var(--ct-social-bg-color); }';
+        css += '.bs-cf input:focus, .bs-cf textarea:focus { border-color:var(--ct-bs-tb-bg-color); }';
+        css += '.bs-cf-sub { background:var(--ct-bs-tb-bg-color); }';
+        css += '.bs-cf-sub:hover { background:var(--ct-form-submit-hover-color); }';
+        css += '.bs-si a:not(.customize-unpreviewable), .bs-si .bs-si-sh { }';
+        css += '.bs-si .bs-si-sh { background:var(--ct-social-bg-color); }';
         return css;
     };
 
@@ -442,9 +442,9 @@
         var bw = v.bs_back_to_top_border_width || 1;
         var br = v.bs_back_to_top_border_radius || 8;
 
-        return '.ct-back-to-top {' +
-            '--ct-back-to-top-border-width:' + bw + 'px;' +
-            '--ct-back-to-top-border-radius:' + br + 'px;' +
+        return '.bs-btt {' +
+            '--bs-btt-border-width:' + bw + 'px;' +
+            '--bs-btt-border-radius:' + br + 'px;' +
             '}';
     };
 
@@ -506,12 +506,12 @@
 
         api('bs_back_to_top_position', function (value) {
             value.bind(function (to) {
-                var btn = document.getElementById('ct-back-to-top');
+                var btn = document.getElementById('bs-btt');
                 if (!btn) {
                     return;
                 }
-                btn.classList.remove('ct-back-to-top--left', 'ct-back-to-top--right');
-                btn.classList.add('ct-back-to-top--' + (to === 'left' ? 'left' : 'right'));
+                btn.classList.remove('bs-btt-l', 'bs-btt-r');
+                btn.classList.add('bs-btt--' + (to === 'left' ? 'left' : 'right'));
             });
         });
     };
@@ -525,12 +525,12 @@
         /* Enable / Disable toggle */
         api('bs_back_to_top_enabled', function (value) {
             value.bind(function (to) {
-                var btn = document.getElementById('ct-back-to-top');
+                var btn = document.getElementById('bs-btt');
                 if (!btn) { return; }
                 if (to) {
-                    btn.classList.remove('ct-back-to-top--disabled');
+                    btn.classList.remove('bs-btt-d');
                 } else {
-                    btn.classList.add('ct-back-to-top--disabled');
+                    btn.classList.add('bs-btt-d');
                 }
             });
         });
@@ -538,25 +538,25 @@
         /* Label text */
         api('bs_back_to_top_label', function (value) {
             value.bind(function (to) {
-                var btn = document.getElementById('ct-back-to-top');
+                var btn = document.getElementById('bs-btt');
                 if (!btn) { return; }
 
-                var labelEl = btn.querySelector('.ct-back-to-top__label');
+                var labelEl = btn.querySelector('.bs-btt-lb');
 
                 if (to) {
                     if (!labelEl) {
                         labelEl = document.createElement('span');
-                        labelEl.className = 'ct-back-to-top__label';
+                        labelEl.className = 'bs-btt-lb';
                         btn.appendChild(labelEl);
                     }
                     labelEl.textContent = to;
-                    btn.classList.add('ct-back-to-top--has-label');
+                    btn.classList.add('bs-btt-hl');
                     btn.setAttribute('aria-label', to);
                 } else {
                     if (labelEl) {
                         labelEl.remove();
                     }
-                    btn.classList.remove('ct-back-to-top--has-label');
+                    btn.classList.remove('bs-btt-hl');
                     btn.setAttribute('aria-label', 'Back to top');
                 }
             });
@@ -565,10 +565,10 @@
         /* Custom icon */
         api('bs_back_to_top_icon', function (value) {
             value.bind(function (to) {
-                var btn = document.getElementById('ct-back-to-top');
+                var btn = document.getElementById('bs-btt');
                 if (!btn) { return; }
 
-                var iconWrap = btn.querySelector('.ct-back-to-top__icon');
+                var iconWrap = btn.querySelector('.bs-btt-ic');
                 if (!iconWrap) { return; }
 
                 var defaultSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>';
@@ -652,7 +652,7 @@
                 var hasAddress = line1 || line2;
                 var phoneTel = phone.replace(/[^0-9+]/g, '');
 
-                var $blocks = $('.ct-contact-point-block');
+                var $blocks = $('.bs-cp');
                 var blockCount = $blocks.length;
                 if (blockCount > MAX_BLOCKS) { blockCount = MAX_BLOCKS; }
 
@@ -660,31 +660,31 @@
                     var $block = $blocks.eq(i);
 
                     // Address container
-                    $block.find('.ct-cp-address').toggleClass('ct-cp-hidden', !hasAddress);
+                    $block.find('.bs-cp-ad').toggleClass('bs-cp-h', !hasAddress);
 
                     // Contact page address lines
-                    $block.find('.ct-cp-address-line1').text(line1);
-                    $block.find('.ct-cp-address-line2').text(line2);
+                    $block.find('.bs-cp-ad1').text(line1);
+                    $block.find('.bs-cp-ad2').text(line2);
 
                     // Widget address spans
-                    $block.find('.ct-cp-street').text(widgetStreet).toggleClass('ct-cp-hidden', !widgetStreet);
-                    $block.find('.ct-cp-city').text(widgetCity).toggleClass('ct-cp-hidden', !widgetCity);
-                    $block.find('.ct-cp-state').text(state).toggleClass('ct-cp-hidden', !state);
-                    $block.find('.ct-cp-country').text(country).toggleClass('ct-cp-hidden', !country);
+                    $block.find('.bs-cp-st').text(widgetStreet).toggleClass('bs-cp-h', !widgetStreet);
+                    $block.find('.bs-cp-ci').text(widgetCity).toggleClass('bs-cp-h', !widgetCity);
+                    $block.find('.bs-cp-sta').text(state).toggleClass('bs-cp-h', !state);
+                    $block.find('.bs-cp-ct').text(country).toggleClass('bs-cp-h', !country);
 
                     // Phone
-                    $block.find('.ct-cp-phone').toggleClass('ct-cp-hidden', !phone);
-                    $block.find('.ct-cp-phone-value').text(phone);
-                    $block.find('.ct-cp-phone-link').attr('href', 'tel:' + phoneTel);
+                    $block.find('.bs-cp-ph').toggleClass('bs-cp-h', !phone);
+                    $block.find('.bs-cp-ph-v').text(phone);
+                    $block.find('.bs-cp-ph-l').attr('href', 'tel:' + phoneTel);
 
                     // Fax
-                    $block.find('.ct-cp-fax').toggleClass('ct-cp-hidden', !fax);
-                    $block.find('.ct-cp-fax-value').text(fax);
+                    $block.find('.bs-cp-fx').toggleClass('bs-cp-h', !fax);
+                    $block.find('.bs-cp-fx-v').text(fax);
 
                     // Email
-                    $block.find('.ct-cp-email').toggleClass('ct-cp-hidden', !email);
-                    $block.find('.ct-cp-email-value').text(email);
-                    $block.find('.ct-cp-email-link').attr('href', 'mailto:' + email);
+                    $block.find('.bs-cp-em').toggleClass('bs-cp-h', !email);
+                    $block.find('.bs-cp-em-v').text(email);
+                    $block.find('.bs-cp-em-l').attr('href', 'mailto:' + email);
                 }
             });
         });

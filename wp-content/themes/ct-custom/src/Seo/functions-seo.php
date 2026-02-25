@@ -12,7 +12,7 @@ use BSCustom\Seo\Breadcrumbs;
 use BSCustom\Seo\SeoMetaHelper;
 
 /**
- * Render breadcrumbs with microdata HTML.
+ * Render bs-bc with microdata HTML.
  *
  * Drop-in replacement for bs_custom_breadcrumbs().
  *

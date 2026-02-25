@@ -297,13 +297,32 @@ class SidebarRenderer {
 			? __( 'Left Sidebar', 'ct-custom' )
 			: __( 'Right Sidebar', 'ct-custom' );
 
-		echo '<aside class="ct-sidebar ct-sidebar--' . esc_attr( $position ) . '" role="complementary" aria-label="' . esc_attr( $label ) . '">' . "\n";
+		$pos_class = ( 'left' === $position ) ? 'bs-sb-l' : 'bs-sb-r';
+		echo '<aside class="bs-sb ' . esc_attr( $pos_class ) . '" role="complementary" aria-label="' . esc_attr( $label ) . '">' . "\n";
 
 		if ( 'global' === $mode ) {
-			$iso2       = function_exists( 'bs_get_current_language' ) ? bs_get_current_language() : 'en';
-			$sidebar_id = 'sidebar-' . $position . '-' . $iso2;
+			$languages_enabled = function_exists( 'bs_languages_enabled' ) ? bs_languages_enabled() : true;
+			$iso2              = function_exists( 'bs_get_current_language' ) ? bs_get_current_language() : 'en';
+			$sidebar_id        = $languages_enabled
+				? 'sidebar-' . $position . '-' . $iso2
+				: 'sidebar-' . $position;
+
 			if ( is_active_sidebar( $sidebar_id ) ) {
 				dynamic_sidebar( $sidebar_id );
+			} elseif ( ! $languages_enabled ) {
+				$default_iso2 = 'en';
+				if ( function_exists( 'bs_get_language_manager' ) ) {
+					$mgr     = bs_get_language_manager();
+					$default = $mgr->get_default();
+					if ( is_array( $default ) && ! empty( $default['iso2'] ) ) {
+						$default_iso2 = (string) $default['iso2'];
+					}
+				}
+
+				$fallback_id = 'sidebar-' . $position . '-' . $default_iso2;
+				if ( is_active_sidebar( $fallback_id ) ) {
+					dynamic_sidebar( $fallback_id );
+				}
 			}
 		} elseif ( 'custom' === $mode ) {
 			$content = $this->extractContent( $position );
@@ -318,13 +337,13 @@ class SidebarRenderer {
 	/**
 	 * Build CSS classes for the main content layout container.
 	 *
-	 * Returns 'ct-container ct-layout' plus modifier classes
+	 * Returns 'bs-c bs-ly' plus modifier classes
 	 * when sidebars are active.
 	 *
 	 * @return string Space-separated class names.
 	 */
 	public function layoutClasses() {
-		$classes = array( 'ct-container', 'ct-layout' );
+		$classes = array( 'bs-c', 'bs-ly' );
 
 		assert( is_array( $classes ), 'Classes must be an array' );
 
@@ -332,11 +351,11 @@ class SidebarRenderer {
 		$has_right = $this->has( 'right' );
 
 		if ( $has_left ) {
-			$classes[] = 'ct-layout--with-left';
+			$classes[] = 'bs-ly-wl';
 		}
 
 		if ( $has_right ) {
-			$classes[] = 'ct-layout--with-right';
+			$classes[] = 'bs-ly-wr';
 		}
 
 		if ( ! $has_left && ! $has_right ) {
@@ -348,7 +367,7 @@ class SidebarRenderer {
 			}
 
 			if ( 'on' !== $full_width ) {
-				$classes[] = 'ct-layout--constrained';
+				$classes[] = 'bs-ly-cs';
 			}
 		}
 

@@ -3,6 +3,14 @@ set -e
 
 WP_PATH="/var/www/html"
 
+sync_user_ids() {
+    local uid="${HOST_UID:-1000}"
+    local gid="${HOST_GID:-1000}"
+
+    groupmod -g "${gid}" www-data 2>/dev/null || true
+    usermod -u "${uid}" -g "${gid}" www-data 2>/dev/null || true
+}
+
 wait_for_wordpress() {
     local attempt=0
     local max_attempts=60
@@ -45,6 +53,20 @@ configure_wp() {
     wp config set WP_SITEURL "${LOCALE_URL}" --allow-root --path="${WP_PATH}"
     wp config set WP_DEBUG true --raw --allow-root --path="${WP_PATH}"
     wp config set WP_DEBUG_LOG true --raw --allow-root --path="${WP_PATH}"
+    wp config set WP_CACHE true --raw --allow-root --path="${WP_PATH}"
+    wp config set WP_CACHE_KEY_SALT "bs_$(hostname)_" --allow-root --path="${WP_PATH}"
+}
+
+install_object_cache() {
+    local src="/usr/src/wordpress/wp-content/object-cache.php"
+    local dest="${WP_PATH}/wp-content/object-cache.php"
+
+    if [ -f "$src" ] && [ ! -f "$dest" ]; then
+        echo "[entrypoint] Installing object-cache.php drop-in..."
+        cp "$src" "$dest"
+        chown www-data:www-data "$dest"
+        chmod 664 "$dest"
+    fi
 }
 
 install_wp_core() {
@@ -138,8 +160,10 @@ install_composer_deps() {
 }
 
 setup_wordpress() {
+    sync_user_ids
     wait_for_wordpress
     fix_permissions
+    install_object_cache
     wait_for_database
     configure_wp
     install_wp_core

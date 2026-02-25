@@ -1,47 +1,47 @@
 @use 'variables' as *;
 
 // --- Topbar ---
-.topbar {
+.bs-tb {
     padding: $space-sm 0;
 }
 
-.topbar__container {
+.bs-tb-c {
     max-width: $container-width;
     margin: 0 auto;
     padding: 0 $container-padding;
 }
 
-.topbar__right {
+.bs-tb-r {
     gap: 0;
 }
 
-.topbar__right .menu {
+.bs-tb-r .menu {
     gap: 5px;
     list-style: none;
 }
 
 // --- Header ---
-.site-header__container {
+.bs-hd-c {
     max-width: $container-width;
     margin: 0 auto;
     padding: 0 $container-padding;
 }
 
-.main-navigation .menu {
+.bs-nav .menu {
     list-style: none;
 }
 
-.main-navigation .menu > li {
+.bs-nav .menu > li {
     position: relative;
 }
 
-.main-navigation .menu > li > a {
+.bs-nav .menu > li > a {
     padding: 10px 0;
 }
 
 // --- Submenu panels ---
 // Auto-width from content with a shared minimum; applies to all levels.
-.main-navigation .sub-menu {
+.bs-nav .sub-menu {
     display: none;
     position: absolute;
     min-width: $submenu-min-width;
@@ -51,38 +51,38 @@
 }
 
 // First-level dropdown drops below the top-level item.
-.main-navigation .menu > li > .sub-menu {
+.bs-nav .menu > li > .sub-menu {
     top: 100%;
     left: 0;
 }
 
 // Right-aligned first-level dropdown when it would overflow the viewport.
 // The .sub-menu--right class is added by JS on load/resize.
-.main-navigation .menu > li.sub-menu--right > .sub-menu {
+.bs-nav .menu > li.sub-menu--right > .sub-menu {
     left: auto;
     right: 0;
 }
 
-.main-navigation .menu > li:hover > .sub-menu {
+.bs-nav .menu > li:hover > .sub-menu {
     display: block;
 }
 
-.main-navigation .sub-menu li {
+.bs-nav .sub-menu li {
     position: relative;
 }
 
-.main-navigation .sub-menu li a {
+.bs-nav .sub-menu li a {
     padding: $submenu-padding-v $submenu-padding-h;
     white-space: nowrap;
 }
 
 // Nested submenus (3rd, 4th level, etc.) fly out to the side.
-.main-navigation .sub-menu .sub-menu {
+.bs-nav .sub-menu .sub-menu {
     top: 0;
     left: 100%;
 }
 
-.main-navigation .sub-menu li:hover > .sub-menu {
+.bs-nav .sub-menu li:hover > .sub-menu {
     display: block;
 }
 
@@ -91,12 +91,12 @@
 // so the arrow matches whatever text colour the theme applies.
 
 // Top-level: down-pointing chevron on the right.
-.main-navigation .menu > .menu-item-has-children > a {
+.bs-nav .menu > .menu-item-has-children > a {
     padding-right: $submenu-padding-h + 2px;
     position: relative;
 }
 
-.main-navigation .menu > .menu-item-has-children > a::after {
+.bs-nav .menu > .menu-item-has-children > a::after {
     content: '';
     position: absolute;
     right: $space-xs;
@@ -109,12 +109,12 @@
 }
 
 // Sub-menu items: right-pointing chevron (default — submenu opens right).
-.main-navigation .sub-menu .menu-item-has-children > a {
+.bs-nav .sub-menu .menu-item-has-children > a {
     padding-right: $submenu-padding-h + $space-sm;
     position: relative;
 }
 
-.main-navigation .sub-menu .menu-item-has-children > a::after {
+.bs-nav .sub-menu .menu-item-has-children > a::after {
     content: '';
     position: absolute;
     right: $submenu-padding-v + 2px;
@@ -128,25 +128,25 @@
 
 // Flipped sub-menu items: left-pointing chevron (submenu opens left).
 // The .sub-menu--left class is added by JS when the panel would overflow.
-.main-navigation .sub-menu .menu-item-has-children.sub-menu--left > a {
+.bs-nav .sub-menu .menu-item-has-children.sub-menu--left > a {
     padding-right: $submenu-padding-h;
     padding-left: $submenu-padding-h + $space-sm;
 }
 
-.main-navigation .sub-menu .menu-item-has-children.sub-menu--left > a::after {
+.bs-nav .sub-menu .menu-item-has-children.sub-menu--left > a::after {
     right: auto;
     left: $submenu-padding-v + 2px;
     transform: translateY(-50%) rotate(135deg);
 }
 
 // Flipped submenu panel positioning.
-.main-navigation .sub-menu--left > .sub-menu {
+.bs-nav .sub-menu--left > .sub-menu {
     left: auto;
     right: 100%;
 }
 
 // Hamburger toggle (hidden on desktop)
-.menu-toggle {
+.bs-nav-tg {
     display: none;
     background: none;
     border: none;
@@ -155,81 +155,81 @@
 }
 
 // --- Breadcrumbs ---
-.breadcrumbs {
+.bs-bc {
     max-width: $container-width;
     margin: 0 auto;
     padding: 20px $container-padding;
 }
 
 // --- Contact Article ---
-.contact-article .ct-container {
+.bs-ct .bs-c {
     padding-top: $space-xl;
     padding-bottom: $space-lg;
 }
 
-.contact-article .entry-content {
+.bs-ct .entry-content {
 }
 
 // --- Homepage: Hero Section ---
-.hero-section {
+.bs-hr {
     padding: $space-xxl 0 $space-xl;
 }
 
-.hero-section__title {
+.bs-hr-t {
 }
 
-.hero-section__description {
+.bs-hr-d {
     max-width: 800px;
 }
 
 // --- Homepage: Image Grid ---
-.image-grid {
+.bs-ig {
     padding: $space-lg 0;
 }
 
-.image-grid__columns {
+.bs-ig-cols {
     gap: $space-lg;
 }
 
-.image-grid__item {
+.bs-ig-it {
     flex: 1 1 0;
     min-width: 0;
 }
 
-.image-grid__card {
+.bs-ig-card {
     text-decoration: none;
     color: inherit;
 }
 
-a.image-grid__card:hover {
+a.bs-ig-card:hover {
     opacity: 0.9;
 }
 
-.image-grid__item img,
-.image-grid__item svg {
+.bs-ig-it img,
+.bs-ig-it svg {
     width: 100%;
     height: 280px;
     object-fit: cover;
 }
 
-.image-grid__caption {
+.bs-ig-cap {
     margin-top: $space-sm;
 }
 
 // --- Homepage: Content Section ---
-.content-section {
+.bs-cs {
     padding: $space-xl 0 $space-xxl;
 }
 
-.content-section__title {
+.bs-cs-t {
 }
 
-.content-section__description {
+.bs-cs-d {
     max-width: 800px;
 }
 
 // --- Contact Section ---
-.contact-section {
+.bs-ct-sec {
     gap: $space-xxl;
     padding: $space-xl 0;
     max-width: $container-width;
@@ -238,18 +238,18 @@ a.image-grid__card:hover {
     padding-right: $container-padding;
 }
 
-.contact-section__form,
-.contact-section__info {
+.bs-ct-f,
+.bs-ct-i {
     flex: 1 1 0%;
     min-width: 0;
 }
 
-.contact-section .section-title {
+.bs-ct-sec .bs-sec-t {
     position: relative;
     padding-bottom: 12px;
 }
 
-.contact-section .section-title::after {
+.bs-ct-sec .bs-sec-t::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -259,52 +259,52 @@ a.image-grid__card:hover {
 }
 
 // --- Form Fields Layout ---
-.ct-contact-form input[type='text'],
-.ct-contact-form input[type='email'],
-.ct-contact-form input[type='tel'],
-.ct-contact-form textarea {
+.bs-cf input[type='text'],
+.bs-cf input[type='email'],
+.bs-cf input[type='tel'],
+.bs-cf textarea {
     width: 100%;
     padding: 12px 16px;
     margin-bottom: 12px;
     outline: none;
 }
 
-.ct-contact-form textarea {
+.bs-cf textarea {
     min-height: 120px;
     resize: vertical;
 }
 
-.ct-contact-form .ct-contact-form__name-row {
+.bs-cf .bs-cf-nr {
     gap: 12px;
 }
 
-.ct-contact-form .ct-contact-form__name-row > .ct-contact-form__field {
+.bs-cf .bs-cf-nr > .bs-cf-f {
     flex: 1;
 }
 
-.ct-contact-form__submit {
+.bs-cf-sub {
     border: none;
     padding: 12px 32px;
     letter-spacing: 1px;
 }
 
 // --- Social Icons ---
-.social-icons {
+.bs-si {
     flex-wrap: wrap;
     gap: $space-sm;
     margin-top: $space-lg;
 }
 
-.social-icons a {
+.bs-si a {
     background: none;
 }
 
-.social-icons a img {
+.bs-si a img {
     object-fit: contain;
 }
 
 // --- Share Button ---
-.share-button {
+.bs-si-sh {
     border-radius: 4px;
     overflow: hidden;
     border: none;
@@ -312,132 +312,132 @@ a.image-grid__card:hover {
 }
 
 // --- Reach Us ---
-.reach-us__company {
+.bs-ru-co {
 }
 
-.reach-us__address {
+.bs-ru-ad {
 }
 
-.reach-us__phone,
-.reach-us__fax,
-.reach-us__email {
+.bs-ru-ph,
+.bs-ru-fx,
+.bs-ru-em {
 }
 
 // --- Site Content ---
-.site-content {
+.bs-sc {
     min-height: 50vh;
 }
 
 // --- Footer ---
-.site-footer__widgets {
+.bs-ft-w {
     padding: $space-xl 0;
 }
 
-.site-footer__columns {
+.bs-ft-cols {
     display: grid;
     gap: $space-lg;
 }
 
-.site-footer__columns--2 {
+.bs-ft-c2 {
     grid-template-columns: repeat(2, 1fr);
 }
 
-.site-footer__columns--3 {
+.bs-ft-c3 {
     grid-template-columns: repeat(3, 1fr);
 }
 
-.site-footer__columns--4 {
+.bs-ft-c4 {
     grid-template-columns: repeat(4, 1fr);
 }
 
-.site-footer__columns--5 {
+.bs-ft-c5 {
     grid-template-columns: repeat(5, 1fr);
 }
 
-.footer-widget {
+.bs-fw {
 }
 
-.footer-widget__title {
+.bs-fw-t {
 }
 
-.footer-widget .menu {
+.bs-fw .menu {
     list-style: none;
 }
 
-.footer-widget .menu li {
+.bs-fw .menu li {
 }
 
-.footer-widget .menu li a {
+.bs-fw .menu li a {
     text-decoration: none;
 }
 
-.footer-widget .menu .sub-menu {
+.bs-fw .menu .sub-menu {
     list-style: none;
     padding: $space-xs 0 0 $space-md;
 }
 
-.footer-widget .menu .sub-menu .sub-menu {
+.bs-fw .menu .sub-menu .sub-menu {
     padding-top: $space-xs;
     padding-left: $space-md;
 }
 
-.widget-company-info__logo {
+.bs-wci-lg {
 }
 
-.widget-company-info__logo img {
+.bs-wci-lg img {
     max-width: 200px;
     height: auto;
 }
 
-.widget-company-info__details {
+.bs-wci-dl {
 }
 
-.widget-company-info__details dt {
+.bs-wci-dl dt {
     float: left;
     margin-right: $space-sm;
 }
 
-.widget-company-info__details dd {
+.bs-wci-dl dd {
 }
 
-.widget-company-info__description {
+.bs-wci-ds {
     line-height: 1.6;
 }
 
-.widget-social-icons .social-icons {
+.bs-wsi .bs-si {
     margin-top: 0;
     flex-wrap: wrap;
 }
 
-.widget-contact-point__address {
+.bs-wcp-ad {
     font-style: normal;
     line-height: 1.6;
 }
 
-.widget-contact-point__list {
+.bs-wcp-ls {
     list-style: none;
 }
 
-.widget-contact-point__item {
+.bs-wcp-it {
 }
 
-.ct-cp-hidden {
+.bs-cp-h {
     display: none;
 }
 
-.ct-cp-hidden + br {
+.bs-cp-h + br {
     display: none;
 }
 
-.site-footer__copyright {
+.bs-ft-copy {
     padding: $space-md 0;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.ct-footer-copyright-nav {
+.bs-ft-nav {
 }
 
-.ct-footer-copyright-menu {
+.bs-ft-menu {
     gap: $space-xs $space-md;
 
     li a {
@@ -453,7 +453,7 @@ a.image-grid__card:hover {
     }
 }
 
-.ct-footer-copyright-separator {
+.bs-ft-sep {
     border: none;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     margin: $space-sm auto;
@@ -461,117 +461,117 @@ a.image-grid__card:hover {
 }
 
 // --- Back to Top Button ---
-.ct-back-to-top {
+.bs-btt {
     position: fixed;
     bottom: 32px;
     z-index: 999;
     width: 44px;
     height: 44px;
-    background: var(--ct-back-to-top-bg);
+    background: var(--bs-btt-bg);
     color: #fff;
-    border: var(--ct-back-to-top-border-width, 1px) solid var(--ct-back-to-top-border-color);
-    border-radius: var(--ct-back-to-top-border-radius, 8px);
+    border: var(--bs-btt-border-width, 1px) solid var(--bs-btt-border-color);
+    border-radius: var(--bs-btt-border-radius, 8px);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease, background 0.2s ease;
     line-height: 1;
 }
 
-.ct-back-to-top--in-float {
+.bs-btt-f {
     position: static;
     right: auto;
     left: auto;
     bottom: auto;
 }
 
-.ct-back-to-top--in-float:not(.ct-back-to-top--visible) {
+.bs-btt-f:not(.bs-btt-v) {
     display: none;
 }
 
-.ct-back-to-top:hover {
+.bs-btt:hover {
     opacity: 0.85 !important;
 }
 
-.ct-back-to-top:focus-visible {
-    outline: 2px solid var(--ct-back-to-top-bg);
+.bs-btt:focus-visible {
+    outline: 2px solid var(--bs-btt-bg);
     outline-offset: 2px;
 }
 
-.ct-back-to-top--visible {
+.bs-btt-v {
     opacity: 1;
     visibility: visible;
 }
 
-.ct-back-to-top--right {
+.bs-btt-r {
     right: 32px;
 }
 
-.ct-back-to-top--left {
+.bs-btt-l {
     left: 32px;
 }
 
-.ct-back-to-top--disabled {
+.bs-btt-d {
     display: none !important;
 }
 
-.ct-back-to-top__icon img {
+.bs-btt-ic img {
     width: 20px;
     height: 20px;
     object-fit: contain;
 }
 
-.ct-back-to-top__label {
+.bs-btt-lb {
     margin-left: 4px;
     white-space: nowrap;
 }
 
-.ct-back-to-top--has-label {
+.bs-btt-hl {
     width: auto;
     padding: 0 12px;
 }
 
 // --- Footer Controls ---
-.ct-footer-control-wrap {
+.bs-ft-ctl {
     justify-content: center;
     margin: 12px 0 0;
 }
 
-.ct-footer-control-wrap--bottom {
+.bs-ft-ctl-b {
     margin-top: 12px;
 }
 
-.ct-footer-control-wrap .ct-lang-switcher,
-.ct-floating-container .ct-lang-switcher,
-.ct-footer-control-wrap .ct-auth-links,
-.ct-floating-container .ct-auth-links {
+.bs-ft-ctl .bs-ls,
+.bs-fl .bs-ls,
+.bs-ft-ctl .bs-al,
+.bs-fl .bs-al {
     margin-left: 0;
 }
 
 // --- Floating Controls ---
-.ct-floating-container {
+.bs-fl {
     position: fixed;
     z-index: 1200;
     gap: 12px;
     align-items: flex-start;
 }
 
-.ct-floating-container--top-left {
+.bs-fl-tl {
     top: 20px;
     left: 20px;
 }
 
-.ct-floating-container--top-right {
+.bs-fl-tr {
     top: 20px;
     right: 20px;
     align-items: flex-end;
 }
 
-.ct-floating-container--bottom-left {
+.bs-fl-bl {
     bottom: 20px;
     left: 20px;
 }
 
-.ct-floating-container--bottom-right {
+.bs-fl-br {
     bottom: 20px;
     right: 20px;
     align-items: flex-end;

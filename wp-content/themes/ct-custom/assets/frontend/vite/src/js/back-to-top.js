@@ -10,7 +10,7 @@
 
 const SCROLL_THRESHOLD = 300;
 const MAX_SCROLL_Y = 999999;
-const VISIBLE_CLASS = 'ct-back-to-top--visible';
+const VISIBLE_CLASS = 'bs-btt-v';
 
 function assert(condition, message) {
     if (!condition) {
@@ -23,7 +23,7 @@ export default class BackToTop {
         assert(typeof document !== 'undefined', 'document must exist');
         assert(typeof window !== 'undefined', 'window must exist');
 
-        this._button = document.getElementById('ct-back-to-top');
+        this._button = document.getElementById('bs-btt');
         this._ticking = false;
 
         if (!this._button) {

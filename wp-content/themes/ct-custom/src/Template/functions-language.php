@@ -85,7 +85,7 @@ function bs_custom_render_language_switcher( $extra_classes = '' ) {
 	}
 
 	$bs_switcher_data  = bs_custom_get_language_switcher_data();
-	$bs_switcher_class = 'ct-lang-switcher';
+	$bs_switcher_class = 'bs-ls';
 	if ( is_string( $extra_classes ) && '' !== trim( $extra_classes ) ) {
 		$bs_switcher_class .= ' ' . trim( $extra_classes );
 	}

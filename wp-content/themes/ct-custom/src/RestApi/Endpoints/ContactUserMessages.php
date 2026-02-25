@@ -12,6 +12,7 @@ namespace BSCustom\RestApi\Endpoints;
 
 use BSCustom\RestApi\RestLogger;
 use BSCustom\Cpt\ContactMessageCpt;
+use BSCustom\Storage\ThemeDataStore;
 
 class ContactUserMessages {
 
@@ -55,6 +56,39 @@ class ContactUserMessages {
 		$page    = max( 1, (int) $request->get_param( 'page' ) );
 
 		assert( $user_id > 0, 'User must be authenticated' );
+
+		if ( class_exists( ThemeDataStore::class ) ) {
+			$result = ThemeDataStore::get_user_contact_messages( $user_id, $page, self::PER_PAGE );
+
+			if ( isset( $result['messages'] ) && is_array( $result['messages'] ) ) {
+				$messages = array();
+				foreach ( $result['messages'] as $msg ) {
+					if ( ! is_array( $msg ) ) {
+						continue;
+					}
+					$messages[] = array(
+						'id'         => isset( $msg['id'] ) ? (int) $msg['id'] : 0,
+						'subject'    => isset( $msg['subject'] ) ? (string) $msg['subject'] : '',
+						'body'       => isset( $msg['body'] ) ? (string) $msg['body'] : '',
+						'form_id'    => isset( $msg['form_id'] ) ? (int) $msg['form_id'] : 0,
+						'form_label' => isset( $msg['form_label'] ) ? (string) $msg['form_label'] : '',
+						'pointer'    => isset( $msg['pointer'] ) ? (string) $msg['pointer'] : '',
+						'date'       => isset( $msg['date'] ) ? (string) $msg['date'] : '',
+						'replies'    => isset( $msg['replies'] ) && is_array( $msg['replies'] ) ? $msg['replies'] : array(),
+					);
+				}
+
+				return new \WP_REST_Response( array(
+					'success' => true,
+					'data'    => array(
+						'messages'     => $messages,
+						'total'        => isset( $result['total'] ) ? (int) $result['total'] : 0,
+						'total_pages'  => isset( $result['total_pages'] ) ? (int) $result['total_pages'] : 0,
+						'current_page' => isset( $result['current_page'] ) ? (int) $result['current_page'] : $page,
+					),
+				), 200 );
+			}
+		}
 
 		$query = new \WP_Query( array(
 			'post_type'      => ContactMessageCpt::POST_TYPE,

@@ -55,7 +55,7 @@ export default class Navigation {
         assert(typeof document.addEventListener === 'function', 'addEventListener must exist');
 
         document.addEventListener('click', (e) => {
-            const btn = e.target.closest('.menu-toggle');
+            const btn = e.target.closest('.bs-nav-tg');
             if (!btn) { return; }
             const container = btn.closest('#site-navigation');
             if (!container) { return; }

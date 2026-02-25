@@ -89,36 +89,36 @@ export default class AuthValidator {
             /* Password fields: show rules even when empty */
             if (input.hasAttribute('data-ct-validate-password')) {
                 this._validatePasswordRules(input, container);
-                const field = input.closest('.ct-auth-form__field');
-                const validation = field ? field.querySelector('.ct-auth-form__validation') : null;
+                const field = input.closest('.bs-af-f');
+                const validation = field ? field.querySelector('.bs-af-val') : null;
                 if (validation && input.value.length === 0) {
-                    validation.classList.remove('ct-auth-form__validation--hidden');
-                    const rules = validation.querySelectorAll('.ct-auth-form__rule');
+                    validation.classList.remove('bs-af-val-h');
+                    const rules = validation.querySelectorAll('.bs-af-r');
                     for (let j = 0; j < rules.length && j < MAX_RULES; j++) {
-                        rules[j].classList.add('ct-auth-form__rule--fail');
-                        rules[j].classList.remove('ct-auth-form__rule--pass');
+                        rules[j].classList.add('bs-af-rf');
+                        rules[j].classList.remove('bs-af-rp');
                     }
                 }
-                input.classList.toggle('ct-auth-form__input--valid', isValid);
-                input.classList.toggle('ct-auth-form__input--invalid', !isValid);
+                input.classList.toggle('bs-af-i-ok', isValid);
+                input.classList.toggle('bs-af-i-bad', !isValid);
                 continue;
             }
 
             /* Username fields: show rules even when empty */
             if (input.hasAttribute('data-ct-validate-username')) {
                 this._validateUsernameRules(input);
-                const field = input.closest('.ct-auth-form__field');
-                const validation = field ? field.querySelector('.ct-auth-form__validation') : null;
+                const field = input.closest('.bs-af-f');
+                const validation = field ? field.querySelector('.bs-af-val') : null;
                 if (validation && input.value.length === 0) {
-                    validation.classList.remove('ct-auth-form__validation--hidden');
-                    const rules = validation.querySelectorAll('.ct-auth-form__rule');
+                    validation.classList.remove('bs-af-val-h');
+                    const rules = validation.querySelectorAll('.bs-af-r');
                     for (let j = 0; j < rules.length && j < MAX_RULES; j++) {
-                        rules[j].classList.add('ct-auth-form__rule--fail');
-                        rules[j].classList.remove('ct-auth-form__rule--pass');
+                        rules[j].classList.add('bs-af-rf');
+                        rules[j].classList.remove('bs-af-rp');
                     }
                 }
-                input.classList.toggle('ct-auth-form__input--valid', isValid);
-                input.classList.toggle('ct-auth-form__input--invalid', !isValid);
+                input.classList.toggle('bs-af-i-ok', isValid);
+                input.classList.toggle('bs-af-i-bad', !isValid);
                 continue;
             }
 
@@ -132,8 +132,8 @@ export default class AuthValidator {
             if (input.hasAttribute('data-ct-validate-match')) {
                 this._updateMatchUI(input, container);
                 if (input.value.length === 0) {
-                    input.classList.remove('ct-auth-form__input--valid');
-                    input.classList.add('ct-auth-form__input--invalid');
+                    input.classList.remove('bs-af-i-ok');
+                    input.classList.add('bs-af-i-bad');
                 }
                 continue;
             }
@@ -159,8 +159,8 @@ export default class AuthValidator {
         if (input.hasAttribute('data-ct-validate-password')) {
             this._validatePasswordRules(input, container);
             const allPass = this._isFieldValid(input, container);
-            input.classList.toggle('ct-auth-form__input--valid', allPass && value.length > 0);
-            input.classList.toggle('ct-auth-form__input--invalid', !allPass && value.length > 0);
+            input.classList.toggle('bs-af-i-ok', allPass && value.length > 0);
+            input.classList.toggle('bs-af-i-bad', !allPass && value.length > 0);
         }
 
         /* Re-validate new_password "different" rule when current_password changes */
@@ -175,8 +175,8 @@ export default class AuthValidator {
         if (input.hasAttribute('data-ct-validate-username')) {
             this._validateUsernameRules(input);
             const allPass = this._isFieldValid(input, container);
-            input.classList.toggle('ct-auth-form__input--valid', allPass && value.length > 0);
-            input.classList.toggle('ct-auth-form__input--invalid', !allPass && value.length > 0);
+            input.classList.toggle('bs-af-i-ok', allPass && value.length > 0);
+            input.classList.toggle('bs-af-i-bad', !allPass && value.length > 0);
         }
 
         /* Email validation */
@@ -232,28 +232,28 @@ export default class AuthValidator {
      */
     _validateEmailRules(input, forceShow) {
         const value = input.value;
-        const field = input.closest('.ct-auth-form__field');
-        const validation = field ? field.querySelector('.ct-auth-form__validation') : null;
+        const field = input.closest('.bs-af-f');
+        const validation = field ? field.querySelector('.bs-af-val') : null;
 
         const isEmpty = value.length === 0;
         const passes = !isEmpty && VALIDATION.EMAIL_REGEX.test(value);
 
-        input.classList.toggle('ct-auth-form__input--valid', passes);
-        input.classList.toggle('ct-auth-form__input--invalid', (forceShow && isEmpty) || (!isEmpty && !passes));
+        input.classList.toggle('bs-af-i-ok', passes);
+        input.classList.toggle('bs-af-i-bad', (forceShow && isEmpty) || (!isEmpty && !passes));
 
         if (!validation) { return; }
 
         if (!forceShow && isEmpty) {
-            validation.classList.add('ct-auth-form__validation--hidden');
+            validation.classList.add('bs-af-val-h');
             return;
         }
 
-        validation.classList.remove('ct-auth-form__validation--hidden');
+        validation.classList.remove('bs-af-val-h');
 
-        const rules = validation.querySelectorAll('.ct-auth-form__rule');
+        const rules = validation.querySelectorAll('.bs-af-r');
         for (let i = 0; i < rules.length && i < MAX_RULES; i++) {
-            rules[i].classList.toggle('ct-auth-form__rule--pass', passes);
-            rules[i].classList.toggle('ct-auth-form__rule--fail', !passes);
+            rules[i].classList.toggle('bs-af-rp', passes);
+            rules[i].classList.toggle('bs-af-rf', !passes);
         }
     }
 
@@ -265,29 +265,29 @@ export default class AuthValidator {
      */
     _validateRequiredRules(input, forceShow) {
         const value = input.value.trim();
-        const field = input.closest('.ct-auth-form__field');
-        const validation = field ? field.querySelector('.ct-auth-form__validation') : null;
+        const field = input.closest('.bs-af-f');
+        const validation = field ? field.querySelector('.bs-af-val') : null;
 
         const filled = value.length > 0;
 
-        input.classList.toggle('ct-auth-form__input--valid', filled);
-        input.classList.toggle('ct-auth-form__input--invalid', forceShow && !filled);
+        input.classList.toggle('bs-af-i-ok', filled);
+        input.classList.toggle('bs-af-i-bad', forceShow && !filled);
 
         if (!validation) { return; }
 
         if (!forceShow && !filled) {
-            validation.classList.add('ct-auth-form__validation--hidden');
+            validation.classList.add('bs-af-val-h');
             return;
         }
 
         if (filled) {
-            validation.classList.add('ct-auth-form__validation--hidden');
+            validation.classList.add('bs-af-val-h');
         } else {
-            validation.classList.remove('ct-auth-form__validation--hidden');
-            const rules = validation.querySelectorAll('.ct-auth-form__rule');
+            validation.classList.remove('bs-af-val-h');
+            const rules = validation.querySelectorAll('.bs-af-r');
             for (let i = 0; i < rules.length && i < MAX_RULES; i++) {
-                rules[i].classList.add('ct-auth-form__rule--fail');
-                rules[i].classList.remove('ct-auth-form__rule--pass');
+                rules[i].classList.add('bs-af-rf');
+                rules[i].classList.remove('bs-af-rp');
             }
         }
     }
@@ -299,19 +299,19 @@ export default class AuthValidator {
      */
     _validateAgreeRules(input) {
         const checked = input.checked;
-        const wrapper = input.closest('.ct-auth-form__agree');
-        const validation = wrapper ? wrapper.querySelector('.ct-auth-form__validation') : null;
+        const wrapper = input.closest('.bs-af-ag');
+        const validation = wrapper ? wrapper.querySelector('.bs-af-val') : null;
 
         if (!validation) { return; }
 
         if (checked) {
-            validation.classList.add('ct-auth-form__validation--hidden');
+            validation.classList.add('bs-af-val-h');
         } else {
-            validation.classList.remove('ct-auth-form__validation--hidden');
-            const rules = validation.querySelectorAll('.ct-auth-form__rule');
+            validation.classList.remove('bs-af-val-h');
+            const rules = validation.querySelectorAll('.bs-af-r');
             for (let i = 0; i < rules.length && i < MAX_RULES; i++) {
-                rules[i].classList.add('ct-auth-form__rule--fail');
-                rules[i].classList.remove('ct-auth-form__rule--pass');
+                rules[i].classList.add('bs-af-rf');
+                rules[i].classList.remove('bs-af-rp');
             }
         }
     }
@@ -329,14 +329,14 @@ export default class AuthValidator {
 
         const value = input.value;
         const matches = value === matchInput.value && value.length > 0;
-        input.classList.toggle('ct-auth-form__input--valid', matches);
-        input.classList.toggle('ct-auth-form__input--invalid', value.length > 0 && !matches);
+        input.classList.toggle('bs-af-i-ok', matches);
+        input.classList.toggle('bs-af-i-bad', value.length > 0 && !matches);
 
-        const hint = input.closest('.ct-auth-form__field').querySelector('.ct-auth-form__match-hint');
+        const hint = input.closest('.bs-af-f').querySelector('.bs-af-mh');
         if (hint) {
-            hint.classList.toggle('ct-auth-form__match-hint--pass', matches);
-            hint.classList.toggle('ct-auth-form__match-hint--fail', value.length > 0 && !matches);
-            hint.classList.toggle('ct-auth-form__match-hint--hidden', value.length === 0);
+            hint.classList.toggle('bs-af-mh-p', matches);
+            hint.classList.toggle('bs-af-mh-f', value.length > 0 && !matches);
+            hint.classList.toggle('bs-af-mh-h', value.length === 0);
         }
     }
 
@@ -348,14 +348,14 @@ export default class AuthValidator {
      */
     _validatePasswordRules(input, container) {
         const value = input.value;
-        const field = input.closest('.ct-auth-form__field');
-        const validation = field ? field.querySelector('.ct-auth-form__validation') : null;
+        const field = input.closest('.bs-af-f');
+        const validation = field ? field.querySelector('.bs-af-val') : null;
         if (!validation) { return; }
 
         /* Show rules only when field has content */
-        validation.classList.toggle('ct-auth-form__validation--hidden', value.length === 0);
+        validation.classList.toggle('bs-af-val-h', value.length === 0);
 
-        const rules = validation.querySelectorAll('.ct-auth-form__rule');
+        const rules = validation.querySelectorAll('.bs-af-r');
         let ruleCount = 0;
 
         for (let i = 0; i < rules.length && i < MAX_RULES; i++) {
@@ -372,9 +372,9 @@ export default class AuthValidator {
                     const bothFilled = value.length > 0 && compareVal.length > 0;
                     const isDifferent = bothFilled && value !== compareVal;
                     const isSame = bothFilled && value === compareVal;
-                    ruleEl.classList.toggle('ct-auth-form__rule--pass', isDifferent);
-                    ruleEl.classList.toggle('ct-auth-form__rule--info', isSame);
-                    ruleEl.classList.remove('ct-auth-form__rule--fail');
+                    ruleEl.classList.toggle('bs-af-rp', isDifferent);
+                    ruleEl.classList.toggle('bs-af-ri', isSame);
+                    ruleEl.classList.remove('bs-af-rf');
                 }
                 continue;
             }
@@ -384,8 +384,8 @@ export default class AuthValidator {
             }
 
             const passes = VALIDATION.PASSWORD_RULES[ruleName](value);
-            ruleEl.classList.toggle('ct-auth-form__rule--pass', passes);
-            ruleEl.classList.toggle('ct-auth-form__rule--fail', value.length > 0 && !passes);
+            ruleEl.classList.toggle('bs-af-rp', passes);
+            ruleEl.classList.toggle('bs-af-rf', value.length > 0 && !passes);
         }
     }
 
@@ -396,14 +396,14 @@ export default class AuthValidator {
      */
     _validateUsernameRules(input) {
         const value = input.value;
-        const field = input.closest('.ct-auth-form__field');
-        const validation = field ? field.querySelector('.ct-auth-form__validation') : null;
+        const field = input.closest('.bs-af-f');
+        const validation = field ? field.querySelector('.bs-af-val') : null;
         if (!validation) { return; }
 
         /* Show rules only when field has content */
-        validation.classList.toggle('ct-auth-form__validation--hidden', value.length === 0);
+        validation.classList.toggle('bs-af-val-h', value.length === 0);
 
-        const rules = validation.querySelectorAll('.ct-auth-form__rule');
+        const rules = validation.querySelectorAll('.bs-af-r');
 
         for (let i = 0; i < rules.length && i < MAX_RULES; i++) {
             const ruleEl = rules[i];
@@ -414,8 +414,8 @@ export default class AuthValidator {
             }
 
             const passes = VALIDATION.USERNAME_RULES[ruleName](value);
-            ruleEl.classList.toggle('ct-auth-form__rule--pass', passes);
-            ruleEl.classList.toggle('ct-auth-form__rule--fail', value.length > 0 && !passes);
+            ruleEl.classList.toggle('bs-af-rp', passes);
+            ruleEl.classList.toggle('bs-af-rf', value.length > 0 && !passes);
         }
     }
 
@@ -461,8 +461,8 @@ export default class AuthValidator {
             }
 
             /* Check "different" rule if present */
-            const fieldEl = input.closest('.ct-auth-form__field');
-            const diffRule = fieldEl ? fieldEl.querySelector('.ct-auth-form__rule[data-rule="different"]') : null;
+            const fieldEl = input.closest('.bs-af-f');
+            const diffRule = fieldEl ? fieldEl.querySelector('.bs-af-r[data-rule="different"]') : null;
             if (diffRule) {
                 const compareName = diffRule.getAttribute('data-rule-compare');
                 if (compareName) {

@@ -73,17 +73,40 @@ trait TemplateFunctions {
 			return array();
 		}
 
-		$max_depth = 10;
-		$items     = array();
+		$max_depth   = 10;
+		$items       = array();
+		$home_url    = home_url( '/' );
+		$home_page_id = (int) get_option( 'page_on_front' );
+
+		if ( function_exists( 'bs_languages_enabled' ) && bs_languages_enabled() && function_exists( 'bs_get_current_language' ) ) {
+			$current_iso = bs_get_current_language();
+			if ( function_exists( 'bs_get_language_manager' ) ) {
+				$mgr     = bs_get_language_manager();
+				$default = $mgr->get_default();
+				$def_iso = ( null !== $default && ! empty( $default['iso2'] ) ) ? $default['iso2'] : '';
+
+				if ( '' !== $current_iso && '' !== $def_iso && $current_iso !== $def_iso ) {
+					$home_url = function_exists( 'bs_get_language_home_url' ) ? bs_get_language_home_url() : home_url( '/' . $current_iso . '/' );
+					$lang_home = get_page_by_path( $current_iso, OBJECT, 'page' );
+					if ( $lang_home instanceof \WP_Post ) {
+						$home_page_id = (int) $lang_home->ID;
+					}
+				}
+			}
+		}
+
+		if ( is_page() && $home_page_id > 0 && (int) get_the_ID() === $home_page_id ) {
+			$this->breadcrumb_items_cache = array();
+			return array();
+		}
 
 		$items[] = array(
 			'label' => __( 'Home', 'ct-custom' ),
-			'url'   => home_url( '/' ),
+			'url'   => $home_url,
 		);
 
 		if ( is_page() ) {
-			$ancestors    = get_post_ancestors( get_the_ID() );
-			$front_page_id = (int) get_option( 'page_on_front' );
+			$ancestors = get_post_ancestors( get_the_ID() );
 
 			if ( ! empty( $ancestors ) ) {
 				$ancestors = array_reverse( $ancestors );
@@ -94,7 +117,7 @@ trait TemplateFunctions {
 						break;
 					}
 
-					if ( $front_page_id && (int) $ancestor_id === $front_page_id ) {
+					if ( $home_page_id && (int) $ancestor_id === $home_page_id ) {
 						continue;
 					}
 
@@ -140,11 +163,11 @@ trait TemplateFunctions {
 	}
 
 	/**
-	 * Output breadcrumbs navigation HTML.
+	 * Output breadcrumb navigation HTML.
 	 *
 	 * @return void
 	 */
-	public function breadcrumbs() {
+	public function bs_breadcrumbs() {
 		$items     = $this->get_breadcrumb_items();
 		$count     = count( $items );
 		$max_items = 20;

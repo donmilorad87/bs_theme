@@ -24,16 +24,16 @@ export default class AuthFormBinder {
     bind(panel) {
         if (!panel) { return; }
 
-        const form = panel.querySelector('.ct-auth-form');
+        const form = panel.querySelector('.bs-af');
         if (!form) { return; }
 
         /* Find the submit button to enable/disable */
-        const submitBtn = form.querySelector('.ct-auth-form__submit--disabled');
+        const submitBtn = form.querySelector('.bs-af-sub-d');
 
         if (submitBtn) {
             this._validator.bindFields(form, (allValid) => {
                 submitBtn.disabled = !allValid;
-                submitBtn.classList.toggle('ct-auth-form__submit--disabled', !allValid);
+                submitBtn.classList.toggle('bs-af-sub-d', !allValid);
             });
 
             this._bindEnterSubmit(form, submitBtn);
@@ -82,7 +82,7 @@ export default class AuthFormBinder {
             this._validator.validateAll(form);
             const allValid = this._validator.isFormValid(form);
             submitBtn.disabled = !allValid;
-            submitBtn.classList.toggle('ct-auth-form__submit--disabled', !allValid);
+            submitBtn.classList.toggle('bs-af-sub-d', !allValid);
         });
     }
 
@@ -92,11 +92,11 @@ export default class AuthFormBinder {
      * @param {HTMLElement} form Form container.
      */
     _bindPasswordToggles(form) {
-        const toggles = form.querySelectorAll('.ct-auth-form__password-toggle');
+        const toggles = form.querySelectorAll('.bs-af-pt');
 
         for (let i = 0; i < toggles.length && i < MAX_TOGGLES; i++) {
             const btn = toggles[i];
-            const wrap = btn.closest('.ct-auth-form__password-wrap');
+            const wrap = btn.closest('.bs-af-pw');
             if (!wrap) { continue; }
 
             const input = wrap.querySelector('input');
@@ -105,7 +105,7 @@ export default class AuthFormBinder {
             btn.addEventListener('click', () => {
                 const isVisible = input.type === 'text';
                 input.type = isVisible ? 'password' : 'text';
-                btn.classList.toggle('ct-auth-form__password-toggle--active', !isVisible);
+                btn.classList.toggle('bs-af-pt-a', !isVisible);
             });
         }
     }

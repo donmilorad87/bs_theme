@@ -194,35 +194,35 @@ class Contact {
 
 		$has_address = ! empty( $addr_lines['line1'] ) || ! empty( $addr_lines['line2'] );
 		?>
-		<h2 class="section-title mb24"><?php echo esc_html( get_theme_mod( 'bs_reach_us_title', 'REACH US' ) ); ?></h2>
+		<h2 class="bs-sec-t mb24"><?php echo esc_html( get_theme_mod( 'bs_reach_us_title', 'REACH US' ) ); ?></h2>
 
-		<p class="reach-us__company mb8 ct-cp-company<?php echo ! empty( $company ) ? '' : ' ct-cp-hidden'; ?>">
+		<p class="bs-ru-co mb8 bs-cp-co<?php echo ! empty( $company ) ? '' : ' bs-cp-h'; ?>">
 			<?php esc_html_e( 'Company:', 'ct-custom' ); ?>
-			<span class="ct-cp-company-value"><?php echo esc_html( $company ); ?></span>
+			<span class="bs-cp-co-v"><?php echo esc_html( $company ); ?></span>
 		</p>
 
-		<p class="reach-us__address mb16 ct-cp-address<?php echo $has_address ? '' : ' ct-cp-hidden'; ?>">
-			<span class="ct-cp-address-line1"><?php echo $addr_lines['line1']; ?></span>
+		<p class="bs-ru-ad mb16 bs-cp-ad<?php echo $has_address ? '' : ' bs-cp-h'; ?>">
+			<span class="bs-cp-ad1"><?php echo $addr_lines['line1']; ?></span>
 			<br>
-			<span class="ct-cp-address-line2"><?php echo $addr_lines['line2']; ?></span>
+			<span class="bs-cp-ad2"><?php echo $addr_lines['line2']; ?></span>
 		</p>
 
-		<p class="reach-us__phone mb4 ct-cp-phone<?php echo ! empty( $phone ) ? '' : ' ct-cp-hidden'; ?>">
+		<p class="bs-ru-ph mb4 bs-cp-ph<?php echo ! empty( $phone ) ? '' : ' bs-cp-h'; ?>">
 			<?php esc_html_e( 'Phone:', 'ct-custom' ); ?>
-			<a class="ct-cp-phone-link" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>">
-				<span class="ct-cp-phone-value"><?php echo esc_html( $phone ); ?></span>
+			<a class="bs-cp-ph-l" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>">
+				<span class="bs-cp-ph-v"><?php echo esc_html( $phone ); ?></span>
 			</a>
 		</p>
 
-		<p class="reach-us__fax mb4 ct-cp-fax<?php echo ! empty( $fax ) ? '' : ' ct-cp-hidden'; ?>">
+		<p class="bs-ru-fx mb4 bs-cp-fx<?php echo ! empty( $fax ) ? '' : ' bs-cp-h'; ?>">
 			<?php esc_html_e( 'Fax:', 'ct-custom' ); ?>
-			<span class="ct-cp-fax-value"><?php echo esc_html( $fax ); ?></span>
+			<span class="bs-cp-fx-v"><?php echo esc_html( $fax ); ?></span>
 		</p>
 
-		<p class="reach-us__email mb4 ct-cp-email<?php echo ! empty( $email ) ? '' : ' ct-cp-hidden'; ?>">
+		<p class="bs-ru-em mb4 bs-cp-em<?php echo ! empty( $email ) ? '' : ' bs-cp-h'; ?>">
 			<?php esc_html_e( 'Email:', 'ct-custom' ); ?>
-			<a class="ct-cp-email-link" href="mailto:<?php echo esc_attr( $email ); ?>">
-				<span class="ct-cp-email-value"><?php echo esc_html( $email ); ?></span>
+			<a class="bs-cp-em-l" href="mailto:<?php echo esc_attr( $email ); ?>">
+				<span class="bs-cp-em-v"><?php echo esc_html( $email ); ?></span>
 			</a>
 		</p>
 		<?php
@@ -242,24 +242,24 @@ class Contact {
 		$networks = $data['networks'];
 		?>
 		<!-- Contact / Reach Us Section -->
-		<div class="contact-section df">
+		<div class="bs-ct-sec df">
 
 			<!-- Left: Contact Form -->
-			<div class="contact-section__form">
-				<h2 class="section-title mb24"><?php echo esc_html( get_theme_mod( 'bs_contact_us_title', 'CONTACT US' ) ); ?></h2>
+			<div class="bs-ct-f">
+				<h2 class="bs-sec-t mb24"><?php echo esc_html( get_theme_mod( 'bs_contact_us_title', 'CONTACT US' ) ); ?></h2>
 				<?php echo do_shortcode( '[bs_contact_form]' ); ?>
 			</div>
 
 			<!-- Right: Reach Us -->
-			<div class="contact-section__info ct-contact-point-block">
+			<div class="bs-ct-i bs-cp">
 				<?php $this->render_reach_us_info( $data ); ?>
 
-				<div class="ct-contact-social-icons">
+				<div class="bs-ct-si">
 					<?php $this->render_social_icons_markup( $networks ); ?>
 				</div>
 			</div>
 
-		</div><!-- .contact-section -->
+		</div><!-- .bs-ct-sec -->
 		<?php
 	}
 
@@ -280,7 +280,7 @@ class Contact {
 		$max_icons  = 50;
 		$icon_count = 0;
 
-		echo '<div class="social-icons df aic" role="list" aria-label="' . esc_attr__( 'Social Networks', 'ct-custom' ) . '">';
+		echo '<div class="bs-si df aic" role="list" aria-label="' . esc_attr__( 'Social Networks', 'ct-custom' ) . '">';
 
 		foreach ( $networks as $network ) {
 			if ( $icon_count >= $max_icons ) {
@@ -319,7 +319,7 @@ class Contact {
 		if ( get_theme_mod( 'bs_social_share_enabled', true ) ) {
 			echo '<button'
 				. ' type="button"'
-				. ' class="share-button share-with-friend dif aic jcc cp p0"'
+				. ' class="bs-si-sh bs-si-shf dif aic jcc cp p0"'
 				. ' data-url="' . esc_attr( home_url( '/' ) ) . '"'
 				. ' data-title="' . esc_attr( get_bloginfo( 'name' ) ) . '"'
 				. ' data-text="' . esc_attr( get_bloginfo( 'description' ) ) . '"'

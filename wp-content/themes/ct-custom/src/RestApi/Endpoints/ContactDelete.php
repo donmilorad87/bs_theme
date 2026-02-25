@@ -12,6 +12,7 @@ namespace BSCustom\RestApi\Endpoints;
 
 use BSCustom\RestApi\RestLogger;
 use BSCustom\Cpt\ContactMessageCpt;
+use BSCustom\Storage\ThemeDataStore;
 
 class ContactDelete {
 
@@ -54,9 +55,16 @@ class ContactDelete {
 
 		assert( $message_id > 0, 'Message ID must be positive' );
 
-		$post = get_post( $message_id );
+		$table_message = array();
+		if ( class_exists( ThemeDataStore::class ) ) {
+			$table_message = ThemeDataStore::get_contact_message( $message_id );
+		}
 
-		if ( ! $post || ContactMessageCpt::POST_TYPE !== $post->post_type ) {
+		$post = get_post( $message_id );
+		$has_table_message = ! empty( $table_message );
+		$has_post_message  = ( $post && ContactMessageCpt::POST_TYPE === $post->post_type );
+
+		if ( ! $has_table_message && ! $has_post_message ) {
 			$this->log( 'Not found: message_id=' . $message_id );
 			return new \WP_REST_Response( array(
 				'success' => false,
@@ -64,9 +72,17 @@ class ContactDelete {
 			), 404 );
 		}
 
-		$result = wp_delete_post( $message_id, true );
+		$deleted_table = true;
+		if ( $has_table_message && class_exists( ThemeDataStore::class ) ) {
+			$deleted_table = ThemeDataStore::delete_contact_message( $message_id );
+		}
 
-		if ( ! $result ) {
+		$deleted_post = true;
+		if ( $has_post_message ) {
+			$deleted_post = (bool) wp_delete_post( $message_id, true );
+		}
+
+		if ( ! $deleted_table && ! $deleted_post ) {
 			$this->log( 'Server error: wp_delete_post failed, message_id=' . $message_id );
 			return new \WP_REST_Response( array(
 				'success' => false,

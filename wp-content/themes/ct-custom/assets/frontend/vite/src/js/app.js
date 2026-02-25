@@ -8,7 +8,7 @@ import './translator.js';
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
-        const themeToggleEnabled = document.body && document.body.getAttribute('data-theme-toggle') !== 'off';
+        const themeToggleEnabled = document.body && document.body.getAttribute('data-bs-tt') !== 'off';
         if (themeToggleEnabled) {
             new ThemeSwitcher();
         }
@@ -19,7 +19,7 @@ if (document.readyState === 'loading') {
         new LanguageSwitcher();
     });
 } else {
-    const themeToggleEnabled = document.body && document.body.getAttribute('data-theme-toggle') !== 'off';
+    const themeToggleEnabled = document.body && document.body.getAttribute('data-bs-tt') !== 'off';
     if (themeToggleEnabled) {
         new ThemeSwitcher();
     }

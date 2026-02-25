@@ -434,20 +434,33 @@ class LanguageManager {
             return $this->cached_data;
         }
 
+        if ( class_exists( '\BSCustom\Storage\ThemeDataStore' ) ) {
+            $row = \BSCustom\Storage\ThemeDataStore::get_row( 'languages', 'languages', '' );
+            if ( is_array( $row ) && isset( $row['payload'] ) ) {
+                $payload = maybe_unserialize( (string) $row['payload'] );
+                $data    = is_array( $payload ) ? $payload : array();
+
+                $this->cached_data = $data;
+                self::$static_cache[ $this->file_path ] = $data;
+
+                return $data;
+            }
+        }
+
         if ( ! file_exists( $this->file_path ) || ! is_readable( $this->file_path ) ) {
-            return array();
+            return $this->read_from_custom_table();
         }
 
         $content = file_get_contents( $this->file_path );
 
         if ( false === $content || '' === $content ) {
-            return array();
+            return $this->read_from_custom_table();
         }
 
         $data = json_decode( $content, true );
 
         if ( ! is_array( $data ) ) {
-            return array();
+            return $this->read_from_custom_table();
         }
 
         $this->cached_data = $data;
@@ -465,11 +478,21 @@ class LanguageManager {
     private function write_file( array $data ): bool {
         assert( is_array( $data ), 'Data must be an array' );
 
+        $saved_to_table = false;
+        if ( class_exists( '\BSCustom\Storage\ThemeDataStore' ) ) {
+            $saved_to_table = \BSCustom\Storage\ThemeDataStore::save_languages_payload( $data );
+        }
+
         $dir = dirname( $this->file_path );
 
         if ( ! is_dir( $dir ) ) {
             $created = mkdir( $dir, 0755, true );
             if ( ! $created ) {
+                if ( $saved_to_table ) {
+                    $this->cached_data = $data;
+                    self::$static_cache[ $this->file_path ] = $data;
+                    return true;
+                }
                 return false;
             }
         }
@@ -483,11 +506,21 @@ class LanguageManager {
         $handle = fopen( $this->file_path, 'c' );
 
         if ( false === $handle ) {
+            if ( $saved_to_table ) {
+                $this->cached_data = $data;
+                self::$static_cache[ $this->file_path ] = $data;
+                return true;
+            }
             return false;
         }
 
         if ( ! flock( $handle, LOCK_EX ) ) {
             fclose( $handle );
+            if ( $saved_to_table ) {
+                $this->cached_data = $data;
+                self::$static_cache[ $this->file_path ] = $data;
+                return true;
+            }
             return false;
         }
 
@@ -501,6 +534,34 @@ class LanguageManager {
         $this->cached_data = $data;
         self::$static_cache[ $this->file_path ] = $data;
 
+        if ( ! $saved_to_table && class_exists( '\BSCustom\Storage\ThemeDataStore' ) ) {
+            \BSCustom\Storage\ThemeDataStore::save_languages_payload( $data );
+        }
+
         return true;
+    }
+
+    /**
+     * Fallback: read languages payload from BS custom tables.
+     *
+     * @return array
+     */
+    private function read_from_custom_table(): array {
+        if ( ! class_exists( '\BSCustom\Storage\ThemeDataStore' ) ) {
+            return array();
+        }
+
+        $row = \BSCustom\Storage\ThemeDataStore::get_row( 'languages', 'languages', '' );
+        if ( ! is_array( $row ) || ! isset( $row['payload'] ) ) {
+            return array();
+        }
+
+        $payload = maybe_unserialize( (string) $row['payload'] );
+        $data    = is_array( $payload ) ? $payload : array();
+
+        $this->cached_data = $data;
+        self::$static_cache[ $this->file_path ] = $data;
+
+        return $data;
     }
 }

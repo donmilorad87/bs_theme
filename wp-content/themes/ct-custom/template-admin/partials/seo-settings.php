@@ -2,7 +2,7 @@
 /**
  * SEO admin partial.
  *
- * Nine CSS-only sub-tabs:
+ * Ten CSS-only sub-tabs:
  * A) Global Settings
  * B) Social Defaults
  * C) Social Icons
@@ -10,8 +10,9 @@
  * E) Sitemap
  * F) LLMs.txt
  * G) Redirects
- * H) Breadcrumbs
- * I) Dashboard
+ * H) Hreflang
+ * I) Breadcrumbs
+ * J) Dashboard
  *
  * @package BS_Custom
  */
@@ -33,6 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <input type="radio" name="bs_seo_tab" id="bs_seo_tab_sitemap" class="ct-seo-tabs__radio">
     <input type="radio" name="bs_seo_tab" id="bs_seo_tab_llms" class="ct-seo-tabs__radio">
     <input type="radio" name="bs_seo_tab" id="bs_seo_tab_redirects" class="ct-seo-tabs__radio">
+    <input type="radio" name="bs_seo_tab" id="bs_seo_tab_hreflang" class="ct-seo-tabs__radio">
     <input type="radio" name="bs_seo_tab" id="bs_seo_tab_breadcrumbs" class="ct-seo-tabs__radio">
     <input type="radio" name="bs_seo_tab" id="bs_seo_tab_dashboard" class="ct-seo-tabs__radio">
 
@@ -45,6 +47,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <label for="bs_seo_tab_sitemap" class="ct-seo-tabs__label"><?php esc_html_e( 'Sitemap', 'ct-custom' ); ?></label>
         <label for="bs_seo_tab_llms" class="ct-seo-tabs__label"><?php esc_html_e( 'LLMs.txt', 'ct-custom' ); ?></label>
         <label for="bs_seo_tab_redirects" class="ct-seo-tabs__label"><?php esc_html_e( 'Redirects', 'ct-custom' ); ?></label>
+        <label for="bs_seo_tab_hreflang" class="ct-seo-tabs__label"><?php esc_html_e( 'Hreflang', 'ct-custom' ); ?></label>
         <label for="bs_seo_tab_breadcrumbs" class="ct-seo-tabs__label"><?php esc_html_e( 'Breadcrumbs', 'ct-custom' ); ?></label>
         <label for="bs_seo_tab_dashboard" class="ct-seo-tabs__label"><?php esc_html_e( 'Dashboard', 'ct-custom' ); ?></label>
     </div>
@@ -145,7 +148,37 @@ if ( ! defined( 'ABSPATH' ) ) {
                        placeholder="<?php esc_attr_e( 'My Website', 'ct-custom' ); ?>">
             </div>
 
+            <p class="ct-seo-field__hint">
+                <?php esc_html_e( 'Open Graph is used by Facebook, LinkedIn, Slack, Discord, WhatsApp, and Telegram.', 'ct-custom' ); ?>
+            </p>
+
             <hr class="ct-admin-divider">
+
+            <h3><?php esc_html_e( 'Facebook', 'ct-custom' ); ?></h3>
+
+            <div class="ct-seo-field">
+                <label for="bs_seo_facebook_app_id"><?php esc_html_e( 'Facebook App ID', 'ct-custom' ); ?></label>
+                <input type="text" id="bs_seo_facebook_app_id" class="ct-seo-form__input ct-seo-form__input--small" value=""
+                       placeholder="<?php esc_attr_e( '1234567890', 'ct-custom' ); ?>" maxlength="50">
+            </div>
+
+            <div class="ct-seo-field">
+                <label for="bs_seo_facebook_admins"><?php esc_html_e( 'Facebook Admin IDs', 'ct-custom' ); ?></label>
+                <input type="text" id="bs_seo_facebook_admins" class="ct-seo-form__input" value=""
+                       placeholder="<?php esc_attr_e( '123456789, 987654321', 'ct-custom' ); ?>" maxlength="200">
+                <p class="ct-seo-field__hint">
+                    <?php esc_html_e( 'Comma or space separated. Optional.', 'ct-custom' ); ?>
+                </p>
+            </div>
+
+            <div class="ct-seo-field">
+                <label for="bs_seo_facebook_page"><?php esc_html_e( 'Facebook Page URL (Publisher)', 'ct-custom' ); ?></label>
+                <input type="url" id="bs_seo_facebook_page" class="ct-seo-form__input" value=""
+                       placeholder="https://www.facebook.com/yourpage" maxlength="500">
+                <p class="ct-seo-field__hint">
+                    <?php esc_html_e( 'Used for article:publisher on posts.', 'ct-custom' ); ?>
+                </p>
+            </div>
 
             <h3><?php esc_html_e( 'Twitter / X', 'ct-custom' ); ?></h3>
 
@@ -221,7 +254,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     ?>
 
     <!-- ═══ Sub-Tab C: Social Icons ═══ -->
-    <div class="ct-seo-panel ct-seo-panel--social-icons">
+    <div class="ct-seo-panel ct-seo-panel--bs-si">
         <h3><?php esc_html_e( 'Social Icons', 'ct-custom' ); ?></h3>
 
         <form id="bs_seo_social_icons_form" class="ct-seo-form"
@@ -489,8 +522,68 @@ if ( ! defined( 'ABSPATH' ) ) {
         </div>
     </div>
 
-    <!-- ═══ Sub-Tab H: Breadcrumbs ═══ -->
-    <div class="ct-seo-panel ct-seo-panel--breadcrumbs">
+    <!-- ═══ Sub-Tab H: Hreflang ═══ -->
+    <div class="ct-seo-panel ct-seo-panel--hreflang">
+        <h3><?php esc_html_e( 'Hreflang Table', 'ct-custom' ); ?></h3>
+        <p class="ct-seo-field__hint">
+            <?php esc_html_e( 'Align pages and posts across languages. Items on the same row are treated as hreflang alternatives.', 'ct-custom' ); ?>
+        </p>
+
+        <div id="bs_seo_hreflang_table" class="ct-seo-hreflang">
+            <p class="ct-seo-hreflang__loading"><?php esc_html_e( 'Loading hreflang table…', 'ct-custom' ); ?></p>
+        </div>
+
+        <div class="ct-seo-form__actions">
+            <button type="button" id="bs_seo_hreflang_save" class="button button-primary">
+                <?php esc_html_e( 'Save Hreflang Table', 'ct-custom' ); ?>
+            </button>
+            <span class="ct-seo-form__status" id="bs_seo_hreflang_status"></span>
+        </div>
+
+        <div class="ct-seo-hreflang-modal" id="bs_seo_hreflang_modal" aria-hidden="true" style="display:none;">
+            <div class="ct-seo-hreflang-modal__backdrop" data-hreflang-modal-close></div>
+            <div class="ct-seo-hreflang-modal__panel" role="dialog" aria-modal="true" aria-labelledby="bs_seo_hreflang_modal_title">
+                <h4 id="bs_seo_hreflang_modal_title"><?php esc_html_e( 'Edit Hreflang', 'ct-custom' ); ?></h4>
+                <p class="ct-seo-hreflang-modal__meta" id="bs_seo_hreflang_modal_meta"></p>
+
+                <label for="bs_seo_hreflang_modal_lang"><?php esc_html_e( 'Hreflang', 'ct-custom' ); ?></label>
+                <input type="text" id="bs_seo_hreflang_modal_lang" class="ct-seo-form__input ct-seo-form__input--small" placeholder="en">
+
+                <label for="bs_seo_hreflang_modal_url"><?php esc_html_e( 'Href URL', 'ct-custom' ); ?></label>
+                <input type="url" id="bs_seo_hreflang_modal_url" class="ct-seo-form__input" placeholder="https://example.com/page">
+
+                <div class="ct-seo-hreflang-picker">
+                    <label for="bs_seo_hreflang_picker_search"><?php esc_html_e( 'Pick Page/Post ID', 'ct-custom' ); ?></label>
+                    <input type="text" id="bs_seo_hreflang_picker_search" class="ct-seo-form__input" placeholder="<?php esc_attr_e( 'Search pages/posts...', 'ct-custom' ); ?>">
+                    <select id="bs_seo_hreflang_picker_select" class="ct-seo-form__select" size="6"></select>
+                    <div class="ct-seo-form__actions">
+                        <button type="button" class="button button-primary" id="bs_seo_hreflang_picker_apply">
+                            <?php esc_html_e( 'Pick ID', 'ct-custom' ); ?>
+                        </button>
+                        <button type="button" class="button" id="bs_seo_hreflang_picker_unlink">
+                            <?php esc_html_e( 'Remove ID Link', 'ct-custom' ); ?>
+                        </button>
+                    </div>
+                    <p class="ct-seo-hreflang-modal__meta" id="bs_seo_hreflang_picker_info"></p>
+                </div>
+
+                <div class="ct-seo-form__actions">
+                    <button type="button" class="button button-primary" id="bs_seo_hreflang_modal_save">
+                        <?php esc_html_e( 'Save', 'ct-custom' ); ?>
+                    </button>
+                    <button type="button" class="button" id="bs_seo_hreflang_modal_cancel">
+                        <?php esc_html_e( 'Cancel', 'ct-custom' ); ?>
+                    </button>
+                    <button type="button" class="button" id="bs_seo_hreflang_modal_clear">
+                        <?php esc_html_e( 'Clear Override', 'ct-custom' ); ?>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ Sub-Tab I: Breadcrumbs ═══ -->
+    <div class="ct-seo-panel ct-seo-panel--bs-bc">
         <h3><?php esc_html_e( 'Breadcrumbs', 'ct-custom' ); ?></h3>
 
         <form id="bs_seo_breadcrumbs_form" class="ct-seo-form">
@@ -537,7 +630,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         </form>
     </div>
 
-    <!-- ═══ Sub-Tab I: Dashboard ═══ -->
+    <!-- ═══ Sub-Tab J: Dashboard ═══ -->
     <div class="ct-seo-panel ct-seo-panel--dashboard">
         <h3><?php esc_html_e( 'SEO Dashboard', 'ct-custom' ); ?></h3>
 

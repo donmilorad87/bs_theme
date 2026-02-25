@@ -68,7 +68,7 @@ class CustomizerSetup {
 
             /* Logo: re-render the logo container on change */
             $wp_customize->selective_refresh->add_partial( 'custom_logo', array(
-                'selector'            => '.site-header__logo',
+                'selector'            => '.bs-hd-lg',
                 'settings'            => array( 'custom_logo' ),
                 'render_callback'     => array( static::class, 'partialLogo' ),
                 'container_inclusive'  => false,
@@ -85,7 +85,7 @@ class CustomizerSetup {
             }
 
             $wp_customize->selective_refresh->add_partial( 'bs_homepage_image_grid', array(
-                'selector'            => '#ct-homepage-image-grid',
+                'selector'            => '#ct-homepage-bs-ig',
                 'settings'            => $image_settings,
                 'render_callback'     => array( static::class, 'partialImageGrid' ),
                 'container_inclusive'  => false,
@@ -93,7 +93,7 @@ class CustomizerSetup {
 
             /* Social icons widget (footer): re-render on network add/edit/remove */
             $wp_customize->selective_refresh->add_partial( 'bs_custom_social_networks', array(
-                'selector'            => '.widget-social-icons',
+                'selector'            => '.bs-wsi',
                 'settings'            => array( 'bs_custom_social_networks' ),
                 'render_callback'     => array( static::class, 'partialSocialIcons' ),
                 'container_inclusive' => true,
@@ -101,7 +101,7 @@ class CustomizerSetup {
 
             /* Social icons on contact page "Reach Us" section */
             $wp_customize->selective_refresh->add_partial( 'bs_contact_social_icons', array(
-                'selector'            => '.ct-contact-social-icons',
+                'selector'            => '.bs-ct-si',
                 'settings'            => array( 'bs_custom_social_networks' ),
                 'render_callback'     => array( static::class, 'partialContactSocialIcons' ),
                 'container_inclusive' => true,
@@ -215,7 +215,7 @@ class CustomizerSetup {
 
         $networks = static::getSocialNetworksForPartial();
 
-        echo '<div class="widget-social-icons">';
+        echo '<div class="bs-wsi">';
         bs_custom_render_social_icons_markup( $networks );
         echo '</div>';
     }
@@ -229,7 +229,7 @@ class CustomizerSetup {
 
         $networks = static::getSocialNetworksForPartial();
 
-        echo '<div class="ct-contact-social-icons">';
+        echo '<div class="bs-ct-si">';
         bs_custom_render_social_icons_markup( $networks );
         echo '</div>';
     }

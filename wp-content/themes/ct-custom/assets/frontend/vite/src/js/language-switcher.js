@@ -9,12 +9,12 @@
 export default class LanguageSwitcher {
 
     constructor() {
-        this.switcher = document.querySelector('.ct-lang-switcher');
+        this.switcher = document.querySelector('.bs-ls');
         if (!this.switcher) { return; }
 
-        this.toggle   = this.switcher.querySelector('.ct-lang-switcher__toggle');
-        this.dropdown = this.switcher.querySelector('.ct-lang-switcher__dropdown');
-        this.items    = this.switcher.querySelectorAll('.ct-lang-switcher__link');
+        this.toggle   = this.switcher.querySelector('.bs-ls-tg');
+        this.dropdown = this.switcher.querySelector('.bs-ls-dd');
+        this.items    = this.switcher.querySelectorAll('.bs-ls-lk');
         this.isOpen   = false;
 
         this.bindEvents();
@@ -56,7 +56,7 @@ export default class LanguageSwitcher {
 
     open() {
         this.isOpen = true;
-        this.switcher.classList.add('ct-lang-switcher--open');
+        this.switcher.classList.add('bs-ls-open');
         if (this.toggle) { this.toggle.setAttribute('aria-expanded', 'true'); }
 
         if (this.items.length > 0) {
@@ -66,7 +66,7 @@ export default class LanguageSwitcher {
 
     close() {
         this.isOpen = false;
-        this.switcher.classList.remove('ct-lang-switcher--open');
+        this.switcher.classList.remove('bs-ls-open');
         if (this.toggle) { this.toggle.setAttribute('aria-expanded', 'false'); }
     }
 

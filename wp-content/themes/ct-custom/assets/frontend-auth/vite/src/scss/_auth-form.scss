@@ -3,24 +3,24 @@
 // --- Auth form ---
 // Extracted from frontend/vite/src/scss/_auth.scss (form component styles).
 
-.ct-auth-form__header {
+.bs-af-h {
     margin-bottom: $space-lg;
 }
 
-.ct-auth-form__title {
+.bs-af-t {
     font-size: 22px;
     font-weight: 700;
     color: var(--ct-h3-color);
 }
 
 // --- Profile tabs ---
-.ct-auth-form__tabs {
+.bs-af-tabs {
     border-bottom: 2px solid var(--ct-form-input-border-color);
     margin-bottom: $space-lg;
     gap: 0;
 }
 
-.ct-auth-form__tab {
+.bs-af-tab {
     flex: 1;
     padding: 10px 0;
     border: none;
@@ -39,63 +39,63 @@
     }
 }
 
-.ct-auth-form__tab--active {
+.bs-af-tab-a {
     opacity: 1;
     color: var(--ct-topbar-bg-color);
     border-bottom-color: var(--ct-topbar-bg-color);
 }
 
-.ct-auth-form__tab-panel {
+.bs-af-pan {
     display: none;
 }
 
-.ct-auth-form__tab-panel--active {
+.bs-af-pan-a {
     display: block;
 }
 
 // --- Messages ---
-.ct-auth-form__messages {
+.bs-af-msgs {
     &:empty {
         display: none;
     }
 }
 
-.ct-auth-form__message {
+.bs-af-msg {
     padding: 10px 14px;
     border-radius: 4px;
     margin-bottom: $space-md;
     line-height: 1.4;
 }
 
-.ct-auth-form__message--error {
+.bs-af-msg-e {
     background: rgba(220, 53, 69, 0.1);
     color: #dc3545;
     border: 1px solid rgba(220, 53, 69, 0.2);
 }
 
-.ct-auth-form__message--success {
+.bs-af-msg-s {
     background: rgba(40, 167, 69, 0.1);
     color: #28a745;
     border: 1px solid rgba(40, 167, 69, 0.2);
 }
 
 // --- Form fields ---
-.ct-auth-form__fields {
+.bs-af-fs {
     margin-bottom: $space-lg;
 }
 
-.ct-auth-form__field {
+.bs-af-f {
     margin-bottom: $space-md;
 }
 
-.ct-auth-form__label {
+.bs-af-l {
     display: block;
     margin-bottom: $space-xs;
     font-weight: 600;
     color: var(--ct-paragraph-color);
 }
 
-.ct-auth-form__input {
+.bs-af-i {
     width: 100%;
     padding: 10px 14px;
     border: 1px solid var(--ct-form-input-border-color);
@@ -112,15 +112,15 @@
 }
 
 // --- Password toggle (eye icon) ---
-.ct-auth-form__password-wrap {
+.bs-af-pw {
     position: relative;
 
-    .ct-auth-form__input {
+    .bs-af-i {
         padding-right: 44px;
     }
 }
 
-.ct-auth-form__password-toggle {
+.bs-af-pt {
     position: absolute;
     right: 1px;
     top: 1px;
@@ -143,44 +143,44 @@
     }
 }
 
-.ct-auth-form__eye-hide {
+.bs-af-eye-h {
     display: none;
 }
 
-.ct-auth-form__password-toggle--active {
-    .ct-auth-form__eye-show {
+.bs-af-pt-a {
+    .bs-af-eye-s {
         display: none;
     }
 
-    .ct-auth-form__eye-hide {
+    .bs-af-eye-h {
         display: block;
     }
 }
 
 // --- Required asterisk ---
-.ct-auth-form__required {
+.bs-af-req {
     color: #dc3545;
     margin-left: 2px;
 }
 
-.ct-auth-form__name-row {
+.bs-af-nr {
     gap: 12px;
 
-    .ct-auth-form__field {
+    .bs-af-f {
         flex: 1;
     }
 }
 
-.ct-auth-form__row {
+.bs-af-row {
     margin-bottom: $space-md;
 }
 
-.ct-auth-form__checkbox-label {
+.bs-af-chk {
     gap: 6px;
     color: var(--ct-paragraph-color);
 }
 
-.ct-auth-form__link {
+.bs-af-lk {
     color: var(--ct-topbar-bg-color);
     text-decoration: none;
     transition: opacity 0.2s;
@@ -191,17 +191,17 @@
 }
 
 // --- Agree checkbox ---
-.ct-auth-form__agree {
+.bs-af-ag {
     margin-bottom: $space-lg;
 }
 
-.ct-auth-form__agree-label {
+.bs-af-ag-l {
     gap: 8px;
     color: var(--ct-paragraph-color);
     cursor: pointer;
 }
 
-.ct-auth-form__agree-checkbox {
+.bs-af-ag-c {
     width: 18px;
     height: 18px;
     accent-color: var(--ct-topbar-bg-color);
@@ -209,7 +209,7 @@
 }
 
 // --- Submit button ---
-.ct-auth-form__submit {
+.bs-af-sub {
     padding: 12px;
     border: none;
     border-radius: 4px;
@@ -234,7 +234,7 @@
 }
 
 // --- Loading spinner ---
-.ct-auth-form__submit--loading::after {
+.bs-af-sub-l::after {
     content: '';
     display: inline-block;
     width: 16px;
@@ -252,24 +252,24 @@
 }
 
 // --- Disabled submit state ---
-.ct-auth-form__submit--disabled {
+.bs-af-sub-d {
     opacity: 0.4;
     cursor: not-allowed;
     pointer-events: none;
 }
 
 // --- Password validation checklist ---
-.ct-auth-form__validation {
+.bs-af-val {
     margin-top: $space-xs;
     padding: 0;
     list-style: none;
 }
 
-.ct-auth-form__validation--hidden {
+.bs-af-val-h {
     display: none;
 }
 
-.ct-auth-form__rule {
+.bs-af-r {
     gap: 6px;
     font-size: 12px;
     color: var(--ct-paragraph-color);
@@ -289,7 +289,7 @@
     }
 }
 
-.ct-auth-form__rule--pass {
+.bs-af-rp {
     color: #28a745;
     opacity: 1;
 
@@ -303,7 +303,7 @@
     }
 }
 
-.ct-auth-form__rule--fail {
+.bs-af-rf {
     color: #dc3545;
     opacity: 1;
 
@@ -317,7 +317,7 @@
     }
 }
 
-.ct-auth-form__rule--info {
+.bs-af-ri {
     color: #0d6efd;
     opacity: 1;
 
@@ -330,35 +330,35 @@
         background-repeat: no-repeat;
     }
 
-    .ct-auth-form__rule-default {
+    .bs-af-rd {
         display: none;
     }
 
-    .ct-auth-form__rule-info {
+    .bs-af-rn {
         display: inline;
     }
 }
 
 // --- Rule text variants (default visible, info hidden) ---
-.ct-auth-form__rule-info {
+.bs-af-rn {
     display: none;
 }
 
 // --- Confirm password match hint ---
-.ct-auth-form__match-hint {
+.bs-af-mh {
     margin-top: $space-xs;
 }
 
-.ct-auth-form__match-hint--hidden {
+.bs-af-mh-h {
     display: none !important;
 }
 
-.ct-auth-form__match-hint-pass,
-.ct-auth-form__match-hint-fail {
+.bs-af-mh-pi,
+.bs-af-mh-fi {
     display: none;
 }
 
-.ct-auth-form__match-hint--pass .ct-auth-form__match-hint-pass {
+.bs-af-mh-p .bs-af-mh-pi {
     display: flex;
     color: #28a745;
 
@@ -372,7 +372,7 @@
     }
 }
 
-.ct-auth-form__match-hint--fail .ct-auth-form__match-hint-fail {
+.bs-af-mh-f .bs-af-mh-fi {
     display: flex;
     color: #dc3545;
 
@@ -387,16 +387,16 @@
 }
 
 // --- Input valid/invalid states ---
-.ct-auth-form__input--valid {
+.bs-af-i-ok {
     border-color: #28a745;
 }
 
-.ct-auth-form__input--invalid {
+.bs-af-i-bad {
     border-color: #dc3545;
 }
 
 // --- 6-digit code input ---
-.ct-auth-form__code-input {
+.bs-af-code {
     width: 100%;
     padding: 14px;
     border: 1px solid var(--ct-form-input-border-color);
@@ -422,14 +422,14 @@
 }
 
 // --- Footer ---
-.ct-auth-form__footer {
+.bs-af-ft {
     margin-top: $space-lg;
     color: var(--ct-paragraph-color);
 }
 
 // --- Responsive ---
 @media screen and (max-width: $breakpoint-md) {
-    .ct-auth-form__name-row {
+    .bs-af-nr {
         flex-direction: column;
         gap: 0;
     }

@@ -51,7 +51,7 @@ $user       = wp_get_current_user();
 $user_name  = ( $user && $user->ID > 0 ) ? trim( $user->first_name . ' ' . $user->last_name ) : '';
 $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
 ?>
-<form class="ct-contact-form w100"
+<form class="bs-cf w100"
       id="bs_contact_form_<?php echo esc_attr( $form_id ); ?>"
       data-form-id="<?php echo esc_attr( $form_id ); ?>"
       data-rest-url="<?php echo $rest_url; ?>"
@@ -66,7 +66,7 @@ $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
 
     <input type="hidden" name="form_id" value="<?php echo esc_attr( $form_id ); ?>">
 
-    <div class="ct-contact-form__messages mb16" role="alert" aria-live="polite"></div>
+    <div class="bs-cf-msgs mb16" role="alert" aria-live="polite"></div>
 
     <?php foreach ( $fields as $field ) :
         if ( ! is_array( $field ) ) {
@@ -100,7 +100,7 @@ $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
         }
 
         $wrapper_attrs = array(
-            'class'           => 'ct-contact-form__field mb16',
+            'class'           => 'bs-cf-f mb16',
             'data-field-name' => $name,
             'data-field-type' => $type,
             'data-required'   => $required ? '1' : '0',
@@ -126,21 +126,21 @@ $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
         endif;
         ?>
         <div<?php echo $attr_html; ?>>
-            <label for="ct-contact-<?php echo esc_attr( $name ); ?>" class="ct-contact-form__label db fs14 mb4">
+            <label for="ct-contact-<?php echo esc_attr( $name ); ?>" class="bs-cf-l db fs14 mb4">
                 <?php echo esc_html( $label ); ?><?php if ( $required ) : ?> <span aria-hidden="true">*</span><?php endif; ?>
             </label>
 
             <?php if ( 'textarea' === $type ) : ?>
                 <textarea id="ct-contact-<?php echo esc_attr( $name ); ?>"
                           name="<?php echo esc_attr( $name ); ?>"
-                          class="ct-contact-form__input ct-contact-form__input--textarea db fs14"
+                          class="bs-cf-i bs-cf-i-t db fs14"
                           rows="5"
                           <?php echo $required ? 'required aria-required="true"' : ''; ?>
                           placeholder="<?php echo esc_attr( $placeholder ); ?>"><?php echo esc_textarea( $default ); ?></textarea>
             <?php elseif ( 'select' === $type ) : ?>
                 <select id="ct-contact-<?php echo esc_attr( $name ); ?>"
                         name="<?php echo esc_attr( $name ); ?>"
-                        class="ct-contact-form__input db fs14"
+                        class="bs-cf-i db fs14"
                         <?php echo $required ? 'required aria-required="true"' : ''; ?>>
                     <?php foreach ( $options as $option ) :
                         $opt_value = isset( $option['value'] ) ? $option['value'] : '';
@@ -152,13 +152,13 @@ $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
                     <?php endforeach; ?>
                 </select>
             <?php elseif ( 'radio' === $type ) : ?>
-                <div class="ct-contact-form__options df fdc">
+                <div class="bs-cf-opts df fdc">
                     <?php foreach ( $options as $index => $option ) :
                         $opt_value = isset( $option['value'] ) ? $option['value'] : '';
                         $opt_label = isset( $option['label'] ) ? $option['label'] : $opt_value;
                         $opt_id    = 'ct-contact-' . $name . '-' . $index;
                         ?>
-                        <label for="<?php echo esc_attr( $opt_id ); ?>" class="ct-contact-form__option df aic">
+                        <label for="<?php echo esc_attr( $opt_id ); ?>" class="bs-cf-op df aic">
                             <input type="radio"
                                    id="<?php echo esc_attr( $opt_id ); ?>"
                                    name="<?php echo esc_attr( $name ); ?>"
@@ -173,14 +173,14 @@ $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
             <?php elseif ( 'checkbox_group' === $type ) :
                 $defaults = is_array( $default ) ? $default : array_filter( array_map( 'trim', explode( ',', (string) $default ) ) );
                 ?>
-                <div class="ct-contact-form__options df fdc">
+                <div class="bs-cf-opts df fdc">
                     <?php foreach ( $options as $index => $option ) :
                         $opt_value = isset( $option['value'] ) ? $option['value'] : '';
                         $opt_label = isset( $option['label'] ) ? $option['label'] : $opt_value;
                         $opt_id    = 'ct-contact-' . $name . '-' . $index;
                         $is_checked = in_array( (string) $opt_value, $defaults, true );
                         ?>
-                        <label for="<?php echo esc_attr( $opt_id ); ?>" class="ct-contact-form__option df aic">
+                        <label for="<?php echo esc_attr( $opt_id ); ?>" class="bs-cf-op df aic">
                             <input type="checkbox"
                                    id="<?php echo esc_attr( $opt_id ); ?>"
                                    name="<?php echo esc_attr( $name ); ?>[]"
@@ -192,7 +192,7 @@ $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
                     <?php endforeach; ?>
                 </div>
             <?php elseif ( 'checkbox' === $type ) : ?>
-                <label class="ct-contact-form__option df aic">
+                <label class="bs-cf-op df aic">
                     <input type="checkbox"
                            id="ct-contact-<?php echo esc_attr( $name ); ?>"
                            name="<?php echo esc_attr( $name ); ?>"
@@ -205,7 +205,7 @@ $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
                 <input type="range"
                        id="ct-contact-<?php echo esc_attr( $name ); ?>"
                        name="<?php echo esc_attr( $name ); ?>"
-                       class="ct-contact-form__input ct-contact-form__input--range db fs14"
+                       class="bs-cf-i bs-cf-i-r db fs14"
                        value="<?php echo esc_attr( $default ); ?>"
                        <?php echo '' !== $min ? 'min="' . esc_attr( $min ) . '"' : ''; ?>
                        <?php echo '' !== $max ? 'max="' . esc_attr( $max ) . '"' : ''; ?>
@@ -215,20 +215,20 @@ $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
                 <input type="file"
                        id="ct-contact-<?php echo esc_attr( $name ); ?>"
                        name="<?php echo esc_attr( $name ); ?>"
-                       class="ct-contact-form__input db fs14"
+                       class="bs-cf-i db fs14"
                        <?php echo '' !== $accept ? 'accept="' . esc_attr( $accept ) . '"' : ''; ?>
                        <?php echo $required ? 'required aria-required="true"' : ''; ?>>
-                <div class="ct-contact-form__file-preview df fdc" data-preview-for="<?php echo esc_attr( $name ); ?>" aria-live="polite">
-                    <div class="ct-contact-form__file-preview-placeholder fs12"><?php esc_html_e( 'Preview will appear here.', 'ct-custom' ); ?></div>
-                    <img class="ct-contact-form__file-preview-image dn" alt="" loading="lazy">
-                    <video class="ct-contact-form__file-preview-video dn" controls playsinline></video>
-                    <span class="ct-contact-form__file-preview-name fs12 dn"></span>
+                <div class="bs-cf-fp df fdc" data-preview-for="<?php echo esc_attr( $name ); ?>" aria-live="polite">
+                    <div class="bs-cf-fp-ph fs12"><?php esc_html_e( 'Preview will appear here.', 'ct-custom' ); ?></div>
+                    <img class="bs-cf-fp-img dn" alt="" loading="lazy">
+                    <video class="bs-cf-fp-vid dn" controls playsinline></video>
+                    <span class="bs-cf-fp-nm fs12 dn"></span>
                 </div>
             <?php else : ?>
                 <input type="<?php echo esc_attr( $type ); ?>"
                        id="ct-contact-<?php echo esc_attr( $name ); ?>"
                        name="<?php echo esc_attr( $name ); ?>"
-                       class="ct-contact-form__input db fs14"
+                       class="bs-cf-i db fs14"
                        value="<?php echo esc_attr( $default ); ?>"
                        <?php echo '' !== $placeholder ? 'placeholder="' . esc_attr( $placeholder ) . '"' : ''; ?>
                        <?php echo '' !== $min ? 'min="' . esc_attr( $min ) . '"' : ''; ?>
@@ -240,19 +240,19 @@ $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
     <?php endforeach; ?>
 
     <?php if ( $captcha_enabled ) : ?>
-        <div class="ct-contact-form__captcha mb16">
-            <label class="ct-contact-form__label db fs14 mb4"><?php esc_html_e( 'Captcha', 'ct-custom' ); ?> <span aria-hidden="true">*</span></label>
-            <div class="ct-contact-form__captcha-row df aic mb8">
-                <canvas class="ct-contact-form__captcha-canvas"
+        <div class="bs-cf-cap mb16">
+            <label class="bs-cf-l db fs14 mb4"><?php esc_html_e( 'Captcha', 'ct-custom' ); ?> <span aria-hidden="true">*</span></label>
+            <div class="bs-cf-cap-row df aic mb8">
+                <canvas class="bs-cf-cap-can"
                         width="320"
                         height="100"
                         aria-label="<?php esc_attr_e( 'Captcha challenge', 'ct-custom' ); ?>"
                         <?php echo '' !== $captcha_code ? 'data-captcha-code="' . esc_attr( $captcha_code ) . '"' : ''; ?>></canvas>
-                <button type="button" class="ct-contact-form__captcha-refresh fs16" aria-label="<?php esc_attr_e( 'Refresh captcha', 'ct-custom' ); ?>">↻</button>
+                <button type="button" class="bs-cf-cap-ref fs16" aria-label="<?php esc_attr_e( 'Refresh captcha', 'ct-custom' ); ?>">↻</button>
             </div>
             <input type="text"
                    name="captcha_value"
-                   class="ct-contact-form__input db fs14"
+                   class="bs-cf-i db fs14"
                    placeholder="<?php esc_attr_e( 'Enter the code', 'ct-custom' ); ?>"
                    required
                    aria-required="true">
@@ -260,7 +260,7 @@ $user_email = ( $user && $user->ID > 0 ) ? $user->user_email : '';
         </div>
     <?php endif; ?>
 
-    <button type="submit" class="ct-contact-form__submit dif aic jcc cp fs14">
-        <span class="ct-contact-form__submit-text"><?php esc_html_e( 'Send Message', 'ct-custom' ); ?></span>
+    <button type="submit" class="bs-cf-sub dif aic jcc cp fs14">
+        <span class="bs-cf-sub-text"><?php esc_html_e( 'Send Message', 'ct-custom' ); ?></span>
     </button>
 </form>

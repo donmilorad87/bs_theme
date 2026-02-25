@@ -546,6 +546,10 @@ class MenuLanguageFilter {
 	 * @return object[] Filtered array.
 	 */
 	private function filter_page_list( $posts ) {
+		if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+			return $posts;
+		}
+
 		$lang = $this->get_page_lang_from_request();
 
 		if ( '' === $lang || 'all' === $lang ) {
@@ -594,6 +598,10 @@ class MenuLanguageFilter {
 		assert( is_object( $query ), 'Query must be an object' );
 
 		if ( ! is_admin() ) {
+			return;
+		}
+
+		if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
 			return;
 		}
 
@@ -655,6 +663,10 @@ class MenuLanguageFilter {
 	 * @return string iso2 code, 'all', or '' (empty = use default).
 	 */
 	private function get_page_lang_from_request() {
+		if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+			return '';
+		}
+
 		$param = self::NAV_PAGE_QUERY_PARAM;
 		$lang  = null;
 
@@ -739,51 +751,46 @@ class MenuLanguageFilter {
 			return $this->page_id_cache[ $iso2 ];
 		}
 
-		global $wpdb;
-
-		assert( $wpdb instanceof \wpdb, 'wpdb must be available' );
-
 		/* Find root page whose slug matches the iso2 code */
-		$root_id = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts}
-				 WHERE post_name = %s
-				   AND post_type = 'page'
-				   AND post_status IN ('publish','draft','pending','private')
-				 LIMIT 1",
-				$iso2
-			)
-		);
+		$root_page = \Dbout\WpOrm\Models\Post::query()
+			->where( \Dbout\WpOrm\Models\Post::POST_NAME, $iso2 )
+			->where( \Dbout\WpOrm\Models\Post::TYPE, 'page' )
+			->whereIn( \Dbout\WpOrm\Models\Post::STATUS, [ 'publish', 'draft', 'pending', 'private' ] )
+			->first( [ \Dbout\WpOrm\Models\Post::POST_ID ] );
 
-		if ( ! $root_id ) {
+		if ( ! $root_page ) {
 			$this->page_id_cache[ $iso2 ] = array();
 			return array();
 		}
 
-		$root_id = (int) $root_id;
+		$root_id = (int) $root_page->getId();
 
 		/* Fetch all page IDs and their parents in one query */
-		$all_pages = $wpdb->get_results(
-			"SELECT ID, post_parent FROM {$wpdb->posts}
-			 WHERE post_type = 'page'
-			   AND post_status IN ('publish','draft','pending','private')"
-		);
+		$all_pages = \Dbout\WpOrm\Models\Post::query()
+			->where( \Dbout\WpOrm\Models\Post::TYPE, 'page' )
+			->whereIn( \Dbout\WpOrm\Models\Post::STATUS, [ 'publish', 'draft', 'pending', 'private' ] )
+			->get( [ \Dbout\WpOrm\Models\Post::POST_ID, \Dbout\WpOrm\Models\Post::PARENT ] );
 
-		if ( ! is_array( $all_pages ) ) {
+		if ( $all_pages->isEmpty() ) {
 			$this->page_id_cache[ $iso2 ] = array( $root_id );
 			return array( $root_id );
 		}
 
 		/* Build parent → children map */
 		$children_map = array();
-		for ( $i = 0, $len = count( $all_pages ); $i < $len && $i < self::MAX_PAGES; $i++ ) {
-			$parent = (int) $all_pages[ $i ]->post_parent;
+		$page_count = 0;
+		foreach ( $all_pages as $page ) {
+			if ( $page_count >= self::MAX_PAGES ) {
+				break;
+			}
+			$parent = (int) $page->getPostParent();
 
 			if ( ! isset( $children_map[ $parent ] ) ) {
 				$children_map[ $parent ] = array();
 			}
 
-			$children_map[ $parent ][] = (int) $all_pages[ $i ]->ID;
+			$children_map[ $parent ][] = (int) $page->getId();
+			$page_count++;
 		}
 
 		/* BFS: collect root + all descendants */
@@ -915,6 +922,14 @@ class MenuLanguageFilter {
 	 * @return array{languages: array, defaultIso2: string, knownIso2: array}
 	 */
 	private function build_language_data() {
+		if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+			return array(
+				'languages'   => array(),
+				'defaultIso2' => 'en',
+				'knownIso2'   => array(),
+			);
+		}
+
 		$lang_mgr     = bs_get_language_manager();
 		$enabled      = $lang_mgr->get_enabled();
 		$default      = $lang_mgr->get_default();

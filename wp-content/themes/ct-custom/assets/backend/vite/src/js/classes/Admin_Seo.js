@@ -167,6 +167,9 @@ export default class Admin_Seo {
         const data = result.data;
 
         this.setInputValue('bs_seo_og_sitename', data.og_sitename);
+        this.setInputValue('bs_seo_facebook_app_id', data.facebook_app_id);
+        this.setInputValue('bs_seo_facebook_admins', data.facebook_admins);
+        this.setInputValue('bs_seo_facebook_page', data.facebook_page);
         this.setInputValue('bs_seo_twitter_username', data.twitter_username);
         this.setInputValue('bs_seo_pinterest_verify', data.pinterest_verify);
         this.setInputValue('bs_seo_social_profiles', data.social_profiles);
@@ -189,6 +192,9 @@ export default class Admin_Seo {
         const data = {
             og_image:            this.getInputValue('bs_seo_og_image'),
             og_sitename:         this.getInputValue('bs_seo_og_sitename'),
+            facebook_app_id:     this.getInputValue('bs_seo_facebook_app_id'),
+            facebook_admins:     this.getInputValue('bs_seo_facebook_admins'),
+            facebook_page:       this.getInputValue('bs_seo_facebook_page'),
             twitter_username:    this.getInputValue('bs_seo_twitter_username'),
             twitter_card_type:   this.getInputValue('bs_seo_twitter_card_type'),
             pinterest_verify:    this.getInputValue('bs_seo_pinterest_verify'),

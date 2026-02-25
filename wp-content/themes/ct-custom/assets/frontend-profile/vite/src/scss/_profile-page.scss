@@ -3,12 +3,12 @@
 // --- Profile page layout ---
 // Extracted from frontend/vite/src/scss/_auth-page.scss (profile page specific styles).
 
-.ct-profile-page {
+.bs-pr {
     min-height: 60vh;
     padding: $space-xl $space-md;
 }
 
-.ct-profile-card {
+.bs-pr-c {
     width: 100%;
     max-width: 540px;
     background: var(--ct-header-bg-color);
@@ -19,14 +19,14 @@
 
 // --- Responsive ---
 @media screen and (max-width: $breakpoint-md) {
-    .ct-profile-card {
+    .bs-pr-c {
         max-width: calc(100% - 32px);
         padding: $space-lg $space-md;
     }
 }
 
 @media screen and (max-width: $breakpoint-sm) {
-    .ct-profile-card {
+    .bs-pr-c {
         padding: $space-md;
     }
 }

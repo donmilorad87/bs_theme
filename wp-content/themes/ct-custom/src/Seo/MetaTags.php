@@ -269,18 +269,64 @@ trait MetaTags {
 
 		echo '<meta property="og:site_name" content="' . esc_attr( $og_site_name ) . '">' . "\n";
 
+		/* Facebook app/admins */
+		$fb_app_id = get_option( 'bs_seo_global_facebook_app_id', '' );
+		if ( '' !== $fb_app_id ) {
+			echo '<meta property="fb:app_id" content="' . esc_attr( $fb_app_id ) . '">' . "\n";
+		}
+
+		$fb_admins_raw = get_option( 'bs_seo_global_facebook_admins', '' );
+		if ( '' !== $fb_admins_raw ) {
+			$ids      = preg_split( '/[\\s,]+/', $fb_admins_raw );
+			$max_ids  = 10;
+			$count    = 0;
+			$seen_ids = array();
+
+			if ( is_array( $ids ) ) {
+				foreach ( $ids as $id ) {
+					if ( $count >= $max_ids ) {
+						break;
+					}
+
+					$id = trim( (string) $id );
+					if ( '' === $id || ! ctype_digit( $id ) ) {
+						continue;
+					}
+
+					if ( isset( $seen_ids[ $id ] ) ) {
+						continue;
+					}
+
+					$seen_ids[ $id ] = true;
+					$count++;
+					echo '<meta property="fb:admins" content="' . esc_attr( $id ) . '">' . "\n";
+				}
+			}
+		}
+
 		/* og:image */
 		$og_image    = SeoMetaHelper::get( $post_id, 'og_image' );
 		$og_image_id = SeoMetaHelper::getInt( $post_id, 'og_image_id' );
 
 		if ( '' === $og_image && $post_id > 0 && has_post_thumbnail( $post_id ) ) {
 			$og_image = get_the_post_thumbnail_url( $post_id, 'large' );
+			if ( function_exists( 'get_post_thumbnail_id' ) ) {
+				$og_image_id = (int) get_post_thumbnail_id( $post_id );
+			}
 		}
 
 		if ( '' === $og_image ) {
 			$default_og = get_option( 'bs_seo_global_default_og_image', '' );
 			if ( '' !== $default_og ) {
 				$og_image = $default_og;
+			}
+		}
+
+		if ( '' === $og_image ) {
+			$logo = $this->get_site_logo_data();
+			if ( '' !== $logo['url'] ) {
+				$og_image    = $logo['url'];
+				$og_image_id = $logo['id'];
 			}
 		}
 
@@ -307,6 +353,15 @@ trait MetaTags {
 				$author = get_the_author_meta( 'display_name', $post->post_author );
 				if ( '' !== $author ) {
 					echo '<meta property="article:author" content="' . esc_attr( $author ) . '">' . "\n";
+				}
+
+				/* article:publisher — Facebook Page URL */
+				$publisher = get_option( 'bs_seo_global_facebook_page', '' );
+				if ( '' !== $publisher ) {
+					$publisher = esc_url( $publisher );
+					if ( '' !== $publisher ) {
+						echo '<meta property="article:publisher" content="' . esc_attr( $publisher ) . '">' . "\n";
+					}
 				}
 
 				/* article:section — first category */
@@ -401,6 +456,18 @@ trait MetaTags {
 		if ( '' === $tw_image && $post_id > 0 && has_post_thumbnail( $post_id ) ) {
 			$tw_image = get_the_post_thumbnail_url( $post_id, 'large' );
 		}
+		if ( '' === $tw_image ) {
+			$default_og = get_option( 'bs_seo_global_default_og_image', '' );
+			if ( '' !== $default_og ) {
+				$tw_image = $default_og;
+			}
+		}
+		if ( '' === $tw_image ) {
+			$logo = $this->get_site_logo_data();
+			if ( '' !== $logo['url'] ) {
+				$tw_image = $logo['url'];
+			}
+		}
 
 		if ( '' !== $tw_image ) {
 			echo '<meta name="twitter:image" content="' . esc_url( $tw_image ) . '">' . "\n";
@@ -420,5 +487,24 @@ trait MetaTags {
 		if ( '' !== $verify ) {
 			echo '<meta name="p:domain_verify" content="' . esc_attr( $verify ) . '">' . "\n";
 		}
+	}
+
+	/**
+	 * Get site logo URL + ID for social fallbacks.
+	 *
+	 * @return array{url: string, id: int}
+	 */
+	private function get_site_logo_data() {
+		$logo_id = (int) get_theme_mod( 'custom_logo', 0 );
+		$logo_url = '';
+
+		if ( $logo_id > 0 && function_exists( 'wp_get_attachment_image_url' ) ) {
+			$logo_url = wp_get_attachment_image_url( $logo_id, 'full' );
+		}
+
+		return array(
+			'url' => is_string( $logo_url ) ? $logo_url : '',
+			'id'  => $logo_id,
+		);
 	}
 }

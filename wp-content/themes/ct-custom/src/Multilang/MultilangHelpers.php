@@ -45,6 +45,18 @@ trait MultilangHelpers {
             return $this->cached_language;
         }
 
+        if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+            $mgr     = $this->get_language_manager();
+            $default = $mgr->get_default();
+            $result  = ( is_array( $default ) && ! empty( $default['iso2'] ) ) ? $default['iso2'] : 'en';
+
+            if ( $wp_ready ) {
+                $this->cached_language = $result;
+            }
+
+            return $result;
+        }
+
         if ( ! is_admin() && function_exists( 'get_query_var' ) ) {
             $query_lang = get_query_var( 'bs_lang' );
             if ( is_string( $query_lang ) && '' !== $query_lang ) {

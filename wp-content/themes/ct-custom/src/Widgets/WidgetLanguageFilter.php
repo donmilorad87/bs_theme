@@ -57,6 +57,14 @@ class WidgetLanguageFilter {
 	 * @return array{languages: array, defaultIso2: string, sidebarPrefix: string}
 	 */
 	private function build_language_data() {
+		if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+			return array(
+				'languages'   => array(),
+				'defaultIso2' => 'en',
+				'knownIso2'   => array(),
+			);
+		}
+
 		$lang_mgr  = bs_get_language_manager();
 		$enabled   = $lang_mgr->get_enabled();
 		$default   = $lang_mgr->get_default();

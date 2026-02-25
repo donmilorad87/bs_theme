@@ -33,6 +33,7 @@ use BSCustom\RestApi\GlobalThrottle;
 use BSCustom\RestApi\Endpoints\ResolveTranslation;
 use BSCustom\RestApi\Endpoints\GetTranslations;
 use BSCustom\RestApi\Endpoints\FontDownload;
+use BSCustom\RestApi\Endpoints\BlogQuery;
 use BSCustom\Blocks\PageAccessControl;
 use BSCustom\Seo\SeoMeta;
 use BSCustom\Seo\SeoService;
@@ -41,6 +42,9 @@ use BSCustom\Seo\RedirectManager;
 use BSCustom\Seo\SitemapRewrite;
 use BSCustom\Seo\SitemapPages;
 use BSCustom\Seo\LlmsTxt;
+use BSCustom\Optimization\AssetOptimizer;
+use BSCustom\Optimization\ImageAutoConverter;
+use BSCustom\Storage\ThemeDataStore;
 
 /* ── 2. Asset Version Helper ────────────────────────────────────────── */
 
@@ -77,6 +81,9 @@ RedirectManager::boot();
 SitemapRewrite::boot();
 SitemapPages::boot();
 LlmsTxt::boot();
+AssetOptimizer::boot();
+ImageAutoConverter::boot();
+ThemeDataStore::boot();
 
 /* ── 4. Theme Bootstrap Class ───────────────────────────────────────── */
 
@@ -126,10 +133,12 @@ class BS_Custom_Theme {
         add_filter( 'the_content', array( $this, 'append_author_list_for_language' ), 12 );
         add_filter( 'widget_text', array( $this, 'resolve_translation_patterns' ), 8 );
         add_filter( 'widget_text_content', array( $this, 'resolve_translation_patterns' ), 8 );
+        add_filter( 'template_include', array( $this, 'maybe_override_blog_template' ), 99 );
         $this->register_theme_mod_translation_filters();
         add_filter( 'pre_get_avatar_data', array( $this, 'override_avatar_with_local' ), 10, 2 );
         add_filter( 'rest_authentication_errors', array( $this, 'allow_ct_auth_cookie_auth' ), 100 );
-        add_filter( 'show_admin_bar', array( $this, 'hide_admin_bar_for_subscribers' ) );
+        add_filter( 'show_admin_bar', array( $this, 'hide_admin_bar_for_subscribers' ), 1000 );
+        add_action( 'wp', array( $this, 'force_hide_admin_bar_for_subscribers' ), 0 );
         add_action( 'init', array( $this, 'register_author_language_rewrites' ) );
         add_action( 'admin_init', array( $this, 'ensure_language_author_pages' ) );
         add_action( 'admin_init', array( $this, 'ensure_language_blog_pages' ) );
@@ -141,6 +150,18 @@ class BS_Custom_Theme {
         add_filter( 'post_link', array( $this, 'filter_post_link_language_prefix' ), 10, 3 );
         add_action( 'pre_get_posts', array( $this, 'filter_single_post_by_language_prefix' ) );
         add_filter( 'parse_request', array( $this, 'maybe_route_language_prefixed_post' ), 9, 1 );
+        add_action( 'admin_menu', array( $this, 'maybe_hide_blog_admin_menus' ), 99 );
+        add_action( 'admin_init', array( $this, 'maybe_block_blog_admin_pages' ) );
+        add_action( 'admin_bar_menu', array( $this, 'maybe_remove_blog_admin_bar_nodes' ), 999 );
+        add_action( 'init', array( $this, 'maybe_disable_blog_comments' ), 1 );
+        add_filter( 'comments_open', array( $this, 'filter_blog_comments_open' ), 20, 2 );
+        add_filter( 'pings_open', array( $this, 'filter_blog_comments_open' ), 20, 2 );
+        add_filter( 'comments_array', array( $this, 'filter_blog_comments_array' ), 10, 2 );
+        add_action( 'pre_comment_on_post', array( $this, 'block_blog_comment_submission' ), 0 );
+        add_filter( 'rest_endpoints', array( $this, 'filter_comment_rest_endpoints' ), 20, 1 );
+        add_action( 'template_redirect', array( $this, 'maybe_store_language_cookie' ), 2 );
+        add_action( 'template_redirect', array( $this, 'maybe_block_native_blog_author_pages' ), 4 );
+        add_action( 'template_redirect', array( $this, 'maybe_redirect_blog_to_language' ), 5 );
     }
 
     public function theme_setup() {
@@ -152,40 +173,52 @@ class BS_Custom_Theme {
 
         $bs_base_menus = array( 'main-menu', 'top-bar-menu', 'footer-copyright-menu' );
         $bs_menu_locations = array();
+        $bs_languages_enabled = function_exists( 'bs_languages_enabled' ) ? bs_languages_enabled() : true;
 
-        /* Build per-language menu locations dynamically */
-        $bs_languages = array();
+        if ( ! $bs_languages_enabled ) {
+            $bs_menu_locations = array(
+                'main-menu'             => __( 'Main Menu', 'ct-custom' ),
+                'top-bar-menu'          => __( 'Top Bar Menu', 'ct-custom' ),
+                'footer-copyright-menu' => __( 'Footer Copyright Menu', 'ct-custom' ),
+            );
 
-        if ( function_exists( 'bs_get_language_manager' ) ) {
-            $bs_lang_mgr  = bs_get_language_manager();
-            $bs_languages = $bs_lang_mgr->get_enabled();
-        }
+            register_nav_menus( $bs_menu_locations );
+            $this->maybe_sync_default_menu_locations();
+        } else {
+            /* Build per-language menu locations dynamically */
+            $bs_languages = array();
 
-        if ( empty( $bs_languages ) ) {
-            $bs_languages = array( array( 'iso2' => 'en', 'native_name' => 'English' ) );
-        }
-
-        $bs_menu_count = 0;
-        $bs_menu_max   = 50;
-
-        foreach ( $bs_languages as $bs_lang ) {
-            if ( $bs_menu_count >= $bs_menu_max ) { break; }
-            $bs_menu_count++;
-
-            $bs_base_count = 0;
-            foreach ( $bs_base_menus as $bs_base ) {
-                if ( $bs_base_count >= 3 ) { break; }
-                $bs_base_count++;
-
-                $bs_menu_locations[ $bs_base . '-' . $bs_lang['iso2'] ] = sprintf(
-                    '%s (%s)',
-                    ucwords( str_replace( '-', ' ', $bs_base ) ),
-                    $bs_lang['native_name']
-                );
+            if ( function_exists( 'bs_get_language_manager' ) ) {
+                $bs_lang_mgr  = bs_get_language_manager();
+                $bs_languages = $bs_lang_mgr->get_enabled();
             }
-        }
 
-        register_nav_menus( $bs_menu_locations );
+            if ( empty( $bs_languages ) ) {
+                $bs_languages = array( array( 'iso2' => 'en', 'native_name' => 'English' ) );
+            }
+
+            $bs_menu_count = 0;
+            $bs_menu_max   = 50;
+
+            foreach ( $bs_languages as $bs_lang ) {
+                if ( $bs_menu_count >= $bs_menu_max ) { break; }
+                $bs_menu_count++;
+
+                $bs_base_count = 0;
+                foreach ( $bs_base_menus as $bs_base ) {
+                    if ( $bs_base_count >= 3 ) { break; }
+                    $bs_base_count++;
+
+                    $bs_menu_locations[ $bs_base . '-' . $bs_lang['iso2'] ] = sprintf(
+                        '%s (%s)',
+                        ucwords( str_replace( '-', ' ', $bs_base ) ),
+                        $bs_lang['native_name']
+                    );
+                }
+            }
+
+            register_nav_menus( $bs_menu_locations );
+        }
 
         add_theme_support( 'html5', array(
             'search-form',
@@ -205,6 +238,498 @@ class BS_Custom_Theme {
 
     public function content_width() {
         $GLOBALS['content_width'] = apply_filters( 'bs_custom_content_width', 1200 );
+    }
+
+    /**
+     * Override blog-related templates when the blog is disabled.
+     *
+     * @param string $template Resolved template path.
+     * @return string
+     */
+    public function maybe_override_blog_template( $template ) {
+        if ( ! function_exists( 'bs_blog_enabled' ) || bs_blog_enabled() ) {
+            return $template;
+        }
+
+        if ( $this->is_blog_request() ) {
+            $disabled_template = locate_template( 'blog-disabled.php' );
+            if ( '' !== $disabled_template ) {
+                return $disabled_template;
+            }
+        }
+
+        return $template;
+    }
+
+    /**
+     * Hide Posts/Comments menus when the blog is disabled.
+     *
+     * @return void
+     */
+    public function maybe_hide_blog_admin_menus() {
+        if ( ! function_exists( 'bs_blog_enabled' ) || bs_blog_enabled() ) {
+            return;
+        }
+
+        remove_menu_page( 'edit.php' );
+        remove_submenu_page( 'edit.php', 'edit-tags.php?taxonomy=category' );
+        remove_submenu_page( 'edit.php', 'edit-tags.php?taxonomy=post_tag' );
+        remove_menu_page( 'edit-comments.php' );
+    }
+
+    /**
+     * Block direct access to Posts/Comments admin screens when the blog is disabled.
+     *
+     * @return void
+     */
+    public function maybe_block_blog_admin_pages() {
+        if ( ! function_exists( 'bs_blog_enabled' ) || bs_blog_enabled() ) {
+            return;
+        }
+
+        if ( ! is_admin() ) {
+            return;
+        }
+
+        global $pagenow;
+
+        $blocked = array( 'edit.php', 'post-new.php', 'post.php', 'edit-tags.php', 'edit-comments.php' );
+        if ( ! in_array( $pagenow, $blocked, true ) ) {
+            return;
+        }
+
+        $post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '';
+        $taxonomy  = isset( $_GET['taxonomy'] ) ? sanitize_key( wp_unslash( $_GET['taxonomy'] ) ) : '';
+        $post_id   = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
+
+        $block = false;
+
+        if ( 'edit.php' === $pagenow || 'post-new.php' === $pagenow ) {
+            $block = ( '' === $post_type || 'post' === $post_type );
+        } elseif ( 'post.php' === $pagenow && $post_id > 0 ) {
+            $post = get_post( $post_id );
+            $block = ( $post instanceof \WP_Post && 'post' === $post->post_type );
+        } elseif ( 'edit-tags.php' === $pagenow ) {
+            $block = in_array( $taxonomy, array( 'category', 'post_tag' ), true );
+        } elseif ( 'edit-comments.php' === $pagenow ) {
+            $block = true;
+        }
+
+        if ( $block ) {
+            wp_safe_redirect( admin_url() );
+            exit;
+        }
+    }
+
+    /**
+     * Remove blog-related nodes from the admin bar when the blog is disabled.
+     *
+     * @param \WP_Admin_Bar $wp_admin_bar Admin bar instance.
+     * @return void
+     */
+    public function maybe_remove_blog_admin_bar_nodes( $wp_admin_bar ) {
+        if ( ! function_exists( 'bs_blog_enabled' ) || bs_blog_enabled() ) {
+            return;
+        }
+
+        if ( ! $wp_admin_bar instanceof \WP_Admin_Bar ) {
+            return;
+        }
+
+        $wp_admin_bar->remove_node( 'new-post' );
+        $wp_admin_bar->remove_node( 'comments' );
+    }
+
+    /**
+     * Disable comment support for posts when the blog is disabled.
+     *
+     * @return void
+     */
+    public function maybe_disable_blog_comments() {
+        if ( ! function_exists( 'bs_blog_comments_disabled' ) || ! bs_blog_comments_disabled() ) {
+            return;
+        }
+
+        remove_post_type_support( 'post', 'comments' );
+        remove_post_type_support( 'post', 'trackbacks' );
+    }
+
+    /**
+     * Force comments to be closed when the blog is disabled.
+     *
+     * @param bool $open Current open state.
+     * @param int  $post_id Post ID.
+     * @return bool
+     */
+    public function filter_blog_comments_open( $open, $post_id ) {
+        if ( function_exists( 'bs_blog_comments_disabled' ) && bs_blog_comments_disabled() ) {
+            $post = $post_id ? get_post( $post_id ) : null;
+            if ( $post instanceof \WP_Post && 'post' !== $post->post_type ) {
+                return $open;
+            }
+            return false;
+        }
+
+        return $open;
+    }
+
+    /**
+     * Hide existing comments when the blog is disabled.
+     *
+     * @param array $comments Existing comments.
+     * @param int   $post_id Post ID.
+     * @return array
+     */
+    public function filter_blog_comments_array( $comments, $post_id ) {
+        if ( function_exists( 'bs_blog_comments_disabled' ) && bs_blog_comments_disabled() ) {
+            $post = $post_id ? get_post( $post_id ) : null;
+            if ( $post instanceof \WP_Post && 'post' !== $post->post_type ) {
+                return $comments;
+            }
+            return array();
+        }
+
+        return $comments;
+    }
+
+    /**
+     * Block comment submissions when blog comments are disabled.
+     *
+     * @param int $post_id Post ID.
+     * @return void
+     */
+    public function block_blog_comment_submission( $post_id ) {
+        if ( ! function_exists( 'bs_blog_comments_disabled' ) || ! bs_blog_comments_disabled() ) {
+            return;
+        }
+
+        $post = $post_id ? get_post( $post_id ) : null;
+        if ( $post instanceof \WP_Post && 'post' !== $post->post_type ) {
+            return;
+        }
+
+        wp_die(
+            esc_html__( 'Comments are disabled.', 'ct-custom' ),
+            '',
+            array( 'response' => 403 )
+        );
+    }
+
+    /**
+     * Remove REST API comment routes when blog comments are disabled.
+     *
+     * @param array $endpoints REST endpoints.
+     * @return array
+     */
+    public function filter_comment_rest_endpoints( $endpoints ) {
+        if ( ! function_exists( 'bs_blog_comments_disabled' ) || ! bs_blog_comments_disabled() ) {
+            return $endpoints;
+        }
+
+        if ( ! is_array( $endpoints ) ) {
+            return $endpoints;
+        }
+
+        foreach ( $endpoints as $route => $handlers ) {
+            if ( 0 === strpos( $route, '/wp/v2/comments' ) ) {
+                unset( $endpoints[ $route ] );
+            }
+        }
+
+        return $endpoints;
+    }
+
+    /**
+     * Check if the current request targets blog content.
+     *
+     * @return bool
+     */
+    private function is_blog_request() {
+        if ( is_home() || is_post_type_archive( 'post' ) || is_author() || is_category() || is_tag() || is_date() || is_singular( 'post' ) ) {
+            return true;
+        }
+
+        if ( is_page() ) {
+            $post = get_queried_object();
+            if ( $post instanceof \WP_Post && 'page' === $post->post_type ) {
+                if ( in_array( $post->post_name, array( 'blog', 'author' ), true ) ) {
+                    return true;
+                }
+
+                $template = get_post_meta( $post->ID, '_wp_page_template', true );
+                if ( 'page-blog.php' === $template ) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Store the current language in a cookie when URL is language-prefixed.
+     *
+     * @return void
+     */
+    public function maybe_store_language_cookie() {
+        if ( is_admin() || wp_doing_ajax() ) {
+            return;
+        }
+
+        if ( ! function_exists( 'bs_languages_enabled' ) || ! bs_languages_enabled() ) {
+            return;
+        }
+
+        $enabled = $this->get_enabled_language_iso2();
+        $prefix  = $this->get_request_language_prefix();
+
+        if ( '' === $prefix && function_exists( 'get_query_var' ) ) {
+            $query_lang = get_query_var( 'bs_lang' );
+            if ( is_string( $query_lang ) && '' !== $query_lang ) {
+                $query_lang = sanitize_key( $query_lang );
+                if ( in_array( $query_lang, $enabled, true ) ) {
+                    $prefix = $query_lang;
+                }
+            }
+        }
+
+        if ( '' === $prefix && is_page() ) {
+            $post = get_queried_object();
+            if ( $post instanceof \WP_Post && 'page' === $post->post_type ) {
+                $parent_lang = '';
+                if ( $post->post_parent ) {
+                    $parent = get_post( $post->post_parent );
+                    if ( $parent instanceof \WP_Post ) {
+                        $candidate = sanitize_key( $parent->post_name );
+                        if ( '' !== $candidate && in_array( $candidate, $enabled, true ) ) {
+                            $parent_lang = $candidate;
+                        }
+                    }
+                }
+
+                if ( '' !== $parent_lang ) {
+                    $prefix = $parent_lang;
+                } elseif ( ! in_array( $post->post_name, array( 'blog', 'author' ), true ) ) {
+                    $meta_lang = get_post_meta( $post->ID, 'bs_language', true );
+                    if ( is_string( $meta_lang ) && '' !== $meta_lang ) {
+                        $meta_lang = sanitize_key( $meta_lang );
+                        if ( in_array( $meta_lang, $enabled, true ) ) {
+                            $prefix = $meta_lang;
+                        }
+                    }
+                }
+            }
+        }
+
+        if ( '' === $prefix ) {
+            return;
+        }
+
+        if ( isset( $_COOKIE['bs_lang'] ) && $_COOKIE['bs_lang'] === $prefix ) {
+            return;
+        }
+
+        setcookie( 'bs_lang', $prefix, time() + 31536000, '/', '', is_ssl(), false );
+        $_COOKIE['bs_lang'] = $prefix;
+    }
+
+    /**
+     * Return a 404 for /blog and /author when no matching page exists.
+     *
+     * @return void
+     */
+    public function maybe_block_native_blog_author_pages() {
+        if ( is_admin() || wp_doing_ajax() ) {
+            return;
+        }
+
+        if ( '' !== $this->get_request_language_prefix() ) {
+            return;
+        }
+
+        if ( empty( $_SERVER['REQUEST_URI'] ) ) {
+            return;
+        }
+
+        $path = parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH );
+        if ( ! is_string( $path ) ) {
+            return;
+        }
+
+        $home_path = parse_url( home_url( '/' ), PHP_URL_PATH );
+        if ( is_string( $home_path ) && '/' !== $home_path && '' !== $home_path ) {
+            $home_path = '/' . trim( $home_path, '/' ) . '/';
+            if ( 0 === strpos( $path, $home_path ) ) {
+                $path = substr( $path, strlen( $home_path ) - 1 );
+            }
+        }
+
+        $path = trim( $path, '/' );
+        if ( '' === $path || false !== strpos( $path, '/' ) ) {
+            return;
+        }
+
+        if ( ! in_array( $path, array( 'blog', 'author' ), true ) ) {
+            return;
+        }
+
+        $page = get_page_by_path( $path, OBJECT, 'page' );
+        if ( $page instanceof \WP_Post && 'page' === $page->post_type && 'publish' === $page->post_status ) {
+            return;
+        }
+
+        global $wp_query;
+        if ( $wp_query instanceof \WP_Query ) {
+            $wp_query->set_404();
+        }
+
+        status_header( 404 );
+        nocache_headers();
+
+        $template = get_404_template();
+        if ( $template ) {
+            include $template;
+        } else {
+            echo esc_html__( 'Not Found', 'ct-custom' );
+        }
+        exit;
+    }
+
+    /**
+     * Resolve language prefix from the request path.
+     *
+     * @return string
+     */
+    private function get_request_language_prefix() {
+        if ( empty( $_SERVER['REQUEST_URI'] ) ) {
+            return '';
+        }
+
+        $path = parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH );
+        if ( ! is_string( $path ) ) {
+            return '';
+        }
+
+        $home_path = parse_url( home_url( '/' ), PHP_URL_PATH );
+        if ( is_string( $home_path ) && '/' !== $home_path && '' !== $home_path ) {
+            $home_path = '/' . trim( $home_path, '/' ) . '/';
+            if ( 0 === strpos( $path, $home_path ) ) {
+                $path = substr( $path, strlen( $home_path ) - 1 );
+            }
+        }
+
+        $path = trim( $path, '/' );
+        if ( '' === $path ) {
+            return '';
+        }
+
+        $parts = explode( '/', $path );
+        $candidate = sanitize_key( $parts[0] ?? '' );
+
+        if ( '' === $candidate ) {
+            return '';
+        }
+
+        $enabled = $this->get_enabled_language_iso2();
+
+        return in_array( $candidate, $enabled, true ) ? $candidate : '';
+    }
+
+    /**
+     * Redirect /blog to the current language blog page (/iso2/blog).
+     *
+     * @return void
+     */
+    public function maybe_redirect_blog_to_language() {
+        if ( is_admin() || wp_doing_ajax() ) {
+            return;
+        }
+
+        if ( ! function_exists( 'bs_languages_enabled' ) || ! bs_languages_enabled() ) {
+            return;
+        }
+
+        if ( '' !== $this->get_request_language_prefix() ) {
+            return;
+        }
+
+        if ( ! is_page() ) {
+            return;
+        }
+
+        $post = get_queried_object();
+        if ( ! ( $post instanceof \WP_Post ) || 'page' !== $post->post_type ) {
+            return;
+        }
+
+        $slug = $post->post_name;
+        if ( ! in_array( $slug, array( 'blog', 'author' ), true ) ) {
+            return;
+        }
+
+        $lang = '';
+        if ( isset( $_COOKIE['bs_lang'] ) ) {
+            $cookie_lang = sanitize_key( wp_unslash( $_COOKIE['bs_lang'] ) );
+            if ( '' !== $cookie_lang ) {
+                $enabled = $this->get_enabled_language_iso2();
+                if ( in_array( $cookie_lang, $enabled, true ) ) {
+                    $lang = $cookie_lang;
+                }
+            }
+        }
+
+        if ( '' === $lang ) {
+            $referer = wp_get_referer();
+            if ( $referer ) {
+                $ref_path = parse_url( $referer, PHP_URL_PATH );
+                if ( is_string( $ref_path ) ) {
+                    $home_path = parse_url( home_url( '/' ), PHP_URL_PATH );
+                    if ( is_string( $home_path ) && '/' !== $home_path && '' !== $home_path ) {
+                        $home_path = '/' . trim( $home_path, '/' ) . '/';
+                        if ( 0 === strpos( $ref_path, $home_path ) ) {
+                            $ref_path = substr( $ref_path, strlen( $home_path ) - 1 );
+                        }
+                    }
+
+                    $ref_path = trim( $ref_path, '/' );
+                    if ( '' !== $ref_path ) {
+                        $parts = explode( '/', $ref_path );
+                        $candidate = sanitize_key( $parts[0] ?? '' );
+                        if ( '' !== $candidate ) {
+                            $enabled = $this->get_enabled_language_iso2();
+                            if ( in_array( $candidate, $enabled, true ) ) {
+                                $lang = $candidate;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if ( '' === $lang && function_exists( 'bs_get_current_language' ) ) {
+            $lang = bs_get_current_language();
+        }
+
+        if ( '' === $lang && function_exists( 'bs_get_language_manager' ) ) {
+            $mgr     = bs_get_language_manager();
+            $default = $mgr->get_default();
+            if ( null !== $default && ! empty( $default['iso2'] ) ) {
+                $lang = $default['iso2'];
+            }
+        }
+
+        $lang = sanitize_key( (string) $lang );
+        if ( '' === $lang ) {
+            return;
+        }
+
+        $target = home_url( '/' . $lang . '/' . $slug . '/' );
+        if ( ! $target ) {
+            return;
+        }
+
+        wp_safe_redirect( $target, 302 );
+        exit;
     }
 
     public function enqueue_frontend_scripts() {
@@ -242,13 +767,32 @@ class BS_Custom_Theme {
             );
         }
 
+        if ( function_exists( 'bs_languages_enabled' ) && bs_languages_enabled() ) {
+            $enabled_langs  = wp_json_encode( $this->get_enabled_language_iso2() );
+            $lang_cookie_js = "(function(){var langs=" . $enabled_langs . "||[];function setLang(iso){if(!iso){return;}if(langs.length&&langs.indexOf(iso)===-1){return;}var secure=location.protocol==='https:'?';secure':'';document.cookie='bs_lang='+encodeURIComponent(iso)+';path=/;max-age=31536000;SameSite=Lax'+secure;}document.addEventListener('click',function(e){var link=e.target.closest('.bs-ls-lk');if(!link){return;}var iso=(link.getAttribute('data-iso2')||'').toLowerCase();setLang(iso);});document.addEventListener('DOMContentLoaded',function(){var iso=(window.ctTranslationData&&window.ctTranslationData.iso2)||document.documentElement.lang||'';iso=(iso||'').toLowerCase();if(iso.indexOf('-')!==-1){iso=iso.split('-')[0];}if(iso.length!==2){return;}var path=location.pathname||'/';var prefix='/' + iso + '/';if(path===('/'+iso) || path.indexOf(prefix)===0){setLang(iso);}});})();";
+            wp_add_inline_script( 'ct-custom-app-js', $lang_cookie_js );
+        }
+
         /* Inject current language translations for frontend JS */
         if ( function_exists( 'bs_get_translator' ) ) {
-            $translator = bs_get_translator();
-            wp_localize_script( 'ct-custom-app-js', 'ctTranslationData', array(
-                'iso2'         => function_exists( 'bs_get_current_language' ) ? bs_get_current_language() : 'en',
-                'translations' => $translator->get_all_translations(),
-            ) );
+            $translator    = bs_get_translator();
+            $translations  = $translator->get_all_translations();
+            $current_iso2  = function_exists( 'bs_get_current_language' ) ? bs_get_current_language() : 'en';
+
+            if ( ! is_array( $translations ) ) {
+                $translations = array();
+            }
+
+            $translation_payload = array(
+                'iso2'         => $current_iso2,
+                'translations' => $translations,
+            );
+
+            wp_add_inline_script(
+                'ct-custom-app-js',
+                'window.ctTranslationData = ' . wp_json_encode( $translation_payload ) . ';',
+                'before'
+            );
         }
 
         /* Auth page — standalone bundle (login-register.php template) */
@@ -451,6 +995,7 @@ class BS_Custom_Theme {
     private function register_ajax_handlers() {
         $actions = array(
             'admin_save_general_settings',
+            'admin_save_blog_settings',
             'admin_get_contact_messages_count',
             'admin_get_contact_forms',
             'admin_get_contact_form',
@@ -459,6 +1004,10 @@ class BS_Custom_Theme {
             'admin_export_settings',
             'admin_import_settings',
             'admin_save_email_config',
+            'admin_save_optimization_settings',
+            'admin_prewarm_cache',
+            'admin_generate_static_cache',
+            'admin_purge_static_cache',
         );
 
         $languages_enabled = get_theme_mod( 'bs_languages_enabled', true );
@@ -496,7 +1045,7 @@ class BS_Custom_Theme {
             $actions[] = 'admin_save_jwt_auth';
         }
 
-        $max_actions = 35;
+        $max_actions = 40;
         $count = 0;
 
         foreach ( $actions as $action ) {
@@ -532,9 +1081,12 @@ class BS_Custom_Theme {
             'admin_save_sitemap_item',
             'admin_regenerate_sitemap',
             'admin_save_sitemap_order',
+            'admin_get_seo_hreflang_table',
+            'admin_save_seo_hreflang_table',
+            'admin_get_seo_hreflang_candidates',
         );
 
-        $seo_max = 23;
+        $seo_max = 26;
         $seo_count = 0;
 
         foreach ( $seo_actions as $seo_action ) {
@@ -678,9 +1230,19 @@ class BS_Custom_Theme {
             return $args;
         }
 
+        $user = get_user_by( 'id', $user_id );
+
         $avatar_id = (int) get_user_meta( $user_id, 'bs_avatar_id', true );
 
         if ( $avatar_id <= 0 ) {
+            if ( $user instanceof \WP_User && in_array( 'subscriber', (array) $user->roles, true ) ) {
+                /* Prevent external Gravatar calls for subscribers with no local avatar. */
+                $args['url']          = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+                $args['found_avatar'] = true;
+                $args['force_default'] = true;
+                $args['default']       = '';
+            }
+
             return $args;
         }
 
@@ -748,6 +1310,32 @@ class BS_Custom_Theme {
         return $show;
     }
 
+    /**
+     * Force-hide the admin bar markup for subscribers on the frontend.
+     *
+     * Some plugins re-enable the admin bar after the filter runs, so we also
+     * remove render hooks to prevent any output.
+     *
+     * @return void
+     */
+    public function force_hide_admin_bar_for_subscribers() {
+        if ( ! is_user_logged_in() ) {
+            return;
+        }
+
+        $user = wp_get_current_user();
+
+        if ( ! ( $user instanceof \WP_User ) ) {
+            return;
+        }
+
+        if ( $user->exists() && in_array( 'subscriber', (array) $user->roles, true ) ) {
+            show_admin_bar( false );
+            remove_action( 'wp_footer', 'wp_admin_bar_render', 1000 );
+            remove_action( 'wp_body_open', 'wp_admin_bar_render' );
+        }
+    }
+
     public function add_module_type( $tag, $handle, $src ) {
         assert( is_string( $tag ), 'Tag must be a string' );
         assert( is_string( $handle ), 'Handle must be a string' );
@@ -782,6 +1370,73 @@ class BS_Custom_Theme {
         register_widget( MenuWidget::class );
 
         $max_columns = 5;
+        $languages_enabled = function_exists( 'bs_languages_enabled' ) ? bs_languages_enabled() : true;
+
+        if ( ! $languages_enabled ) {
+            $this->maybe_sync_default_sidebars();
+
+            register_sidebar( array(
+                'name'          => __( 'Top Bar Widgets', 'ct-custom' ),
+                'id'            => 'top-bar',
+                'before_widget' => '<div id="%1$s" class="bs-fw mb16 %2$s">',
+                'after_widget'  => '</div>',
+                'before_title'  => '<h4 class="bs-fw-t mb16">',
+                'after_title'   => '</h4>',
+            ) );
+
+            register_sidebar( array(
+                'name'          => __( 'Left Sidebar', 'ct-custom' ),
+                'id'            => 'sidebar-left',
+                'before_widget' => '<div id="%1$s" class="bs-sbw mb24 %2$s">',
+                'after_widget'  => '</div>',
+                'before_title'  => '<h3 class="bs-sbw-t fs16 mb16">',
+                'after_title'   => '</h3>',
+            ) );
+
+            register_sidebar( array(
+                'name'          => __( 'Right Sidebar', 'ct-custom' ),
+                'id'            => 'sidebar-right',
+                'before_widget' => '<div id="%1$s" class="bs-sbw mb24 %2$s">',
+                'after_widget'  => '</div>',
+                'before_title'  => '<h3 class="bs-sbw-t fs16 mb16">',
+                'after_title'   => '</h3>',
+            ) );
+
+            for ( $i = 1; $i <= $max_columns; $i++ ) {
+                register_sidebar( array(
+                    'name'          => sprintf(
+                        /* translators: %s: column number */
+                        __( 'Footer Column %s', 'ct-custom' ),
+                        $i
+                    ),
+                    'id'            => 'footer-column-' . $i,
+                    'before_widget' => '<div id="%1$s" class="bs-fw mb16 %2$s">',
+                    'after_widget'  => '</div>',
+                    'before_title'  => '<h4 class="bs-fw-t mb16">',
+                    'after_title'   => '</h4>',
+                ) );
+            }
+
+            register_sidebar( array(
+                'name'          => __( 'Before Footer Widgets', 'ct-custom' ),
+                'id'            => 'before-footer',
+                'before_widget' => '<div id="%1$s" class="bs-fw mb16 %2$s">',
+                'after_widget'  => '</div>',
+                'before_title'  => '<h4 class="bs-fw-t mb16">',
+                'after_title'   => '</h4>',
+            ) );
+
+            register_sidebar( array(
+                'name'          => __( 'After Footer Widgets', 'ct-custom' ),
+                'id'            => 'after-footer',
+                'before_widget' => '<div id="%1$s" class="bs-fw mb16 %2$s">',
+                'after_widget'  => '</div>',
+                'before_title'  => '<h4 class="bs-fw-t mb16">',
+                'after_title'   => '</h4>',
+            ) );
+
+            return;
+        }
 
         /* Per-language page/post sidebars and footer sidebars */
         $lang_mgr   = bs_get_language_manager();
@@ -800,13 +1455,26 @@ class BS_Custom_Theme {
             register_sidebar( array(
                 'name'          => sprintf(
                     /* translators: %s: language name */
+                    __( 'Top Bar Widgets (%s)', 'ct-custom' ),
+                    $lang['native_name']
+                ),
+                'id'            => 'top-bar-' . $iso2,
+                'before_widget' => '<div id="%1$s" class="bs-fw mb16 %2$s">',
+                'after_widget'  => '</div>',
+                'before_title'  => '<h4 class="bs-fw-t mb16">',
+                'after_title'   => '</h4>',
+            ) );
+
+            register_sidebar( array(
+                'name'          => sprintf(
+                    /* translators: %s: language name */
                     __( 'Left Sidebar (%s)', 'ct-custom' ),
                     $lang['native_name']
                 ),
                 'id'            => 'sidebar-left-' . $iso2,
-                'before_widget' => '<div id="%1$s" class="sidebar-widget mb24 %2$s">',
+                'before_widget' => '<div id="%1$s" class="bs-sbw mb24 %2$s">',
                 'after_widget'  => '</div>',
-                'before_title'  => '<h3 class="sidebar-widget__title fs16 mb16">',
+                'before_title'  => '<h3 class="bs-sbw-t fs16 mb16">',
                 'after_title'   => '</h3>',
             ) );
 
@@ -817,9 +1485,9 @@ class BS_Custom_Theme {
                     $lang['native_name']
                 ),
                 'id'            => 'sidebar-right-' . $iso2,
-                'before_widget' => '<div id="%1$s" class="sidebar-widget mb24 %2$s">',
+                'before_widget' => '<div id="%1$s" class="bs-sbw mb24 %2$s">',
                 'after_widget'  => '</div>',
-                'before_title'  => '<h3 class="sidebar-widget__title fs16 mb16">',
+                'before_title'  => '<h3 class="bs-sbw-t fs16 mb16">',
                 'after_title'   => '</h3>',
             ) );
 
@@ -832,12 +1500,38 @@ class BS_Custom_Theme {
                     $lang['native_name']
                 ),
                 'id'            => 'footer-column-' . $i . '-' . $iso2,
-                'before_widget' => '<div id="%1$s" class="footer-widget mb16 %2$s">',
+                'before_widget' => '<div id="%1$s" class="bs-fw mb16 %2$s">',
                 'after_widget'  => '</div>',
-                'before_title'  => '<h4 class="footer-widget__title mb16">',
+                'before_title'  => '<h4 class="bs-fw-t mb16">',
                 'after_title'   => '</h4>',
             ) );
             }
+
+            register_sidebar( array(
+                'name'          => sprintf(
+                    /* translators: %s: language name */
+                    __( 'Before Footer Widgets (%s)', 'ct-custom' ),
+                    $lang['native_name']
+                ),
+                'id'            => 'before-footer-' . $iso2,
+                'before_widget' => '<div id="%1$s" class="bs-fw mb16 %2$s">',
+                'after_widget'  => '</div>',
+                'before_title'  => '<h4 class="bs-fw-t mb16">',
+                'after_title'   => '</h4>',
+            ) );
+
+            register_sidebar( array(
+                'name'          => sprintf(
+                    /* translators: %s: language name */
+                    __( 'After Footer Widgets (%s)', 'ct-custom' ),
+                    $lang['native_name']
+                ),
+                'id'            => 'after-footer-' . $iso2,
+                'before_widget' => '<div id="%1$s" class="bs-fw mb16 %2$s">',
+                'after_widget'  => '</div>',
+                'before_title'  => '<h4 class="bs-fw-t mb16">',
+                'after_title'   => '</h4>',
+            ) );
         }
     }
 
@@ -928,6 +1622,8 @@ class BS_Custom_Theme {
         assert( is_dir( get_template_directory() . '/src/Blocks/team-members' ), 'Block directory must exist' );
 
         register_block_type( get_template_directory() . '/src/Blocks/team-members' );
+        register_block_type( get_template_directory() . '/src/Blocks/blog-filter' );
+        register_block_type( get_template_directory() . '/src/Blocks/blog-category' );
         register_block_type( get_template_directory() . '/src/Blocks/sidebar-content' );
         register_block_type( get_template_directory() . '/src/Blocks/unprotected-page' );
         register_block_type( get_template_directory() . '/src/Blocks/protected-page' );
@@ -1019,7 +1715,7 @@ class BS_Custom_Theme {
 
             if ( file_exists( $panel_path ) ) {
                 wp_enqueue_script(
-                    'ct-sidebar-settings-panel',
+                    'bs-sb-settings-panel',
                     $panel_url,
                     $panel_deps['dependencies'],
                     filemtime( $panel_path ),
@@ -1053,6 +1749,19 @@ class BS_Custom_Theme {
                     filemtime( $seo_panel_path ),
                     true
                 );
+
+                $default_og = get_option( 'bs_seo_global_default_og_image', '' );
+                $logo_id    = (int) get_theme_mod( 'custom_logo', 0 );
+                $logo_url   = '';
+
+                if ( $logo_id > 0 && function_exists( 'wp_get_attachment_image_url' ) ) {
+                    $logo_url = wp_get_attachment_image_url( $logo_id, 'full' );
+                }
+
+                wp_localize_script( 'ct-seo-sidebar-panel', 'ctSeoSidebarData', array(
+                    'defaultOgImage' => esc_url( $default_og ),
+                    'siteLogo'       => esc_url( $logo_url ),
+                ) );
             }
 
             $seo_panel_css_path = get_template_directory() . '/src/Blocks/shared/seo-sidebar-panel.css';
@@ -1468,11 +2177,12 @@ class BS_Custom_Theme {
         }
 
         $source_page = get_page_by_path( 'author', OBJECT, 'page' );
+        if ( ! $source_page || is_wp_error( $source_page ) ) {
+            return;
+        }
         $template    = '';
 
-        if ( $source_page && ! is_wp_error( $source_page ) ) {
-            $template = (string) get_post_meta( $source_page->ID, '_wp_page_template', true );
-        }
+        $template = (string) get_post_meta( $source_page->ID, '_wp_page_template', true );
 
         $translation_group = '';
 
@@ -1493,7 +2203,7 @@ class BS_Custom_Theme {
             }
         }
 
-        if ( '' === $translation_group && $source_page && ! is_wp_error( $source_page ) ) {
+        if ( '' === $translation_group ) {
             $group = get_post_meta( $source_page->ID, 'bs_translation_group', true );
             if ( is_string( $group ) && '' !== $group ) {
                 $translation_group = $group;
@@ -1544,19 +2254,17 @@ class BS_Custom_Theme {
             }
 
             $new_post = array(
-                'post_title'   => $source_page && ! is_wp_error( $source_page ) ? $source_page->post_title : 'Author',
-                'post_content' => $source_page && ! is_wp_error( $source_page ) ? $source_page->post_content : '',
-                'post_excerpt' => $source_page && ! is_wp_error( $source_page ) ? $source_page->post_excerpt : '',
+                'post_title'   => $source_page->post_title,
+                'post_content' => $source_page->post_content,
+                'post_excerpt' => $source_page->post_excerpt,
                 'post_status'  => 'publish',
                 'post_type'    => 'page',
                 'post_parent'  => (int) $parent->ID,
                 'post_name'    => 'author',
             );
 
-            if ( $source_page && ! is_wp_error( $source_page ) ) {
-                $new_post['menu_order'] = $source_page->menu_order;
-                $new_post['post_author'] = $source_page->post_author;
-            }
+            $new_post['menu_order']  = $source_page->menu_order;
+            $new_post['post_author'] = $source_page->post_author;
 
             $new_id = wp_insert_post( $new_post, true );
 
@@ -1591,11 +2299,12 @@ class BS_Custom_Theme {
         }
 
         $source_page = get_page_by_path( 'blog', OBJECT, 'page' );
+        if ( ! $source_page || is_wp_error( $source_page ) ) {
+            return;
+        }
         $template    = '';
 
-        if ( $source_page && ! is_wp_error( $source_page ) ) {
-            $template = (string) get_post_meta( $source_page->ID, '_wp_page_template', true );
-        }
+        $template = (string) get_post_meta( $source_page->ID, '_wp_page_template', true );
 
         $translation_group = '';
 
@@ -1616,7 +2325,7 @@ class BS_Custom_Theme {
             }
         }
 
-        if ( '' === $translation_group && $source_page && ! is_wp_error( $source_page ) ) {
+        if ( '' === $translation_group ) {
             $group = get_post_meta( $source_page->ID, 'bs_translation_group', true );
             if ( is_string( $group ) && '' !== $group ) {
                 $translation_group = $group;
@@ -1667,19 +2376,17 @@ class BS_Custom_Theme {
             }
 
             $new_post = array(
-                'post_title'   => $source_page && ! is_wp_error( $source_page ) ? $source_page->post_title : 'Blog',
-                'post_content' => $source_page && ! is_wp_error( $source_page ) ? $source_page->post_content : '',
-                'post_excerpt' => $source_page && ! is_wp_error( $source_page ) ? $source_page->post_excerpt : '',
+                'post_title'   => $source_page->post_title,
+                'post_content' => $source_page->post_content,
+                'post_excerpt' => $source_page->post_excerpt,
                 'post_status'  => 'publish',
                 'post_type'    => 'page',
                 'post_parent'  => (int) $parent->ID,
                 'post_name'    => 'blog',
             );
 
-            if ( $source_page && ! is_wp_error( $source_page ) ) {
-                $new_post['menu_order']  = $source_page->menu_order;
-                $new_post['post_author'] = $source_page->post_author;
-            }
+            $new_post['menu_order']  = $source_page->menu_order;
+            $new_post['post_author'] = $source_page->post_author;
 
             $new_id = wp_insert_post( $new_post, true );
 
@@ -1885,8 +2592,8 @@ class BS_Custom_Theme {
             return $content;
         }
 
-        $html = '<div class="ct-author-list">';
-        $html .= '<ul class="ct-author-list__items">';
+        $html = '<div class="bs-au">';
+        $html .= '<ul class="bs-au-ls">';
 
         foreach ( $authors as $author ) {
             $name = isset( $author['name'] ) ? $author['name'] : '';
@@ -1896,8 +2603,8 @@ class BS_Custom_Theme {
                 continue;
             }
 
-            $html .= '<li class="ct-author-list__item">';
-            $html .= '<a class="ct-author-list__link" href="' . esc_url( $url ) . '">' . esc_html( $name ) . '</a>';
+            $html .= '<li class="bs-au-it">';
+            $html .= '<a class="bs-au-lk" href="' . esc_url( $url ) . '">' . esc_html( $name ) . '</a>';
             $html .= '</li>';
         }
 
@@ -2124,13 +2831,7 @@ class BS_Custom_Theme {
      * @return array<int, int>
      */
     private function get_author_ids_for_language_markers( $lang, $limit ) {
-        global $wpdb;
-
         $limit = max( 1, min( 500, (int) $limit ) );
-
-        if ( ! isset( $wpdb ) ) {
-            return array();
-        }
 
         $args = array(
             'post_type'      => 'post',
@@ -2159,22 +2860,13 @@ class BS_Custom_Theme {
             return array();
         }
 
-        $placeholders = implode( ',', array_fill( 0, count( $post_ids ), '%d' ) );
-        $sql = $wpdb->prepare(
-            "SELECT DISTINCT post_author
-             FROM {$wpdb->posts}
-             WHERE ID IN ({$placeholders})
-               AND post_author > 0",
-            $post_ids
-        );
-
-        $ids = $wpdb->get_col( $sql );
-
-        if ( ! is_array( $ids ) ) {
-            return array();
-        }
-
-        $ids = array_map( 'intval', $ids );
+        $ids = \Dbout\WpOrm\Models\Post::query()
+            ->whereIn( \Dbout\WpOrm\Models\Post::POST_ID, $post_ids )
+            ->where( \Dbout\WpOrm\Models\Post::AUTHOR, '>', 0 )
+            ->distinct()
+            ->pluck( \Dbout\WpOrm\Models\Post::AUTHOR )
+            ->map( 'intval' )
+            ->all();
 
         return array_slice( $ids, 0, $limit );
     }
@@ -2185,6 +2877,10 @@ class BS_Custom_Theme {
      * @return array<int, string>
      */
     private function get_enabled_language_iso2() {
+        if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+            return array();
+        }
+
         if ( function_exists( 'bs_get_language_manager' ) ) {
             $mgr   = bs_get_language_manager();
             $langs = $mgr->get_enabled();
@@ -2236,6 +2932,109 @@ class BS_Custom_Theme {
         }
 
         return 'en' === $lang ? 'English' : $lang;
+    }
+
+    /**
+     * Get the default language ISO2 code.
+     *
+     * @return string
+     */
+    private function get_default_language_iso2() {
+        if ( function_exists( 'bs_get_language_manager' ) ) {
+            $mgr     = bs_get_language_manager();
+            $default = $mgr->get_default();
+            if ( is_array( $default ) && ! empty( $default['iso2'] ) ) {
+                return sanitize_key( (string) $default['iso2'] );
+            }
+        }
+
+        return 'en';
+    }
+
+    /**
+     * When languages are disabled, copy default language menu locations
+     * to the base menu slots if they are empty.
+     *
+     * @return void
+     */
+    private function maybe_sync_default_menu_locations() {
+        $locations = get_theme_mod( 'nav_menu_locations', array() );
+
+        if ( ! is_array( $locations ) ) {
+            return;
+        }
+
+        $default_iso2 = $this->get_default_language_iso2();
+        $bases = array( 'main-menu', 'top-bar-menu', 'footer-copyright-menu' );
+        $changed = false;
+
+        foreach ( $bases as $base ) {
+            $base_menu_id = isset( $locations[ $base ] ) ? absint( $locations[ $base ] ) : 0;
+            if ( $base_menu_id > 0 ) {
+                continue;
+            }
+
+            $lang_key = $base . '-' . $default_iso2;
+            $lang_menu_id = isset( $locations[ $lang_key ] ) ? absint( $locations[ $lang_key ] ) : 0;
+            if ( $lang_menu_id > 0 ) {
+                $locations[ $base ] = $lang_menu_id;
+                $changed = true;
+            }
+        }
+
+        if ( $changed ) {
+            set_theme_mod( 'nav_menu_locations', $locations );
+        }
+    }
+
+    /**
+     * When languages are disabled, copy default language widgets into
+     * the base sidebars if they are empty.
+     *
+     * @return void
+     */
+    private function maybe_sync_default_sidebars() {
+        if ( ! function_exists( 'wp_get_sidebars_widgets' ) || ! function_exists( 'wp_set_sidebars_widgets' ) ) {
+            return;
+        }
+
+        $sidebars = wp_get_sidebars_widgets();
+        if ( ! is_array( $sidebars ) ) {
+            return;
+        }
+
+        $default_iso2 = $this->get_default_language_iso2();
+        $pairs = array(
+            'top-bar'          => 'top-bar-' . $default_iso2,
+            'sidebar-left'     => 'sidebar-left-' . $default_iso2,
+            'sidebar-right'    => 'sidebar-right-' . $default_iso2,
+            'footer-column-1'  => 'footer-column-1-' . $default_iso2,
+            'footer-column-2'  => 'footer-column-2-' . $default_iso2,
+            'footer-column-3'  => 'footer-column-3-' . $default_iso2,
+            'footer-column-4'  => 'footer-column-4-' . $default_iso2,
+            'footer-column-5'  => 'footer-column-5-' . $default_iso2,
+            'before-footer'    => 'before-footer-' . $default_iso2,
+            'after-footer'     => 'after-footer-' . $default_iso2,
+        );
+
+        $changed = false;
+
+        foreach ( $pairs as $base => $lang ) {
+            $base_widgets = isset( $sidebars[ $base ] ) ? $sidebars[ $base ] : array();
+            if ( ! empty( $base_widgets ) ) {
+                continue;
+            }
+
+            $lang_widgets = isset( $sidebars[ $lang ] ) ? $sidebars[ $lang ] : array();
+            if ( ! empty( $lang_widgets ) ) {
+                $sidebars[ $base ] = $lang_widgets;
+                $changed = true;
+            }
+        }
+
+        if ( $changed ) {
+            wp_set_sidebars_widgets( $sidebars );
+        }
     }
 
     /**
@@ -2401,8 +3200,8 @@ class BS_Custom_Theme {
 
                 $attrs = isset( $matches[1] ) ? $matches[1] : '';
 
-                /* Already has ct-p — skip */
-                if ( false !== strpos( $attrs, 'ct-p' ) ) {
+                /* Already has bs-p — skip */
+                if ( false !== strpos( $attrs, 'bs-p' ) ) {
                     return $matches[0];
                 }
 
@@ -2411,11 +3210,11 @@ class BS_Custom_Theme {
                     return $matches[0];
                 }
 
-                /* Has class="..." — append ct-p */
+                /* Has class="..." — append bs-p */
                 if ( preg_match( '/class="([^"]*)"/', $attrs, $cls ) ) {
                     $new_attrs = preg_replace(
                         '/class="([^"]*)"/',
-                        'class="ct-p $1"',
+                        'class="bs-p $1"',
                         $attrs,
                         1
                     );
@@ -2424,10 +3223,10 @@ class BS_Custom_Theme {
 
                 /* No class attribute — add one */
                 if ( '' === $attrs ) {
-                    return '<p class="ct-p">';
+                    return '<p class="bs-p">';
                 }
 
-                return '<p class="ct-p"' . $attrs . '>';
+                return '<p class="bs-p"' . $attrs . '>';
             },
             $content
         );
@@ -2486,6 +3285,7 @@ require get_template_directory() . '/src/Template/functions-footer.php';
 require get_template_directory() . '/src/Template/functions-homepage.php';
 require get_template_directory() . '/src/Template/functions-contact.php';
 require get_template_directory() . '/src/Template/functions-language.php';
+require get_template_directory() . '/src/Template/functions-blog.php';
 require get_template_directory() . '/src/Template/functions-auth-forms.php';
 require get_template_directory() . '/src/Multilang/functions-multilang.php';
 require get_template_directory() . '/src/Sidebar/functions-sidebar.php';
@@ -2598,4 +3398,7 @@ add_action( 'rest_api_init', function () {
 
     $font_download = new FontDownload();
     $font_download->register();
+
+    $blog_query = new BlogQuery();
+    $blog_query->register();
 } );

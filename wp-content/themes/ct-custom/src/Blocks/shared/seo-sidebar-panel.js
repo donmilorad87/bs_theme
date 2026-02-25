@@ -515,6 +515,29 @@
 		var editPost  = props.editPost;
 		var postTitle = props.postTitle;
 		var siteUrl   = props.siteUrl || '';
+		var seoDefaults = (typeof window !== 'undefined' && window.ctSeoSidebarData) ? window.ctSeoSidebarData : {};
+		var defaultOgImage = seoDefaults.defaultOgImage || '';
+		var siteLogo = seoDefaults.siteLogo || '';
+
+		var featuredMediaId = useSelect(function (select) {
+			return select('core/editor').getEditedPostAttribute('featured_media') || 0;
+		}, []);
+
+		var featuredMedia = useSelect(function (select) {
+			if (!featuredMediaId) {
+				return null;
+			}
+			return select('core').getMedia(featuredMediaId);
+		}, [featuredMediaId]);
+
+		var featuredImageUrl = '';
+		if (featuredMedia) {
+			if (featuredMedia.source_url) {
+				featuredImageUrl = featuredMedia.source_url;
+			} else if (featuredMedia.media_details && featuredMedia.media_details.sizes && featuredMedia.media_details.sizes.full) {
+				featuredImageUrl = featuredMedia.media_details.sizes.full.source_url || '';
+			}
+		}
 
 		/* Facebook OG */
 		var ogTitle       = getMeta(meta, META.ogTitle, '');
@@ -529,6 +552,9 @@
 		var twitterDesc   = getMeta(meta, META.twitterDescription, '');
 		var twitterImage  = getMeta(meta, META.twitterImage, '');
 		var twitterImageId = getMetaInt(meta, META.twitterImageId, 0);
+
+		var ogPreviewImage = ogImage || featuredImageUrl || defaultOgImage || siteLogo || '';
+		var twitterPreviewImage = twitterImage || ogPreviewImage;
 
 		/* Domain from site URL */
 		var domain = '';
@@ -602,7 +628,7 @@
 				/* Facebook Preview Card */
 				el('h3', { className: 'ct-seo-section-heading' }, __('Preview', 'ct-custom')),
 				el(SocialPreview, {
-					imageUrl:    ogImage,
+					imageUrl:    ogPreviewImage,
 					title:       ogTitle || postTitle,
 					description: ogDescription,
 					domain:      domain,
@@ -653,7 +679,7 @@
 				/* Twitter Preview Card */
 				el('h3', { className: 'ct-seo-section-heading' }, __('Preview', 'ct-custom')),
 				el(SocialPreview, {
-					imageUrl:    twitterImage || ogImage,
+					imageUrl:    twitterPreviewImage,
 					title:       twitterTitle || ogTitle || postTitle,
 					description: twitterDesc || ogDescription,
 					domain:      domain,

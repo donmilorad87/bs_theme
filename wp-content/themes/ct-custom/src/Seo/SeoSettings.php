@@ -16,6 +16,10 @@ class SeoSettings {
 
 	/** @var int Maximum length of option values. */
 	const MAX_OPTION_LENGTH = 5000;
+	/** @var int Maximum hreflang rows to store. */
+	const MAX_HREFLANG_ROWS = 1200;
+	/** @var int Maximum posts/pages to scan for hreflang. */
+	const MAX_HREFLANG_ITEMS = 1200;
 
 	/**
 	 * Verify an AJAX request with nonce check and capability.
@@ -144,6 +148,9 @@ class SeoSettings {
 			/* Social tab */
 			'og_image'            => get_option( 'bs_seo_global_default_og_image', '' ),
 			'og_sitename'         => get_option( 'bs_seo_global_og_site_name', '' ),
+			'facebook_app_id'     => get_option( 'bs_seo_global_facebook_app_id', '' ),
+			'facebook_admins'     => get_option( 'bs_seo_global_facebook_admins', '' ),
+			'facebook_page'       => get_option( 'bs_seo_global_facebook_page', '' ),
 			'twitter_username'    => get_option( 'bs_seo_global_twitter_username', '' ),
 			'twitter_card_type'   => get_option( 'bs_seo_global_default_twitter_card', '' ),
 			'pinterest_verify'    => get_option( 'bs_seo_global_pinterest_verify', '' ),
@@ -175,7 +182,8 @@ class SeoSettings {
 	/**
 	 * Save social defaults.
 	 *
-	 * JS sends: og_image, og_sitename, twitter_username, twitter_card_type,
+	 * JS sends: og_image, og_sitename, facebook_app_id, facebook_admins,
+	 *           facebook_page, twitter_username, twitter_card_type,
 	 *           pinterest_verify, social_profiles
 	 *
 	 * @return void
@@ -188,6 +196,9 @@ class SeoSettings {
 		$field_map = array(
 			'og_image'          => 'default_og_image',
 			'og_sitename'       => 'og_site_name',
+			'facebook_app_id'   => 'facebook_app_id',
+			'facebook_admins'   => 'facebook_admins',
+			'facebook_page'     => 'facebook_page',
 			'twitter_username'  => 'twitter_username',
 			'twitter_card_type' => 'default_twitter_card',
 			'pinterest_verify'  => 'pinterest_verify',
@@ -813,13 +824,7 @@ class SeoSettings {
 	 * @return array<int, int>
 	 */
 	private function get_author_ids_for_language( $lang, $limit ) {
-		global $wpdb;
-
 		$limit = max( 1, min( 500, (int) $limit ) );
-
-		if ( ! isset( $wpdb ) ) {
-			return array();
-		}
 
 		$post_ids = $this->get_language_post_ids( $lang, 5000, true );
 
@@ -827,23 +832,13 @@ class SeoSettings {
 			return array();
 		}
 
-		$posts_table  = $wpdb->posts;
-		$placeholders = implode( ',', array_fill( 0, count( $post_ids ), '%d' ) );
-		$sql = $wpdb->prepare(
-			"SELECT DISTINCT post_author
-			 FROM {$posts_table}
-			 WHERE ID IN ({$placeholders})
-			   AND post_author > 0",
-			$post_ids
-		);
-
-		$ids = $wpdb->get_col( $sql );
-
-		if ( ! is_array( $ids ) ) {
-			return array();
-		}
-
-		$ids = array_map( 'intval', $ids );
+		$ids = \Dbout\WpOrm\Models\Post::query()
+			->whereIn( \Dbout\WpOrm\Models\Post::POST_ID, $post_ids )
+			->where( \Dbout\WpOrm\Models\Post::AUTHOR, '>', 0 )
+			->distinct()
+			->pluck( \Dbout\WpOrm\Models\Post::AUTHOR )
+			->map( 'intval' )
+			->all();
 
 		return array_slice( $ids, 0, $limit );
 	}
@@ -1632,32 +1627,19 @@ class SeoSettings {
 	 * @return void
 	 */
 	public function admin_regenerate_sitemap() {
-		global $wpdb;
-
-		assert( isset( $wpdb ), 'wpdb must be available' );
 		assert( function_exists( 'delete_transient' ), 'delete_transient must exist' );
 
 		$this->verify_ajax_request();
 
-		/* Delete all bs_sitemap_* transients via DB query */
-		$option_name_pattern = $wpdb->esc_like( '_transient_bs_sitemap_' ) . '%';
-
-		$wpdb->query(
-			$wpdb->prepare(
-				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
-				$option_name_pattern
-			)
-		);
+		/* Delete all bs_sitemap_* transients via ORM */
+		\Dbout\WpOrm\Models\Option::query()
+			->where( \Dbout\WpOrm\Models\Option::NAME, 'like', '\_transient\_bs\_sitemap\_%' )
+			->delete();
 
 		/* Also delete timeout entries */
-		$timeout_pattern = $wpdb->esc_like( '_transient_timeout_bs_sitemap_' ) . '%';
-
-		$wpdb->query(
-			$wpdb->prepare(
-				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
-				$timeout_pattern
-			)
-		);
+		\Dbout\WpOrm\Models\Option::query()
+			->where( \Dbout\WpOrm\Models\Option::NAME, 'like', '\_transient\_timeout\_bs\_sitemap\_%' )
+			->delete();
 
 		SitemapIndex::clearCache();
 
@@ -1850,6 +1832,579 @@ class SeoSettings {
 		}
 
 		wp_send_json_success( array( 'message' => __( 'Breadcrumb settings saved.', 'ct-custom' ) ) );
+	}
+
+	/* ═══ Hreflang Table ═══════════════════════════════ */
+
+	/**
+	 * Load hreflang table data.
+	 *
+	 * @return void
+	 */
+	public function admin_get_seo_hreflang_table() {
+		$this->verify_ajax_request();
+
+		if ( ! function_exists( 'bs_languages_enabled' ) || ! bs_languages_enabled() ) {
+			wp_send_json_success( array(
+				'languages' => array(),
+				'rows'      => array(),
+				'home_urls' => array(),
+				'message'   => __( 'Languages are disabled.', 'ct-custom' ),
+			) );
+		}
+
+		$langs = $this->get_enabled_languages();
+		$iso2s = array();
+		foreach ( $langs as $lang ) {
+			if ( ! empty( $lang['iso2'] ) ) {
+				$iso2s[] = $lang['iso2'];
+			}
+		}
+
+		if ( empty( $iso2s ) ) {
+			wp_send_json_success( array(
+				'languages' => array(),
+				'rows'      => array(),
+				'home_urls' => array(),
+				'message'   => __( 'No languages configured.', 'ct-custom' ),
+			) );
+		}
+
+		$default_iso = $this->get_default_language_iso2();
+
+		$rows = $this->load_hreflang_rows( $iso2s );
+		if ( empty( $rows ) ) {
+			$rows = $this->build_default_hreflang_rows( $iso2s, $default_iso );
+		} else {
+			$rows = $this->merge_hreflang_rows_with_posts( $rows, $iso2s, $default_iso );
+		}
+
+		$decorated = $this->decorate_hreflang_rows( $rows, $iso2s );
+
+		wp_send_json_success( array(
+			'languages' => $langs,
+			'rows'      => $decorated,
+			'home_urls' => $this->get_language_home_urls( $iso2s, $default_iso ),
+		) );
+	}
+
+	/**
+	 * Save hreflang table data.
+	 *
+	 * @return void
+	 */
+	public function admin_save_seo_hreflang_table() {
+		$this->verify_ajax_request();
+
+		$input = $this->parse_input();
+		$rows  = isset( $input['rows'] ) && is_array( $input['rows'] ) ? $input['rows'] : array();
+
+		$langs = $this->get_enabled_languages();
+		$iso2s = array();
+		foreach ( $langs as $lang ) {
+			if ( ! empty( $lang['iso2'] ) ) {
+				$iso2s[] = $lang['iso2'];
+			}
+		}
+
+		$rows = $this->sanitize_hreflang_rows( $rows, $iso2s );
+
+		update_option(
+			'bs_seo_hreflang_table',
+			wp_json_encode(
+				array(
+					'version' => 1,
+					'rows'    => $rows,
+				)
+			)
+		);
+
+		wp_send_json_success( array( 'message' => __( 'Hreflang table saved.', 'ct-custom' ) ) );
+	}
+
+	/**
+	 * Load list of pages/posts for hreflang picker.
+	 *
+	 * @return void
+	 */
+	public function admin_get_seo_hreflang_candidates() {
+		$this->verify_ajax_request();
+
+		if ( ! function_exists( 'bs_languages_enabled' ) || ! bs_languages_enabled() ) {
+			wp_send_json_success( array( 'items' => array() ) );
+		}
+
+		$langs = $this->get_enabled_languages();
+		$iso2s = array();
+		foreach ( $langs as $lang ) {
+			if ( ! empty( $lang['iso2'] ) ) {
+				$iso2s[] = $lang['iso2'];
+			}
+		}
+
+		$default_iso = $this->get_default_language_iso2();
+		$posts       = $this->get_hreflang_posts( true );
+
+		$items = array();
+		$max   = self::MAX_HREFLANG_ITEMS;
+		$count = 0;
+
+		foreach ( $posts as $post ) {
+			if ( $count >= $max ) {
+				break;
+			}
+			$count++;
+
+			if ( ! ( $post instanceof \WP_Post ) ) {
+				continue;
+			}
+
+			$url = get_permalink( $post );
+			if ( ! $url ) {
+				continue;
+			}
+
+			$items[] = array(
+				'id'    => (int) $post->ID,
+				'title' => $post->post_title ? $post->post_title : __( '(no title)', 'ct-custom' ),
+				'url'   => $url,
+				'type'  => $post->post_type,
+				'lang'  => $this->resolve_post_language( $post, $iso2s, $default_iso ),
+			);
+		}
+
+		wp_send_json_success( array( 'items' => $items ) );
+	}
+
+	/**
+	 * Get enabled languages for hreflang table.
+	 *
+	 * @return array<int, array{iso2: string, name: string}>
+	 */
+	private function get_enabled_languages(): array {
+		if ( ! function_exists( 'bs_get_language_manager' ) ) {
+			return array();
+		}
+
+		$mgr    = bs_get_language_manager();
+		$raw    = $mgr->get_enabled();
+		$items  = array();
+		$max    = 50;
+		$count  = 0;
+
+		foreach ( $raw as $lang ) {
+			if ( $count >= $max ) {
+				break;
+			}
+			$count++;
+
+			if ( empty( $lang['iso2'] ) ) {
+				continue;
+			}
+
+			$iso2 = sanitize_key( $lang['iso2'] );
+			if ( '' === $iso2 ) {
+				continue;
+			}
+
+			$items[] = array(
+				'iso2' => $iso2,
+				'name' => isset( $lang['native_name'] ) ? (string) $lang['native_name'] : strtoupper( $iso2 ),
+			);
+		}
+
+		return $items;
+	}
+
+	/**
+	 * Get default language iso2.
+	 *
+	 * @return string
+	 */
+	private function get_default_language_iso2(): string {
+		if ( ! function_exists( 'bs_get_language_manager' ) ) {
+			return 'en';
+		}
+
+		$mgr     = bs_get_language_manager();
+		$default = $mgr->get_default();
+
+		if ( is_array( $default ) && ! empty( $default['iso2'] ) ) {
+			return sanitize_key( $default['iso2'] );
+		}
+
+		return 'en';
+	}
+
+	/**
+	 * Load saved hreflang rows from options.
+	 *
+	 * @param array<int, string> $langs Enabled iso2 list.
+	 * @return array<int, array>
+	 */
+	private function load_hreflang_rows( $langs ): array {
+		$raw = get_option( 'bs_seo_hreflang_table', '' );
+		$rows = array();
+
+		if ( is_string( $raw ) && '' !== $raw ) {
+			$decoded = json_decode( $raw, true );
+			if ( is_array( $decoded ) && isset( $decoded['rows'] ) && is_array( $decoded['rows'] ) ) {
+				$rows = $decoded['rows'];
+			}
+		} elseif ( is_array( $raw ) && isset( $raw['rows'] ) && is_array( $raw['rows'] ) ) {
+			$rows = $raw['rows'];
+		}
+
+		return $this->sanitize_hreflang_rows( $rows, $langs );
+	}
+
+	/**
+	 * Sanitize hreflang rows payload.
+	 *
+	 * @param array $rows Raw rows.
+	 * @param array<int, string> $langs Enabled iso2 list.
+	 * @return array<int, array>
+	 */
+	private function sanitize_hreflang_rows( $rows, $langs ): array {
+		if ( ! is_array( $rows ) ) {
+			return array();
+		}
+
+		$clean = array();
+		$max   = self::MAX_HREFLANG_ROWS;
+		$count = 0;
+
+		foreach ( $rows as $row ) {
+			if ( $count >= $max ) {
+				break;
+			}
+			$count++;
+
+			if ( ! is_array( $row ) || empty( $row['cells'] ) || ! is_array( $row['cells'] ) ) {
+				continue;
+			}
+
+			$cells = array();
+			foreach ( $langs as $iso2 ) {
+				if ( ! isset( $row['cells'][ $iso2 ] ) || ! is_array( $row['cells'][ $iso2 ] ) ) {
+					continue;
+				}
+
+				$cell = $row['cells'][ $iso2 ];
+				$post_id     = isset( $cell['post_id'] ) ? absint( $cell['post_id'] ) : 0;
+				$custom_url  = isset( $cell['custom_url'] ) ? $this->sanitize_hreflang_url( $cell['custom_url'] ) : '';
+				$custom_lang = isset( $cell['custom_lang'] ) ? sanitize_key( $cell['custom_lang'] ) : '';
+
+				if ( $post_id > 0 ) {
+					$custom_url = '';
+				}
+
+				if ( $post_id <= 0 && '' === $custom_url && '' === $custom_lang ) {
+					continue;
+				}
+
+				$cells[ $iso2 ] = array(
+					'post_id'     => $post_id,
+					'custom_url'  => $custom_url,
+					'custom_lang' => $custom_lang,
+				);
+			}
+
+			if ( empty( $cells ) ) {
+				continue;
+			}
+
+			$clean[] = array( 'cells' => $cells );
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * Build rows using current pages/posts when no saved table exists.
+	 *
+	 * @param array<int, string> $langs Enabled iso2 list.
+	 * @param string $default_iso Default iso2 code.
+	 * @return array<int, array>
+	 */
+	private function build_default_hreflang_rows( $langs, $default_iso ): array {
+		$posts  = $this->get_hreflang_posts();
+		$groups = array();
+
+		foreach ( $posts as $post ) {
+			if ( ! ( $post instanceof \WP_Post ) ) {
+				continue;
+			}
+
+			$lang  = $this->resolve_post_language( $post, $langs, $default_iso );
+			$group = get_post_meta( $post->ID, 'bs_translation_group', true );
+			$group = is_string( $group ) && '' !== $group ? $group : 'post_' . $post->ID;
+
+			if ( ! isset( $groups[ $group ] ) ) {
+				$groups[ $group ] = array( 'cells' => array() );
+			}
+
+			if ( empty( $groups[ $group ]['cells'][ $lang ] ) ) {
+				$groups[ $group ]['cells'][ $lang ] = array( 'post_id' => $post->ID );
+			}
+		}
+
+		return array_values( $groups );
+	}
+
+	/**
+	 * Merge saved rows with any newly created pages/posts.
+	 *
+	 * @param array<int, array> $rows Saved rows.
+	 * @param array<int, string> $langs Enabled iso2 list.
+	 * @param string $default_iso Default iso2 code.
+	 * @return array<int, array>
+	 */
+	private function merge_hreflang_rows_with_posts( $rows, $langs, $default_iso ): array {
+		$used = array();
+		$group_map = array();
+		foreach ( $rows as $idx => $row ) {
+			if ( empty( $row['cells'] ) || ! is_array( $row['cells'] ) ) {
+				continue;
+			}
+			foreach ( $row['cells'] as $cell ) {
+				if ( isset( $cell['post_id'] ) && (int) $cell['post_id'] > 0 ) {
+					$post_id = (int) $cell['post_id'];
+					$used[ $post_id ] = true;
+
+					$group = get_post_meta( $post_id, 'bs_translation_group', true );
+					$group = is_string( $group ) && '' !== $group ? $group : 'post_' . $post_id;
+					if ( ! isset( $group_map[ $group ] ) ) {
+						$group_map[ $group ] = $idx;
+					}
+				}
+			}
+		}
+
+		$posts = $this->get_hreflang_posts();
+		$max   = self::MAX_HREFLANG_ROWS;
+		$count = count( $rows );
+
+		foreach ( $posts as $post ) {
+			if ( $count >= $max ) {
+				break;
+			}
+			if ( ! ( $post instanceof \WP_Post ) ) {
+				continue;
+			}
+			if ( isset( $used[ $post->ID ] ) ) {
+				continue;
+			}
+
+			$lang = $this->resolve_post_language( $post, $langs, $default_iso );
+
+			$group = get_post_meta( $post->ID, 'bs_translation_group', true );
+			$group = is_string( $group ) && '' !== $group ? $group : 'post_' . $post->ID;
+
+			if ( isset( $group_map[ $group ] ) ) {
+				$row_index = $group_map[ $group ];
+				if ( isset( $rows[ $row_index ] ) ) {
+					if ( empty( $rows[ $row_index ]['cells'] ) || ! is_array( $rows[ $row_index ]['cells'] ) ) {
+						$rows[ $row_index ]['cells'] = array();
+					}
+					if ( empty( $rows[ $row_index ]['cells'][ $lang ] ) ) {
+						$rows[ $row_index ]['cells'][ $lang ] = array( 'post_id' => $post->ID );
+						$used[ $post->ID ] = true;
+						continue;
+					}
+				}
+			}
+
+			$rows[] = array(
+				'cells' => array(
+					$lang => array( 'post_id' => $post->ID ),
+				),
+			);
+			$used[ $post->ID ] = true;
+			$group_map[ $group ] = count( $rows ) - 1;
+			$count++;
+		}
+
+		return $rows;
+	}
+
+	/**
+	 * Decorate rows for UI rendering.
+	 *
+	 * @param array<int, array> $rows Rows with post_id/custom overrides.
+	 * @param array<int, string> $langs Enabled iso2 list.
+	 * @return array<int, array>
+	 */
+	private function decorate_hreflang_rows( $rows, $langs ): array {
+		$output = array();
+		$max    = self::MAX_HREFLANG_ROWS;
+		$count  = 0;
+
+		foreach ( $rows as $row ) {
+			if ( $count >= $max ) {
+				break;
+			}
+			$count++;
+
+			$cells = array();
+			foreach ( $langs as $iso2 ) {
+				if ( empty( $row['cells'][ $iso2 ] ) || ! is_array( $row['cells'][ $iso2 ] ) ) {
+					continue;
+				}
+
+				$cell = $row['cells'][ $iso2 ];
+				$post_id    = isset( $cell['post_id'] ) ? absint( $cell['post_id'] ) : 0;
+				$custom_url = isset( $cell['custom_url'] ) ? $this->sanitize_hreflang_url( $cell['custom_url'] ) : '';
+				$custom_lang = isset( $cell['custom_lang'] ) ? sanitize_key( $cell['custom_lang'] ) : '';
+
+				$title = '';
+				$type  = 'custom';
+				$default_url = '';
+
+				if ( $post_id > 0 ) {
+					$post = get_post( $post_id );
+					if ( $post instanceof \WP_Post ) {
+						$title = $post->post_title;
+						$type  = $post->post_type;
+						$default_url = get_permalink( $post );
+					}
+				}
+
+				$url = '' !== $custom_url ? $custom_url : $default_url;
+				if ( '' === $title ) {
+					$title = $url ? $url : __( '(no title)', 'ct-custom' );
+				}
+
+				$cells[ $iso2 ] = array(
+					'post_id'     => $post_id,
+					'title'       => $title,
+					'url'         => $url,
+					'default_url' => $default_url,
+					'post_type'   => $type,
+					'custom_url'  => $custom_url,
+					'custom_lang' => $custom_lang,
+					'is_custom'   => ( $post_id <= 0 ),
+				);
+			}
+
+			$output[] = array( 'cells' => $cells );
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Get language home URLs.
+	 *
+	 * @param array<int, string> $langs Enabled iso2 list.
+	 * @param string $default_iso Default iso2 code.
+	 * @return array<string, string>
+	 */
+	private function get_language_home_urls( $langs, $default_iso ): array {
+		$urls = array();
+		foreach ( $langs as $iso2 ) {
+			if ( $iso2 === $default_iso ) {
+				$urls[ $iso2 ] = home_url( '/' );
+			} else {
+				$urls[ $iso2 ] = home_url( '/' . $iso2 . '/' );
+			}
+		}
+		return $urls;
+	}
+
+	/**
+	 * Collect posts/pages for hreflang table.
+	 *
+	 * @param bool $include_drafts Include drafts and non-published posts.
+	 * @return array<int, \WP_Post>
+	 */
+	private function get_hreflang_posts( $include_drafts = false ): array {
+		$max = self::MAX_HREFLANG_ITEMS;
+		$statuses = $include_drafts ? array( 'publish', 'draft', 'pending', 'future', 'private' ) : 'publish';
+
+		$pages = get_posts( array(
+			'post_type'      => 'page',
+			'post_status'    => $statuses,
+			'posts_per_page' => $max,
+			'orderby'        => array(
+				'menu_order' => 'ASC',
+				'title'      => 'ASC',
+			),
+		) );
+
+		$remaining = $max - count( $pages );
+		$posts = array();
+
+		if ( $remaining > 0 ) {
+			$posts = get_posts( array(
+				'post_type'      => 'post',
+				'post_status'    => $statuses,
+				'posts_per_page' => $remaining,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+			) );
+		}
+
+		return array_merge( $pages, $posts );
+	}
+
+	/**
+	 * Resolve a post language with fallbacks.
+	 *
+	 * @param \WP_Post $post Post object.
+	 * @param array<int, string> $langs Enabled iso2 list.
+	 * @param string $default_iso Default iso2 code.
+	 * @return string
+	 */
+	private function resolve_post_language( $post, $langs, $default_iso ): string {
+		$lang = get_post_meta( $post->ID, 'bs_language', true );
+		$lang = is_string( $lang ) ? sanitize_key( $lang ) : '';
+
+		if ( '' !== $lang && in_array( $lang, $langs, true ) ) {
+			return $lang;
+		}
+
+		if ( 'page' === $post->post_type && $post->post_parent ) {
+			$parent = get_post( $post->post_parent );
+			if ( $parent instanceof \WP_Post ) {
+				$candidate = sanitize_key( $parent->post_name );
+				if ( '' !== $candidate && in_array( $candidate, $langs, true ) ) {
+					return $candidate;
+				}
+			}
+		}
+
+		$slug_candidate = sanitize_key( $post->post_name );
+		if ( '' !== $slug_candidate && in_array( $slug_candidate, $langs, true ) ) {
+			return $slug_candidate;
+		}
+
+		return $default_iso;
+	}
+
+	/**
+	 * Sanitize hreflang URL allowing relative paths.
+	 *
+	 * @param mixed $raw URL input.
+	 * @return string
+	 */
+	private function sanitize_hreflang_url( $raw ): string {
+		if ( ! is_string( $raw ) ) {
+			return '';
+		}
+
+		$raw = trim( $raw );
+		if ( '' === $raw ) {
+			return '';
+		}
+
+		$url = esc_url_raw( $raw );
+
+		if ( '' === $url && '/' === $raw[0] ) {
+			return '/' . ltrim( $raw, '/' );
+		}
+
+		return $url;
 	}
 
 	/* ═══ Dashboard ═════════════════════════════════════ */

@@ -114,12 +114,19 @@ class Language {
 			);
 		}
 
-		$current_iso2 = bs_get_current_language();
-		$post_id      = get_the_ID();
-		$translations = array();
+		$current_iso2   = bs_get_current_language();
+		$post_id        = get_the_ID();
+		$translations   = array();
+		$hreflang_urls  = array();
+		$default_iso2   = 'en';
+		$default_lang   = $mgr->get_default();
+		if ( is_array( $default_lang ) && ! empty( $default_lang['iso2'] ) ) {
+			$default_iso2 = (string) $default_lang['iso2'];
+		}
 
 		if ( $post_id ) {
 			$translations = $this->get_page_translations( $post_id );
+			$hreflang_urls = $this->get_hreflang_urls_for_post( (int) $post_id, $languages, $default_iso2 );
 		}
 
 		$items     = array();
@@ -149,10 +156,33 @@ class Language {
 				$target_url = $this->get_homepage_for_language( $iso2 );
 			}
 
+			if ( isset( $hreflang_urls[ $iso2 ] ) && '' !== $hreflang_urls[ $iso2 ] ) {
+				$target_url = $hreflang_urls[ $iso2 ];
+			}
+
+			$flag_raw = isset( $lang['flag'] ) ? $lang['flag'] : '';
+			$flag_id  = 0;
+			$flag_url = '';
+
+			if ( is_numeric( $flag_raw ) ) {
+				$flag_id = absint( $flag_raw );
+			} elseif ( is_string( $flag_raw ) && '' !== $flag_raw && function_exists( 'attachment_url_to_postid' ) ) {
+				$flag_id = absint( attachment_url_to_postid( $flag_raw ) );
+			}
+
+			if ( $flag_id > 0 && function_exists( 'wp_get_attachment_image_url' ) ) {
+				$flag_url = wp_get_attachment_image_url( $flag_id, 'thumbnail' );
+			}
+
+			if ( ! $flag_url && is_string( $flag_raw ) ) {
+				$flag_url = $flag_raw;
+			}
+
 			$items[] = array(
 				'iso2'       => $iso2,
 				'name'       => $lang['native_name'],
-				'flag_url'   => ! empty( $lang['flag'] ) ? $lang['flag'] : '',
+				'flag_id'    => $flag_id,
+				'flag_url'   => $flag_url,
 				'target_url' => $target_url,
 				'is_current' => $is_current,
 			);
@@ -163,6 +193,102 @@ class Language {
 			'current_iso2'    => $current_iso2,
 			'is_multilingual' => ( count( $items ) >= 2 ),
 		);
+	}
+
+	/**
+	 * Get hreflang URLs from the saved table for a post.
+	 *
+	 * @param int   $post_id Post ID.
+	 * @param array $languages Enabled languages.
+	 * @param string $default_iso2 Default language code.
+	 * @return array<string, string>
+	 */
+	private function get_hreflang_urls_for_post( int $post_id, array $languages, string $default_iso2 ): array {
+		if ( $post_id <= 0 || empty( $languages ) ) {
+			return array();
+		}
+
+		$raw = get_option( 'bs_seo_hreflang_table', '' );
+		$rows = array();
+
+		if ( is_string( $raw ) && '' !== $raw ) {
+			$decoded = json_decode( $raw, true );
+			if ( is_array( $decoded ) && isset( $decoded['rows'] ) && is_array( $decoded['rows'] ) ) {
+				$rows = $decoded['rows'];
+			}
+		} elseif ( is_array( $raw ) && isset( $raw['rows'] ) && is_array( $raw['rows'] ) ) {
+			$rows = $raw['rows'];
+		}
+
+		if ( empty( $rows ) ) {
+			return array();
+		}
+
+		$iso2s = array();
+		foreach ( $languages as $lang ) {
+			if ( ! empty( $lang['iso2'] ) ) {
+				$iso2s[] = sanitize_key( $lang['iso2'] );
+			}
+		}
+
+		$row = null;
+		$max_rows = 1500;
+		$checked = 0;
+
+		foreach ( $rows as $candidate ) {
+			if ( $checked >= $max_rows ) {
+				break;
+			}
+			$checked++;
+
+			if ( empty( $candidate['cells'] ) || ! is_array( $candidate['cells'] ) ) {
+				continue;
+			}
+
+			foreach ( $iso2s as $iso2 ) {
+				if ( empty( $candidate['cells'][ $iso2 ] ) || ! is_array( $candidate['cells'][ $iso2 ] ) ) {
+					continue;
+				}
+				$cell = $candidate['cells'][ $iso2 ];
+				if ( isset( $cell['post_id'] ) && (int) $cell['post_id'] === $post_id ) {
+					$row = $candidate;
+					break 2;
+				}
+			}
+		}
+
+		if ( null === $row ) {
+			return array();
+		}
+
+		$urls = array();
+		foreach ( $iso2s as $iso2 ) {
+			$url = '';
+			if ( isset( $row['cells'][ $iso2 ] ) && is_array( $row['cells'][ $iso2 ] ) ) {
+				$cell = $row['cells'][ $iso2 ];
+				$custom_url = isset( $cell['custom_url'] ) && is_string( $cell['custom_url'] ) ? trim( $cell['custom_url'] ) : '';
+
+				if ( '' !== $custom_url ) {
+					$url = $custom_url;
+				} elseif ( isset( $cell['post_id'] ) && (int) $cell['post_id'] > 0 ) {
+					$url = get_permalink( (int) $cell['post_id'] );
+				}
+			}
+
+			if ( '' === $url ) {
+				$url = $this->get_homepage_for_language( $iso2 );
+			}
+
+			if ( is_string( $url ) && '' !== $url && '/' === $url[0] ) {
+				$url = home_url( $url );
+			}
+
+			if ( is_string( $url ) && '' !== $url ) {
+				$urls[ $iso2 ] = $url;
+			}
+		}
+
+		return $urls;
 	}
 
 	/**
@@ -189,6 +315,28 @@ class Language {
 	 */
 	public function get_menu_location( string $base_location ): string {
 		assert( is_string( $base_location ) && '' !== $base_location, 'Base location must be a non-empty string' );
+
+		if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+			if ( has_nav_menu( $base_location ) ) {
+				return $base_location;
+			}
+
+			$default_iso2 = 'en';
+			if ( function_exists( 'bs_get_language_manager' ) ) {
+				$mgr     = bs_get_language_manager();
+				$default = $mgr->get_default();
+				if ( is_array( $default ) && ! empty( $default['iso2'] ) ) {
+					$default_iso2 = (string) $default['iso2'];
+				}
+			}
+
+			$fallback_location = $base_location . '-' . $default_iso2;
+			if ( has_nav_menu( $fallback_location ) ) {
+				return $fallback_location;
+			}
+
+			return $base_location;
+		}
 
 		$current       = bs_get_current_language();
 		$lang_location = $base_location . '-' . $current;

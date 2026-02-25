@@ -51,7 +51,7 @@ function fillInput(container, name, value) {
 }
 
 function getMessages(container) {
-    const msgs = container.querySelectorAll('.ct-auth-form__message');
+    const msgs = container.querySelectorAll('.bs-af-msg');
     const result = [];
     for (let i = 0; i < msgs.length; i++) {
         result.push(msgs[i].textContent);
@@ -87,101 +87,101 @@ const STRONG_PASS_ALT = 'Other5678@';
 
 function getProfileCardHTML() {
     return `
-    <div class="ct-auth-links">
-        <span class="ct-auth-links__greeting">John Doe</span>
+    <div class="bs-al">
+        <span class="bs-al-gr">John Doe</span>
     </div>
-    <div class="ct-profile-card"
+    <div class="bs-pr-c"
          data-rest-url="http://test.local/wp-json/ct/v1/"
          data-nonce="test-nonce-456"
          data-cache-version="1"
          data-auth-url="/login-register/">
 
-        <div class="ct-auth-form ct-auth-form--profile" role="form">
-            <div class="ct-auth-form__messages" role="alert" aria-live="polite"></div>
+        <div class="bs-af bs-af-pro" role="form">
+            <div class="bs-af-msgs" role="alert" aria-live="polite"></div>
 
             <!-- Tab navigation -->
-            <div class="ct-auth-form__tabs df" role="tablist">
-                <button type="button" class="ct-auth-form__tab ct-auth-form__tab--active fs14" data-ct-profile-tab="profile" role="tab" aria-selected="true">Profile</button>
-                <button type="button" class="ct-auth-form__tab fs14" data-ct-profile-tab="messages" role="tab" aria-selected="false">Messages</button>
+            <div class="bs-af-tabs df" role="tablist">
+                <button type="button" class="bs-af-tab bs-af-tab-a fs14" data-ct-profile-tab="profile" role="tab" aria-selected="true">Profile</button>
+                <button type="button" class="bs-af-tab fs14" data-ct-profile-tab="messages" role="tab" aria-selected="false">Messages</button>
             </div>
 
             <!-- Profile tab panel -->
-            <div class="ct-auth-form__tab-panel ct-auth-form__tab-panel--active" data-ct-profile-panel="profile" role="tabpanel">
-                <div class="ct-auth-form__fields">
-                    <div class="ct-auth-form__field">
-                        <input type="email" class="ct-auth-form__input ct-auth-form__input--readonly fs14" value="user@test.com" readonly>
+            <div class="bs-af-pan bs-af-pan-a" data-ct-profile-panel="profile" role="tabpanel">
+                <div class="bs-af-fs">
+                    <div class="bs-af-f">
+                        <input type="email" class="bs-af-i bs-af-i-ro fs14" value="user@test.com" readonly>
                     </div>
-                    <div class="ct-auth-form__field">
-                        <input type="text" class="ct-auth-form__input ct-auth-form__input--readonly fs14" value="testuser" readonly>
+                    <div class="bs-af-f">
+                        <input type="text" class="bs-af-i bs-af-i-ro fs14" value="testuser" readonly>
                     </div>
-                    <div class="ct-auth-form__field">
-                        <input type="text" class="ct-auth-form__input fs14" name="first_name" value="John"
+                    <div class="bs-af-f">
+                        <input type="text" class="bs-af-i fs14" name="first_name" value="John"
                                data-ct-validate-required="true">
                     </div>
-                    <div class="ct-auth-form__field">
-                        <input type="text" class="ct-auth-form__input fs14" name="last_name" value="Doe"
+                    <div class="bs-af-f">
+                        <input type="text" class="bs-af-i fs14" name="last_name" value="Doe"
                                data-ct-validate-required="true">
                     </div>
                 </div>
-                <button type="button" class="ct-auth-form__submit" data-ct-auth-action="save-profile">Save Profile</button>
+                <button type="button" class="bs-af-sub" data-ct-auth-action="save-profile">Save Profile</button>
 
-                <hr class="ct-auth-form__divider">
-                <div class="ct-auth-form__change-password-section" data-ct-password-section>
-                    <h4 class="ct-auth-form__section-title">Change Password</h4>
-                    <div class="ct-auth-form__messages" role="alert" aria-live="polite"></div>
-                    <div class="ct-auth-form__fields">
-                        <div class="ct-auth-form__field">
-                            <div class="ct-auth-form__password-wrap">
-                                <input type="password" class="ct-auth-form__input fs14" name="current_password"
+                <hr class="bs-af-div">
+                <div class="bs-af-cps" data-ct-password-section>
+                    <h4 class="bs-af-st">Change Password</h4>
+                    <div class="bs-af-msgs" role="alert" aria-live="polite"></div>
+                    <div class="bs-af-fs">
+                        <div class="bs-af-f">
+                            <div class="bs-af-pw">
+                                <input type="password" class="bs-af-i fs14" name="current_password"
                                        data-ct-validate-password="true">
-                                <button type="button" class="ct-auth-form__password-toggle"></button>
+                                <button type="button" class="bs-af-pt"></button>
                             </div>
-                            <div class="ct-auth-form__validation ct-auth-form__validation--hidden" aria-live="polite">
-                                <div class="ct-auth-form__rule df aic" data-rule="min-length">At least 8 characters</div>
-                                <div class="ct-auth-form__rule df aic" data-rule="lowercase">One lowercase letter</div>
-                                <div class="ct-auth-form__rule df aic" data-rule="uppercase">One uppercase letter</div>
-                                <div class="ct-auth-form__rule df aic" data-rule="digit">One digit</div>
-                                <div class="ct-auth-form__rule df aic" data-rule="special">One special character</div>
+                            <div class="bs-af-val bs-af-val-h" aria-live="polite">
+                                <div class="bs-af-r df aic" data-rule="min-length">At least 8 characters</div>
+                                <div class="bs-af-r df aic" data-rule="lowercase">One lowercase letter</div>
+                                <div class="bs-af-r df aic" data-rule="uppercase">One uppercase letter</div>
+                                <div class="bs-af-r df aic" data-rule="digit">One digit</div>
+                                <div class="bs-af-r df aic" data-rule="special">One special character</div>
                             </div>
                         </div>
-                        <div class="ct-auth-form__field">
-                            <div class="ct-auth-form__password-wrap">
-                                <input type="password" class="ct-auth-form__input fs14" name="new_password"
+                        <div class="bs-af-f">
+                            <div class="bs-af-pw">
+                                <input type="password" class="bs-af-i fs14" name="new_password"
                                        data-ct-validate-password="true">
-                                <button type="button" class="ct-auth-form__password-toggle"></button>
+                                <button type="button" class="bs-af-pt"></button>
                             </div>
-                            <div class="ct-auth-form__validation ct-auth-form__validation--hidden" aria-live="polite">
-                                <div class="ct-auth-form__rule df aic" data-rule="min-length">At least 8 characters</div>
-                                <div class="ct-auth-form__rule df aic" data-rule="lowercase">One lowercase letter</div>
-                                <div class="ct-auth-form__rule df aic" data-rule="uppercase">One uppercase letter</div>
-                                <div class="ct-auth-form__rule df aic" data-rule="digit">One digit</div>
-                                <div class="ct-auth-form__rule df aic" data-rule="special">One special character</div>
-                                <div class="ct-auth-form__rule df aic" data-rule="different" data-rule-compare="current_password">
-                                    <span class="ct-auth-form__rule-default">Must be different from current password</span>
-                                    <span class="ct-auth-form__rule-info">This is your current password</span>
+                            <div class="bs-af-val bs-af-val-h" aria-live="polite">
+                                <div class="bs-af-r df aic" data-rule="min-length">At least 8 characters</div>
+                                <div class="bs-af-r df aic" data-rule="lowercase">One lowercase letter</div>
+                                <div class="bs-af-r df aic" data-rule="uppercase">One uppercase letter</div>
+                                <div class="bs-af-r df aic" data-rule="digit">One digit</div>
+                                <div class="bs-af-r df aic" data-rule="special">One special character</div>
+                                <div class="bs-af-r df aic" data-rule="different" data-rule-compare="current_password">
+                                    <span class="bs-af-rd">Must be different from current password</span>
+                                    <span class="bs-af-rn">This is your current password</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="ct-auth-form__field">
-                            <div class="ct-auth-form__password-wrap">
-                                <input type="password" class="ct-auth-form__input fs14" name="new_password_confirm"
+                        <div class="bs-af-f">
+                            <div class="bs-af-pw">
+                                <input type="password" class="bs-af-i fs14" name="new_password_confirm"
                                        data-ct-validate-match="new_password">
-                                <button type="button" class="ct-auth-form__password-toggle"></button>
+                                <button type="button" class="bs-af-pt"></button>
                             </div>
-                            <div class="ct-auth-form__match-hint ct-auth-form__match-hint--hidden" aria-live="polite">
-                                <div class="ct-auth-form__rule ct-auth-form__match-hint-pass df aic">Passwords match</div>
-                                <div class="ct-auth-form__rule ct-auth-form__match-hint-fail df aic">Passwords do not match</div>
+                            <div class="bs-af-mh bs-af-mh-h" aria-live="polite">
+                                <div class="bs-af-r bs-af-mh-pi df aic">Passwords match</div>
+                                <div class="bs-af-r bs-af-mh-fi df aic">Passwords do not match</div>
                             </div>
                         </div>
                     </div>
-                    <button type="button" class="ct-auth-form__submit ct-auth-form__submit--secondary ct-auth-form__submit--disabled" data-ct-auth-action="change-password" disabled>Change Password</button>
+                    <button type="button" class="bs-af-sub bs-af-sub-s bs-af-sub-d" data-ct-auth-action="change-password" disabled>Change Password</button>
                 </div>
             </div>
 
             <!-- Messages tab panel -->
-            <div class="ct-auth-form__tab-panel" data-ct-profile-panel="messages" role="tabpanel" style="display:none;">
-                <div class="ct-auth-form__messages-history" id="bs_profile_messages">
-                    <p class="ct-auth-form__loading fs14">Loading messages...</p>
+            <div class="bs-af-pan" data-ct-profile-panel="messages" role="tabpanel" style="display:none;">
+                <div class="bs-af-msg-h" id="bs_profile_messages">
+                    <p class="bs-af-load fs14">Loading messages...</p>
                 </div>
             </div>
 
@@ -232,7 +232,7 @@ describe('Profile Page Flows — Tab Switching', () => {
         const profilePanel = document.querySelector('[data-ct-profile-panel="profile"]');
         const messagesPanel = document.querySelector('[data-ct-profile-panel="messages"]');
 
-        expect(profilePanel.classList.contains('ct-auth-form__tab-panel--active')).toBe(true);
+        expect(profilePanel.classList.contains('bs-af-pan-a')).toBe(true);
         expect(messagesPanel.style.display).toBe('none');
     });
 
@@ -249,9 +249,9 @@ describe('Profile Page Flows — Tab Switching', () => {
         const profilePanel = document.querySelector('[data-ct-profile-panel="profile"]');
         const messagesPanel = document.querySelector('[data-ct-profile-panel="messages"]');
 
-        expect(profilePanel.classList.contains('ct-auth-form__tab-panel--active')).toBe(false);
+        expect(profilePanel.classList.contains('bs-af-pan-a')).toBe(false);
         expect(profilePanel.style.display).toBe('none');
-        expect(messagesPanel.classList.contains('ct-auth-form__tab-panel--active')).toBe(true);
+        expect(messagesPanel.classList.contains('bs-af-pan-a')).toBe(true);
         expect(messagesPanel.style.display).toBe('');
     });
 
@@ -294,7 +294,7 @@ describe('Profile Page Flows — Save Profile', () => {
             'profile/update': { status: 200, body: { success: true, message: 'Profile updated.', data: { display_name: 'Jane Smith' } } },
         });
         const page = new ProfilePage();
-        const card = document.querySelector('.ct-profile-card');
+        const card = document.querySelector('.bs-pr-c');
 
         fillInput(card, 'first_name', 'Jane');
         fillInput(card, 'last_name', 'Smith');
@@ -318,7 +318,7 @@ describe('Profile Page Flows — Save Profile', () => {
             'profile/update': { status: 200, body: { success: true, data: { display_name: 'Updated Name' } } },
         });
         const page = new ProfilePage();
-        const card = document.querySelector('.ct-profile-card');
+        const card = document.querySelector('.bs-pr-c');
 
         fillInput(card, 'first_name', 'Updated');
         fillInput(card, 'last_name', 'Name');
@@ -326,14 +326,14 @@ describe('Profile Page Flows — Save Profile', () => {
 
         await flushPromises();
 
-        const greeting = document.querySelector('.ct-auth-links__greeting');
+        const greeting = document.querySelector('.bs-al-gr');
         expect(greeting.textContent).toBe('Updated Name');
     });
 
     it('36. Shows error when name fields empty', async () => {
         document.body.innerHTML = getProfileCardHTML();
         const page = new ProfilePage();
-        const card = document.querySelector('.ct-profile-card');
+        const card = document.querySelector('.bs-pr-c');
 
         fillInput(card, 'first_name', '');
         fillInput(card, 'last_name', '');
@@ -362,13 +362,13 @@ describe('Profile Page Flows — Change Password', () => {
         const btn = document.querySelector('[data-ct-auth-action="change-password"]');
 
         expect(btn.disabled).toBe(true);
-        expect(btn.classList.contains('ct-auth-form__submit--disabled')).toBe(true);
+        expect(btn.classList.contains('bs-af-sub-d')).toBe(true);
     });
 
     it('38. Button enables when all 3 password fields valid + new differs from current', () => {
         document.body.innerHTML = getProfileCardHTML();
         const page = new ProfilePage();
-        const card = document.querySelector('.ct-profile-card');
+        const card = document.querySelector('.bs-pr-c');
         const btn = card.querySelector('[data-ct-auth-action="change-password"]');
 
         fillInput(card, 'current_password', STRONG_PASS);
@@ -381,7 +381,7 @@ describe('Profile Page Flows — Change Password', () => {
     it('39. Same current/new password shows error', async () => {
         document.body.innerHTML = getProfileCardHTML();
         const page = new ProfilePage();
-        const card = document.querySelector('.ct-profile-card');
+        const card = document.querySelector('.bs-pr-c');
 
         fillInput(card, 'current_password', STRONG_PASS);
         fillInput(card, 'new_password', STRONG_PASS);
@@ -410,7 +410,7 @@ describe('Profile Page Flows — Change Password', () => {
             'profile/change-password': { status: 200, body: { success: true, message: 'Password changed.' } },
         });
         const page = new ProfilePage();
-        const card = document.querySelector('.ct-profile-card');
+        const card = document.querySelector('.bs-pr-c');
 
         fillInput(card, 'current_password', STRONG_PASS);
         fillInput(card, 'new_password', STRONG_PASS_ALT);
@@ -434,7 +434,7 @@ describe('Profile Page Flows — Change Password', () => {
             'profile/change-password': { status: 200, body: { success: true, message: 'Password changed.' } },
         });
         const page = new ProfilePage();
-        const card = document.querySelector('.ct-profile-card');
+        const card = document.querySelector('.bs-pr-c');
         const section = card.querySelector('[data-ct-password-section]');
 
         /* Disabled state — Enter should NOT trigger submit */
@@ -463,7 +463,7 @@ describe('Profile Page Flows — Logout', () => {
     it('42. Logout clears token from localStorage', async () => {
         document.body.innerHTML = getProfileCardHTML();
         const page = new ProfilePage();
-        const card = document.querySelector('.ct-profile-card');
+        const card = document.querySelector('.bs-pr-c');
 
         expect(localStorage.getItem('bs_auth_token')).toBe('existing-jwt-token');
 
@@ -482,7 +482,7 @@ describe('Profile Page Flows — Logout', () => {
             logout: { status: 200, body: { success: true } },
         });
         const page = new ProfilePage();
-        const card = document.querySelector('.ct-profile-card');
+        const card = document.querySelector('.bs-pr-c');
 
         clickAction(card, 'logout');
         await flushPromises();
@@ -499,7 +499,7 @@ describe('Profile Page Flows — Logout', () => {
             logout: { status: 200, body: { success: true } },
         });
         const page = new ProfilePage();
-        const card = document.querySelector('.ct-profile-card');
+        const card = document.querySelector('.bs-pr-c');
 
         clickAction(card, 'logout');
         await flushPromises();
@@ -543,13 +543,13 @@ describe('Profile Page Flows — Messages Loading', () => {
         await flushPromises();
 
         const messagesEl = document.querySelector('#bs_profile_messages');
-        const cards = messagesEl.querySelectorAll('.ct-auth-form__message-card');
+        const cards = messagesEl.querySelectorAll('.bs-af-msgc');
         expect(cards.length).toBe(1);
 
-        const bodyText = cards[0].querySelector('.ct-auth-form__message-card-body').textContent;
+        const bodyText = cards[0].querySelector('.bs-af-msgc-b').textContent;
         expect(bodyText).toContain('help with my order');
 
-        const replies = cards[0].querySelectorAll('.ct-auth-form__message-reply');
+        const replies = cards[0].querySelectorAll('.bs-af-msgr');
         expect(replies.length).toBe(1);
     });
 

@@ -50,6 +50,10 @@ class PostLanguageFilter {
         assert( is_string( $hook ), 'Hook must be a string' );
         assert( is_admin(), 'Must be in admin context' );
 
+        if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+            return;
+        }
+
         if ( 'edit.php' !== $hook ) {
             return;
         }
@@ -79,6 +83,10 @@ class PostLanguageFilter {
         assert( is_string( $post_type ), 'Post type must be a string' );
 
         if ( self::POST_TYPE !== $post_type ) {
+            return;
+        }
+
+        if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
             return;
         }
 
@@ -149,6 +157,10 @@ class PostLanguageFilter {
         assert( $query instanceof \WP_Query, 'Query must be a WP_Query instance' );
 
         if ( ! is_admin() || ! $query->is_main_query() ) {
+            return;
+        }
+
+        if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
             return;
         }
 
@@ -503,6 +515,10 @@ class PostLanguageFilter {
      * @return array<int, array>
      */
     private function get_enabled_languages(): array {
+        if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+            return array();
+        }
+
         $mgr = bs_get_language_manager();
         $enabled = $mgr->get_enabled();
 

@@ -6,6 +6,7 @@ use BSCustom\Cpt\ContactMessageCpt;
 use BSCustom\Cpt\ContactFormCpt;
 use BSCustom\Multilang\LanguagePageManager;
 use BSCustom\Multilang\Translator;
+use BSCustom\Storage\ThemeDataStore;
 
 class ThemeSettings {
 
@@ -25,29 +26,6 @@ class ThemeSettings {
         $enabled = isset( $decoded['back_to_top_enabled'] ) ? (bool) $decoded['back_to_top_enabled'] : false;
         $topbar_enabled = isset( $decoded['topbar_enabled'] ) ? (bool) $decoded['topbar_enabled'] : true;
         $theme_toggle_enabled = isset( $decoded['theme_toggle_enabled'] ) ? (bool) $decoded['theme_toggle_enabled'] : true;
-        $theme_color_mode = isset( $decoded['theme_color_mode'] ) ? sanitize_text_field( $decoded['theme_color_mode'] ) : 'light';
-        $theme_color_mode = ( 'dark' === $theme_color_mode ) ? 'dark' : 'light';
-        $theme_toggle_position = isset( $decoded['theme_toggle_position'] ) ? sanitize_text_field( $decoded['theme_toggle_position'] ) : 'header';
-        $allowed_positions = array(
-            'top_header',
-            'header',
-            'footer',
-            'bottom_footer',
-            'floating_top_left',
-            'floating_top_right',
-            'floating_bottom_right',
-            'floating_bottom_left',
-        );
-        if ( ! in_array( $theme_toggle_position, $allowed_positions, true ) ) {
-            $theme_toggle_position = 'header';
-        }
-        $lang_switcher_position = get_theme_mod( 'bs_lang_switcher_position', 'top_header' );
-        if ( isset( $decoded['lang_switcher_position'] ) ) {
-            $lang_switcher_position = sanitize_text_field( $decoded['lang_switcher_position'] );
-            if ( ! in_array( $lang_switcher_position, $allowed_positions, true ) ) {
-                $lang_switcher_position = 'top_header';
-            }
-        }
         $prev_user_management_enabled = get_theme_mod( 'bs_user_management_enabled', true );
         $prev_user_management_enabled = ( ! empty( $prev_user_management_enabled ) && '0' !== $prev_user_management_enabled && 'off' !== $prev_user_management_enabled );
         $user_management_enabled = isset( $decoded['user_management_enabled'] ) ? (bool) $decoded['user_management_enabled'] : $prev_user_management_enabled;
@@ -57,6 +35,12 @@ class ThemeSettings {
             $prev_languages_enabled = ! ( '0' === $prev_languages_enabled || 'off' === $normalized || 'false' === $normalized );
         }
         $languages_enabled = array_key_exists( 'languages_enabled', $decoded ) ? (bool) $decoded['languages_enabled'] : (bool) $prev_languages_enabled;
+        $prev_blog_enabled = get_theme_mod( 'bs_blog_enabled', true );
+        if ( is_string( $prev_blog_enabled ) ) {
+            $normalized = strtolower( $prev_blog_enabled );
+            $prev_blog_enabled = ! ( '0' === $prev_blog_enabled || 'off' === $normalized || 'false' === $normalized );
+        }
+        $blog_enabled = array_key_exists( 'blog_enabled', $decoded ) ? (bool) $decoded['blog_enabled'] : (bool) $prev_blog_enabled;
         $prev_email_enabled = get_option( 'bs_email_enabled', 'on' );
         if ( is_string( $prev_email_enabled ) ) {
             $normalized = strtolower( $prev_email_enabled );
@@ -87,23 +71,23 @@ class ThemeSettings {
         } elseif ( $contact_throttle_window > 1440 ) {
             $contact_throttle_window = 1440;
         }
-        $auth_links_position = isset( $decoded['auth_links_position'] ) ? sanitize_text_field( $decoded['auth_links_position'] ) : 'top_header';
-        if ( ! in_array( $auth_links_position, $allowed_positions, true ) ) {
-            $auth_links_position = 'top_header';
-        }
-
         set_theme_mod( 'bs_back_to_top_enabled', $enabled );
         set_theme_mod( 'bs_topbar_enabled', $topbar_enabled );
         set_theme_mod( 'bs_theme_toggle_enabled', $theme_toggle_enabled );
-        set_theme_mod( 'bs_theme_color_mode', $theme_color_mode );
-        set_theme_mod( 'bs_theme_toggle_position', $theme_toggle_position );
-        set_theme_mod( 'bs_lang_switcher_position', $lang_switcher_position );
         set_theme_mod( 'bs_user_management_enabled', $user_management_enabled );
-        set_theme_mod( 'bs_auth_links_position', $auth_links_position );
         set_theme_mod( 'bs_languages_enabled', $languages_enabled );
+        set_theme_mod( 'bs_blog_enabled', $blog_enabled );
         update_option( 'bs_email_enabled', $email_enabled ? 'on' : 'off' );
         update_option( 'bs_contact_throttle_limit', $contact_throttle_limit );
         update_option( 'bs_contact_throttle_window', $contact_throttle_window );
+
+        $blog_comments_disabled = get_theme_mod( 'bs_blog_comments_disabled', false );
+        if ( is_string( $blog_comments_disabled ) ) {
+            $normalized = strtolower( $blog_comments_disabled );
+            $blog_comments_disabled = ( '1' === $blog_comments_disabled || 'on' === $normalized || 'true' === $normalized );
+        }
+
+        $this->sync_blog_comments_setting( $blog_enabled, (bool) $blog_comments_disabled );
 
         $this->sync_jwt_auth_enabled( $user_management_enabled );
 
@@ -114,6 +98,47 @@ class ThemeSettings {
         }
 
         wp_send_json_success( array( 'message' => __( 'General settings saved.', 'ct-custom' ) ) );
+    }
+
+    public function admin_save_blog_settings() {
+        $this->verify_ajax_request( 'admin_save_blog_settings_nonce' );
+
+        $input = isset( $_POST['input'] ) ? wp_unslash( $_POST['input'] ) : '{}';
+        if ( ! is_string( $input ) ) {
+            $input = '{}';
+        }
+
+        $decoded = json_decode( $input, true );
+        if ( ! is_array( $decoded ) ) {
+            $decoded = array();
+        }
+
+        $comments_disabled = isset( $decoded['comments_disabled'] ) ? (bool) $decoded['comments_disabled'] : false;
+        set_theme_mod( 'bs_blog_comments_disabled', $comments_disabled );
+
+        $blog_enabled = get_theme_mod( 'bs_blog_enabled', true );
+        if ( is_string( $blog_enabled ) ) {
+            $normalized = strtolower( $blog_enabled );
+            $blog_enabled = ! ( '0' === $blog_enabled || 'off' === $normalized || 'false' === $normalized );
+        }
+
+        $this->sync_blog_comments_setting( (bool) $blog_enabled, $comments_disabled );
+
+        wp_send_json_success( array( 'message' => __( 'Blog settings saved.', 'ct-custom' ) ) );
+    }
+
+    /**
+     * Sync WordPress native comment options when blog comments are disabled.
+     *
+     * @param bool $blog_enabled Blog enabled flag.
+     * @param bool $comments_disabled Comments disabled flag.
+     * @return void
+     */
+    private function sync_blog_comments_setting( $blog_enabled, $comments_disabled ): void {
+        $should_disable = ( ! $blog_enabled ) || $comments_disabled;
+
+        update_option( 'default_comment_status', $should_disable ? 'closed' : 'open' );
+        update_option( 'default_ping_status', $should_disable ? 'closed' : 'open' );
     }
 
     private function ensure_auth_pages(): void {
@@ -370,30 +395,53 @@ class ThemeSettings {
 
         $config = $this->sanitize_contact_form_payload( $decoded, $email_enabled );
 
-        if ( $form_id > 0 ) {
-            $post = get_post( $form_id );
-            if ( ! $post || ContactFormCpt::POST_TYPE !== $post->post_type ) {
-                wp_send_json_error( array( 'message' => __( 'Form not found.', 'ct-custom' ) ) );
-            }
-            $update = wp_update_post( array(
-                'ID'         => $form_id,
-                'post_title' => $title,
-            ), true );
-            if ( is_wp_error( $update ) ) {
-                wp_send_json_error( array( 'message' => __( 'Failed to update form.', 'ct-custom' ) ) );
-            }
-        } else {
-            $form_id = wp_insert_post( array(
-                'post_type'   => ContactFormCpt::POST_TYPE,
-                'post_status' => 'publish',
-                'post_title'  => $title,
-            ), true );
-            if ( is_wp_error( $form_id ) || ! $form_id ) {
-                wp_send_json_error( array( 'message' => __( 'Failed to create form.', 'ct-custom' ) ) );
-            }
-        }
+        if ( class_exists( ThemeDataStore::class ) ) {
+            if ( $form_id > 0 ) {
+                $post_exists  = false;
+                $table_exists = ! empty( ThemeDataStore::get_contact_form( $form_id ) );
 
-        update_post_meta( $form_id, '_bs_contact_form_config', wp_json_encode( $config ) );
+                $post = get_post( $form_id );
+                if ( $post && ContactFormCpt::POST_TYPE === $post->post_type ) {
+                    $post_exists = true;
+                }
+
+                if ( ! $post_exists && ! $table_exists ) {
+                    wp_send_json_error( array( 'message' => __( 'Form not found.', 'ct-custom' ) ) );
+                }
+            }
+
+            $saved_form_id = ThemeDataStore::save_contact_form( $form_id, $title, $config, 'publish' );
+            if ( $saved_form_id <= 0 ) {
+                wp_send_json_error( array( 'message' => __( 'Failed to save form.', 'ct-custom' ) ) );
+            }
+
+            $form_id = $saved_form_id;
+        } else {
+            if ( $form_id > 0 ) {
+                $post = get_post( $form_id );
+                if ( ! $post || ContactFormCpt::POST_TYPE !== $post->post_type ) {
+                    wp_send_json_error( array( 'message' => __( 'Form not found.', 'ct-custom' ) ) );
+                }
+                $update = wp_update_post( array(
+                    'ID'         => $form_id,
+                    'post_title' => $title,
+                ), true );
+                if ( is_wp_error( $update ) ) {
+                    wp_send_json_error( array( 'message' => __( 'Failed to update form.', 'ct-custom' ) ) );
+                }
+            } else {
+                $form_id = wp_insert_post( array(
+                    'post_type'   => ContactFormCpt::POST_TYPE,
+                    'post_status' => 'publish',
+                    'post_title'  => $title,
+                ), true );
+                if ( is_wp_error( $form_id ) || ! $form_id ) {
+                    wp_send_json_error( array( 'message' => __( 'Failed to create form.', 'ct-custom' ) ) );
+                }
+            }
+
+            update_post_meta( $form_id, '_bs_contact_form_config', wp_json_encode( $config ) );
+        }
 
         $forms = ContactFormCpt::get_forms();
         $form  = ContactFormCpt::get_form( $form_id );
@@ -414,12 +462,25 @@ class ThemeSettings {
             wp_send_json_error( array( 'message' => __( 'Invalid form ID.', 'ct-custom' ) ) );
         }
 
+        $table_form_exists = false;
+        if ( class_exists( ThemeDataStore::class ) ) {
+            $table_form_exists = ! empty( ThemeDataStore::get_contact_form( $form_id ) );
+        }
+
         $post = get_post( $form_id );
-        if ( ! $post || ContactFormCpt::POST_TYPE !== $post->post_type ) {
+        $post_exists = ( $post && ContactFormCpt::POST_TYPE === $post->post_type );
+
+        if ( ! $post_exists && ! $table_form_exists ) {
             wp_send_json_error( array( 'message' => __( 'Form not found.', 'ct-custom' ) ) );
         }
 
-        wp_delete_post( $form_id, true );
+        if ( $post_exists ) {
+            wp_delete_post( $form_id, true );
+        }
+
+        if ( class_exists( ThemeDataStore::class ) ) {
+            ThemeDataStore::delete_row( 'contact_forms', (string) $form_id, '' );
+        }
 
         $forms = ContactFormCpt::get_forms();
 
@@ -612,6 +673,12 @@ class ThemeSettings {
     public function admin_get_contact_messages_count() {
         $this->verify_ajax_request( 'admin_get_contact_messages_count_nonce' );
 
+        if ( class_exists( ThemeDataStore::class ) ) {
+            $result = ThemeDataStore::get_contact_messages( 1, 1, 0, 'all' );
+            $count  = isset( $result['unread_count'] ) ? (int) $result['unread_count'] : 0;
+            wp_send_json_success( array( 'count' => $count ) );
+        }
+
         $query = new \WP_Query( array(
             'post_type'      => ContactMessageCpt::POST_TYPE,
             'post_status'    => 'publish',
@@ -651,6 +718,7 @@ class ThemeSettings {
             'widgets'       => $widgets,
             'nav_menus'     => $nav_menus,
             'block_content' => $block_content,
+            'theme_tables'  => ThemeDataStore::export_bundle(),
         );
 
         wp_send_json_success( $export );
@@ -682,6 +750,10 @@ class ThemeSettings {
         $this->import_nav_menus( $data );
         $this->fixup_menu_widget_term_ids();
         $this->import_block_content( $data );
+
+        if ( isset( $data['theme_tables'] ) && is_array( $data['theme_tables'] ) ) {
+            ThemeDataStore::import_bundle( $data['theme_tables'] );
+        }
 
         wp_send_json_success( array( 'message' => __( 'Settings imported successfully.', 'ct-custom' ) ) );
     }
@@ -753,11 +825,14 @@ class ThemeSettings {
         assert( is_array( $sidebars_raw ), 'Sidebars widgets must be an array' );
 
         $theme_sidebars = array(
+            'top-bar',
             'footer-column-1',
             'footer-column-2',
             'footer-column-3',
             'footer-column-4',
             'footer-column-5',
+            'before-footer',
+            'after-footer',
         );
 
         /* Add language-specific footer sidebars */
@@ -772,6 +847,9 @@ class ThemeSettings {
                 for ( $col = 1; $col <= 5; $col++ ) {
                     $theme_sidebars[] = 'footer-column-' . $col . '-' . $lang['iso2'];
                 }
+                $theme_sidebars[] = 'top-bar-' . $lang['iso2'];
+                $theme_sidebars[] = 'before-footer-' . $lang['iso2'];
+                $theme_sidebars[] = 'after-footer-' . $lang['iso2'];
             }
         }
 
@@ -1205,11 +1283,14 @@ class ThemeSettings {
         assert( is_array( $sidebars ), 'Sidebars must be an array' );
 
         $allowed_sidebars = array(
+            'top-bar',
             'footer-column-1',
             'footer-column-2',
             'footer-column-3',
             'footer-column-4',
             'footer-column-5',
+            'before-footer',
+            'after-footer',
             'wp_inactive_widgets',
         );
 
@@ -1225,6 +1306,9 @@ class ThemeSettings {
                 for ( $col = 1; $col <= 5; $col++ ) {
                     $allowed_sidebars[] = 'footer-column-' . $col . '-' . $lang['iso2'];
                 }
+                $allowed_sidebars[] = 'top-bar-' . $lang['iso2'];
+                $allowed_sidebars[] = 'before-footer-' . $lang['iso2'];
+                $allowed_sidebars[] = 'after-footer-' . $lang['iso2'];
             }
         }
 
@@ -1872,6 +1956,8 @@ class ThemeSettings {
             'bs_theme_toggle_position' => 'header',
             'bs_lang_switcher_position' => 'top_header',
             'bs_languages_enabled' => true,
+            'bs_blog_enabled' => true,
+            'bs_blog_comments_disabled' => false,
             'bs_user_management_enabled' => true,
             'bs_auth_links_position' => 'top_header',
         );
@@ -2184,16 +2270,11 @@ class ThemeSettings {
             wp_send_json_error( array( 'message' => __( 'Invalid languages data.', 'ct-custom' ), 'type' => 'error' ) );
         }
 
-        $mgr  = bs_get_language_manager();
-        $path = $mgr->get_file_path();
-        $dir  = dirname( $path );
-
-        if ( ! is_dir( $dir ) ) {
-            wp_mkdir_p( $dir );
+        if ( ! $this->save_languages_payload( $decoded ) ) {
+            wp_send_json_error( array( 'message' => __( 'Failed to save languages data.', 'ct-custom' ), 'type' => 'error' ) );
         }
 
-        $json = wp_json_encode( $decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
-        file_put_contents( $path, $json, LOCK_EX );
+        Translator::clear_cache();
 
         wp_send_json_success( array( 'message' => __( 'Languages saved.', 'ct-custom' ), 'type' => 'success' ) );
     }
@@ -2229,27 +2310,16 @@ class ThemeSettings {
             wp_send_json_error( array( 'message' => __( 'Failed to add language. It may already exist or the limit is reached.', 'ct-custom' ), 'type' => 'error' ) );
         }
 
-        /* Create translation JSON file seeded from the default language */
-        $trans_dir  = get_template_directory() . '/translations';
-        $trans_file = $trans_dir . '/' . $lang_data['iso2'] . '.json';
+        /* Seed translations for the new language from current default language */
+        $seed_content = array();
+        $default_lang = $mgr->get_default();
+        if ( null !== $default_lang && ! empty( $default_lang['iso2'] ) ) {
+            $seed_content = $this->load_translation_payload( (string) $default_lang['iso2'] );
+        }
 
-        if ( ! file_exists( $trans_file ) ) {
-            $default_lang = $mgr->get_default();
-            $seed_content = new \stdClass();
-
-            if ( null !== $default_lang ) {
-                $default_file = $trans_dir . '/' . $default_lang['iso2'] . '.json';
-
-                if ( file_exists( $default_file ) ) {
-                    $default_data = json_decode( file_get_contents( $default_file ), true );
-
-                    if ( is_array( $default_data ) ) {
-                        $seed_content = $default_data;
-                    }
-                }
-            }
-
-            file_put_contents( $trans_file, wp_json_encode( $seed_content, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ), LOCK_EX );
+        if ( ! $this->save_translation_payload( $lang_data['iso2'], is_array( $seed_content ) ? $seed_content : array() ) ) {
+            $mgr->remove( $lang_data['iso2'] );
+            wp_send_json_error( array( 'message' => __( 'Failed to initialize translation storage for the new language.', 'ct-custom' ), 'type' => 'error' ) );
         }
 
         /* Ensure language taxonomy terms */
@@ -2273,6 +2343,7 @@ class ThemeSettings {
         update_option( 'bs_custom_widgets_cloned_' . $lang_data['iso2'], true );
 
         $new_lang = $mgr->get_by_iso2( $lang_data['iso2'] );
+        Translator::clear_cache();
 
         wp_send_json_success( array(
             'message'    => sprintf( __( 'Language added. %d posts duplicated, %d pages duplicated, %d menus created, %d widget areas configured.', 'ct-custom' ), $dup_post_count, $dup_count, $menu_count, $widget_count ),
@@ -2390,12 +2461,8 @@ class ThemeSettings {
             delete_option( 'bs_custom_widgets_cloned_' . $iso2 );
         }
 
-        /* Step 6: Delete the translation JSON file */
-        $trans_file = get_template_directory() . '/translations/' . $iso2 . '.json';
-
-        if ( file_exists( $trans_file ) && is_writable( $trans_file ) ) {
-            unlink( $trans_file );
-        }
+        /* Step 6: Delete translation payload from table + file mirror */
+        $this->delete_translation_payload( $iso2 );
 
         /* Build response message */
         $parts = array();
@@ -2431,6 +2498,8 @@ class ThemeSettings {
         if ( ! empty( $parts ) ) {
             $msg .= ' ' . implode( ', ', $parts ) . '.';
         }
+
+        Translator::clear_cache();
 
         wp_send_json_success( array(
             'message'   => $msg,
@@ -3178,11 +3247,119 @@ class ThemeSettings {
         ) );
     }
 
+    /**
+     * Load one translation payload (table-first, file fallback).
+     *
+     * @param string $iso2 Language code.
+     * @return array
+     */
+    private function load_translation_payload( string $iso2 ): array {
+        $iso2 = sanitize_key( strtolower( $iso2 ) );
+        if ( '' === $iso2 ) {
+            return array();
+        }
+
+        $table_data = ThemeDataStore::get_translation_payload( $iso2 );
+        if ( ! empty( $table_data ) || null !== ThemeDataStore::get_row( 'translations', $iso2, '' ) ) {
+            return is_array( $table_data ) ? $table_data : array();
+        }
+
+        $file = get_template_directory() . '/translations/' . $iso2 . '.json';
+        if ( ! file_exists( $file ) || ! is_readable( $file ) ) {
+            return array();
+        }
+
+        $decoded = json_decode( (string) file_get_contents( $file ), true );
+
+        return is_array( $decoded ) ? $decoded : array();
+    }
+
+    /**
+     * Save one translation payload (table-first, file mirror best-effort).
+     *
+     * @param string $iso2 Language code.
+     * @param array  $payload Translation data.
+     * @return bool
+     */
+    private function save_translation_payload( string $iso2, array $payload ): bool {
+        $iso2  = sanitize_key( strtolower( $iso2 ) );
+        $saved = false;
+
+        if ( '' === $iso2 ) {
+            return false;
+        }
+
+        if ( ThemeDataStore::save_translation_payload( $iso2, $payload ) ) {
+            $saved = true;
+        }
+
+        $trans_dir = get_template_directory() . '/translations';
+        if ( ! is_dir( $trans_dir ) ) {
+            wp_mkdir_p( $trans_dir );
+        }
+
+        $file = $trans_dir . '/' . $iso2 . '.json';
+        $json = wp_json_encode( $payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
+        if ( is_string( $json ) && false !== file_put_contents( $file, $json, LOCK_EX ) ) {
+            $saved = true;
+        }
+
+        return $saved;
+    }
+
+    /**
+     * Save languages payload (table-first, file mirror best-effort).
+     *
+     * @param array $languages Languages list.
+     * @return bool
+     */
+    private function save_languages_payload( array $languages ): bool {
+        $saved = false;
+
+        if ( ThemeDataStore::save_languages_payload( $languages ) ) {
+            $saved = true;
+        }
+
+        $mgr  = bs_get_language_manager();
+        $path = $mgr->get_file_path();
+        $dir  = dirname( $path );
+
+        if ( ! is_dir( $dir ) ) {
+            wp_mkdir_p( $dir );
+        }
+
+        $json = wp_json_encode( $languages, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
+        if ( is_string( $json ) && false !== file_put_contents( $path, $json, LOCK_EX ) ) {
+            $saved = true;
+        }
+
+        return $saved;
+    }
+
+    /**
+     * Delete one translation language payload from table + file mirror.
+     *
+     * @param string $iso2 Language code.
+     * @return void
+     */
+    private function delete_translation_payload( string $iso2 ): void {
+        $iso2 = sanitize_key( strtolower( $iso2 ) );
+        if ( '' === $iso2 ) {
+            return;
+        }
+
+        ThemeDataStore::delete_translation_payload( $iso2 );
+
+        $file = get_template_directory() . '/translations/' . $iso2 . '.json';
+        if ( file_exists( $file ) && is_writable( $file ) ) {
+            unlink( $file );
+        }
+    }
+
     public function admin_get_translation_keys() {
         $this->verify_ajax_request( 'bs_lang_nonce' );
         $this->ensure_languages_enabled();
 
-        $trans_dir = get_template_directory() . '/translations';
         $mgr       = bs_get_language_manager();
         $languages = $mgr->get_all();
         $all_keys  = array();
@@ -3195,13 +3372,8 @@ class ThemeSettings {
             }
             $lang_count++;
 
-            $file = $trans_dir . '/' . $lang['iso2'] . '.json';
-
-            if ( ! file_exists( $file ) ) {
-                continue;
-            }
-
-            $data = json_decode( file_get_contents( $file ), true );
+            $iso2 = isset( $lang['iso2'] ) ? (string) $lang['iso2'] : '';
+            $data = $this->load_translation_payload( $iso2 );
 
             if ( ! is_array( $data ) ) {
                 continue;
@@ -3240,16 +3412,7 @@ class ThemeSettings {
         $iso2  = sanitize_text_field( $decoded['iso2'] );
         $value = isset( $decoded['value'] ) ? $decoded['value'] : '';
 
-        $trans_dir = get_template_directory() . '/translations';
-        $file      = $trans_dir . '/' . $iso2 . '.json';
-
-        $data = array();
-        if ( file_exists( $file ) ) {
-            $data = json_decode( file_get_contents( $file ), true );
-            if ( ! is_array( $data ) ) {
-                $data = array();
-            }
-        }
+        $data = $this->load_translation_payload( $iso2 );
 
         /* Value can be a string or a combined singular+plural object */
         if ( is_array( $value ) ) {
@@ -3268,10 +3431,8 @@ class ThemeSettings {
             $data[ $key ] = wp_kses_post( (string) $value );
         }
 
-        $written = file_put_contents( $file, wp_json_encode( $data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ), LOCK_EX );
-
-        if ( false === $written ) {
-            wp_send_json_error( array( 'message' => __( 'Failed to write translation file.', 'ct-custom' ) ) );
+        if ( ! $this->save_translation_payload( $iso2, $data ) ) {
+            wp_send_json_error( array( 'message' => __( 'Failed to save translation data.', 'ct-custom' ) ) );
         }
 
         Translator::clear_cache();
@@ -3289,7 +3450,6 @@ class ThemeSettings {
             wp_send_json_error( array( 'message' => __( 'Key is required.', 'ct-custom' ) ) );
         }
 
-        $trans_dir = get_template_directory() . '/translations';
         $mgr       = bs_get_language_manager();
         $languages = $mgr->get_all();
         $max_langs = 50;
@@ -3301,19 +3461,14 @@ class ThemeSettings {
             }
             $count++;
 
-            $file = $trans_dir . '/' . $lang['iso2'] . '.json';
-            $data = array();
-
-            if ( file_exists( $file ) ) {
-                $data = json_decode( file_get_contents( $file ), true );
-                if ( ! is_array( $data ) ) {
-                    $data = array();
-                }
-            }
+            $iso2 = isset( $lang['iso2'] ) ? (string) $lang['iso2'] : '';
+            $data = $this->load_translation_payload( $iso2 );
 
             if ( ! isset( $data[ $key ] ) ) {
                 $data[ $key ] = '';
-                file_put_contents( $file, wp_json_encode( $data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ), LOCK_EX );
+                if ( '' !== $iso2 ) {
+                    $this->save_translation_payload( $iso2, $data );
+                }
             }
         }
 
@@ -3332,7 +3487,6 @@ class ThemeSettings {
             wp_send_json_error( array( 'message' => __( 'Key is required.', 'ct-custom' ) ) );
         }
 
-        $trans_dir = get_template_directory() . '/translations';
         $mgr       = bs_get_language_manager();
         $languages = $mgr->get_all();
         $max_langs = 50;
@@ -3344,20 +3498,17 @@ class ThemeSettings {
             }
             $count++;
 
-            $file = $trans_dir . '/' . $lang['iso2'] . '.json';
-
-            if ( ! file_exists( $file ) ) {
-                continue;
-            }
-
-            $data = json_decode( file_get_contents( $file ), true );
+            $iso2 = isset( $lang['iso2'] ) ? (string) $lang['iso2'] : '';
+            $data = $this->load_translation_payload( $iso2 );
             if ( ! is_array( $data ) ) {
                 continue;
             }
 
             if ( isset( $data[ $key ] ) ) {
                 unset( $data[ $key ] );
-                file_put_contents( $file, wp_json_encode( $data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ), LOCK_EX );
+                if ( '' !== $iso2 ) {
+                    $this->save_translation_payload( $iso2, $data );
+                }
             }
         }
 
@@ -3370,7 +3521,6 @@ class ThemeSettings {
         $this->verify_ajax_request( 'bs_lang_nonce' );
         $this->ensure_languages_enabled();
 
-        $trans_dir = get_template_directory() . '/translations';
         $mgr       = bs_get_language_manager();
         $languages = $mgr->get_all();
         $export    = array( 'languages' => $languages, 'translations' => array() );
@@ -3383,15 +3533,9 @@ class ThemeSettings {
             }
             $count++;
 
-            $file = $trans_dir . '/' . $lang['iso2'] . '.json';
-
-            if ( ! file_exists( $file ) ) {
-                $export['translations'][ $lang['iso2'] ] = new \stdClass();
-                continue;
-            }
-
-            $data = json_decode( file_get_contents( $file ), true );
-            $export['translations'][ $lang['iso2'] ] = is_array( $data ) ? $data : new \stdClass();
+            $iso2 = isset( $lang['iso2'] ) ? (string) $lang['iso2'] : '';
+            $data = $this->load_translation_payload( $iso2 );
+            $export['translations'][ $iso2 ] = is_array( $data ) ? $data : new \stdClass();
         }
 
         wp_send_json_success( $export );
@@ -3408,7 +3552,6 @@ class ThemeSettings {
             wp_send_json_error( array( 'message' => __( 'Invalid import data.', 'ct-custom' ) ) );
         }
 
-        $trans_dir = get_template_directory() . '/translations';
         $max_langs = 50;
         $count     = 0;
 
@@ -3419,17 +3562,17 @@ class ThemeSettings {
             $count++;
 
             $safe_iso = preg_replace( '/[^a-z_]/', '', strtolower( $iso2 ) );
-            $file     = $trans_dir . '/' . $safe_iso . '.json';
+            if ( '' === $safe_iso ) {
+                continue;
+            }
 
             if ( is_array( $trans_data ) ) {
-                file_put_contents( $file, wp_json_encode( $trans_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ), LOCK_EX );
+                $this->save_translation_payload( $safe_iso, $trans_data );
             }
         }
 
         if ( isset( $decoded['languages'] ) && is_array( $decoded['languages'] ) ) {
-            $mgr  = bs_get_language_manager();
-            $path = $mgr->get_file_path();
-            file_put_contents( $path, wp_json_encode( $decoded['languages'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ), LOCK_EX );
+            $this->save_languages_payload( $decoded['languages'] );
         }
 
         Translator::clear_cache();
@@ -3591,6 +3734,183 @@ class ThemeSettings {
         ) );
 
         return is_array( $pages ) ? count( $pages ) : 0;
+    }
+
+    /**
+     * Save optimization settings via AJAX.
+     */
+    public function admin_save_optimization_settings() {
+        $this->verify_ajax_request( 'admin_save_optimization_settings_nonce' );
+
+        $input = isset( $_POST['input'] ) ? wp_unslash( $_POST['input'] ) : '{}';
+        if ( ! is_string( $input ) ) {
+            $input = '{}';
+        }
+
+        $decoded = json_decode( $input, true );
+        if ( ! is_array( $decoded ) ) {
+            $decoded = array();
+        }
+
+        $combine_js           = ! empty( $decoded['combine_js'] ) ? '1' : '0';
+        $combine_css          = ! empty( $decoded['combine_css'] ) ? '1' : '0';
+        $inline_js            = ! empty( $decoded['inline_js'] ) ? '1' : '0';
+        $inline_css           = ! empty( $decoded['inline_css'] ) ? '1' : '0';
+        $apcu_object_cache    = ! empty( $decoded['apcu_object_cache'] ) ? '1' : '0';
+        $apcu_enabled         = ! empty( $decoded['apcu_enabled'] ) ? '1' : '0';
+        $debug_monitor        = ! empty( $decoded['debug_monitor'] ) ? '1' : '0';
+        $static_cache_enabled = ! empty( $decoded['static_cache_enabled'] ) ? '1' : '0';
+        $image_autoconvert    = ! empty( $decoded['image_autoconvert'] ) ? '1' : '0';
+
+        $webp_quality = isset( $decoded['webp_quality'] ) ? (int) $decoded['webp_quality'] : 82;
+        if ( $webp_quality < 1 ) {
+            $webp_quality = 1;
+        }
+        if ( $webp_quality > 100 ) {
+            $webp_quality = 100;
+        }
+
+        $avif_quality = isset( $decoded['avif_quality'] ) ? (int) $decoded['avif_quality'] : 60;
+        if ( $avif_quality < 1 ) {
+            $avif_quality = 1;
+        }
+        if ( $avif_quality > 100 ) {
+            $avif_quality = 100;
+        }
+
+        $exclude_scripts = isset( $decoded['exclude_scripts'] ) ? sanitize_text_field( $decoded['exclude_scripts'] ) : '';
+        $exclude_styles  = isset( $decoded['exclude_styles'] ) ? sanitize_text_field( $decoded['exclude_styles'] ) : '';
+
+        $sequential = array();
+        if ( isset( $decoded['sequential_scripts'] ) && is_array( $decoded['sequential_scripts'] ) ) {
+            $max_seq = 50;
+            $seq_count = 0;
+            foreach ( $decoded['sequential_scripts'] as $item ) {
+                if ( $seq_count >= $max_seq ) {
+                    break;
+                }
+                if ( ! isset( $item['handle'] ) || ! isset( $item['delay_seconds'] ) ) {
+                    continue;
+                }
+                $handle = sanitize_key( $item['handle'] );
+                $delay  = absint( $item['delay_seconds'] );
+                if ( $delay > 300 ) {
+                    $delay = 300;
+                }
+                if ( empty( $handle ) ) {
+                    continue;
+                }
+                $sequential[] = array(
+                    'handle'        => $handle,
+                    'delay_seconds' => $delay,
+                );
+                $seq_count++;
+            }
+        }
+
+        update_option( 'bs_optimize_combine_js', $combine_js );
+        update_option( 'bs_optimize_combine_css', $combine_css );
+        update_option( 'bs_optimize_inline_js', $inline_js );
+        update_option( 'bs_optimize_inline_css', $inline_css );
+        update_option( 'bs_optimize_exclude_scripts', $exclude_scripts );
+        update_option( 'bs_optimize_exclude_styles', $exclude_styles );
+        update_option( 'bs_optimize_sequential_scripts', wp_json_encode( $sequential ) );
+        update_option( 'bs_image_autoconvert_enabled', $image_autoconvert );
+        update_option( 'bs_image_webp_quality', (string) $webp_quality );
+        update_option( 'bs_image_avif_quality', (string) $avif_quality );
+
+        $prev_apcu_object_cache = get_option( 'bs_optimize_apcu_object_cache', '1' );
+        update_option( 'bs_optimize_apcu_object_cache', $apcu_object_cache );
+
+        $prev_apcu = get_option( 'bs_optimize_apcu_enabled', '0' );
+        update_option( 'bs_optimize_apcu_enabled', $apcu_enabled );
+        update_option( 'bs_optimize_debug_monitor', $debug_monitor );
+
+        $marker_file = WP_CONTENT_DIR . '/.apcu-disabled';
+
+        if ( '0' === $apcu_object_cache && $prev_apcu_object_cache !== $apcu_object_cache ) {
+            file_put_contents( $marker_file, '' );
+            if ( function_exists( 'apcu_clear_cache' ) ) {
+                apcu_clear_cache();
+            }
+        } elseif ( '1' === $apcu_object_cache && $prev_apcu_object_cache !== $apcu_object_cache ) {
+            if ( file_exists( $marker_file ) ) {
+                unlink( $marker_file );
+            }
+        }
+
+        $prev_static_cache = get_option( 'bs_static_cache_enabled', '0' );
+        update_option( 'bs_static_cache_enabled', $static_cache_enabled );
+
+        if ( '0' === $static_cache_enabled && '1' === $prev_static_cache ) {
+            \BSCustom\Optimization\StaticCacheGenerator::purge();
+        }
+
+        \BSCustom\Optimization\AssetOptimizer::clear_cache();
+
+        if ( $prev_apcu !== $apcu_enabled ) {
+            \BSCustom\Optimization\AssetOptimizer::apply_opcache_mode( '1' === $apcu_enabled );
+        }
+
+        wp_send_json_success( array( 'message' => __( 'Optimization settings saved.', 'ct-custom' ) ) );
+    }
+
+    /**
+     * Generate static HTML cache via AJAX.
+     */
+    public function admin_generate_static_cache() {
+        $this->verify_ajax_request( 'admin_static_cache_nonce' );
+
+        $stats = \BSCustom\Optimization\StaticCacheGenerator::generate();
+
+        wp_send_json_success( array(
+            'message' => sprintf(
+                /* translators: %1$d cached pages, %2$d total, %3$d errors */
+                __( 'Static cache generated: %1$d / %2$d pages cached (%3$d errors).', 'ct-custom' ),
+                $stats['cached'],
+                $stats['total'],
+                $stats['errors']
+            ),
+            'cached' => $stats['cached'],
+            'total'  => $stats['total'],
+            'errors' => $stats['errors'],
+        ) );
+    }
+
+    /**
+     * Purge static HTML cache via AJAX.
+     */
+    public function admin_purge_static_cache() {
+        $this->verify_ajax_request( 'admin_static_cache_nonce' );
+
+        $deleted = \BSCustom\Optimization\StaticCacheGenerator::purge();
+
+        wp_send_json_success( array(
+            'message' => sprintf(
+                /* translators: %d number of files deleted */
+                __( 'Static cache purged: %d files deleted.', 'ct-custom' ),
+                $deleted
+            ),
+            'deleted' => $deleted,
+        ) );
+    }
+
+    /**
+     * Prewarm asset cache by visiting all published pages via AJAX.
+     */
+    public function admin_prewarm_cache() {
+        $this->verify_ajax_request( 'admin_prewarm_cache_nonce' );
+
+        $visited = \BSCustom\Optimization\AssetOptimizer::prewarm_all_pages();
+
+        wp_send_json_success( array(
+            'message' => sprintf(
+                /* translators: %d: number of pages visited */
+                __( 'Cache prewarmed: %d pages visited.', 'ct-custom' ),
+                $visited
+            ),
+            'count'   => $visited,
+        ) );
     }
 
     private function verify_ajax_request( $nonce_name ) {

@@ -41,8 +41,8 @@ class SocialIconsWidget extends WP_Widget {
             echo $args['before_title'] . esc_html( TranslationService::resolve_raw( $instance['title'] ) ) . $args['after_title'];
         }
 
-        echo '<div class="widget-social-icons">';
-        echo '<div class="social-icons df aic" role="list" aria-label="' . esc_attr__( 'Social Networks', 'ct-custom' ) . '">';
+        echo '<div class="bs-wsi">';
+        echo '<div class="bs-si df aic" role="list" aria-label="' . esc_attr__( 'Social Networks', 'ct-custom' ) . '">';
 
         $icon_count = 0;
 
@@ -83,7 +83,7 @@ class SocialIconsWidget extends WP_Widget {
         if ( get_theme_mod( 'bs_social_share_enabled', true ) ) {
             echo '<button'
                 . ' type="button"'
-                . ' class="share-button share-with-friend dif aic jcc cp p0"'
+                . ' class="bs-si-sh bs-si-shf dif aic jcc cp p0"'
                 . ' data-url="' . esc_attr( home_url( '/' ) ) . '"'
                 . ' data-title="' . esc_attr( get_bloginfo( 'name' ) ) . '"'
                 . ' data-text="' . esc_attr( get_bloginfo( 'description' ) ) . '"'

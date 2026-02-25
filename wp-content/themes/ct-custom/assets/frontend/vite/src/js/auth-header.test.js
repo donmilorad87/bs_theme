@@ -11,25 +11,25 @@ describe('AuthHeader', () => {
         localStorage.clear();
         vi.clearAllMocks();
         document.body.innerHTML = `
-            <div class="ct-auth-links"
+            <div class="bs-al"
                  data-rest-url="http://test.com/wp-json/ct/v1/"
                  data-nonce="test-nonce"
                  data-cache-version="1">
-                <span class="ct-auth-links__greeting">Hi, John</span>
-                <a href="#" data-ct-auth-action="logout" class="ct-auth-links__link">Logout</a>
+                <span class="bs-al-gr">Hi, John</span>
+                <a href="#" data-ct-auth-action="logout" class="bs-al-lk">Logout</a>
             </div>
         `;
     });
 
-    it('should find .ct-auth-links and initialize', () => {
+    it('should find .bs-al and initialize', () => {
         const authHeader = new AuthHeader();
 
-        const container = document.querySelector('.ct-auth-links');
+        const container = document.querySelector('.bs-al');
         expect(container).not.toBeNull();
         expect(authHeader).toBeDefined();
     });
 
-    it('should return early when no .ct-auth-links exists', () => {
+    it('should return early when no .bs-al exists', () => {
         document.body.innerHTML = '';
 
         const authHeader = new AuthHeader();

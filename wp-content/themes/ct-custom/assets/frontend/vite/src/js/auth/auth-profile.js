@@ -25,7 +25,7 @@ export default class AuthProfile {
      * @param {HTMLElement} container The profile container element.
      */
     handleAvatarUpload(container) {
-        const fileInput = container.querySelector('.ct-auth-form__avatar-file-input');
+        const fileInput = container.querySelector('.bs-af-av-i');
         if (!fileInput) { return; }
 
         fileInput.onchange = () => {
@@ -41,7 +41,7 @@ export default class AuthProfile {
                 .then((data) => {
                     this._setLoading(container, false);
                     if (data.success && data.data) {
-                        const avatarImg = container.querySelector('.ct-auth-form__avatar-img');
+                        const avatarImg = container.querySelector('.bs-af-av');
                         if (avatarImg && data.data.avatar_url) {
                             avatarImg.style.backgroundImage = 'url(' + data.data.avatar_url + ')';
                             avatarImg.innerHTML = '';
@@ -117,14 +117,14 @@ export default class AuthProfile {
         this._api.getAuth('contact/user-messages')
             .then((data) => {
                 if (!data.success || !data.data || !data.data.messages) {
-                    messagesEl.innerHTML = '<p class="ct-auth-form__no-messages fs14">No messages yet.</p>';
+                    messagesEl.innerHTML = '<p class="bs-af-msg-none fs14">No messages yet.</p>';
                     return;
                 }
 
                 const messages = data.data.messages;
 
                 if (messages.length === 0) {
-                    messagesEl.innerHTML = '<p class="ct-auth-form__no-messages fs14">No messages yet.</p>';
+                    messagesEl.innerHTML = '<p class="bs-af-msg-none fs14">No messages yet.</p>';
                     return;
                 }
 
@@ -135,12 +135,12 @@ export default class AuthProfile {
                     const msg = messages[i];
                     const date = new Date(msg.date).toLocaleDateString();
 
-                    html += '<div class="ct-auth-form__message-card">';
-                    html += '<div class="ct-auth-form__message-card-header">';
-                    html += '<span class="ct-auth-form__message-card-date">' + this._escapeHtml(date) + '</span>';
-                    html += '<span class="ct-auth-form__message-card-pointer">' + this._escapeHtml(msg.form_label || msg.pointer || '') + '</span>';
+                    html += '<div class="bs-af-msgc">';
+                    html += '<div class="bs-af-msgc-h">';
+                    html += '<span class="bs-af-msgc-d">' + this._escapeHtml(date) + '</span>';
+                    html += '<span class="bs-af-msgc-p">' + this._escapeHtml(msg.form_label || msg.pointer || '') + '</span>';
                     html += '</div>';
-                    html += '<p class="ct-auth-form__message-card-body fs14">' + this._escapeHtml(msg.body) + '</p>';
+                    html += '<p class="bs-af-msgc-b fs14">' + this._escapeHtml(msg.body) + '</p>';
 
                     if (msg.replies && msg.replies.length > 0) {
                         const replyLimit = Math.min(msg.replies.length, MAX_REPLIES);
@@ -148,8 +148,8 @@ export default class AuthProfile {
                             const reply = msg.replies[r];
                             const replyDate = new Date(reply.date).toLocaleDateString();
 
-                            html += '<div class="ct-auth-form__message-reply">';
-                            html += '<div class="ct-auth-form__message-reply-header">';
+                            html += '<div class="bs-af-msgr">';
+                            html += '<div class="bs-af-msgr-h">';
                             html += '<strong>' + this._escapeHtml(reply.author_name) + '</strong>';
                             html += '<span>' + this._escapeHtml(replyDate) + '</span>';
                             html += '</div>';
@@ -164,7 +164,7 @@ export default class AuthProfile {
                 messagesEl.innerHTML = html;
             })
             .catch(() => {
-                messagesEl.innerHTML = '<p class="ct-auth-form__no-messages fs14">Could not load messages.</p>';
+                messagesEl.innerHTML = '<p class="bs-af-msg-none fs14">Could not load messages.</p>';
             });
     }
 

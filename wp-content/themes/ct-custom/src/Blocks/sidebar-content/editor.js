@@ -34,7 +34,7 @@
 			var clientId = props.clientId;
 
 			var blockProps = useBlockProps({
-				className: 'ct-sidebar-content-editor ct-sidebar-content-editor--' + position,
+				className: 'bs-sb-content-editor bs-sb-content-editor--' + position,
 			});
 
 			var hasDuplicate = useSelect(function (select) {
@@ -68,7 +68,7 @@
 				duplicateNotice = el(Notice, {
 					status:      'warning',
 					isDismissible: false,
-					className:   'ct-sidebar-content-editor__notice',
+					className:   'bs-sb-content-editor__notice',
 				}, __('Multiple sidebar content blocks share this position. Only the first will be used.', 'ct-custom'));
 			}
 
@@ -88,13 +88,13 @@
 						})
 					)
 				),
-				el('div', { className: 'ct-sidebar-content-editor__header' },
+				el('div', { className: 'bs-sb-content-editor__header' },
 					el('span', {
-						className: 'ct-sidebar-content-editor__label',
+						className: 'bs-sb-content-editor__label',
 					}, positionLabel + ' ' + __('Content', 'ct-custom'))
 				),
 				duplicateNotice,
-				el('div', { className: 'ct-sidebar-content-editor__body' },
+				el('div', { className: 'bs-sb-content-editor__body' },
 					el(InnerBlocks, {
 						templateLock: false,
 					})

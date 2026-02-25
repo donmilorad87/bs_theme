@@ -39,7 +39,7 @@ class Footer {
 	/**
 	 * Gather all data needed by the footer template.
 	 *
-	 * @return array{footer_columns: int, has_footer_widgets: bool, footer_copyright: string, current_language: string}
+	 * @return array{footer_columns: int, has_footer_widgets: bool, footer_copyright: string, current_language: string, languages_enabled: bool, default_language: string}
 	 */
 	public function get_footer_data() {
 		$footer_columns = absint( get_theme_mod( 'bs_footer_columns', 3 ) );
@@ -51,7 +51,16 @@ class Footer {
 			$footer_columns = 5;
 		}
 
-		$current_language = function_exists( 'bs_get_current_language' ) ? bs_get_current_language() : 'en';
+		$current_language  = function_exists( 'bs_get_current_language' ) ? bs_get_current_language() : 'en';
+		$languages_enabled = function_exists( 'bs_languages_enabled' ) ? bs_languages_enabled() : true;
+		$default_language  = $current_language;
+		if ( function_exists( 'bs_get_language_manager' ) ) {
+			$mgr     = bs_get_language_manager();
+			$default = $mgr->get_default();
+			if ( is_array( $default ) && ! empty( $default['iso2'] ) ) {
+				$default_language = (string) $default['iso2'];
+			}
+		}
 
 		$has_footer_widgets = false;
 		$max_columns        = 5;
@@ -60,9 +69,21 @@ class Footer {
 			if ( $i > $footer_columns ) {
 				continue;
 			}
-			if ( is_active_sidebar( 'footer-column-' . $i . '-' . $current_language ) ) {
+			$sidebar_id = $languages_enabled
+				? 'footer-column-' . $i . '-' . $current_language
+				: 'footer-column-' . $i;
+
+			if ( is_active_sidebar( $sidebar_id ) ) {
 				$has_footer_widgets = true;
 				break;
+			}
+
+            if ( $languages_enabled ) {
+                $fallback_id = 'footer-column-' . $i . '-' . $default_language;
+                if ( $fallback_id !== $sidebar_id && is_active_sidebar( $fallback_id ) ) {
+                    $has_footer_widgets = true;
+                    break;
+                }
 			}
 		}
 
@@ -80,6 +101,8 @@ class Footer {
 			'has_footer_widgets' => $has_footer_widgets,
 			'footer_copyright'   => $footer_copyright,
 			'current_language'   => $current_language,
+			'languages_enabled'  => $languages_enabled,
+			'default_language'   => $default_language,
 		);
 	}
 }

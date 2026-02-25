@@ -679,6 +679,7 @@ class LanguagePageManager {
 
     /** @var string[] Sidebar base slugs (without language suffix). */
     private static $sidebar_bases = array(
+        'top-bar',
         'sidebar-left',
         'sidebar-right',
         'footer-column-1',
@@ -686,6 +687,8 @@ class LanguagePageManager {
         'footer-column-3',
         'footer-column-4',
         'footer-column-5',
+        'before-footer',
+        'after-footer',
     );
 
     /** @var int Maximum widget types to process during cloning. */
@@ -720,7 +723,7 @@ class LanguagePageManager {
         $clone_cache     = array();
         $dirty_types     = array();
         $populated       = 0;
-        $max             = 7;
+        $max             = count( self::$sidebar_bases );
         $count           = 0;
 
         foreach ( self::$sidebar_bases as $base ) {
@@ -930,7 +933,7 @@ class LanguagePageManager {
 
         $sidebars = get_option( 'sidebars_widgets', array() );
         $cleared  = 0;
-        $max      = 7;
+        $max      = count( self::$sidebar_bases );
         $count    = 0;
 
         foreach ( self::$sidebar_bases as $base ) {
@@ -981,7 +984,7 @@ class LanguagePageManager {
         $dirty_types = array();
         $cloned      = 0;
         $changed     = false;
-        $max         = 7;
+        $max         = count( self::$sidebar_bases );
         $count       = 0;
 
         /* Collect all widget IDs in default language sidebars */
@@ -1077,7 +1080,7 @@ class LanguagePageManager {
         /* Collect widget IDs assigned to the target language */
         $target_widgets = array();
         $tw_count       = 0;
-        $max            = 7;
+        $max            = count( self::$sidebar_bases );
 
         foreach ( self::$sidebar_bases as $base ) {
             if ( $tw_count >= $max ) { break; }

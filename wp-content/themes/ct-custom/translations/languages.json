@@ -9,7 +9,7 @@
             "en_US"
         ],
         "enabled": true,
-        "is_default": true
+        "is_default": false
     },
     {
         "id": "lang_sr_b572f6c7",
@@ -21,6 +21,6 @@
             "sr_RS"
         ],
         "enabled": true,
-        "is_default": false
+        "is_default": true
     }
 ]

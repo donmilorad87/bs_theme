@@ -150,6 +150,48 @@ class MetaTagsTest extends SeoTestCase {
 		$this->assertStringContainsString( 'og:site_name', $output );
 	}
 
+	public function test_open_graph_uses_default_image_when_missing(): void {
+		$this->createPost( 1, 'OG Default Image' );
+		update_option( 'bs_seo_global_default_og_image', 'https://example.com/default-og.jpg' );
+
+		ob_start();
+		$this->service->output_open_graph();
+		$output = ob_get_clean();
+
+		$this->assertStringContainsString( 'og:image', $output );
+		$this->assertStringContainsString( 'https://example.com/default-og.jpg', $output );
+	}
+
+	public function test_open_graph_uses_site_logo_when_no_default(): void {
+		$this->createPost( 1, 'OG Logo Image' );
+		$GLOBALS['bs_test_options']['theme_mod_custom_logo'] = 42;
+		$GLOBALS['bs_test_options']['_attachment_urls'][42] = 'https://example.com/logo.png';
+
+		ob_start();
+		$this->service->output_open_graph();
+		$output = ob_get_clean();
+
+		$this->assertStringContainsString( 'og:image', $output );
+		$this->assertStringContainsString( 'https://example.com/logo.png', $output );
+	}
+
+	public function test_output_open_graph_facebook_meta(): void {
+		$this->createPost( 1, 'FB Test Page' );
+		update_option( 'bs_seo_global_facebook_app_id', '123456789' );
+		update_option( 'bs_seo_global_facebook_admins', '111, 222 333' );
+
+		ob_start();
+		$this->service->output_open_graph();
+		$output = ob_get_clean();
+
+		$this->assertStringContainsString( 'fb:app_id', $output );
+		$this->assertStringContainsString( '123456789', $output );
+		$this->assertStringContainsString( 'fb:admins', $output );
+		$this->assertStringContainsString( '111', $output );
+		$this->assertStringContainsString( '222', $output );
+		$this->assertStringContainsString( '333', $output );
+	}
+
 	public function test_output_twitter_cards(): void {
 		$this->createPost( 1, 'Twitter Test' );
 		$this->setPostMeta( 1, 'bs_seo_twitter_title', 'Twitter Title' );
@@ -165,6 +207,18 @@ class MetaTagsTest extends SeoTestCase {
 		$this->assertStringContainsString( '@testuser', $output );
 		$this->assertStringContainsString( 'Twitter Title', $output );
 		$this->assertStringContainsString( 'Twitter Desc', $output );
+	}
+
+	public function test_twitter_uses_default_image_when_missing(): void {
+		$this->createPost( 1, 'Twitter Default Image' );
+		update_option( 'bs_seo_global_default_og_image', 'https://example.com/default-og.jpg' );
+
+		ob_start();
+		$this->service->output_twitter_cards();
+		$output = ob_get_clean();
+
+		$this->assertStringContainsString( 'twitter:image', $output );
+		$this->assertStringContainsString( 'https://example.com/default-og.jpg', $output );
 	}
 
 	public function test_output_pinterest_with_verification(): void {
@@ -222,6 +276,18 @@ class MetaTagsTest extends SeoTestCase {
 
 		$this->assertStringContainsString( 'article:author', $output );
 		$this->assertStringContainsString( 'Jane Smith', $output );
+	}
+
+	public function test_og_outputs_article_publisher_for_posts(): void {
+		$this->createPost( 1, 'Publisher Post', 'Content here.', 'post' );
+		update_option( 'bs_seo_global_facebook_page', 'https://facebook.com/testpage' );
+
+		ob_start();
+		$this->service->output_open_graph();
+		$output = ob_get_clean();
+
+		$this->assertStringContainsString( 'article:publisher', $output );
+		$this->assertStringContainsString( 'https://facebook.com/testpage', $output );
 	}
 
 	public function test_og_outputs_article_section_for_posts(): void {

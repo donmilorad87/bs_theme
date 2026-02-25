@@ -2,6 +2,8 @@
 
 namespace BSCustom\Cpt;
 
+use BSCustom\Storage\ThemeDataStore;
+
 class ContactFormCpt {
 
     const POST_TYPE   = 'bs_contact_form';
@@ -35,6 +37,23 @@ class ContactFormCpt {
     }
 
     private function maybe_seed_default_form() {
+        if ( class_exists( ThemeDataStore::class ) ) {
+            $table_forms = ThemeDataStore::get_contact_forms( 1 );
+            if ( ! empty( $table_forms ) ) {
+                return;
+            }
+
+            $saved_id = ThemeDataStore::save_contact_form(
+                0,
+                __( 'Contact Us', 'ct-custom' ),
+                self::get_default_config(),
+                'publish'
+            );
+            if ( $saved_id > 0 ) {
+                return;
+            }
+        }
+
         $existing = get_posts( array(
             'post_type'      => self::POST_TYPE,
             'post_status'    => array( 'publish', 'draft', 'private' ),
@@ -187,6 +206,13 @@ class ContactFormCpt {
      * @return array
      */
     public static function get_form_config( int $form_id ): array {
+        if ( class_exists( ThemeDataStore::class ) ) {
+            $table_form = ThemeDataStore::get_contact_form( $form_id );
+            if ( ! empty( $table_form ) && isset( $table_form['config'] ) && is_array( $table_form['config'] ) ) {
+                return self::normalize_config( $table_form['config'] );
+            }
+        }
+
         $raw = get_post_meta( $form_id, '_bs_contact_form_config', true );
 
         if ( ! is_string( $raw ) || '' === $raw ) {
@@ -209,6 +235,18 @@ class ContactFormCpt {
      * @return array
      */
     public static function get_form( int $form_id ): array {
+        if ( class_exists( ThemeDataStore::class ) ) {
+            $table_form = ThemeDataStore::get_contact_form( $form_id );
+            if ( ! empty( $table_form ) ) {
+                return array(
+                    'id'       => (int) $table_form['id'],
+                    'title'    => isset( $table_form['title'] ) ? (string) $table_form['title'] : '',
+                    'settings' => isset( $table_form['settings'] ) && is_array( $table_form['settings'] ) ? $table_form['settings'] : array(),
+                    'fields'   => isset( $table_form['fields'] ) && is_array( $table_form['fields'] ) ? $table_form['fields'] : array(),
+                );
+            }
+        }
+
         $post = get_post( $form_id );
         if ( ! $post || self::POST_TYPE !== $post->post_type ) {
             return array();
@@ -230,6 +268,13 @@ class ContactFormCpt {
      * @return int
      */
     public static function get_first_form_id(): int {
+        if ( class_exists( ThemeDataStore::class ) ) {
+            $table_id = ThemeDataStore::get_first_contact_form_id();
+            if ( $table_id > 0 ) {
+                return $table_id;
+            }
+        }
+
         $posts = get_posts( array(
             'post_type'      => self::POST_TYPE,
             'post_status'    => array( 'publish', 'draft', 'private' ),
@@ -254,6 +299,13 @@ class ContactFormCpt {
      */
     public static function get_forms( int $limit = 50 ): array {
         $limit = max( 1, min( self::MAX_FORMS, $limit ) );
+
+        if ( class_exists( ThemeDataStore::class ) ) {
+            $table_forms = ThemeDataStore::get_contact_forms( $limit );
+            if ( ! empty( $table_forms ) ) {
+                return $table_forms;
+            }
+        }
 
         $posts = get_posts( array(
             'post_type'      => self::POST_TYPE,

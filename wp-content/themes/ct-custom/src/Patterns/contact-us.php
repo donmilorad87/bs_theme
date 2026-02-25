@@ -13,8 +13,8 @@ $bs_title = esc_html( get_theme_mod( 'bs_contact_us_title', 'CONTACT US' ) );
 <!-- wp:group {"layout":{"type":"constrained"}} -->
 <div class="wp-block-group">
 
-<!-- wp:heading {"level":2,"style":{"typography":{"textTransform":"uppercase"}},"className":"section-title"} -->
-<h2 class="wp-block-heading section-title" style="text-transform:uppercase"><?php echo $bs_title; ?></h2>
+<!-- wp:heading {"level":2,"style":{"typography":{"textTransform":"uppercase"}},"className":"bs-sec-t"} -->
+<h2 class="wp-block-heading bs-sec-t" style="text-transform:uppercase"><?php echo $bs_title; ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:shortcode -->

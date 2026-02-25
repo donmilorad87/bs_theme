@@ -42,6 +42,10 @@ class PageLanguageFilter {
         assert( is_string( $hook ), 'Hook must be a string' );
         assert( is_admin(), 'Must be in admin context' );
 
+        if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+            return;
+        }
+
         if ( 'edit.php' !== $hook ) {
             return;
         }
@@ -74,6 +78,10 @@ class PageLanguageFilter {
         assert( is_string( $post_type ), 'Post type must be a string' );
 
         if ( self::POST_TYPE !== $post_type ) {
+            return;
+        }
+
+        if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
             return;
         }
 
@@ -136,6 +144,10 @@ class PageLanguageFilter {
             return;
         }
 
+        if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+            return;
+        }
+
         $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
         if ( null === $screen || 'edit' !== $screen->base || self::POST_TYPE !== $screen->post_type ) {
             return;
@@ -171,41 +183,32 @@ class PageLanguageFilter {
      * @return array<string, int> Associative array of iso2 => count.
      */
     private function count_pages_by_language(): array {
-        global $wpdb;
+        $statuses = array( 'publish', 'draft', 'pending', 'private' );
 
-        assert( $wpdb instanceof \wpdb, 'wpdb must be available' );
-
-        $statuses     = array( 'publish', 'draft', 'pending', 'private' );
-        $placeholders = implode( ',', array_fill( 0, count( $statuses ), '%s' ) );
-
-        $sql = $wpdb->prepare(
-            "SELECT pm.meta_value AS lang, COUNT(*) AS cnt
-               FROM {$wpdb->postmeta} pm
-               JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-              WHERE pm.meta_key = %s
-                AND p.post_type = %s
-                AND p.post_status IN ({$placeholders})
-           GROUP BY pm.meta_value",
-            array_merge(
-                array( self::META_KEY, self::POST_TYPE ),
-                $statuses
+        $results = \Dbout\WpOrm\Models\Post::query()
+            ->join(
+                ( new \Dbout\WpOrm\Models\Meta\PostMeta() )->getTable() . ' as pm',
+                ( new \Dbout\WpOrm\Models\Post() )->getTable() . '.ID',
+                '=',
+                'pm.post_id'
             )
-        );
-
-        $results = $wpdb->get_results( $sql );
-
-        assert( is_array( $results ) || null === $results, 'DB results must be array or null' );
+            ->where( 'pm.meta_key', self::META_KEY )
+            ->where( \Dbout\WpOrm\Models\Post::TYPE, self::POST_TYPE )
+            ->whereIn( \Dbout\WpOrm\Models\Post::STATUS, $statuses )
+            ->groupBy( 'pm.meta_value' )
+            ->selectRaw( 'pm.meta_value as lang, COUNT(*) as cnt' )
+            ->get();
 
         $counts = array();
         $limit  = self::MAX_LANGUAGES;
         $idx    = 0;
 
-        if ( is_array( $results ) ) {
-            for ( $i = 0, $len = count( $results ); $i < $len && $idx < $limit; $i++ ) {
-                $row = $results[ $i ];
-                $counts[ $row->lang ] = (int) $row->cnt;
-                $idx++;
+        foreach ( $results as $row ) {
+            if ( $idx >= $limit ) {
+                break;
             }
+            $counts[ $row->lang ] = (int) $row->cnt;
+            $idx++;
         }
 
         return $counts;

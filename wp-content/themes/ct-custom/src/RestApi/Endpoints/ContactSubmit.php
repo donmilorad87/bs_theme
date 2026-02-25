@@ -3,8 +3,8 @@
  * REST Contact Submit Endpoint
  *
  * Handles public contact form submissions via POST /wp-json/ct-auth/v1/contact/submit.
- * Rate-limited to 5 per IP per hour. Creates a bs_contact_message CPT post,
- * supports dynamic fields, optional captcha, and file uploads.
+ * Rate-limited to 5 per IP per hour. Persists contact messages in BS custom tables
+ * (with optional CPT mirroring), supports dynamic fields, optional captcha, and file uploads.
  *
  * @package BSCustom\RestApi\Endpoints
  */
@@ -17,6 +17,7 @@ use BSCustom\Cpt\ContactMessageCpt;
 use BSCustom\Cpt\ContactFormCpt;
 use BSCustom\Services\MailService;
 use BSCustom\Services\EmailTemplate;
+use BSCustom\Storage\ThemeDataStore;
 
 class ContactSubmit {
 
@@ -197,32 +198,65 @@ class ContactSubmit {
             }
         }
 
-        $post_id = wp_insert_post( array(
-            'post_type'   => ContactMessageCpt::POST_TYPE,
-            'post_title'  => sanitize_text_field( $post_title ),
-            'post_status' => 'publish',
-        ) );
+        $message_id = 0;
 
-        if ( is_wp_error( $post_id ) || 0 === $post_id ) {
-            $this->log( 'Server error: wp_insert_post failed for contact message' );
-            return new \WP_REST_Response( array(
-                'success' => false,
-                'message' => __( 'Failed to save message.', 'ct-custom' ),
-            ), 500 );
+        if ( class_exists( ThemeDataStore::class ) ) {
+            $message_meta = array(
+                '_ct_msg_sender_name'  => $sender_name,
+                '_ct_msg_sender_email' => $sender_email,
+                '_ct_msg_sender_phone' => $sender_phone,
+                '_ct_msg_body'         => $body,
+                '_ct_msg_form_id'      => $form_id,
+                '_ct_msg_form_label'   => $form['title'],
+                '_ct_msg_fields'       => $fields_data,
+                '_ct_msg_attachments'  => $attachments,
+                '_ct_msg_user_id'      => $user_id,
+                '_ct_msg_is_read'      => '0',
+                '_ct_msg_replies'      => array(),
+                '_ct_msg_ip'           => $ip,
+            );
+
+            $message_id = ThemeDataStore::create_contact_message( array(
+                'title'  => sanitize_text_field( $post_title ),
+                'status' => 'publish',
+                'meta'   => $message_meta,
+            ) );
         }
 
-        update_post_meta( $post_id, '_ct_msg_sender_name', $sender_name );
-        update_post_meta( $post_id, '_ct_msg_sender_email', $sender_email );
-        update_post_meta( $post_id, '_ct_msg_sender_phone', $sender_phone );
-        update_post_meta( $post_id, '_ct_msg_body', $body );
-        update_post_meta( $post_id, '_ct_msg_form_id', $form_id );
-        update_post_meta( $post_id, '_ct_msg_form_label', $form['title'] );
-        update_post_meta( $post_id, '_ct_msg_fields', wp_json_encode( $fields_data ) );
-        update_post_meta( $post_id, '_ct_msg_attachments', wp_json_encode( $attachments ) );
-        update_post_meta( $post_id, '_ct_msg_user_id', $user_id );
-        update_post_meta( $post_id, '_ct_msg_is_read', '0' );
-        update_post_meta( $post_id, '_ct_msg_replies', '[]' );
-        update_post_meta( $post_id, '_ct_msg_ip', $ip );
+        if ( $message_id <= 0 ) {
+            $legacy_id = wp_insert_post( array(
+                'post_type'   => ContactMessageCpt::POST_TYPE,
+                'post_title'  => sanitize_text_field( $post_title ),
+                'post_status' => 'publish',
+            ) );
+
+            if ( is_wp_error( $legacy_id ) || 0 === $legacy_id ) {
+                $this->log( 'Server error: failed to persist contact message' );
+                return new \WP_REST_Response( array(
+                    'success' => false,
+                    'message' => __( 'Failed to save message.', 'ct-custom' ),
+                ), 500 );
+            }
+
+            $message_id = (int) $legacy_id;
+
+            update_post_meta( $message_id, '_ct_msg_sender_name', $sender_name );
+            update_post_meta( $message_id, '_ct_msg_sender_email', $sender_email );
+            update_post_meta( $message_id, '_ct_msg_sender_phone', $sender_phone );
+            update_post_meta( $message_id, '_ct_msg_body', $body );
+            update_post_meta( $message_id, '_ct_msg_form_id', $form_id );
+            update_post_meta( $message_id, '_ct_msg_form_label', $form['title'] );
+            update_post_meta( $message_id, '_ct_msg_fields', wp_json_encode( $fields_data ) );
+            update_post_meta( $message_id, '_ct_msg_attachments', wp_json_encode( $attachments ) );
+            update_post_meta( $message_id, '_ct_msg_user_id', $user_id );
+            update_post_meta( $message_id, '_ct_msg_is_read', '0' );
+            update_post_meta( $message_id, '_ct_msg_replies', '[]' );
+            update_post_meta( $message_id, '_ct_msg_ip', $ip );
+
+            if ( class_exists( ThemeDataStore::class ) ) {
+                ThemeDataStore::sync_post_by_id( $message_id );
+            }
+        }
 
         $email_enabled = true;
         if ( function_exists( 'bs_email_enabled' ) ) {

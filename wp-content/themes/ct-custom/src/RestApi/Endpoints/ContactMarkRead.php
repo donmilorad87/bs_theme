@@ -12,6 +12,7 @@ namespace BSCustom\RestApi\Endpoints;
 
 use BSCustom\RestApi\RestLogger;
 use BSCustom\Cpt\ContactMessageCpt;
+use BSCustom\Storage\ThemeDataStore;
 
 class ContactMarkRead {
 
@@ -58,6 +59,23 @@ class ContactMarkRead {
 		$is_read    = (bool) $request->get_param( 'is_read' );
 
 		assert( $message_id > 0, 'Message ID must be positive' );
+
+		if ( class_exists( ThemeDataStore::class ) ) {
+			$table_updated = ThemeDataStore::set_contact_message_read( $message_id, $is_read );
+			if ( $table_updated ) {
+				$post = get_post( $message_id );
+				if ( $post && ContactMessageCpt::POST_TYPE === $post->post_type ) {
+					update_post_meta( $message_id, '_ct_msg_is_read', $is_read ? '1' : '0' );
+				}
+
+				return new \WP_REST_Response( array(
+					'success' => true,
+					'message' => $is_read
+						? __( 'Message marked as read.', 'ct-custom' )
+						: __( 'Message marked as unread.', 'ct-custom' ),
+				), 200 );
+			}
+		}
 
 		$post = get_post( $message_id );
 

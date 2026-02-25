@@ -58,6 +58,7 @@
 
 /* Active nav highlighting */
 #rd_export_import:checked ~ .ct-admin-layout .ct-admin-nav__item[for="rd_export_import"],
+#rd_blog:checked ~ .ct-admin-layout .ct-admin-nav__item[for="rd_blog"],
 #rd_contact:checked ~ .ct-admin-layout .ct-admin-nav__item[for="rd_contact"],
 #rd_languages:checked ~ .ct-admin-layout .ct-admin-nav__item[for="rd_languages"],
 #rd_email:checked ~ .ct-admin-layout .ct-admin-nav__item[for="rd_email"],
@@ -71,6 +72,7 @@
 
 /* Panel switching */
 #rd_export_import:checked ~ .ct-admin-layout .ct-admin-panel--export-import,
+#rd_blog:checked ~ .ct-admin-layout .ct-admin-panel--blog,
 #rd_contact:checked ~ .ct-admin-layout .ct-admin-panel--contact,
 #rd_languages:checked ~ .ct-admin-layout .ct-admin-panel--languages,
 #rd_email:checked ~ .ct-admin-layout .ct-admin-panel--email,

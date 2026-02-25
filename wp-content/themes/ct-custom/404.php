@@ -19,7 +19,7 @@ get_header();
 				</header><!-- .page-header -->
 
 				<div class="page-content">
-					<p class="ct-p"><?php esc_html_e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'ct-custom' ); ?></p>
+					<p class="bs-p"><?php esc_html_e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'ct-custom' ); ?></p>
 
 					<?php
 					get_search_form();
@@ -44,7 +44,7 @@ get_header();
 
 					<?php
 					/* translators: %1$s: smiley */
-					$bs_custom_archive_content = '<p class="ct-p">' . sprintf( esc_html__( 'Try looking in the monthly archives. %1$s', 'ct-custom' ), convert_smilies( ':)' ) ) . '</p>';
+					$bs_custom_archive_content = '<p class="bs-p">' . sprintf( esc_html__( 'Try looking in the monthly archives. %1$s', 'ct-custom' ), convert_smilies( ':)' ) ) . '</p>';
 					the_widget( 'WP_Widget_Archives', 'dropdown=1', "after_title=</h2>$bs_custom_archive_content" );
 
 					the_widget( 'WP_Widget_Tag_Cloud' );

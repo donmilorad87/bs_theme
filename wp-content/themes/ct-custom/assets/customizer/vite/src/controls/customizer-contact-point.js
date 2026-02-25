@@ -117,7 +117,7 @@ CustomizerContactPoint.prototype._renderForm = function () {
         /* Company */
         + '<div class="ct-cp-field">'
         + '<label>Company</label>'
-        + '<input type="text" class="ct-cp-company" maxlength="200" value="' + escapeHtml(data.company) + '" placeholder="e.g. Blazing Sun">'
+        + '<input type="text" class="bs-cp-co" maxlength="200" value="' + escapeHtml(data.company) + '" placeholder="e.g. Blazing Sun">'
         + '</div>'
 
         /* Telephone */
@@ -129,13 +129,13 @@ CustomizerContactPoint.prototype._renderForm = function () {
         /* Fax */
         + '<div class="ct-cp-field">'
         + '<label>Fax</label>'
-        + '<input type="text" class="ct-cp-fax" maxlength="50" value="' + escapeHtml(data.fax_number) + '" placeholder="e.g. +1 (555) 123-4568">'
+        + '<input type="text" class="bs-cp-fx" maxlength="50" value="' + escapeHtml(data.fax_number) + '" placeholder="e.g. +1 (555) 123-4568">'
         + '</div>'
 
         /* Email */
         + '<div class="ct-cp-field">'
         + '<label>Email</label>'
-        + '<input type="email" class="ct-cp-email" maxlength="254" value="' + escapeHtml(data.email) + '" placeholder="e.g. info@example.com">'
+        + '<input type="email" class="bs-cp-em" maxlength="254" value="' + escapeHtml(data.email) + '" placeholder="e.g. info@example.com">'
         + '</div>'
 
         /* Contact Type */
@@ -150,25 +150,25 @@ CustomizerContactPoint.prototype._renderForm = function () {
         /* Street Number */
         + '<div class="ct-cp-field">'
         + '<label>Street Number</label>'
-        + '<input type="text" class="ct-cp-street-number" maxlength="20" value="' + escapeHtml(data.address.street_number) + '">'
+        + '<input type="text" class="bs-cp-st-number" maxlength="20" value="' + escapeHtml(data.address.street_number) + '">'
         + '</div>'
 
         /* Street Address */
         + '<div class="ct-cp-field">'
         + '<label>Street Address</label>'
-        + '<input type="text" class="ct-cp-street-address" maxlength="200" value="' + escapeHtml(data.address.street_address) + '">'
+        + '<input type="text" class="bs-cp-st-address" maxlength="200" value="' + escapeHtml(data.address.street_address) + '">'
         + '</div>'
 
         /* City */
         + '<div class="ct-cp-field">'
         + '<label>City</label>'
-        + '<input type="text" class="ct-cp-city" maxlength="100" value="' + escapeHtml(data.address.city) + '">'
+        + '<input type="text" class="bs-cp-ci" maxlength="100" value="' + escapeHtml(data.address.city) + '">'
         + '</div>'
 
         /* State */
         + '<div class="ct-cp-field">'
         + '<label>State</label>'
-        + '<input type="text" class="ct-cp-state" maxlength="100" value="' + escapeHtml(data.address.state) + '">'
+        + '<input type="text" class="bs-cp-sta" maxlength="100" value="' + escapeHtml(data.address.state) + '">'
         + '</div>'
 
         /* Postal Code */
@@ -180,7 +180,7 @@ CustomizerContactPoint.prototype._renderForm = function () {
         /* Country */
         + '<div class="ct-cp-field">'
         + '<label>Country</label>'
-        + '<input type="text" class="ct-cp-country" maxlength="100" value="' + escapeHtml(data.address.country) + '">'
+        + '<input type="text" class="bs-cp-ct" maxlength="100" value="' + escapeHtml(data.address.country) + '">'
         + '</div>'
 
         + '</div>';
@@ -210,18 +210,18 @@ CustomizerContactPoint.prototype._readForm = function () {
     assert(form instanceof HTMLElement, 'form must exist');
 
     return {
-        company: form.querySelector('.ct-cp-company').value,
+        company: form.querySelector('.bs-cp-co').value,
         telephone: form.querySelector('.ct-cp-telephone').value,
-        fax_number: form.querySelector('.ct-cp-fax').value,
-        email: form.querySelector('.ct-cp-email').value,
+        fax_number: form.querySelector('.bs-cp-fx').value,
+        email: form.querySelector('.bs-cp-em').value,
         contact_type: form.querySelector('.ct-cp-contact-type').value,
         address: {
-            street_number: form.querySelector('.ct-cp-street-number').value,
-            street_address: form.querySelector('.ct-cp-street-address').value,
-            city: form.querySelector('.ct-cp-city').value,
-            state: form.querySelector('.ct-cp-state').value,
+            street_number: form.querySelector('.bs-cp-st-number').value,
+            street_address: form.querySelector('.bs-cp-st-address').value,
+            city: form.querySelector('.bs-cp-ci').value,
+            state: form.querySelector('.bs-cp-sta').value,
             postal_code: form.querySelector('.ct-cp-postal-code').value,
-            country: form.querySelector('.ct-cp-country').value
+            country: form.querySelector('.bs-cp-ct').value
         }
     };
 };

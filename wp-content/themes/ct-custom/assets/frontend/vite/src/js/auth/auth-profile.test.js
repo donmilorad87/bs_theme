@@ -28,8 +28,8 @@ describe('AuthProfile', () => {
             <input name="new_password_confirm" value="" />
             <div data-ct-password-section></div>
             <div id="bs_profile_messages"></div>
-            <input type="file" class="ct-auth-form__avatar-file-input" />
-            <div class="ct-auth-form__avatar-img"></div>
+            <input type="file" class="bs-af-av-i" />
+            <div class="bs-af-av"></div>
         `;
         return container;
     }

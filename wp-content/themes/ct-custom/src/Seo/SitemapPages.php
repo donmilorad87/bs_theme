@@ -463,13 +463,7 @@ class SitemapPages {
      * @return array<int, int>
      */
     private function getAuthorIdsForLanguage( $lang, $limit ) {
-        global $wpdb;
-
         $limit = max( 1, min( self::MAX_URLS, (int) $limit ) );
-
-        if ( ! isset( $wpdb ) ) {
-            return array();
-        }
 
         $post_ids = $this->getLanguagePostIds( $lang, $limit );
 
@@ -477,23 +471,13 @@ class SitemapPages {
             return array();
         }
 
-        $posts_table  = $wpdb->posts;
-        $placeholders = implode( ',', array_fill( 0, count( $post_ids ), '%d' ) );
-        $sql = $wpdb->prepare(
-            "SELECT DISTINCT post_author
-             FROM {$posts_table}
-             WHERE ID IN ({$placeholders})
-               AND post_author > 0",
-            $post_ids
-        );
-
-        $ids = $wpdb->get_col( $sql );
-
-        if ( ! is_array( $ids ) ) {
-            return array();
-        }
-
-        $ids = array_map( 'intval', $ids );
+        $ids = \Dbout\WpOrm\Models\Post::query()
+            ->whereIn( \Dbout\WpOrm\Models\Post::POST_ID, $post_ids )
+            ->where( \Dbout\WpOrm\Models\Post::AUTHOR, '>', 0 )
+            ->distinct()
+            ->pluck( \Dbout\WpOrm\Models\Post::AUTHOR )
+            ->map( 'intval' )
+            ->all();
 
         return array_slice( $ids, 0, $limit );
     }

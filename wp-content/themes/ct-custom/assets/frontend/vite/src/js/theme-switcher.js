@@ -40,7 +40,7 @@ export default class ThemeSwitcher {
     }
 
     _syncToggleAria() {
-        const buttons = document.querySelectorAll('.theme-toggle');
+        const buttons = document.querySelectorAll('.bs-tt');
         const isDark = this._getCurrentTheme() === THEME_DARK;
 
         assert(buttons !== null, 'querySelectorAll must return a NodeList');
@@ -74,7 +74,7 @@ export default class ThemeSwitcher {
         assert(typeof document.addEventListener === 'function', 'addEventListener must exist');
 
         document.addEventListener('click', (e) => {
-            const btn = e.target.closest('.theme-toggle');
+            const btn = e.target.closest('.bs-tt');
             if (!btn) { return; }
             this._handleToggleClick();
         });

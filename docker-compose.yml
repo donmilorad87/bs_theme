@@ -18,6 +18,7 @@ services:
   wordpress:
     build: ./docker/wordpress
     restart: unless-stopped
+    shm_size: 256m
     depends_on:
       mysql:
         condition: service_healthy

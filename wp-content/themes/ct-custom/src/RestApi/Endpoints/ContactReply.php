@@ -14,6 +14,7 @@ use BSCustom\RestApi\RestLogger;
 use BSCustom\Cpt\ContactMessageCpt;
 use BSCustom\Services\MailService;
 use BSCustom\Services\EmailTemplate;
+use BSCustom\Storage\ThemeDataStore;
 
 class ContactReply {
 
@@ -64,9 +65,16 @@ class ContactReply {
 		assert( $message_id > 0, 'Message ID must be positive' );
 		assert( is_string( $reply_body ) && strlen( $reply_body ) > 0, 'Reply body must be non-empty' );
 
-		$post = get_post( $message_id );
+		$table_message = array();
+		if ( class_exists( ThemeDataStore::class ) ) {
+			$table_message = ThemeDataStore::get_contact_message( $message_id );
+		}
 
-		if ( ! $post || ContactMessageCpt::POST_TYPE !== $post->post_type ) {
+		$post = get_post( $message_id );
+		$has_table_message = ! empty( $table_message );
+		$has_post_message  = ( $post && ContactMessageCpt::POST_TYPE === $post->post_type );
+
+		if ( ! $has_table_message && ! $has_post_message ) {
 			$this->log( 'Not found: message_id=' . $message_id );
 			return new \WP_REST_Response( array(
 				'success' => false,
@@ -74,7 +82,9 @@ class ContactReply {
 			), 404 );
 		}
 
-		$msg_user_id = (int) get_post_meta( $message_id, '_ct_msg_user_id', true );
+		$msg_user_id = $has_table_message
+			? (int) $table_message['user_id']
+			: (int) get_post_meta( $message_id, '_ct_msg_user_id', true );
 
 		$email_enabled = true;
 		if ( function_exists( 'bs_email_enabled' ) ) {
@@ -90,7 +100,9 @@ class ContactReply {
 				), 400 );
 			}
 
-			$sender_email = get_post_meta( $message_id, '_ct_msg_sender_email', true );
+			$sender_email = $has_table_message
+				? (string) $table_message['sender_email']
+				: (string) get_post_meta( $message_id, '_ct_msg_sender_email', true );
 			if ( empty( $sender_email ) || ! is_email( $sender_email ) ) {
 				$this->log( 'Validation failed: guest reply missing sender email, message_id=' . $message_id );
 				return new \WP_REST_Response( array(
@@ -101,8 +113,17 @@ class ContactReply {
 		}
 
 		$current_user = wp_get_current_user();
-		$replies_raw  = get_post_meta( $message_id, '_ct_msg_replies', true );
-		$replies      = json_decode( $replies_raw, true );
+		$replies      = $has_table_message
+			? ( isset( $table_message['replies'] ) && is_array( $table_message['replies'] ) ? $table_message['replies'] : array() )
+			: array();
+
+		if ( ! $has_table_message ) {
+			$replies_raw = get_post_meta( $message_id, '_ct_msg_replies', true );
+			$decoded     = json_decode( $replies_raw, true );
+			if ( is_array( $decoded ) ) {
+				$replies = $decoded;
+			}
+		}
 
 		if ( ! is_array( $replies ) ) {
 			$replies = array();
@@ -125,8 +146,14 @@ class ContactReply {
 
 		$replies[] = $reply;
 
-		update_post_meta( $message_id, '_ct_msg_replies', wp_json_encode( $replies ) );
-		update_post_meta( $message_id, '_ct_msg_is_read', '1' );
+		if ( class_exists( ThemeDataStore::class ) && $has_table_message ) {
+			ThemeDataStore::add_contact_message_reply( $message_id, $reply );
+		}
+
+		if ( $has_post_message ) {
+			update_post_meta( $message_id, '_ct_msg_replies', wp_json_encode( $replies ) );
+			update_post_meta( $message_id, '_ct_msg_is_read', '1' );
+		}
 
 		$this->send_reply_email( $message_id, $reply_body, $current_user->display_name );
 
@@ -158,9 +185,18 @@ class ContactReply {
 			return;
 		}
 
-		$sender_email = get_post_meta( $message_id, '_ct_msg_sender_email', true );
+		$table_message = array();
+		if ( class_exists( ThemeDataStore::class ) ) {
+			$table_message = ThemeDataStore::get_contact_message( $message_id );
+		}
+
+		$sender_email = ! empty( $table_message )
+			? (string) $table_message['sender_email']
+			: (string) get_post_meta( $message_id, '_ct_msg_sender_email', true );
 		if ( empty( $sender_email ) || ! is_email( $sender_email ) ) {
-			$msg_user_id = (int) get_post_meta( $message_id, '_ct_msg_user_id', true );
+			$msg_user_id = ! empty( $table_message )
+				? (int) $table_message['user_id']
+				: (int) get_post_meta( $message_id, '_ct_msg_user_id', true );
 			if ( $msg_user_id > 0 ) {
 				$user = get_user_by( 'id', $msg_user_id );
 				if ( $user && ! empty( $user->user_email ) ) {
@@ -173,7 +209,12 @@ class ContactReply {
 			return;
 		}
 
-		$original_subject = get_the_title( $message_id );
+		$original_subject = ! empty( $table_message )
+			? (string) $table_message['subject']
+			: get_the_title( $message_id );
+		if ( '' === $original_subject ) {
+			$original_subject = __( 'Contact Message', 'ct-custom' );
+		}
 		$email_tpl        = new EmailTemplate();
 		$mail_service     = new MailService();
 		$html             = $email_tpl->contact_reply( $original_subject, $reply_body, $admin_name );

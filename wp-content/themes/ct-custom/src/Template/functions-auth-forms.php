@@ -70,7 +70,7 @@ function bs_custom_render_auth_links( $extra_classes = '' ) {
 	$is_logged_in = ! empty( $auth_data['is_logged_in'] );
 	$display_name = isset( $auth_data['display_name'] ) ? $auth_data['display_name'] : '';
 
-	$class = 'ct-auth-links df aic';
+	$class = 'bs-al df aic';
 	if ( is_string( $extra_classes ) && '' !== trim( $extra_classes ) ) {
 		$class .= ' ' . trim( $extra_classes );
 	}
@@ -80,15 +80,15 @@ function bs_custom_render_auth_links( $extra_classes = '' ) {
 	     data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"
 	     data-cache-version="<?php echo esc_attr( wp_get_theme()->get( 'Version' ) ); ?>">
 		<?php if ( $is_logged_in ) : ?>
-			<span class="ct-auth-links__greeting"><?php echo esc_html( $display_name ); ?></span>
-			<a href="<?php echo esc_url( bs_custom_get_profile_page_url() ); ?>" class="ct-auth-links__link ct-auth-links__link--profile"><?php esc_html_e( 'Profile', 'ct-custom' ); ?></a>
-			<span class="ct-auth-links__separator">/</span>
-			<a href="#" class="ct-auth-links__link ct-auth-links__link--logout"
+			<span class="bs-al-gr"><?php echo esc_html( $display_name ); ?></span>
+			<a href="<?php echo esc_url( bs_custom_get_profile_page_url() ); ?>" class="bs-al-lk bs-al-lk-p"><?php esc_html_e( 'Profile', 'ct-custom' ); ?></a>
+			<span class="bs-al-sep">/</span>
+			<a href="#" class="bs-al-lk bs-al-lk-o"
 			   data-ct-auth-action="logout"><?php esc_html_e( 'Log Out', 'ct-custom' ); ?></a>
 		<?php else : ?>
-			<a href="<?php echo esc_url( bs_custom_get_auth_page_url() ); ?>" class="ct-auth-links__link ct-auth-links__link--login"><?php esc_html_e( 'Login', 'ct-custom' ); ?></a>
-			<span class="ct-auth-links__separator">/</span>
-			<a href="<?php echo esc_url( bs_custom_get_auth_page_url() . '#register' ); ?>" class="ct-auth-links__link ct-auth-links__link--register"><?php esc_html_e( 'Sign Up', 'ct-custom' ); ?></a>
+			<a href="<?php echo esc_url( bs_custom_get_auth_page_url() ); ?>" class="bs-al-lk bs-al-lk-l"><?php esc_html_e( 'Login', 'ct-custom' ); ?></a>
+			<span class="bs-al-sep">/</span>
+			<a href="<?php echo esc_url( bs_custom_get_auth_page_url() . '#register' ); ?>" class="bs-al-lk bs-al-lk-r"><?php esc_html_e( 'Sign Up', 'ct-custom' ); ?></a>
 		<?php endif; ?>
 	</div>
 	<?php

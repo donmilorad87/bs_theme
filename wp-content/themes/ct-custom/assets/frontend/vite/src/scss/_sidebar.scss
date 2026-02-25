@@ -4,20 +4,20 @@
 // Default: single column (content only).
 // Modifier classes add sidebar columns above the tablet breakpoint.
 
-.ct-layout {
+.bs-ly {
 	display: grid;
 	gap: $space-lg;
 	grid-template-columns: 1fr;
 	grid-template-areas: "content";
 }
 
-.ct-layout__content {
+.bs-ly-c {
 	grid-area: content;
 	min-width: 0;
 }
 
 // Left sidebar active
-.ct-layout--with-left {
+.bs-ly-wl {
 	@media (min-width: #{$breakpoint-md + 1}) {
 		grid-template-columns: 280px 1fr;
 		grid-template-areas: "left content";
@@ -25,7 +25,7 @@
 }
 
 // Right sidebar active
-.ct-layout--with-right {
+.bs-ly-wr {
 	@media (min-width: #{$breakpoint-md + 1}) {
 		grid-template-columns: 1fr 280px;
 		grid-template-areas: "content right";
@@ -33,7 +33,7 @@
 }
 
 // Both sidebars active
-.ct-layout--with-left.ct-layout--with-right {
+.bs-ly-wl.bs-ly-wr {
 	@media (min-width: #{$breakpoint-md + 1}) {
 		grid-template-columns: 240px 1fr 240px;
 		grid-template-areas: "left content right";
@@ -41,43 +41,43 @@
 }
 
 // --- Sidebar areas ---
-.ct-sidebar--left {
+.bs-sb-l {
 	grid-area: left;
 }
 
-.ct-sidebar--right {
+.bs-sb-r {
 	grid-area: right;
 }
 
-.ct-sidebar {
+.bs-sb {
 	min-width: 0;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 }
 
 // --- Sidebar widget styling ---
-.sidebar-widget {
+.bs-sbw {
 	&:last-child {
 		margin-bottom: 0;
 	}
 }
 
-.sidebar-widget__title {
+.bs-sbw-t {
 }
 
-.sidebar-widget .menu {
+.bs-sbw .menu {
 	list-style: none;
 }
 
-.sidebar-widget .menu li {
+.bs-sbw .menu li {
 }
 
-.sidebar-widget .menu li a {
+.bs-sbw .menu li a {
 	text-decoration: none;
 }
 
 // No sidebars, content constrained to container width
-.ct-layout--constrained .ct-layout__content {
+.bs-ly-cs .bs-ly-c {
 	max-width: $container-width;
 	margin-left: auto;
 	margin-right: auto;
@@ -85,15 +85,15 @@
 }
 
 // --- Empty state ---
-.ct-sidebar__empty {
+.bs-sb-e {
 	color: #757575;
 	font-style: italic;
 }
 
 // --- Mobile: sidebars stack below content ---
 @media (max-width: #{$breakpoint-md}) {
-	.ct-sidebar--left,
-	.ct-sidebar--right {
+	.bs-sb-l,
+	.bs-sb-r {
 		order: 10;
 		border-top: 1px solid rgba(0, 0, 0, 0.1);
 		padding-top: $space-lg;

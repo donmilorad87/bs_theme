@@ -53,44 +53,44 @@ class ContactPointWidget extends WP_Widget {
             echo $args['before_title'] . esc_html( TranslationService::resolve_raw( $instance['title'] ) ) . $args['after_title'];
         }
 
-        echo '<div class="widget-contact-point ct-contact-point-block">';
+        echo '<div class="bs-wcp bs-cp">';
 
         // Company
-        echo '<p class="widget-contact-point__company ct-cp-company' . ( $company ? '' : ' ct-cp-hidden' ) . '">';
-        echo '<span class="widget-contact-point__label">' . esc_html__( 'Company:', 'ct-custom' ) . '</span> ';
-        echo '<span class="ct-cp-company-value">' . esc_html( $company ) . '</span>';
+        echo '<p class="bs-wcp-co bs-cp-co' . ( $company ? '' : ' bs-cp-h' ) . '">';
+        echo '<span class="bs-wcp-lb">' . esc_html__( 'Company:', 'ct-custom' ) . '</span> ';
+        echo '<span class="bs-cp-co-v">' . esc_html( $company ) . '</span>';
         echo '</p>';
 
         // Address — always rendered, hidden when empty
-        echo '<address class="widget-contact-point__address mb16 ct-cp-address' . ( $has_address ? '' : ' ct-cp-hidden' ) . '">';
-        echo '<span class="widget-contact-point__street ct-cp-street' . ( $line1 ? '' : ' ct-cp-hidden' ) . '">' . esc_html( $line1 ) . '</span>';
+        echo '<address class="bs-wcp-ad mb16 bs-cp-ad' . ( $has_address ? '' : ' bs-cp-h' ) . '">';
+        echo '<span class="bs-wcp-st bs-cp-st' . ( $line1 ? '' : ' bs-cp-h' ) . '">' . esc_html( $line1 ) . '</span>';
         echo '<br>';
-        echo '<span class="widget-contact-point__city ct-cp-city' . ( $line2_parts ? '' : ' ct-cp-hidden' ) . '">' . esc_html( implode( ' ', $line2_parts ) ) . '</span>';
+        echo '<span class="bs-wcp-ci bs-cp-ci' . ( $line2_parts ? '' : ' bs-cp-h' ) . '">' . esc_html( implode( ' ', $line2_parts ) ) . '</span>';
         echo '<br>';
-        echo '<span class="widget-contact-point__state ct-cp-state' . ( $state ? '' : ' ct-cp-hidden' ) . '">' . esc_html( $state ) . '</span>';
+        echo '<span class="bs-wcp-sta bs-cp-sta' . ( $state ? '' : ' bs-cp-h' ) . '">' . esc_html( $state ) . '</span>';
         echo '<br>';
-        echo '<span class="widget-contact-point__country ct-cp-country' . ( $country ? '' : ' ct-cp-hidden' ) . '">' . esc_html( $country ) . '</span>';
+        echo '<span class="bs-wcp-ct bs-cp-ct' . ( $country ? '' : ' bs-cp-h' ) . '">' . esc_html( $country ) . '</span>';
         echo '</address>';
 
         // Contact list — always rendered
-        echo '<ul class="widget-contact-point__list m0 p0">';
+        echo '<ul class="bs-wcp-ls m0 p0">';
 
         // Phone
-        echo '<li class="widget-contact-point__item mb4 ct-cp-phone' . ( $telephone ? '' : ' ct-cp-hidden' ) . '">';
-        echo '<span class="widget-contact-point__label">' . esc_html__( 'Phone:', 'ct-custom' ) . '</span> ';
-        echo '<a class="ct-cp-phone-link" href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $telephone ) ) . '"><span class="ct-cp-phone-value">' . esc_html( $telephone ) . '</span></a>';
+        echo '<li class="bs-wcp-it mb4 bs-cp-ph' . ( $telephone ? '' : ' bs-cp-h' ) . '">';
+        echo '<span class="bs-wcp-lb">' . esc_html__( 'Phone:', 'ct-custom' ) . '</span> ';
+        echo '<a class="bs-cp-ph-l" href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $telephone ) ) . '"><span class="bs-cp-ph-v">' . esc_html( $telephone ) . '</span></a>';
         echo '</li>';
 
         // Fax
-        echo '<li class="widget-contact-point__item mb4 ct-cp-fax' . ( $fax ? '' : ' ct-cp-hidden' ) . '">';
-        echo '<span class="widget-contact-point__label">' . esc_html__( 'Fax:', 'ct-custom' ) . '</span> ';
-        echo '<span class="ct-cp-fax-value">' . esc_html( $fax ) . '</span>';
+        echo '<li class="bs-wcp-it mb4 bs-cp-fx' . ( $fax ? '' : ' bs-cp-h' ) . '">';
+        echo '<span class="bs-wcp-lb">' . esc_html__( 'Fax:', 'ct-custom' ) . '</span> ';
+        echo '<span class="bs-cp-fx-v">' . esc_html( $fax ) . '</span>';
         echo '</li>';
 
         // Email
-        echo '<li class="widget-contact-point__item mb4 ct-cp-email' . ( $email ? '' : ' ct-cp-hidden' ) . '">';
-        echo '<span class="widget-contact-point__label">' . esc_html__( 'Email:', 'ct-custom' ) . '</span> ';
-        echo '<a class="ct-cp-email-link" href="mailto:' . esc_attr( $email ) . '"><span class="ct-cp-email-value">' . esc_html( $email ) . '</span></a>';
+        echo '<li class="bs-wcp-it mb4 bs-cp-em' . ( $email ? '' : ' bs-cp-h' ) . '">';
+        echo '<span class="bs-wcp-lb">' . esc_html__( 'Email:', 'ct-custom' ) . '</span> ';
+        echo '<a class="bs-cp-em-l" href="mailto:' . esc_attr( $email ) . '"><span class="bs-cp-em-v">' . esc_html( $email ) . '</span></a>';
         echo '</li>';
 
         echo '</ul>';

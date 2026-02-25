@@ -755,6 +755,9 @@ if ( ! function_exists( 'get_bloginfo' ) ) {
 
 if ( ! function_exists( 'wp_get_attachment_image_url' ) ) {
     function wp_get_attachment_image_url( $attachment_id, $size = 'thumbnail' ) {
+        if ( isset( $GLOBALS['bs_test_options']['_attachment_urls'][ $attachment_id ] ) ) {
+            return $GLOBALS['bs_test_options']['_attachment_urls'][ $attachment_id ];
+        }
         return false;
     }
 }

@@ -67,7 +67,7 @@ function fillInput(container, name, value) {
  * @returns {string[]}
  */
 function getMessages(panel) {
-    const msgs = panel.querySelectorAll('.ct-auth-form__message');
+    const msgs = panel.querySelectorAll('.bs-af-msg');
     const result = [];
     for (let i = 0; i < msgs.length; i++) {
         result.push(msgs[i].textContent);
@@ -128,14 +128,14 @@ const STRONG_PASS = 'Test1234!';
 function getAuthCardHTML(homeUrl) {
     homeUrl = homeUrl || '/';
     return `
-    <div class="ct-auth-card"
+    <div class="bs-ac"
          data-rest-url="http://test.local/wp-json/ct/v1/"
          data-nonce="test-nonce-123"
          data-cache-version="1"
          data-home-url="${homeUrl}">
 
-        <div class="ct-auth-card__tabs" style="display:block">
-            <button data-ct-auth-tab="login" class="ct-auth-card__tab--active" aria-selected="true">Login</button>
+        <div class="bs-ac-tabs" style="display:block">
+            <button data-ct-auth-tab="login" class="bs-ac-tab-a" aria-selected="true">Login</button>
             <button data-ct-auth-tab="register" aria-selected="false">Register</button>
         </div>
         <div data-ct-auth-back-bar style="display:none">
@@ -143,181 +143,181 @@ function getAuthCardHTML(homeUrl) {
         </div>
 
         <!-- LOGIN -->
-        <div data-ct-auth-form="login" class="ct-auth-card__panel--active">
-            <div class="ct-auth-form">
-                <div class="ct-auth-form__messages" role="alert" aria-live="polite"></div>
-                <div class="ct-auth-form__fields">
-                    <div class="ct-auth-form__field">
-                        <input type="text" class="ct-auth-form__input fs14" name="username_or_email"
+        <div data-bs-af="login" class="bs-ac-pan-a">
+            <div class="bs-af">
+                <div class="bs-af-msgs" role="alert" aria-live="polite"></div>
+                <div class="bs-af-fs">
+                    <div class="bs-af-f">
+                        <input type="text" class="bs-af-i fs14" name="username_or_email"
                                data-ct-validate-required="true"
                                data-ct-validate-min="1">
                     </div>
-                    <div class="ct-auth-form__field">
-                        <div class="ct-auth-form__password-wrap">
-                            <input type="password" class="ct-auth-form__input fs14" name="password"
+                    <div class="bs-af-f">
+                        <div class="bs-af-pw">
+                            <input type="password" class="bs-af-i fs14" name="password"
                                    data-ct-validate-required="true"
                                    data-ct-validate-password="true">
-                            <button type="button" class="ct-auth-form__password-toggle"></button>
+                            <button type="button" class="bs-af-pt"></button>
                         </div>
-                        <div class="ct-auth-form__validation ct-auth-form__validation--hidden" aria-live="polite">
-                            <div class="ct-auth-form__rule df aic" data-rule="min-length">At least 8 characters</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="lowercase">One lowercase letter</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="uppercase">One uppercase letter</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="digit">One digit</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="special">One special character</div>
+                        <div class="bs-af-val bs-af-val-h" aria-live="polite">
+                            <div class="bs-af-r df aic" data-rule="min-length">At least 8 characters</div>
+                            <div class="bs-af-r df aic" data-rule="lowercase">One lowercase letter</div>
+                            <div class="bs-af-r df aic" data-rule="uppercase">One uppercase letter</div>
+                            <div class="bs-af-r df aic" data-rule="digit">One digit</div>
+                            <div class="bs-af-r df aic" data-rule="special">One special character</div>
                         </div>
                     </div>
                 </div>
-                <button type="button" class="ct-auth-form__submit ct-auth-form__submit--disabled" data-ct-auth-action="login" disabled>Log In</button>
+                <button type="button" class="bs-af-sub bs-af-sub-d" data-ct-auth-action="login" disabled>Log In</button>
             </div>
         </div>
 
         <!-- REGISTER -->
-        <div data-ct-auth-form="register">
-            <div class="ct-auth-form">
-                <div class="ct-auth-form__messages" role="alert" aria-live="polite"></div>
-                <div class="ct-auth-form__fields">
-                    <div class="ct-auth-form__field">
-                        <input type="text" class="ct-auth-form__input fs14" name="username"
+        <div data-bs-af="register">
+            <div class="bs-af">
+                <div class="bs-af-msgs" role="alert" aria-live="polite"></div>
+                <div class="bs-af-fs">
+                    <div class="bs-af-f">
+                        <input type="text" class="bs-af-i fs14" name="username"
                                data-ct-validate-required="true"
                                data-ct-validate-username="true">
-                        <div class="ct-auth-form__validation ct-auth-form__validation--hidden" aria-live="polite">
-                            <div class="ct-auth-form__rule df aic" data-rule="username-min">At least 4 characters</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="username-chars">Only letters, numbers, -, _, .</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="username-special">Max 2 special characters</div>
+                        <div class="bs-af-val bs-af-val-h" aria-live="polite">
+                            <div class="bs-af-r df aic" data-rule="username-min">At least 4 characters</div>
+                            <div class="bs-af-r df aic" data-rule="username-chars">Only letters, numbers, -, _, .</div>
+                            <div class="bs-af-r df aic" data-rule="username-special">Max 2 special characters</div>
                         </div>
                     </div>
-                    <div class="ct-auth-form__field">
-                        <input type="email" class="ct-auth-form__input fs14" name="email"
+                    <div class="bs-af-f">
+                        <input type="email" class="bs-af-i fs14" name="email"
                                data-ct-validate-required="true"
                                data-ct-validate-email="true">
                     </div>
-                    <div class="ct-auth-form__field">
-                        <input type="text" class="ct-auth-form__input fs14" name="first_name"
+                    <div class="bs-af-f">
+                        <input type="text" class="bs-af-i fs14" name="first_name"
                                data-ct-validate-required="true">
                     </div>
-                    <div class="ct-auth-form__field">
-                        <input type="text" class="ct-auth-form__input fs14" name="last_name"
+                    <div class="bs-af-f">
+                        <input type="text" class="bs-af-i fs14" name="last_name"
                                data-ct-validate-required="true">
                     </div>
-                    <div class="ct-auth-form__field">
-                        <div class="ct-auth-form__password-wrap">
-                            <input type="password" class="ct-auth-form__input fs14" name="password"
+                    <div class="bs-af-f">
+                        <div class="bs-af-pw">
+                            <input type="password" class="bs-af-i fs14" name="password"
                                    data-ct-validate-required="true"
                                    data-ct-validate-password="true">
-                            <button type="button" class="ct-auth-form__password-toggle"></button>
+                            <button type="button" class="bs-af-pt"></button>
                         </div>
-                        <div class="ct-auth-form__validation ct-auth-form__validation--hidden" aria-live="polite">
-                            <div class="ct-auth-form__rule df aic" data-rule="min-length">At least 8 characters</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="lowercase">One lowercase letter</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="uppercase">One uppercase letter</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="digit">One digit</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="special">One special character</div>
+                        <div class="bs-af-val bs-af-val-h" aria-live="polite">
+                            <div class="bs-af-r df aic" data-rule="min-length">At least 8 characters</div>
+                            <div class="bs-af-r df aic" data-rule="lowercase">One lowercase letter</div>
+                            <div class="bs-af-r df aic" data-rule="uppercase">One uppercase letter</div>
+                            <div class="bs-af-r df aic" data-rule="digit">One digit</div>
+                            <div class="bs-af-r df aic" data-rule="special">One special character</div>
                         </div>
                     </div>
-                    <div class="ct-auth-form__field">
-                        <div class="ct-auth-form__password-wrap">
-                            <input type="password" class="ct-auth-form__input fs14" name="password_confirm"
+                    <div class="bs-af-f">
+                        <div class="bs-af-pw">
+                            <input type="password" class="bs-af-i fs14" name="password_confirm"
                                    data-ct-validate-required="true"
                                    data-ct-validate-match="password">
-                            <button type="button" class="ct-auth-form__password-toggle"></button>
+                            <button type="button" class="bs-af-pt"></button>
                         </div>
-                        <div class="ct-auth-form__match-hint ct-auth-form__match-hint--hidden" aria-live="polite">
-                            <div class="ct-auth-form__rule ct-auth-form__match-hint-pass df aic">Passwords match</div>
-                            <div class="ct-auth-form__rule ct-auth-form__match-hint-fail df aic">Passwords do not match</div>
+                        <div class="bs-af-mh bs-af-mh-h" aria-live="polite">
+                            <div class="bs-af-r bs-af-mh-pi df aic">Passwords match</div>
+                            <div class="bs-af-r bs-af-mh-fi df aic">Passwords do not match</div>
                         </div>
                     </div>
                 </div>
-                <button type="button" class="ct-auth-form__submit ct-auth-form__submit--disabled" data-ct-auth-action="register" disabled>Create Account</button>
+                <button type="button" class="bs-af-sub bs-af-sub-d" data-ct-auth-action="register" disabled>Create Account</button>
             </div>
         </div>
 
         <!-- FORGOT PASSWORD -->
-        <div data-ct-auth-form="forgot-password">
-            <div class="ct-auth-form">
-                <div class="ct-auth-form__messages" role="alert" aria-live="polite"></div>
-                <div class="ct-auth-form__fields">
-                    <div class="ct-auth-form__field">
-                        <input type="email" class="ct-auth-form__input fs14" name="email"
+        <div data-bs-af="forgot-password">
+            <div class="bs-af">
+                <div class="bs-af-msgs" role="alert" aria-live="polite"></div>
+                <div class="bs-af-fs">
+                    <div class="bs-af-f">
+                        <input type="email" class="bs-af-i fs14" name="email"
                                data-ct-validate-required="true"
                                data-ct-validate-email="true">
                     </div>
                 </div>
-                <button type="button" class="ct-auth-form__submit ct-auth-form__submit--disabled" data-ct-auth-action="forgot" disabled>Send Reset Code</button>
+                <button type="button" class="bs-af-sub bs-af-sub-d" data-ct-auth-action="forgot" disabled>Send Reset Code</button>
             </div>
         </div>
 
         <!-- ACTIVATION CODE -->
-        <div data-ct-auth-form="activation-code">
-            <div class="ct-auth-form">
-                <div class="ct-auth-form__messages" role="alert" aria-live="polite"></div>
-                <div class="ct-auth-form__fields">
+        <div data-bs-af="activation-code">
+            <div class="bs-af">
+                <div class="bs-af-msgs" role="alert" aria-live="polite"></div>
+                <div class="bs-af-fs">
                     <input type="hidden" name="email" value="">
-                    <div class="ct-auth-form__field">
-                        <input type="text" class="ct-auth-form__input ct-auth-form__code-input" name="code"
+                    <div class="bs-af-f">
+                        <input type="text" class="bs-af-i bs-af-code" name="code"
                                inputmode="numeric" maxlength="6"
                                data-ct-validate-required="true"
                                data-ct-validate-code="true">
                     </div>
                 </div>
-                <button type="button" class="ct-auth-form__submit" data-ct-auth-action="verify-activation">Verify Code</button>
+                <button type="button" class="bs-af-sub" data-ct-auth-action="verify-activation">Verify Code</button>
                 <a href="#" data-ct-auth-action="resend-activation-code">Resend code</a>
             </div>
         </div>
 
         <!-- RESET CODE -->
-        <div data-ct-auth-form="reset-code">
-            <div class="ct-auth-form">
-                <div class="ct-auth-form__messages" role="alert" aria-live="polite"></div>
-                <div class="ct-auth-form__fields">
+        <div data-bs-af="reset-code">
+            <div class="bs-af">
+                <div class="bs-af-msgs" role="alert" aria-live="polite"></div>
+                <div class="bs-af-fs">
                     <input type="hidden" name="email" value="">
-                    <div class="ct-auth-form__field">
-                        <input type="text" class="ct-auth-form__input ct-auth-form__code-input" name="code"
+                    <div class="bs-af-f">
+                        <input type="text" class="bs-af-i bs-af-code" name="code"
                                inputmode="numeric" maxlength="6"
                                data-ct-validate-required="true"
                                data-ct-validate-code="true">
                     </div>
                 </div>
-                <button type="button" class="ct-auth-form__submit" data-ct-auth-action="verify-reset-code">Verify Code</button>
+                <button type="button" class="bs-af-sub" data-ct-auth-action="verify-reset-code">Verify Code</button>
                 <a href="#" data-ct-auth-action="resend-reset-code">Request new code</a>
             </div>
         </div>
 
         <!-- RESET PASSWORD -->
-        <div data-ct-auth-form="reset-password">
-            <div class="ct-auth-form">
-                <div class="ct-auth-form__messages" role="alert" aria-live="polite"></div>
-                <div class="ct-auth-form__fields">
+        <div data-bs-af="reset-password">
+            <div class="bs-af">
+                <div class="bs-af-msgs" role="alert" aria-live="polite"></div>
+                <div class="bs-af-fs">
                     <input type="hidden" name="reset_token" value="">
-                    <div class="ct-auth-form__field">
-                        <div class="ct-auth-form__password-wrap">
-                            <input type="password" class="ct-auth-form__input fs14" name="new_password"
+                    <div class="bs-af-f">
+                        <div class="bs-af-pw">
+                            <input type="password" class="bs-af-i fs14" name="new_password"
                                    data-ct-validate-required="true"
                                    data-ct-validate-password="true">
-                            <button type="button" class="ct-auth-form__password-toggle"></button>
+                            <button type="button" class="bs-af-pt"></button>
                         </div>
-                        <div class="ct-auth-form__validation ct-auth-form__validation--hidden" aria-live="polite">
-                            <div class="ct-auth-form__rule df aic" data-rule="min-length">At least 8 characters</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="lowercase">One lowercase letter</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="uppercase">One uppercase letter</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="digit">One digit</div>
-                            <div class="ct-auth-form__rule df aic" data-rule="special">One special character</div>
+                        <div class="bs-af-val bs-af-val-h" aria-live="polite">
+                            <div class="bs-af-r df aic" data-rule="min-length">At least 8 characters</div>
+                            <div class="bs-af-r df aic" data-rule="lowercase">One lowercase letter</div>
+                            <div class="bs-af-r df aic" data-rule="uppercase">One uppercase letter</div>
+                            <div class="bs-af-r df aic" data-rule="digit">One digit</div>
+                            <div class="bs-af-r df aic" data-rule="special">One special character</div>
                         </div>
                     </div>
-                    <div class="ct-auth-form__field">
-                        <div class="ct-auth-form__password-wrap">
-                            <input type="password" class="ct-auth-form__input fs14" name="new_password_confirm"
+                    <div class="bs-af-f">
+                        <div class="bs-af-pw">
+                            <input type="password" class="bs-af-i fs14" name="new_password_confirm"
                                    data-ct-validate-required="true"
                                    data-ct-validate-match="new_password">
-                            <button type="button" class="ct-auth-form__password-toggle"></button>
+                            <button type="button" class="bs-af-pt"></button>
                         </div>
-                        <div class="ct-auth-form__match-hint ct-auth-form__match-hint--hidden" aria-live="polite">
-                            <div class="ct-auth-form__rule ct-auth-form__match-hint-pass df aic">Passwords match</div>
-                            <div class="ct-auth-form__rule ct-auth-form__match-hint-fail df aic">Passwords do not match</div>
+                        <div class="bs-af-mh bs-af-mh-h" aria-live="polite">
+                            <div class="bs-af-r bs-af-mh-pi df aic">Passwords match</div>
+                            <div class="bs-af-r bs-af-mh-fi df aic">Passwords do not match</div>
                         </div>
                     </div>
                 </div>
-                <button type="button" class="ct-auth-form__submit ct-auth-form__submit--disabled" data-ct-auth-action="reset-password" disabled>Reset Password</button>
+                <button type="button" class="bs-af-sub bs-af-sub-d" data-ct-auth-action="reset-password" disabled>Reset Password</button>
             </div>
         </div>
     </div>`;
@@ -362,26 +362,26 @@ describe('Auth Page Flows — Login', () => {
         const btn = document.querySelector('[data-ct-auth-action="login"]');
 
         expect(btn.disabled).toBe(true);
-        expect(btn.classList.contains('ct-auth-form__submit--disabled')).toBe(true);
+        expect(btn.classList.contains('bs-af-sub-d')).toBe(true);
     });
 
     it('2. Login button enables when username and strong password filled', () => {
         document.body.innerHTML = getAuthCardHTML();
         const page = new AuthPage();
-        const panel = document.querySelector('[data-ct-auth-form="login"]');
+        const panel = document.querySelector('[data-bs-af="login"]');
         const btn = panel.querySelector('[data-ct-auth-action="login"]');
 
         fillInput(panel, 'username_or_email', 'admin');
         fillInput(panel, 'password', STRONG_PASS);
 
         expect(btn.disabled).toBe(false);
-        expect(btn.classList.contains('ct-auth-form__submit--disabled')).toBe(false);
+        expect(btn.classList.contains('bs-af-sub-d')).toBe(false);
     });
 
     it('3. Login button stays disabled when password fails validation', () => {
         document.body.innerHTML = getAuthCardHTML();
         const page = new AuthPage();
-        const panel = document.querySelector('[data-ct-auth-form="login"]');
+        const panel = document.querySelector('[data-bs-af="login"]');
         const btn = panel.querySelector('[data-ct-auth-action="login"]');
 
         fillInput(panel, 'username_or_email', 'admin');
@@ -396,11 +396,11 @@ describe('Auth Page Flows — Login', () => {
             login: { status: 200, body: { success: true, data: { token: 'jwt-tok-123', nonce: 'n2' } } },
         });
         const page = new AuthPage();
-        const panel = document.querySelector('[data-ct-auth-form="login"]');
+        const panel = document.querySelector('[data-bs-af="login"]');
 
         fillInput(panel, 'username_or_email', 'admin');
         fillInput(panel, 'password', STRONG_PASS);
-        pressEnter(panel.querySelector('.ct-auth-form'));
+        pressEnter(panel.querySelector('.bs-af'));
 
         await flushPromises();
 
@@ -412,11 +412,11 @@ describe('Auth Page Flows — Login', () => {
     it('5. Enter keypress does NOT submit when button disabled', async () => {
         document.body.innerHTML = getAuthCardHTML();
         const page = new AuthPage();
-        const panel = document.querySelector('[data-ct-auth-form="login"]');
+        const panel = document.querySelector('[data-bs-af="login"]');
 
         fillInput(panel, 'username_or_email', '');
         fillInput(panel, 'password', '');
-        pressEnter(panel.querySelector('.ct-auth-form'));
+        pressEnter(panel.querySelector('.bs-af'));
 
         await flushPromises();
 
@@ -429,11 +429,11 @@ describe('Auth Page Flows — Login', () => {
             login: { status: 200, body: { success: true, data: { token: 'jwt-abc', nonce: 'n2' } } },
         });
         const page = new AuthPage();
-        const panel = document.querySelector('[data-ct-auth-form="login"]');
+        const panel = document.querySelector('[data-bs-af="login"]');
 
         fillInput(panel, 'username_or_email', 'admin');
         fillInput(panel, 'password', STRONG_PASS);
-        clickAction(document.querySelector('.ct-auth-card'), 'login');
+        clickAction(document.querySelector('.bs-ac'), 'login');
 
         await flushPromises();
 
@@ -447,11 +447,11 @@ describe('Auth Page Flows — Login', () => {
             login: { status: 200, body: { success: true, data: { token: 'jwt-sr', nonce: 'n2' } } },
         });
         const page = new AuthPage();
-        const panel = document.querySelector('[data-ct-auth-form="login"]');
+        const panel = document.querySelector('[data-bs-af="login"]');
 
         fillInput(panel, 'username_or_email', 'user');
         fillInput(panel, 'password', STRONG_PASS);
-        clickAction(document.querySelector('.ct-auth-card'), 'login');
+        clickAction(document.querySelector('.bs-ac'), 'login');
 
         await flushPromises();
 
@@ -465,11 +465,11 @@ describe('Auth Page Flows — Login', () => {
             login: { status: 200, body: { success: true, data: { token: 'jwt-redir', nonce: 'n2' } } },
         });
         const page = new AuthPage();
-        const panel = document.querySelector('[data-ct-auth-form="login"]');
+        const panel = document.querySelector('[data-bs-af="login"]');
 
         fillInput(panel, 'username_or_email', 'admin');
         fillInput(panel, 'password', STRONG_PASS);
-        clickAction(document.querySelector('.ct-auth-card'), 'login');
+        clickAction(document.querySelector('.bs-ac'), 'login');
 
         await flushPromises();
 
@@ -482,11 +482,11 @@ describe('Auth Page Flows — Login', () => {
             login: { status: 401, body: { success: false, message: 'Invalid credentials.' } },
         });
         const page = new AuthPage();
-        const panel = document.querySelector('[data-ct-auth-form="login"]');
+        const panel = document.querySelector('[data-bs-af="login"]');
 
         fillInput(panel, 'username_or_email', 'admin');
         fillInput(panel, 'password', STRONG_PASS);
-        clickAction(document.querySelector('.ct-auth-card'), 'login');
+        clickAction(document.querySelector('.bs-ac'), 'login');
 
         await flushPromises();
 
@@ -508,16 +508,16 @@ describe('Auth Page Flows — Login', () => {
             },
         });
         const page = new AuthPage();
-        const panel = document.querySelector('[data-ct-auth-form="login"]');
+        const panel = document.querySelector('[data-bs-af="login"]');
 
         fillInput(panel, 'username_or_email', 'user');
         fillInput(panel, 'password', STRONG_PASS);
-        clickAction(document.querySelector('.ct-auth-card'), 'login');
+        clickAction(document.querySelector('.bs-ac'), 'login');
 
         await flushPromises();
 
-        const activationPanel = document.querySelector('[data-ct-auth-form="activation-code"]');
-        expect(activationPanel.classList.contains('ct-auth-card__panel--active')).toBe(true);
+        const activationPanel = document.querySelector('[data-bs-af="activation-code"]');
+        expect(activationPanel.classList.contains('bs-ac-pan-a')).toBe(true);
 
         const emailHidden = activationPanel.querySelector('input[name="email"]');
         expect(emailHidden.value).toBe('user@test.com');
@@ -547,7 +547,7 @@ describe('Auth Page Flows — Register', () => {
         document.body.innerHTML = getAuthCardHTML();
         const page = new AuthPage();
         switchToRegister(page);
-        const panel = document.querySelector('[data-ct-auth-form="register"]');
+        const panel = document.querySelector('[data-bs-af="register"]');
         const btn = panel.querySelector('[data-ct-auth-action="register"]');
 
         expect(btn.disabled).toBe(true);
@@ -557,7 +557,7 @@ describe('Auth Page Flows — Register', () => {
         document.body.innerHTML = getAuthCardHTML();
         const page = new AuthPage();
         switchToRegister(page);
-        const panel = document.querySelector('[data-ct-auth-form="register"]');
+        const panel = document.querySelector('[data-bs-af="register"]');
         const btn = panel.querySelector('[data-ct-auth-action="register"]');
 
         fillAllRegisterFields(panel);
@@ -569,7 +569,7 @@ describe('Auth Page Flows — Register', () => {
         document.body.innerHTML = getAuthCardHTML();
         const page = new AuthPage();
         switchToRegister(page);
-        const panel = document.querySelector('[data-ct-auth-form="register"]');
+        const panel = document.querySelector('[data-bs-af="register"]');
         const btn = panel.querySelector('[data-ct-auth-action="register"]');
 
         fillInput(panel, 'username', 'a-b.c_d');
@@ -586,7 +586,7 @@ describe('Auth Page Flows — Register', () => {
         document.body.innerHTML = getAuthCardHTML();
         const page = new AuthPage();
         switchToRegister(page);
-        const panel = document.querySelector('[data-ct-auth-form="register"]');
+        const panel = document.querySelector('[data-bs-af="register"]');
         const btn = panel.querySelector('[data-ct-auth-action="register"]');
 
         fillInput(panel, 'username', 'testuser');
@@ -606,8 +606,8 @@ describe('Auth Page Flows — Register', () => {
         });
         const page = new AuthPage();
         switchToRegister(page);
-        const panel = document.querySelector('[data-ct-auth-form="register"]');
-        const form = panel.querySelector('.ct-auth-form');
+        const panel = document.querySelector('[data-bs-af="register"]');
+        const form = panel.querySelector('.bs-af');
 
         /* Press Enter with empty fields — should NOT submit */
         pressEnter(form);
@@ -630,15 +630,15 @@ describe('Auth Page Flows — Register', () => {
         });
         const page = new AuthPage();
         switchToRegister(page);
-        const panel = document.querySelector('[data-ct-auth-form="register"]');
+        const panel = document.querySelector('[data-bs-af="register"]');
 
         fillAllRegisterFields(panel);
-        clickAction(document.querySelector('.ct-auth-card'), 'register');
+        clickAction(document.querySelector('.bs-ac'), 'register');
 
         await flushPromises();
 
-        const activationPanel = document.querySelector('[data-ct-auth-form="activation-code"]');
-        expect(activationPanel.classList.contains('ct-auth-card__panel--active')).toBe(true);
+        const activationPanel = document.querySelector('[data-bs-af="activation-code"]');
+        expect(activationPanel.classList.contains('bs-ac-pan-a')).toBe(true);
 
         const emailHidden = activationPanel.querySelector('input[name="email"]');
         expect(emailHidden.value).toBe('new@user.com');
@@ -651,10 +651,10 @@ describe('Auth Page Flows — Register', () => {
         });
         const page = new AuthPage();
         switchToRegister(page);
-        const panel = document.querySelector('[data-ct-auth-form="register"]');
+        const panel = document.querySelector('[data-bs-af="register"]');
 
         fillAllRegisterFields(panel);
-        clickAction(document.querySelector('.ct-auth-card'), 'register');
+        clickAction(document.querySelector('.bs-ac'), 'register');
 
         await flushPromises();
 
@@ -669,10 +669,10 @@ describe('Auth Page Flows — Register', () => {
 
         const page = new AuthPage();
         switchToRegister(page);
-        const panel = document.querySelector('[data-ct-auth-form="register"]');
+        const panel = document.querySelector('[data-bs-af="register"]');
 
         fillAllRegisterFields(panel);
-        clickAction(document.querySelector('.ct-auth-card'), 'register');
+        clickAction(document.querySelector('.bs-ac'), 'register');
 
         await flushPromises();
 
@@ -701,10 +701,10 @@ describe('Auth Page Flows — Activation Code', () => {
         });
         const page = new AuthPage();
         setupActivationPanel(page, 'user@test.com');
-        const panel = document.querySelector('[data-ct-auth-form="activation-code"]');
+        const panel = document.querySelector('[data-bs-af="activation-code"]');
 
         fillInput(panel, 'code', '123456');
-        clickAction(document.querySelector('.ct-auth-card'), 'verify-activation');
+        clickAction(document.querySelector('.bs-ac'), 'verify-activation');
 
         await flushPromises();
 
@@ -713,8 +713,8 @@ describe('Auth Page Flows — Activation Code', () => {
 
         vi.advanceTimersByTime(1500);
 
-        const loginPanel = document.querySelector('[data-ct-auth-form="login"]');
-        expect(loginPanel.classList.contains('ct-auth-card__panel--active')).toBe(true);
+        const loginPanel = document.querySelector('[data-bs-af="login"]');
+        expect(loginPanel.classList.contains('bs-ac-pan-a')).toBe(true);
 
         vi.useRealTimers();
     });
@@ -726,10 +726,10 @@ describe('Auth Page Flows — Activation Code', () => {
         });
         const page = new AuthPage();
         setupActivationPanel(page, 'user@test.com');
-        const panel = document.querySelector('[data-ct-auth-form="activation-code"]');
+        const panel = document.querySelector('[data-bs-af="activation-code"]');
 
         fillInput(panel, 'code', '000000');
-        clickAction(document.querySelector('.ct-auth-card'), 'verify-activation');
+        clickAction(document.querySelector('.bs-ac'), 'verify-activation');
 
         await flushPromises();
 
@@ -744,10 +744,10 @@ describe('Auth Page Flows — Activation Code', () => {
         });
         const page = new AuthPage();
         setupActivationPanel(page, 'user@test.com');
-        const panel = document.querySelector('[data-ct-auth-form="activation-code"]');
+        const panel = document.querySelector('[data-bs-af="activation-code"]');
 
         fillInput(panel, 'code', '111111');
-        clickAction(document.querySelector('.ct-auth-card'), 'resend-activation-code');
+        clickAction(document.querySelector('.bs-ac'), 'resend-activation-code');
 
         await flushPromises();
 
@@ -776,7 +776,7 @@ describe('Auth Page Flows — Forgot Password', () => {
         document.body.innerHTML = getAuthCardHTML();
         const page = new AuthPage();
         switchToForgot(page);
-        const panel = document.querySelector('[data-ct-auth-form="forgot-password"]');
+        const panel = document.querySelector('[data-bs-af="forgot-password"]');
         const btn = panel.querySelector('[data-ct-auth-action="forgot"]');
 
         expect(btn.disabled).toBe(true);
@@ -793,15 +793,15 @@ describe('Auth Page Flows — Forgot Password', () => {
         });
         const page = new AuthPage();
         switchToForgot(page);
-        const panel = document.querySelector('[data-ct-auth-form="forgot-password"]');
+        const panel = document.querySelector('[data-bs-af="forgot-password"]');
 
         fillInput(panel, 'email', 'user@example.com');
-        clickAction(document.querySelector('.ct-auth-card'), 'forgot');
+        clickAction(document.querySelector('.bs-ac'), 'forgot');
 
         await flushPromises();
 
-        const resetCodePanel = document.querySelector('[data-ct-auth-form="reset-code"]');
-        expect(resetCodePanel.classList.contains('ct-auth-card__panel--active')).toBe(true);
+        const resetCodePanel = document.querySelector('[data-bs-af="reset-code"]');
+        expect(resetCodePanel.classList.contains('bs-ac-pan-a')).toBe(true);
 
         const emailHidden = resetCodePanel.querySelector('input[name="email"]');
         expect(emailHidden.value).toBe('user@example.com');
@@ -814,8 +814,8 @@ describe('Auth Page Flows — Forgot Password', () => {
         });
         const page = new AuthPage();
         switchToForgot(page);
-        const panel = document.querySelector('[data-ct-auth-form="forgot-password"]');
-        const form = panel.querySelector('.ct-auth-form');
+        const panel = document.querySelector('[data-bs-af="forgot-password"]');
+        const form = panel.querySelector('.bs-af');
 
         /* Empty — should not submit */
         pressEnter(form);
@@ -841,23 +841,23 @@ describe('Auth Page Flows — Forgot Password', () => {
 
         /* Step 1: Submit forgot password */
         switchToForgot(page);
-        const forgotPanel = document.querySelector('[data-ct-auth-form="forgot-password"]');
+        const forgotPanel = document.querySelector('[data-bs-af="forgot-password"]');
         fillInput(forgotPanel, 'email', 'user@example.com');
-        clickAction(document.querySelector('.ct-auth-card'), 'forgot');
+        clickAction(document.querySelector('.bs-ac'), 'forgot');
         await flushPromises();
 
         /* Now on reset-code panel */
-        const resetCodePanel = document.querySelector('[data-ct-auth-form="reset-code"]');
-        expect(resetCodePanel.classList.contains('ct-auth-card__panel--active')).toBe(true);
+        const resetCodePanel = document.querySelector('[data-bs-af="reset-code"]');
+        expect(resetCodePanel.classList.contains('bs-ac-pan-a')).toBe(true);
 
         /* Step 2: Enter the code */
         fillInput(resetCodePanel, 'code', '654321');
-        clickAction(document.querySelector('.ct-auth-card'), 'verify-reset-code');
+        clickAction(document.querySelector('.bs-ac'), 'verify-reset-code');
         await flushPromises();
 
         /* Should switch to reset-password */
-        const resetPassPanel = document.querySelector('[data-ct-auth-form="reset-password"]');
-        expect(resetPassPanel.classList.contains('ct-auth-card__panel--active')).toBe(true);
+        const resetPassPanel = document.querySelector('[data-bs-af="reset-password"]');
+        expect(resetPassPanel.classList.contains('bs-ac-pan-a')).toBe(true);
 
         const tokenHidden = resetPassPanel.querySelector('input[name="reset_token"]');
         expect(tokenHidden.value).toBe('rst-token-xyz');
@@ -871,10 +871,10 @@ describe('Auth Page Flows — Forgot Password', () => {
         const page = new AuthPage();
         page._flowData.email = 'user@example.com';
         page._showForm('reset-code');
-        const panel = document.querySelector('[data-ct-auth-form="reset-code"]');
+        const panel = document.querySelector('[data-bs-af="reset-code"]');
 
         fillInput(panel, 'code', '111111');
-        clickAction(document.querySelector('.ct-auth-card'), 'resend-reset-code');
+        clickAction(document.querySelector('.bs-ac'), 'resend-reset-code');
         await flushPromises();
 
         expect(fetch).toHaveBeenCalledTimes(1);
@@ -903,7 +903,7 @@ describe('Auth Page Flows — Reset Password', () => {
         document.body.innerHTML = getAuthCardHTML();
         const page = new AuthPage();
         setupResetPasswordPanel(page);
-        const panel = document.querySelector('[data-ct-auth-form="reset-password"]');
+        const panel = document.querySelector('[data-bs-af="reset-password"]');
         const btn = panel.querySelector('[data-ct-auth-action="reset-password"]');
 
         expect(btn.disabled).toBe(true);
@@ -922,11 +922,11 @@ describe('Auth Page Flows — Reset Password', () => {
         });
         const page = new AuthPage();
         setupResetPasswordPanel(page);
-        const panel = document.querySelector('[data-ct-auth-form="reset-password"]');
+        const panel = document.querySelector('[data-bs-af="reset-password"]');
 
         fillInput(panel, 'new_password', STRONG_PASS);
         fillInput(panel, 'new_password_confirm', STRONG_PASS);
-        clickAction(document.querySelector('.ct-auth-card'), 'reset-password');
+        clickAction(document.querySelector('.bs-ac'), 'reset-password');
 
         await flushPromises();
 
@@ -947,11 +947,11 @@ describe('Auth Page Flows — Reset Password', () => {
         });
         const page = new AuthPage();
         setupResetPasswordPanel(page);
-        const panel = document.querySelector('[data-ct-auth-form="reset-password"]');
+        const panel = document.querySelector('[data-bs-af="reset-password"]');
 
         fillInput(panel, 'new_password', STRONG_PASS);
         fillInput(panel, 'new_password_confirm', STRONG_PASS);
-        clickAction(document.querySelector('.ct-auth-card'), 'reset-password');
+        clickAction(document.querySelector('.bs-ac'), 'reset-password');
 
         await flushPromises();
 
@@ -966,8 +966,8 @@ describe('Auth Page Flows — Reset Password', () => {
         });
         const page = new AuthPage();
         setupResetPasswordPanel(page);
-        const panel = document.querySelector('[data-ct-auth-form="reset-password"]');
-        const form = panel.querySelector('.ct-auth-form');
+        const panel = document.querySelector('[data-bs-af="reset-password"]');
+        const form = panel.querySelector('.bs-af');
 
         /* Disabled — should NOT submit */
         pressEnter(form);

@@ -3,13 +3,13 @@
  *
  * Buttons are rendered by PHP (SSR). If the browser does not support
  * navigator.share(), this class removes the buttons from the DOM.
- * If supported, attaches click handlers to all .share-with-friend elements.
+ * If supported, attaches click handlers to all .bs-si-shf elements.
  *
  * @package BS_Custom
  */
 
 const MAX_BUTTONS = 20;
-const SELECTOR = '.share-with-friend';
+const SELECTOR = '.bs-si-shf';
 
 function assert(condition, message) {
     if (!condition) {
@@ -29,12 +29,20 @@ class Share {
         }
 
         this._supportsShare = typeof navigator.share === 'function';
+        this._buttonData = [];
+        this._collectButtons();
+
+        if (!this._supportsShare) {
+            this._removeButtons();
+            return;
+        }
+
+        this._detachButtons();
         this._init();
     }
 
-    _init() {
+    _collectButtons() {
         assert(this._buttons instanceof NodeList, 'buttons must be a NodeList');
-        assert(this._buttons.length > 0, 'buttons must have at least one element');
 
         let count = 0;
 
@@ -45,10 +53,83 @@ class Share {
             count++;
 
             const btn = this._buttons[i];
+            const parent = btn.parentNode;
+            const nextSibling = btn.nextSibling;
 
-            if (!this._supportsShare) {
-                btn.remove();
+            if (!parent) {
                 continue;
+            }
+
+            this._buttonData.push({
+                btn,
+                parent,
+                nextSibling,
+            });
+        }
+    }
+
+    _removeButtons() {
+        assert(Array.isArray(this._buttonData), 'buttonData must be an array');
+
+        let count = 0;
+
+        for (let i = 0; i < this._buttonData.length; i++) {
+            if (count >= MAX_BUTTONS) {
+                break;
+            }
+            count++;
+            const btn = this._buttonData[i].btn;
+            if (btn && btn.remove) {
+                btn.remove();
+            }
+        }
+    }
+
+    _detachButtons() {
+        assert(Array.isArray(this._buttonData), 'buttonData must be an array');
+
+        let count = 0;
+
+        for (let i = 0; i < this._buttonData.length; i++) {
+            if (count >= MAX_BUTTONS) {
+                break;
+            }
+            count++;
+            const btn = this._buttonData[i].btn;
+            if (btn && btn.remove) {
+                btn.remove();
+            }
+        }
+    }
+
+    _init() {
+        assert(Array.isArray(this._buttonData), 'buttonData must be an array');
+
+        let count = 0;
+
+        for (let i = 0; i < this._buttonData.length; i++) {
+            if (count >= MAX_BUTTONS) {
+                break;
+            }
+            count++;
+
+            const entry = this._buttonData[i];
+            const btn = entry.btn;
+            const parent = entry.parent;
+            const nextSibling = entry.nextSibling;
+
+            if (!btn || !parent) {
+                continue;
+            }
+
+            if (parent.contains(btn)) {
+                continue;
+            }
+
+            if (nextSibling && nextSibling.parentNode === parent) {
+                parent.insertBefore(btn, nextSibling);
+            } else {
+                parent.appendChild(btn);
             }
 
             btn.addEventListener('click', (e) => this._handleClick(e));

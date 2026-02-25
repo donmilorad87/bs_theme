@@ -1,12 +1,12 @@
 @use 'variables' as *;
 
 // --- Auth page layout ---
-.ct-auth-page {
+.bs-ap {
     min-height: 60vh;
     padding: $space-xl $space-md;
 }
 
-.ct-auth-card {
+.bs-ac {
     width: 100%;
     max-width: 440px;
     background: var(--ct-header-bg-color);
@@ -16,12 +16,12 @@
 }
 
 // --- Tab navigation ---
-.ct-auth-card__tabs {
+.bs-ac-tabs {
     border-bottom: 2px solid var(--ct-form-input-border-color);
     gap: 0;
 }
 
-.ct-auth-card__tab {
+.bs-ac-tab {
     flex: 1;
     padding: 10px 0;
     border: none;
@@ -40,17 +40,17 @@
     }
 }
 
-.ct-auth-card__tab--active {
+.bs-ac-tab-a {
     opacity: 1;
     color: var(--ct-topbar-bg-color);
     border-bottom-color: var(--ct-topbar-bg-color);
 }
 
 // --- Back bar ---
-.ct-auth-card__back-bar {
+.bs-ac-back {
 }
 
-.ct-auth-card__back-btn {
+.bs-ac-back-btn {
     gap: 6px;
     background: none;
     border: none;
@@ -71,12 +71,12 @@
 }
 
 // --- Profile page layout ---
-.ct-profile-page {
+.bs-pr {
     min-height: 60vh;
     padding: $space-xl $space-md;
 }
 
-.ct-profile-card {
+.bs-pr-c {
     width: 100%;
     max-width: 540px;
     background: var(--ct-header-bg-color);
@@ -87,16 +87,16 @@
 
 // --- Responsive ---
 @media screen and (max-width: $breakpoint-md) {
-    .ct-auth-card,
-    .ct-profile-card {
+    .bs-ac,
+    .bs-pr-c {
         max-width: calc(100% - 32px);
         padding: $space-lg $space-md;
     }
 }
 
 @media screen and (max-width: $breakpoint-sm) {
-    .ct-auth-card,
-    .ct-profile-card {
+    .bs-ac,
+    .bs-pr-c {
         padding: $space-md;
     }
 }

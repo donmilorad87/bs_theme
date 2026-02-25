@@ -21,26 +21,26 @@ get_header();
             <time class="dt-published" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>" hidden><?php echo esc_html( get_the_date() ); ?></time>
             <time class="dt-updated updated" datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>" hidden><?php echo esc_html( get_the_modified_date() ); ?></time>
 
-            <section class="hero-section">
-                <div class="ct-container">
-                    <h1 class="hero-section__title p-name mb16"><?php echo esc_html( $hero_title ); ?></h1>
-                    <p class="hero-section__description p-summary"><?php echo esc_html( $hero_description ); ?></p>
+            <section class="bs-hr">
+                <div class="bs-c">
+                    <h1 class="bs-hr-t p-name mb16"><?php echo esc_html( $hero_title ); ?></h1>
+                    <p class="bs-hr-d p-summary"><?php echo esc_html( $hero_description ); ?></p>
                 </div>
             </section>
 
             <div class="e-content">
-                <section class="image-grid">
-                    <div class="ct-container">
-                        <div class="image-grid__columns df fww" id="ct-homepage-image-grid">
+                <section class="bs-ig">
+                    <div class="bs-c">
+                        <div class="bs-ig-cols df fww" id="ct-homepage-bs-ig">
                             <?php bs_custom_render_image_grid_items(); ?>
                         </div>
                     </div>
                 </section>
 
-                <section class="content-section">
-                    <div class="ct-container">
-                        <h2 class="content-section__title mb16"><?php echo esc_html( $section2_title ); ?></h2>
-                        <p class="content-section__description"><?php echo esc_html( $section2_desc ); ?></p>
+                <section class="bs-cs">
+                    <div class="bs-c">
+                        <h2 class="bs-cs-t mb16"><?php echo esc_html( $section2_title ); ?></h2>
+                        <p class="bs-cs-d"><?php echo esc_html( $section2_desc ); ?></p>
                     </div>
                 </section>
             </div>

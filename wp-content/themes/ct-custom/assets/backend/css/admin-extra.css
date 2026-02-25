@@ -15,12 +15,18 @@
     border-bottom-color: #ff6b35;
 }
 
-#bs_seo_tab_social_icons:checked ~ .ct-seo-panel--social-icons {
+#bs_seo_tab_social_icons:checked ~ .ct-seo-panel--bs-si {
     display: block;
 }
 
 #bs_seo_tab_contact_point:checked ~ .ct-seo-panel--contact-point {
     display: block;
+}
+
+#bs_general_tab_config:checked ~ .ct-general-tabs .ct-general-tabs__label[for="bs_general_tab_config"],
+#bs_general_tab_optimization:checked ~ .ct-general-tabs .ct-general-tabs__label[for="bs_general_tab_optimization"] {
+    color: #ff6b35;
+    border-bottom-color: #ff6b35;
 }
 
 .ct-general-theme-mode {

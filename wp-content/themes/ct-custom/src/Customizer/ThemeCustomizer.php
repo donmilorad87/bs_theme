@@ -162,6 +162,57 @@ class ThemeCustomizer {
         /* Container Max Width */
         $this->add_range_control( $wp_customize, 'bs_container_max_width', 'Container Max Width', 'bs_theme_settings_section', 1200, 800, 1920 );
 
+        /* Theme Mode (Light/Dark) */
+        $wp_customize->add_setting( 'bs_theme_color_mode', array(
+            'default'           => 'light',
+            'sanitize_callback' => array( $this, 'sanitize_theme_mode' ),
+        ) );
+        $wp_customize->add_control( 'bs_theme_color_mode', array(
+            'label'   => __( 'Theme Mode', 'ct-custom' ),
+            'section' => 'bs_theme_settings_section',
+            'type'    => 'radio',
+            'choices' => array(
+                'light' => __( 'Light', 'ct-custom' ),
+                'dark'  => __( 'Dark', 'ct-custom' ),
+            ),
+        ) );
+
+        /* Theme Toggle Position */
+        $wp_customize->add_setting( 'bs_theme_toggle_position', array(
+            'default'           => 'header',
+            'sanitize_callback' => array( $this, 'sanitize_toggle_position' ),
+        ) );
+        $wp_customize->add_control( 'bs_theme_toggle_position', array(
+            'label'   => __( 'Toggle Position', 'ct-custom' ),
+            'section' => 'bs_theme_settings_section',
+            'type'    => 'select',
+            'choices' => $this->get_position_choices(),
+        ) );
+
+        /* Language Switcher Position */
+        $wp_customize->add_setting( 'bs_lang_switcher_position', array(
+            'default'           => 'top_header',
+            'sanitize_callback' => array( $this, 'sanitize_position' ),
+        ) );
+        $wp_customize->add_control( 'bs_lang_switcher_position', array(
+            'label'   => __( 'Language Switcher Position', 'ct-custom' ),
+            'section' => 'bs_theme_settings_section',
+            'type'    => 'select',
+            'choices' => $this->get_position_choices(),
+        ) );
+
+        /* Auth Links Position */
+        $wp_customize->add_setting( 'bs_auth_links_position', array(
+            'default'           => 'top_header',
+            'sanitize_callback' => array( $this, 'sanitize_position' ),
+        ) );
+        $wp_customize->add_control( 'bs_auth_links_position', array(
+            'label'   => __( 'Auth Links Position', 'ct-custom' ),
+            'section' => 'bs_theme_settings_section',
+            'type'    => 'select',
+            'choices' => $this->get_position_choices(),
+        ) );
+
     }
 
     private function register_topbar_section( $wp_customize ) {
@@ -565,6 +616,10 @@ class ThemeCustomizer {
      */
     private function register_language_menus_panel( $wp_customize ) {
         assert( $wp_customize instanceof \WP_Customize_Manager, 'Must receive WP_Customize_Manager' );
+
+        if ( function_exists( 'bs_languages_enabled' ) && ! bs_languages_enabled() ) {
+            return;
+        }
 
         if ( ! function_exists( 'bs_get_language_manager' ) ) {
             return;
@@ -1112,6 +1167,36 @@ class ThemeCustomizer {
                 'lowercase'  => __( 'Lowercase', 'ct-custom' ),
             ),
         ) );
+    }
+
+    private function get_position_choices(): array {
+        return array(
+            'top_header'          => __( 'Top Header', 'ct-custom' ),
+            'header'              => __( 'Header', 'ct-custom' ),
+            'footer'              => __( 'Top Footer', 'ct-custom' ),
+            'bottom_footer'       => __( 'Bottom Footer', 'ct-custom' ),
+            'floating_top_left'   => __( 'Floating Top Left', 'ct-custom' ),
+            'floating_top_right'  => __( 'Floating Top Right', 'ct-custom' ),
+            'floating_bottom_right' => __( 'Floating Bottom Right', 'ct-custom' ),
+            'floating_bottom_left'  => __( 'Floating Bottom Left', 'ct-custom' ),
+        );
+    }
+
+    public function sanitize_position( $value ) {
+        $value = sanitize_text_field( $value );
+        $choices = $this->get_position_choices();
+        return array_key_exists( $value, $choices ) ? $value : 'top_header';
+    }
+
+    public function sanitize_toggle_position( $value ) {
+        $value = sanitize_text_field( $value );
+        $choices = $this->get_position_choices();
+        return array_key_exists( $value, $choices ) ? $value : 'header';
+    }
+
+    public function sanitize_theme_mode( $value ) {
+        $value = sanitize_text_field( $value );
+        return ( 'dark' === $value ) ? 'dark' : 'light';
     }
 
     public function sanitize_checkbox( $value ) {

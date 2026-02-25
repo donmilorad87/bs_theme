@@ -23,7 +23,7 @@ export default class AuthPage {
         assert(typeof document !== 'undefined', 'document must exist');
         assert(typeof window !== 'undefined', 'window must exist');
 
-        this._card = document.querySelector('.ct-auth-card');
+        this._card = document.querySelector('.bs-ac');
 
         if (!this._card) {
             return;
@@ -63,7 +63,7 @@ export default class AuthPage {
     _bindAllForms() {
         assert(this._card instanceof HTMLElement, 'card must be HTMLElement');
 
-        const panels = this._card.querySelectorAll('[data-ct-auth-form]');
+        const panels = this._card.querySelectorAll('[data-bs-af]');
         const max = panels.length;
 
         for (let i = 0; i < max; i++) {
@@ -164,21 +164,21 @@ export default class AuthPage {
     _showForm(name) {
         assert(typeof name === 'string', 'name must be a string');
 
-        const panels = this._card.querySelectorAll('[data-ct-auth-form]');
-        const target = this._card.querySelector('[data-ct-auth-form="' + name + '"]');
+        const panels = this._card.querySelectorAll('[data-bs-af]');
+        const target = this._card.querySelector('[data-bs-af="' + name + '"]');
         if (!target) {
             return;
         }
         const max = panels.length;
 
         for (let i = 0; i < max; i++) {
-            const isTarget = panels[i].getAttribute('data-ct-auth-form') === name;
-            panels[i].classList.toggle('ct-auth-card__panel--active', isTarget);
+            const isTarget = panels[i].getAttribute('data-bs-af') === name;
+            panels[i].classList.toggle('bs-ac-pan-a', isTarget);
             panels[i].classList.toggle('dn', !isTarget);
         }
 
         const isTabForm = this._isTabForm(name);
-        const tabs = this._card.querySelector('.ct-auth-card__tabs');
+        const tabs = this._card.querySelector('.bs-ac-tabs');
         const backBar = this._card.querySelector('[data-ct-auth-back-bar]');
 
         if (tabs) {
@@ -194,7 +194,7 @@ export default class AuthPage {
             const maxTabs = 5;
             for (let i = 0; i < tabBtns.length && i < maxTabs; i++) {
                 const isActive = tabBtns[i].getAttribute('data-ct-auth-tab') === name;
-                tabBtns[i].classList.toggle('ct-auth-card__tab--active', isActive);
+                tabBtns[i].classList.toggle('bs-ac-tab-a', isActive);
                 tabBtns[i].setAttribute('aria-selected', isActive ? 'true' : 'false');
             }
         }
@@ -206,7 +206,7 @@ export default class AuthPage {
         const activePanel = this._getActivePanel();
         if (activePanel) {
             this._clearMessages(activePanel);
-            const firstInput = activePanel.querySelector('.ct-auth-form__input:not([readonly])');
+            const firstInput = activePanel.querySelector('.bs-af-i:not([readonly])');
             if (firstInput) {
                 firstInput.focus();
             }
@@ -214,7 +214,7 @@ export default class AuthPage {
     }
 
     _getActivePanel() {
-        return this._card.querySelector('.ct-auth-card__panel--active');
+        return this._card.querySelector('.bs-ac-pan-a');
     }
 
     _isTabForm(name) {
@@ -310,7 +310,7 @@ export default class AuthPage {
         const panel = this._getActivePanel();
         if (!panel) { return; }
 
-        const form = panel.querySelector('.ct-auth-form');
+        const form = panel.querySelector('.bs-af');
 
         /* Check agree checkbox first — triggers full-form validation */
         const agreeCheckbox = panel.querySelector('[data-ct-validate-agree]');
@@ -668,13 +668,14 @@ export default class AuthPage {
     _showMessage(panel, type, text) {
         if (!panel || !(panel instanceof HTMLElement)) { return; }
 
-        const container = panel.querySelector('.ct-auth-form__messages');
+        const container = panel.querySelector('.bs-af-msgs');
         if (!container) { return; }
 
         container.innerHTML = '';
 
         const msg = document.createElement('div');
-        msg.className = 'ct-auth-form__message fs14 ct-auth-form__message--' + type;
+        const typeClass = type === 'error' ? 'bs-af-msg-e' : (type === 'success' ? 'bs-af-msg-s' : '');
+        msg.className = 'bs-af-msg fs14' + (typeClass ? (' ' + typeClass) : '');
         msg.textContent = text;
         container.appendChild(msg);
     }
@@ -682,7 +683,7 @@ export default class AuthPage {
     _clearMessages(panel) {
         if (!panel) { return; }
 
-        const container = panel.querySelector('.ct-auth-form__messages');
+        const container = panel.querySelector('.bs-af-msgs');
         if (container) {
             container.innerHTML = '';
         }
@@ -691,15 +692,15 @@ export default class AuthPage {
     _setLoading(panel, loading) {
         if (!panel || !(panel instanceof HTMLElement)) { return; }
 
-        const btn = panel.querySelector('.ct-auth-form__submit');
+        const btn = panel.querySelector('.bs-af-sub');
         if (!btn) { return; }
 
         btn.disabled = loading;
 
         if (loading) {
-            btn.classList.add('ct-auth-form__submit--loading');
+            btn.classList.add('bs-af-sub-l');
         } else {
-            btn.classList.remove('ct-auth-form__submit--loading');
+            btn.classList.remove('bs-af-sub-l');
         }
     }
 

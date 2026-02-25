@@ -113,12 +113,12 @@ class Homepage {
 				$img_attr['loading'] = 'lazy';
 			}
 			?>
-			<figure class="image-grid__item m0<?php echo ! $item['image_id'] ? ' dn' : ''; ?>" data-image-index="<?php echo (int) $item['index']; ?>">
-				<<?php echo $tag; ?> class="image-grid__card db"<?php if ( ! empty( $item['image_url'] ) ) : ?> href="<?php echo esc_url( $item['image_url'] ); ?>" target="_blank" rel="noopener noreferrer"<?php endif; ?>>
+			<figure class="bs-ig-it m0<?php echo ! $item['image_id'] ? ' dn' : ''; ?>" data-image-index="<?php echo (int) $item['index']; ?>">
+				<<?php echo $tag; ?> class="bs-ig-card db"<?php if ( ! empty( $item['image_url'] ) ) : ?> href="<?php echo esc_url( $item['image_url'] ); ?>" target="_blank" rel="noopener noreferrer"<?php endif; ?>>
 					<?php if ( $item['image_id'] ) : ?>
 						<?php echo bs_custom_get_attachment_image( $item['image_id'], 'large', $img_attr ); ?>
 					<?php endif; ?>
-					<figcaption class="image-grid__caption tac"><?php echo esc_html( $item['image_title'] ); ?></figcaption>
+					<figcaption class="bs-ig-cap tac"><?php echo esc_html( $item['image_title'] ); ?></figcaption>
 				</<?php echo $tag; ?>>
 			</figure>
 			<?php

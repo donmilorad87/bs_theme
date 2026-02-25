@@ -36,6 +36,7 @@
 #bs_seo_tab_sitemap:checked ~ .ct-seo-tabs .ct-seo-tabs__label[for="bs_seo_tab_sitemap"],
 #bs_seo_tab_llms:checked ~ .ct-seo-tabs .ct-seo-tabs__label[for="bs_seo_tab_llms"],
 #bs_seo_tab_redirects:checked ~ .ct-seo-tabs .ct-seo-tabs__label[for="bs_seo_tab_redirects"],
+#bs_seo_tab_hreflang:checked ~ .ct-seo-tabs .ct-seo-tabs__label[for="bs_seo_tab_hreflang"],
 #bs_seo_tab_breadcrumbs:checked ~ .ct-seo-tabs .ct-seo-tabs__label[for="bs_seo_tab_breadcrumbs"],
 #bs_seo_tab_dashboard:checked ~ .ct-seo-tabs .ct-seo-tabs__label[for="bs_seo_tab_dashboard"] {
     color: $ct-primary;
@@ -52,8 +53,186 @@
 #bs_seo_tab_sitemap:checked ~ .ct-seo-panel--sitemap { display: block; }
 #bs_seo_tab_llms:checked ~ .ct-seo-panel--llms { display: block; }
 #bs_seo_tab_redirects:checked ~ .ct-seo-panel--redirects { display: block; }
-#bs_seo_tab_breadcrumbs:checked ~ .ct-seo-panel--breadcrumbs { display: block; }
+#bs_seo_tab_hreflang:checked ~ .ct-seo-panel--hreflang { display: block; }
+#bs_seo_tab_breadcrumbs:checked ~ .ct-seo-panel--bs-bc { display: block; }
 #bs_seo_tab_dashboard:checked ~ .ct-seo-panel--dashboard { display: block; }
+
+/* ═══ Hreflang Table ═══ */
+.ct-seo-hreflang {
+    border: 1px solid $ct-border;
+    border-radius: $ct-admin-radius;
+    background: $ct-white;
+    overflow: auto;
+    max-height: 520px;
+}
+
+.ct-seo-hreflang__loading,
+.ct-seo-hreflang__empty {
+    padding: $ct-admin-spacing;
+    font-size: 13px;
+    color: $ct-gray;
+    margin: 0;
+}
+
+.ct-seo-hreflang-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+
+    th,
+    td {
+        border-bottom: 1px solid $ct-border-light;
+        padding: 10px 12px;
+        vertical-align: top;
+        text-align: left;
+        font-size: 12px;
+        color: $ct-dark;
+    }
+
+    th {
+        background: $ct-off-white;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: $ct-dark-soft;
+    }
+}
+
+.ct-hreflang-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ct-hreflang-item {
+    text-align: left;
+    border: 1px solid $ct-border-light;
+    background: $ct-off-white;
+    border-radius: 6px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: border-color $ct-admin-transition, box-shadow $ct-admin-transition;
+
+    &:hover {
+        border-color: $ct-primary;
+        box-shadow: 0 0 0 2px rgba($ct-primary, 0.08);
+    }
+}
+
+.ct-hreflang-title {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: $ct-dark;
+    margin-bottom: 2px;
+}
+
+.ct-hreflang-meta {
+    display: block;
+    font-size: 11px;
+    color: $ct-gray;
+    word-break: break-word;
+}
+
+.ct-hreflang-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ct-hreflang-move {
+    border: 1px solid $ct-border;
+    background: $ct-white;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    color: $ct-dark;
+    transition: border-color $ct-admin-transition, background $ct-admin-transition;
+
+    &:hover {
+        border-color: $ct-primary;
+        background: $ct-primary-light;
+    }
+}
+
+.ct-hreflang-index {
+    width: 60px;
+    padding: 6px 8px;
+    border: 1px solid $ct-border;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.ct-hreflang-add {
+    border: 1px dashed $ct-border;
+    background: transparent;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: $ct-gray;
+    cursor: pointer;
+
+    &:hover {
+        border-color: $ct-primary;
+        color: $ct-primary;
+    }
+}
+
+.ct-seo-hreflang-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ct-seo-hreflang-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.ct-seo-hreflang-modal__panel {
+    position: relative;
+    z-index: 1;
+    width: min(520px, 92vw);
+    background: $ct-white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ct-seo-hreflang-modal__meta {
+    margin: 0 0 6px 0;
+    font-size: 12px;
+    color: $ct-gray;
+}
+
+.ct-seo-hreflang-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid $ct-border-light;
+    border-radius: 8px;
+    background: $ct-off-white;
+
+    select {
+        width: 100%;
+        min-height: 160px;
+    }
+
+    .ct-seo-form__actions {
+        gap: 8px;
+        padding-top: 4px;
+    }
+}
 
 /* ═══ Sitemap inner sub-tabs (CSS-only, radios inside .ct-seo-panel--sitemap) ═══ */
 
