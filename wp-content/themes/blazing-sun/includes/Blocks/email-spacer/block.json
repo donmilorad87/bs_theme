@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/email-spacer",
+	"title": "BS Email Spacer",
+	"category": "blazing-sun",
+	"icon": "image-flip-vertical",
+	"description": "Empty space between two parts of an email.",
+	"keywords": [
+		"email"
+	],
+	"attributes": {
+		"height": {
+			"type": "number",
+			"default": 24
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"editorScript": "bs-email-blocks",
+	"render": "file:./render.php"
+}

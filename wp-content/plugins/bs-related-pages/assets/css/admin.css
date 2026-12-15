@@ -1,0 +1,32 @@
+/* BS Related Pages — the box on the post edit screen. */
+.bs-related-pages-box__list {
+	max-height: 320px;
+	margin: 0;
+	padding: 4px 8px;
+	overflow-y: auto;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.bs-related-pages-box__item {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	align-items: center;
+	margin: 0;
+	padding: 4px 0;
+}
+
+.bs-related-pages-box__item[hidden] {
+	display: none;
+}
+
+.bs-related-pages-box__page {
+	flex: 1 1 240px;
+}
+
+.bs-related-pages-box__text {
+	flex: 1 1 200px;
+	max-width: 320px;
+}

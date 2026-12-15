@@ -1,0 +1,2294 @@
+# Copyright (C) 2026 Blazing Sun
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: BS Marketplace 0.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bs-store-"
+"marketplace\n"
+"POT-Creation-Date: 2026-12-09T16:57:31+00:00\n"
+"PO-Revision-Date: 2026-12-09T13:33:49+00:00\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: sv_SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: bs-store-marketplace\n"
+"X-Generator: WP-CLI 3.0.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: bs-store-marketplace.php:3 src/Controller/AddonController.php:57
+#: templates/admin/addon.php:16
+msgid "BS Marketplace"
+msgstr ""
+
+#. Description of the plugin
+#: bs-store-marketplace.php:4
+msgid ""
+"Marketplace for BS Store: registered users open their own shop and sell "
+"their products through the store's catalogue, cart and payment methods; the "
+"site keeps a commission and records payouts."
+msgstr ""
+
+#. Author of the plugin
+#: bs-store-marketplace.php:9
+msgid "Blazing Sun"
+msgstr ""
+
+#: src/Admin/Pages/EarningsPage.php:48
+#: templates/public/marketplace-seller-order.php:17
+#: templates/public/marketplace-seller-orders.php:14
+msgid "To ship"
+msgstr ""
+
+#: src/Admin/Pages/EarningsPage.php:49
+#: templates/public/marketplace-seller-order.php:18
+#: templates/public/marketplace-seller-orders.php:15
+msgid "Shipped"
+msgstr ""
+
+#: src/Admin/Pages/EarningsPage.php:50
+#: templates/public/marketplace-seller-order.php:19
+#: templates/public/marketplace-seller-orders.php:16
+msgid "Delivered"
+msgstr ""
+
+#: src/Admin/Pages/EarningsPage.php:51 src/Exchange/ExchangeView.php:48
+#: src/Exchange/ExchangeView.php:71
+#: templates/public/marketplace-seller-order.php:20
+#: templates/public/marketplace-seller-orders.php:17
+msgid "Cancelled"
+msgstr ""
+
+#: src/Admin/Pages/PayoutsPage.php:96
+msgid "Choose a seller."
+msgstr ""
+
+#: src/Admin/Pages/ProductsPage.php:54 src/Admin/Pages/SellersPage.php:54
+#: templates/public/marketplace-seller-products.php:15
+msgid "Waiting for approval"
+msgstr ""
+
+#: src/Admin/Pages/ProductsPage.php:55
+#: templates/public/marketplace-seller-products.php:14
+msgid "Approved"
+msgstr ""
+
+#: src/Admin/Pages/ProductsPage.php:56 src/Admin/Pages/SellersPage.php:57
+msgid "Rejected"
+msgstr ""
+
+#: src/Admin/Pages/ProductsPage.php:146
+msgid "A product was not accepted"
+msgstr ""
+
+#: src/Admin/Pages/ProductsPage.php:147
+msgid ""
+"One of your products cannot be shown in the shop. Change it and save it "
+"again, or contact us."
+msgstr ""
+
+#: src/Admin/Pages/ProductsPage.php:148
+#: src/Controller/SellerPagesController.php:391 templates/admin/products.php:62
+#: templates/public/marketplace-seller-order.php:34
+#: templates/public/marketplace-seller-product.php:75
+#: templates/public/marketplace-seller-products.php:29
+msgid "Product"
+msgstr ""
+
+#: src/Admin/Pages/SellersPage.php:55
+msgid "Open"
+msgstr ""
+
+#: src/Admin/Pages/SellersPage.php:56
+msgid "Suspended"
+msgstr ""
+
+#: src/Admin/Pages/SellersPage.php:166
+msgid "This change is not possible from the seller's current status."
+msgstr ""
+
+#: src/Admin/Pages/SellersPage.php:170
+msgid "Enter the commission as a percentage from 0 to 100, or leave it empty."
+msgstr ""
+
+#: src/Admin/Pages/SellerTab.php:48 templates/admin/earnings.php:22
+#: templates/admin/earnings.php:35 templates/admin/exchange.php:43
+#: templates/admin/exchanges.php:36 templates/admin/payouts.php:32
+#: templates/admin/payouts.php:63 templates/admin/payouts.php:100
+#: templates/admin/products.php:63
+msgid "Seller"
+msgstr ""
+
+#: src/Admin/Pages/SellerTab.php:66 src/Controller/ExtensionController.php:147
+#: templates/public/marketplace-sold-by.php:13
+msgid "Sold by"
+msgstr ""
+
+#: src/Admin/Pages/SellerTab.php:66
+msgid "The shop itself"
+msgstr ""
+
+#: src/Admin/Pages/SellerTab.php:66
+msgid ""
+"A seller's product is shown only while the seller's shop is open, the "
+"product is approved and \"Enabled\" (Information tab) is on."
+msgstr ""
+
+#: src/Admin/Pages/SellerTab.php:67 templates/admin/products.php:64
+#: templates/public/marketplace-seller-products.php:32
+msgid "Approval"
+msgstr ""
+
+#: src/Admin/Pages/SellerTab.php:83
+msgid "Choose a seller and an approval status from the lists."
+msgstr ""
+
+#: src/Admin/Pages/SellerTab.php:100 src/Admin/Pages/SellerTab.php:112
+msgid "The seller could not be saved. Try again."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:38 templates/admin/addon.php:30
+msgid "Marketplace"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:42 templates/admin/sellers.php:16
+msgid "Sellers"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:43 templates/admin/products.php:25
+msgid "Seller products"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:44 templates/admin/earnings.php:17
+msgid "Commissions"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:45 templates/admin/payouts.php:17
+msgid "Payouts"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:46
+#: src/Controller/SellerPagesController.php:396
+#: templates/admin/exchanges.php:21
+#: templates/public/marketplace-seller-exchanges.php:25
+msgid "Exchanges"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:60
+msgid "Seller categories"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:63 src/Admin/Sections/Marketplace.php:69
+#: templates/public/marketplace-seller-product.php:80
+msgid "Category"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:64 src/Admin/Sections/Marketplace.php:75
+msgid "Open to sellers"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:65 src/Admin/Sections/Marketplace.php:79
+msgid "Commission (%)"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:72
+msgid ""
+"Sellers can put products only in the categories listed here and switched on."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:81
+msgid ""
+"Percentage the site keeps of sales in this category, for example 12.5. Leave "
+"empty to use the default commission. A seller's own commission wins over "
+"this one."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:95
+msgid "Marketplace settings"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:98
+msgid "Open new shops at once"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:100
+msgid ""
+"Off: you approve every new seller under Marketplace → Sellers. On: a shop "
+"opens as soon as a customer applies."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:103
+msgid "Check new products"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:105
+msgid ""
+"On: a seller's new product is shown only after you approve it under "
+"Marketplace → Seller products. Off: it is shown as soon as the seller "
+"switches it on."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:108
+msgid "Default commission (%)"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:110
+msgid ""
+"Percentage the site keeps of each sale, counted on the products without tax "
+"after discounts. Shipping is not counted."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:114
+msgid "Earnings can be paid out at status"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:117
+msgid ""
+"When an order reaches this status (usually Delivered), the sellers' earnings "
+"of that order count down the waiting days below."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:120
+msgid "Waiting days before payout"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:122
+msgid ""
+"Days after that status before the money becomes available to pay out, for "
+"returns and complaints."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:126
+msgid "Most products per seller"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:131
+msgid "Sellers may sell"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:134
+msgid "Products that are shipped and virtual products"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:135
+msgid "Only products that are shipped"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:136
+msgid "Only virtual products (services, nothing shipped)"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:140
+msgid "Largest image upload (KB)"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:142
+msgid "Applies to product images, shop logos and banners that sellers upload."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:155
+msgid "Exchange settings"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:158
+msgid "Exchanges between sellers"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:160
+msgid ""
+"On: sellers may tick \"Open to exchange\" on their products and offer one of "
+"their products for another seller's. Off: no new offers; exchanges already "
+"accepted can be finished."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:163
+msgid "Days to answer or settle"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:165
+msgid ""
+"An offer not answered within these days ends. So does an accepted exchange "
+"whose addresses or payment are not done in time (the held products go back "
+"on sale). An order waiting for a bank wire stops the clock."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:169
+msgid "Commission on the difference (%)"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:171
+msgid ""
+"Percentage the site keeps of the difference one seller pays the other. Leave "
+"empty to use the default commission."
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:175
+msgid "Shipping of exchanged items"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:178
+msgid "Each seller pays for sending their own item"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:179
+msgid ""
+"Each seller pays for the item they receive (they settle it between "
+"themselves)"
+msgstr ""
+
+#: src/Admin/Sections/Marketplace.php:181
+msgid ""
+"Shown on the exchange checkout. Sellers send the items themselves; no "
+"shipping is charged through the shop."
+msgstr ""
+
+#: src/Controller/AddonController.php:98
+msgid "You are not allowed to manage the store."
+msgstr ""
+
+#: src/Controller/MarketplaceApiController.php:136
+#: src/Controller/MarketplaceApiController.php:172
+msgid "Please sign in."
+msgstr ""
+
+#: src/Controller/MarketplaceApiController.php:176
+#: templates/public/marketplace-seller.php:52
+msgid "You do not have a shop yet."
+msgstr ""
+
+#: src/Controller/MarketplaceApiController.php:179
+msgid "Your shop is not open."
+msgstr ""
+
+#: src/Controller/MarketplaceApiController.php:345
+#: src/Controller/SellerFormsController.php:94
+msgid "The product could not be removed. Please try again."
+msgstr ""
+
+#: src/Controller/MarketplaceApiController.php:452
+#: src/Exchange/ExchangeApiController.php:285
+msgid "Not found."
+msgstr ""
+
+#: src/Controller/MarketplaceApiController.php:463
+#: src/Exchange/ExchangeApiController.php:296
+msgid "Please check the fields."
+msgstr ""
+
+#: src/Controller/SellerFormsController.php:137
+#: src/Exchange/ExchangeController.php:297
+msgid "Your shop cannot do this now."
+msgstr ""
+
+#: src/Controller/SellerFormsController.php:147
+#: templates/public/marketplace-seller.php:50
+msgid "This cannot be found in your shop."
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:114
+#: src/Controller/SellerPagesController.php:388
+#: templates/public/marketplace-seller.php:32
+msgid "My shop"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:373
+msgid "Back to my account"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:389
+#: templates/public/marketplace-seller.php:52
+msgid "Open your shop"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:390
+msgid "My products"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:392
+msgid "Orders of my shop"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:393 templates/admin/earnings.php:34
+#: templates/public/marketplace-seller-orders.php:27
+msgid "Order"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:394
+msgid "Earnings and payouts"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:395
+msgid "Shop profile"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:397
+#: templates/admin/exchanges.php:48
+#: templates/public/marketplace-seller-exchanges.php:40
+msgid "Exchange"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:398
+#: templates/public/marketplace-exchange-button.php:14
+msgid "Offer an exchange"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:399
+msgid "Exchange checkout"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:410
+msgid ""
+"We are checking your application. You can prepare your profile meanwhile."
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:411
+msgid "Your shop is open."
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:412
+msgid "Your shop is suspended: your products are hidden. Please contact us."
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:413
+msgid ""
+"Your application was not accepted. You can change your details and apply "
+"again."
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:427
+msgid "Home"
+msgstr ""
+
+#: src/Controller/SellerPagesController.php:431
+#: src/Service/SellerOrders.php:388 src/Service/SellerService.php:306
+#: src/Service/SellerService.php:318 src/Service/SellerService.php:351
+#: templates/admin/seller.php:47 templates/admin/sellers.php:31
+msgid "Shop"
+msgstr ""
+
+#: src/Exchange/ExchangeCatalog.php:138
+msgid "Product no longer available"
+msgstr ""
+
+#: src/Exchange/ExchangeCheckout.php:113
+msgid "Nothing is to be paid for this exchange now."
+msgstr ""
+
+#: src/Exchange/ExchangeCheckout.php:123
+msgid "Choose the address where you want to receive the item."
+msgstr ""
+
+#: src/Exchange/ExchangeCheckout.php:127
+msgid "The payment could not be prepared. Please try again."
+msgstr ""
+
+#: src/Exchange/ExchangeCheckout.php:150
+msgid ""
+"Each of you sends your own item; the side who receives an item pays its "
+"shipping (agree on it with the other seller). No shipping is charged here."
+msgstr ""
+
+#: src/Exchange/ExchangeCheckout.php:151
+msgid ""
+"Each of you sends your own item and pays its shipping. No shipping is "
+"charged here."
+msgstr ""
+
+#: src/Exchange/ExchangeController.php:139 src/Exchange/ExchangeService.php:472
+#: src/Exchange/ExchangeService.php:597 src/Exchange/ExchangesPage.php:215
+msgid "This is not possible in the current state of the exchange."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:44
+#: templates/public/marketplace-exchange-items.php:14
+#: templates/public/marketplace-seller-exchanges.php:41
+msgid "You give"
+msgstr ""
+
+#. translators: %s: shop name.
+#: src/Exchange/ExchangeMail.php:45
+#: templates/public/marketplace-exchange-items.php:16
+#: templates/public/marketplace-seller-exchanges.php:42
+msgid "You receive"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:46 templates/admin/exchange.php:50
+#: templates/admin/exchanges.php:51
+#: templates/public/marketplace-seller-exchange-checkout.php:28
+#: templates/public/marketplace-seller-exchange.php:34
+#: templates/public/marketplace-seller-exchanges.php:43
+msgid "Difference"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:49 templates/admin/exchange.php:73
+msgid "Message"
+msgstr ""
+
+#. translators: 1: what happened, 2: exchange number.
+#: src/Exchange/ExchangeMail.php:54
+#, php-format
+msgid "%1$s (exchange #%2$d)"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:59
+msgid "Open the exchange"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:71
+msgid "New exchange offer"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:71
+msgid ""
+"A seller offers one of their products for one of yours. Accept, refuse or "
+"make a counter-offer."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:72 src/Exchange/ExchangeView.php:41
+#: src/Exchange/ExchangeView.php:60
+msgid "Counter-offer"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:72
+msgid ""
+"The other seller answered your offer with a new difference. Accept, refuse "
+"or make a counter-offer."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:73
+msgid "Exchange accepted"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:73
+msgid ""
+"Your offer was accepted. Both products are now held. Choose the address "
+"where you want to receive the item, and pay the difference if you are the "
+"one who pays."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:74
+msgid "Exchange refused"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:74
+msgid "The other seller refused the exchange."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:75
+msgid "Exchange withdrawn"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:75
+msgid "The other seller withdrew the exchange offer."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:76 src/Exchange/ExchangeView.php:65
+msgid "Difference paid"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:76
+msgid ""
+"The other seller paid the difference. Choose your delivery address if you "
+"have not done so yet."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:77
+msgid "Exchange agreed: please send your item"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:77
+msgid ""
+"Everything is settled. Send your item to the address shown on the exchange "
+"page and mark it as sent."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:78
+msgid "Item sent to you"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:78
+msgid ""
+"The other seller sent their item. Confirm on the exchange page when it "
+"arrives."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:79
+msgid "Your item arrived"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:79
+msgid "The other seller confirmed they received your item."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:80
+msgid "Exchange completed"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:80
+msgid ""
+"Both items arrived. The exchange is completed; any difference you receive is "
+"now in your balance."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:81
+msgid "Exchange expired"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:81
+msgid ""
+"The exchange was not settled in time and has ended. Held products are for "
+"sale again."
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:82
+msgid "Exchange cancelled"
+msgstr ""
+
+#: src/Exchange/ExchangeMail.php:82
+msgid ""
+"The shop cancelled the exchange. Held products are for sale again and a paid "
+"difference is refunded."
+msgstr ""
+
+#: src/Exchange/ExchangePayment.php:117
+msgid "Exchange surcharge"
+msgstr ""
+
+#. translators: 1: exchange number, 2: product given, 3: product received.
+#: src/Exchange/ExchangePayment.php:193
+#, php-format
+msgid "Exchange #%1$d: %2$s for %3$s"
+msgstr ""
+
+#: src/Exchange/ExchangePayment.php:276
+msgid "The amount to pay could not be prepared. Please contact us."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:109
+msgid "This product cannot be exchanged."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:113
+msgid "Choose one of your products that is for sale."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:117 src/Exchange/ExchangeService.php:210
+msgid ""
+"Enter the difference as an amount of 0 or more, with at most two decimals."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:122
+msgid "Choose the variant you want."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:125
+msgid "Choose the variant you offer."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:167
+msgid "There is already an open exchange for these two products."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:170
+msgid "Your offer could not be saved. Please try again."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:244
+msgid "One of the two products is no longer for sale."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:248
+msgid "One of the two products is no longer in stock."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:282
+msgid "Choose one of your addresses."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:383 src/Service/SellerOrders.php:292
+msgid "The tracking number may not hold < > ; { }."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:391
+msgid "You already marked your item as sent."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:419
+msgid ""
+"You can confirm receipt once the other side has sent the item, and only once."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:452
+msgid "The exchange could not be completed. Please try again."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:504
+msgid "The payment was cancelled or refunded."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:566
+msgid "This exchange cannot be found."
+msgstr ""
+
+#: src/Exchange/ExchangeService.php:578
+msgid "The exchange could not be saved. Please try again."
+msgstr ""
+
+#: src/Exchange/ExchangesPage.php:219
+msgid ""
+"The exchange was cancelled, but the status of its payment order could not be "
+"changed. Change it on the order page."
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:40
+msgid "Offer sent"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:42
+msgid "Accepted: addresses and payment"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:43
+msgid "Agreed: items on their way"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:44 src/Exchange/ExchangeView.php:69
+msgid "Completed"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:45 src/Exchange/ExchangeView.php:62
+msgid "Refused"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:46 src/Exchange/ExchangeView.php:63
+msgid "Withdrawn"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:47 src/Exchange/ExchangeView.php:70
+msgid "Expired"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:59 templates/admin/exchange.php:73
+msgid "Offer"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:61
+msgid "Accepted"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:64
+msgid "Delivery address given"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:66
+msgid "Agreed"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:67
+msgid "Item sent"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:68
+msgid "Item received"
+msgstr ""
+
+#. translators: %s: amount with currency.
+#: src/Exchange/ExchangeView.php:90
+#, php-format
+msgid "You pay %s"
+msgstr ""
+
+#. translators: %s: amount with currency.
+#: src/Exchange/ExchangeView.php:92
+#, php-format
+msgid "You receive %s"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:93
+msgid "No payment: an even swap"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:209
+msgid "The shop"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:210
+msgid "Automatic"
+msgstr ""
+
+#: src/Exchange/ExchangeView.php:218
+msgid "You"
+msgstr ""
+
+#. translators: 1: shop name, 2: amount with currency.
+#: src/Exchange/ExchangeView.php:244 templates/admin/exchanges.php:74
+#, php-format
+msgid "%1$s pays %2$s"
+msgstr ""
+
+#. translators: %d: largest file size in kilobytes.
+#: src/Service/MediaUploads.php:133
+#, php-format
+msgid "An image is larger than %d KB."
+msgstr ""
+
+#: src/Service/MediaUploads.php:134
+msgid "Only JPEG, PNG, GIF and WebP images can be uploaded."
+msgstr ""
+
+#: src/Service/MediaUploads.php:135
+msgid "An image could not be uploaded. Please try again."
+msgstr ""
+
+#: src/Service/ProductInput.php:49
+msgid "Quantities must be whole numbers of 0 or more."
+msgstr ""
+
+#: src/Service/ProductInput.php:76
+msgid "Enter the product name (up to 128 characters, without < > ; { })."
+msgstr ""
+
+#: src/Service/ProductInput.php:79
+msgid "The summary may hold up to 800 characters."
+msgstr ""
+
+#: src/Service/ProductInput.php:82
+msgid "Choose a category from the list."
+msgstr ""
+
+#: src/Service/ProductInput.php:85
+msgid "Enter the price as a number of 0 or more, for example 12.50."
+msgstr ""
+
+#: src/Service/ProductInput.php:88
+msgid "Choose a tax rule from the list."
+msgstr ""
+
+#: src/Service/ProductInput.php:91
+msgid "Enter the quantity as a whole number of 0 or more."
+msgstr ""
+
+#: src/Service/ProductInput.php:95
+msgid "This kind of product cannot be sold here."
+msgstr ""
+
+#: src/Service/ProductInput.php:117
+msgid "Choose the combination's values from the lists."
+msgstr ""
+
+#: src/Service/ProductInput.php:128
+msgid ""
+"Enter the price change as a number (it may be negative) and the quantity as "
+"a whole number."
+msgstr ""
+
+#: src/Service/SellerInput.php:65
+msgid "Enter the shop name (up to 128 characters, without < > ; { })."
+msgstr ""
+
+#: src/Service/SellerInput.php:68
+msgid ""
+"Choose a shop address of 3 to 64 lower-case latin letters, digits and "
+"dashes, for example my-shop."
+msgstr ""
+
+#: src/Service/SellerInput.php:71
+msgid "Enter a valid contact email address."
+msgstr ""
+
+#. translators: %d: largest number of characters.
+#: src/Service/SellerInput.php:76
+#, php-format
+msgid "Use at most %d characters."
+msgstr ""
+
+#: src/Service/SellerInput.php:80
+msgid "Choose a country from the list."
+msgstr ""
+
+#: src/Service/SellerInput.php:83
+msgid "Choose how you want to be paid."
+msgstr ""
+
+#: src/Service/SellerInput.php:85
+msgid "Enter the email address of your PayPal account."
+msgstr ""
+
+#: src/Service/SellerInput.php:88
+msgid "Use at most 1000 characters."
+msgstr ""
+
+#: src/Service/SellerOrders.php:286
+msgid "Only new orders can be marked as shipped."
+msgstr ""
+
+#: src/Service/SellerOrders.php:295
+msgid "The order could not be saved. Please try again."
+msgstr ""
+
+#: src/Service/SellerOrders.php:362
+#: templates/public/marketplace-seller-order.php:38
+#: templates/public/marketplace-seller-orders.php:31
+msgid "Your earning"
+msgstr ""
+
+#. translators: %s: order reference.
+#: src/Service/SellerOrders.php:366
+#, php-format
+msgid "New order %s"
+msgstr ""
+
+#: src/Service/SellerOrders.php:367
+msgid ""
+"A customer ordered your products. Please send them and mark the order as "
+"shipped in your shop."
+msgstr ""
+
+#: src/Service/SellerOrders.php:371
+msgid "Open the order"
+msgstr ""
+
+#: src/Service/SellerOrders.php:390
+#: templates/public/marketplace-seller-exchange.php:139
+#: templates/public/marketplace-seller-order.php:78
+msgid "Tracking number"
+msgstr ""
+
+#. translators: %s: order reference.
+#: src/Service/SellerOrders.php:395
+#, php-format
+msgid "Part of your order %s has been shipped"
+msgstr ""
+
+#. translators: %s: shop name.
+#: src/Service/SellerOrders.php:397
+#, php-format
+msgid "%s has sent the products of your order that it sells."
+msgstr ""
+
+#: src/Service/SellerProducts.php:113
+msgid ""
+"Your shop has reached the largest number of products allowed. Remove a "
+"product first."
+msgstr ""
+
+#: src/Service/SellerProducts.php:117
+msgid "This product no longer exists."
+msgstr ""
+
+#: src/Service/SellerProducts.php:142 src/Service/SellerProducts.php:146
+msgid "The product could not be saved. Please try again."
+msgstr ""
+
+#: src/Service/SellerProducts.php:213
+msgid "This product already has a combination with these values."
+msgstr ""
+
+#: src/Service/SellerProducts.php:213
+msgid ""
+"The combination could not be added. Choose at most one value of each "
+"attribute."
+msgstr ""
+
+#: src/Service/SellerProducts.php:220
+msgid "The quantities could not be saved. Please try again."
+msgstr ""
+
+#. translators: %d: most images per product.
+#: src/Service/SellerProducts.php:263
+#, php-format
+msgid "A product can have up to %d images; the others were not added."
+msgstr ""
+
+#: src/Service/SellerService.php:75
+msgid "You already have a shop."
+msgstr ""
+
+#: src/Service/SellerService.php:87
+msgid "Your account cannot open a shop. Please contact us."
+msgstr ""
+
+#: src/Service/SellerService.php:122
+msgid "Another shop already uses this address. Choose another one."
+msgstr ""
+
+#: src/Service/SellerService.php:133
+msgid "Your shop could not be saved. Please try again."
+msgstr ""
+
+#: src/Service/SellerService.php:253
+msgid "Enter an amount above 0 and not more than the available balance."
+msgstr ""
+
+#: src/Service/SellerService.php:267
+msgid "Check the date (YYYY-MM-DD) and the reference (no < > ; { })."
+msgstr ""
+
+#: src/Service/SellerService.php:270
+msgid "The payout could not be saved. Please try again."
+msgstr ""
+
+#: src/Service/SellerService.php:274
+msgid "You have been paid"
+msgstr ""
+
+#: src/Service/SellerService.php:275
+msgid "We have sent you a payment for your sales."
+msgstr ""
+
+#: src/Service/SellerService.php:277 templates/admin/payouts.php:74
+#: templates/admin/payouts.php:101
+#: templates/public/marketplace-seller-payouts.php:27
+msgid "Amount"
+msgstr ""
+
+#: src/Service/SellerService.php:278 templates/admin/payouts.php:99
+#: templates/public/marketplace-seller-orders.php:28
+#: templates/public/marketplace-seller-payouts.php:27
+msgid "Date"
+msgstr ""
+
+#: src/Service/SellerService.php:279 templates/admin/payouts.php:82
+#: templates/admin/payouts.php:102
+#: templates/public/marketplace-seller-payouts.php:27
+msgid "Reference"
+msgstr ""
+
+#: src/Service/SellerService.php:304 src/Service/SellerService.php:338
+msgid "Your shop is open"
+msgstr ""
+
+#: src/Service/SellerService.php:304
+msgid "We received your shop application"
+msgstr ""
+
+#: src/Service/SellerService.php:305
+msgid "You can add your products now."
+msgstr ""
+
+#: src/Service/SellerService.php:305
+msgid "We will check your application and write to you soon."
+msgstr ""
+
+#: src/Service/SellerService.php:309
+msgid "Open my shop"
+msgstr ""
+
+#: src/Service/SellerService.php:315
+msgid "New seller application"
+msgstr ""
+
+#: src/Service/SellerService.php:316
+msgid "A customer wants to open a shop on the marketplace."
+msgstr ""
+
+#: src/Service/SellerService.php:319
+msgid "Email"
+msgstr ""
+
+#: src/Service/SellerService.php:323
+msgid "Review the application"
+msgstr ""
+
+#: src/Service/SellerService.php:338
+msgid "Your shop is open: customers can see and buy your products."
+msgstr ""
+
+#: src/Service/SellerService.php:339
+msgid "Your shop application was not accepted"
+msgstr ""
+
+#: src/Service/SellerService.php:339
+msgid ""
+"We cannot open your shop at this time. You may change your details and apply "
+"again."
+msgstr ""
+
+#: src/Service/SellerService.php:340
+msgid "Your shop is suspended"
+msgstr ""
+
+#: src/Service/SellerService.php:340
+msgid "Your shop is suspended: your products are hidden and cannot be bought."
+msgstr ""
+
+#. translators: %s: reason written by the shop.
+#: src/Service/SellerService.php:349
+#, php-format
+msgid "Reason: %s"
+msgstr ""
+
+#: templates/admin/addon.php:20 templates/public/marketplace-seller.php:16
+msgid "Saved."
+msgstr ""
+
+#: templates/admin/addon.php:24
+msgid "The marketplace works inside the store. Switch the store on first:"
+msgstr ""
+
+#: templates/admin/addon.php:25
+msgid "BS Store"
+msgstr ""
+
+#: templates/admin/addon.php:35
+msgid "Enable the marketplace"
+msgstr ""
+
+#: templates/admin/addon.php:37
+msgid ""
+"Adds a Marketplace menu to the store: registered customers apply to open "
+"their own shop and sell their products through your catalogue, cart and "
+"payment methods; you keep a commission and record what you pay them. Sellers "
+"work from My shop in their account, never in wp-admin. Payouts are recorded "
+"by hand: no money is sent automatically. Switching it off hides the "
+"marketplace; no data is deleted."
+msgstr ""
+
+#: templates/admin/addon.php:38 templates/admin/seller.php:114
+msgid "Save"
+msgstr ""
+
+#: templates/admin/addon.php:41
+msgid "Open the sellers"
+msgstr ""
+
+#: templates/admin/earnings.php:24 templates/admin/seller.php:35
+msgid "All sellers"
+msgstr ""
+
+#: templates/admin/earnings.php:29
+msgid "Show"
+msgstr ""
+
+#: templates/admin/earnings.php:36 templates/admin/exchanges.php:29
+#: templates/admin/exchanges.php:52 templates/admin/seller.php:21
+#: templates/admin/sellers.php:33
+#: templates/public/marketplace-seller-exchanges.php:44
+#: templates/public/marketplace-seller-orders.php:30
+msgid "Status"
+msgstr ""
+
+#: templates/admin/earnings.php:37
+msgid "Lines (commission per line)"
+msgstr ""
+
+#: templates/admin/earnings.php:38
+msgid "Shipping share"
+msgstr ""
+
+#: templates/admin/earnings.php:39 templates/admin/exchange.php:52
+#: templates/admin/seller.php:99
+#: templates/public/marketplace-seller-order.php:37
+msgid "Commission"
+msgstr ""
+
+#: templates/admin/earnings.php:40
+#: templates/public/marketplace-seller-order.php:56
+msgid "Refunded"
+msgstr ""
+
+#: templates/admin/earnings.php:41
+msgid "Owed to the seller"
+msgstr ""
+
+#: templates/admin/earnings.php:46
+msgid "No sales of sellers yet."
+msgstr ""
+
+#. translators: 1: quantity, 2: product name, 3: line total, 4: commission rate, 5: commission.
+#: templates/admin/earnings.php:57
+#, php-format
+msgid "%1$d × %2$s: %3$s, %4$s %% = %5$s"
+msgstr ""
+
+#: templates/admin/earnings.php:84 templates/admin/exchanges.php:98
+#: templates/admin/products.php:102 templates/admin/sellers.php:65
+msgid "Next page"
+msgstr ""
+
+#: templates/admin/exchange.php:17 templates/admin/exchanges.php:49
+msgid "Offered by"
+msgstr ""
+
+#: templates/admin/exchange.php:18 templates/admin/exchanges.php:50
+msgid "Asked of"
+msgstr ""
+
+#. translators: 1: exchange number, 2: status.
+#: templates/admin/exchange.php:24
+#: templates/public/marketplace-seller-exchange.php:29
+#, php-format
+msgid "Exchange #%1$d: %2$s"
+msgstr ""
+
+#: templates/admin/exchange.php:26
+msgid "All exchanges"
+msgstr ""
+
+#: templates/admin/exchange.php:38
+msgid "Gives"
+msgstr ""
+
+#: templates/admin/exchange.php:39
+msgid "Receives at"
+msgstr ""
+
+#: templates/admin/exchange.php:40
+msgid "Sent"
+msgstr ""
+
+#: templates/admin/exchange.php:41
+msgid "Received the other item"
+msgstr ""
+
+#: templates/admin/exchange.php:48
+msgid "Money"
+msgstr ""
+
+#: templates/admin/exchange.php:50 templates/admin/exchanges.php:75
+msgid "No payment"
+msgstr ""
+
+#: templates/admin/exchange.php:53
+msgid "Credited to the other seller"
+msgstr ""
+
+#: templates/admin/exchange.php:54 templates/admin/payouts.php:35
+#: templates/public/marketplace-seller-exchange-checkout.php:36
+msgid "Paid"
+msgstr ""
+
+#: templates/admin/exchange.php:55
+msgid "Payment order"
+msgstr ""
+
+#: templates/admin/exchange.php:65
+msgid "Products held"
+msgstr ""
+
+#: templates/admin/exchange.php:65
+msgid "Yes, one of each is taken off sale"
+msgstr ""
+
+#: templates/admin/exchange.php:65 templates/admin/products.php:84
+msgid "No"
+msgstr ""
+
+#: templates/admin/exchange.php:66
+msgid "Runs out"
+msgstr ""
+
+#: templates/admin/exchange.php:71
+#: templates/public/marketplace-seller-exchange.php:158
+msgid "History"
+msgstr ""
+
+#: templates/admin/exchange.php:73
+msgid "When"
+msgstr ""
+
+#: templates/admin/exchange.php:73
+msgid "Who"
+msgstr ""
+
+#: templates/admin/exchange.php:73
+msgid "Step"
+msgstr ""
+
+#: templates/admin/exchange.php:84
+msgid "Resolve"
+msgstr ""
+
+#: templates/admin/exchange.php:90
+msgid "Action"
+msgstr ""
+
+#: templates/admin/exchange.php:92
+msgid ""
+"Cancel the exchange: the held products go back on sale; a paid difference "
+"gets the Refunded status on its order (return the money the way that payment "
+"method is refunded)"
+msgstr ""
+
+#: templates/admin/exchange.php:95
+msgid ""
+"Mark completed: both items arrived; the difference less the commission is "
+"credited to the seller who is paid"
+msgstr ""
+
+#: templates/admin/exchange.php:99
+msgid "Reason (emailed to both sellers)"
+msgstr ""
+
+#: templates/admin/exchange.php:102
+msgid "Apply"
+msgstr ""
+
+#: templates/admin/exchanges.php:31 templates/admin/exchanges.php:38
+#: templates/admin/products.php:41 templates/admin/sellers.php:23
+msgid "All"
+msgstr ""
+
+#: templates/admin/exchanges.php:43
+msgid "Filter"
+msgstr ""
+
+#: templates/admin/exchanges.php:53
+msgid "Last change"
+msgstr ""
+
+#: templates/admin/exchanges.php:58
+msgid "No exchanges yet."
+msgstr ""
+
+#: templates/admin/payouts.php:27
+msgid "What sellers are owed"
+msgstr ""
+
+#: templates/admin/payouts.php:28
+msgid ""
+"Customers pay the site; the site owes each seller their sales less the "
+"commission. Money becomes available once an order reaches the settle status "
+"and the waiting days are over (Marketplace → Settings). Send the money "
+"yourself (bank or PayPal), then record it below: nothing is transferred from "
+"here."
+msgstr ""
+
+#: templates/admin/payouts.php:33
+#: templates/public/marketplace-seller-dashboard.php:15
+#: templates/public/marketplace-seller-payouts.php:17
+msgid "Waiting"
+msgstr ""
+
+#: templates/admin/payouts.php:34
+#: templates/public/marketplace-seller-dashboard.php:16
+#: templates/public/marketplace-seller-payouts.php:18
+msgid "Available"
+msgstr ""
+
+#: templates/admin/payouts.php:36
+msgid "Pay to"
+msgstr ""
+
+#: templates/admin/payouts.php:41
+msgid "No seller has earned anything yet."
+msgstr ""
+
+#: templates/admin/payouts.php:57
+msgid "Record a payout"
+msgstr ""
+
+#: templates/admin/payouts.php:66
+msgid "Choose a seller"
+msgstr ""
+
+#: templates/admin/payouts.php:75
+msgid "Not more than the seller's available balance."
+msgstr ""
+
+#: templates/admin/payouts.php:78
+msgid "Date paid"
+msgstr ""
+
+#: templates/admin/payouts.php:83
+msgid "For example the bank transfer or PayPal transaction number."
+msgstr ""
+
+#: templates/admin/payouts.php:86 templates/admin/payouts.php:103
+msgid "Note"
+msgstr ""
+
+#: templates/admin/payouts.php:90
+msgid "Record the payout"
+msgstr ""
+
+#: templates/admin/payouts.php:95
+msgid "Payouts recorded"
+msgstr ""
+
+#: templates/admin/payouts.php:108
+msgid "No payouts yet."
+msgstr ""
+
+#: templates/admin/products.php:35
+msgid "New products of sellers are shown only after you approve them."
+msgstr ""
+
+#: templates/admin/products.php:36
+msgid ""
+"Checking new products is off (Marketplace → Settings): sellers' products are "
+"shown as soon as they switch them on. You can still reject one here."
+msgstr ""
+
+#: templates/admin/products.php:65
+msgid "Shown in the shop"
+msgstr ""
+
+#: templates/admin/products.php:66
+msgid "Approve or reject"
+msgstr ""
+
+#: templates/admin/products.php:71
+msgid "No products here."
+msgstr ""
+
+#: templates/admin/products.php:84
+msgid "Yes"
+msgstr ""
+
+#: templates/admin/products.php:91
+msgid "Reason for a rejection (emailed to the seller)"
+msgstr ""
+
+#: templates/admin/products.php:92
+msgid "Reason for a rejection"
+msgstr ""
+
+#: templates/admin/products.php:93
+msgid "Approve"
+msgstr ""
+
+#: templates/admin/products.php:94
+msgid "Reject"
+msgstr ""
+
+#: templates/admin/seller.php:15
+msgid "Approve: open the shop"
+msgstr ""
+
+#: templates/admin/seller.php:16
+msgid "Reject the application"
+msgstr ""
+
+#: templates/admin/seller.php:17
+msgid "Suspend: hide the shop and its products"
+msgstr ""
+
+#: templates/admin/seller.php:18
+msgid "Reopen the shop"
+msgstr ""
+
+#: templates/admin/seller.php:22
+#: templates/public/marketplace-seller-profile.php:49
+msgid "Shop address"
+msgstr ""
+
+#: templates/admin/seller.php:23 templates/admin/sellers.php:32
+#: templates/public/marketplace-seller-profile.php:78
+msgid "Contact email"
+msgstr ""
+
+#: templates/admin/seller.php:24
+#: templates/public/marketplace-seller-profile.php:85
+msgid "Phone"
+msgstr ""
+
+#: templates/admin/seller.php:25
+#: templates/public/marketplace-seller-profile.php:86
+msgid "Address"
+msgstr ""
+
+#: templates/admin/seller.php:26
+msgid "Paid by"
+msgstr ""
+
+#: templates/admin/seller.php:26
+#: templates/public/marketplace-seller-profile.php:109
+msgid "PayPal"
+msgstr ""
+
+#: templates/admin/seller.php:26
+#: templates/public/marketplace-seller-profile.php:108
+msgid "Bank transfer"
+msgstr ""
+
+#: templates/admin/seller.php:27
+msgid "Payout details"
+msgstr ""
+
+#: templates/admin/seller.php:28
+msgid "Last reason given"
+msgstr ""
+
+#: templates/admin/seller.php:37
+msgid "View the shop"
+msgstr ""
+
+#: templates/admin/seller.php:52
+#: templates/public/marketplace-seller-product.php:103
+msgid "Description"
+msgstr ""
+
+#: templates/admin/seller.php:55
+msgid "Customer account"
+msgstr ""
+
+#. translators: %d: number of products.
+#: templates/admin/seller.php:59
+#, php-format
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/admin/seller.php:66
+msgid "Balance"
+msgstr ""
+
+#: templates/admin/seller.php:68
+msgid "Waiting (orders not settled yet)"
+msgstr ""
+
+#: templates/admin/seller.php:69
+msgid "Available to pay out"
+msgstr ""
+
+#: templates/admin/seller.php:70
+msgid "Paid so far"
+msgstr ""
+
+#: templates/admin/seller.php:76 templates/admin/seller.php:93
+msgid "Change the status"
+msgstr ""
+
+#: templates/admin/seller.php:82
+msgid "New status"
+msgstr ""
+
+#: templates/admin/seller.php:90
+msgid "Reason (emailed to the seller)"
+msgstr ""
+
+#: templates/admin/seller.php:106
+msgid "This seller's commission (%)"
+msgstr ""
+
+#. translators: %s: default commission percentage.
+#: templates/admin/seller.php:110
+#, php-format
+msgid ""
+"Leave empty to use the category's commission or the default (%s %%). Applies "
+"to orders placed from now on."
+msgstr ""
+
+#: templates/admin/sellers.php:34
+#: templates/public/marketplace-seller-dashboard.php:19
+msgid "Products"
+msgstr ""
+
+#: templates/admin/sellers.php:35
+msgid "Applied"
+msgstr ""
+
+#: templates/admin/sellers.php:40
+msgid "No sellers yet."
+msgstr ""
+
+#: templates/public/marketplace-exchange-button.php:15
+msgid ""
+"Sellers of this marketplace can offer one of their products for this one."
+msgstr ""
+
+#: templates/public/marketplace-exchange-items.php:16
+#, php-format
+msgid "from %s"
+msgstr ""
+
+#. translators: %s: price with currency.
+#: templates/public/marketplace-exchange-items.php:31
+#, php-format
+msgid "Price in the shop now: %s"
+msgstr ""
+
+#: templates/public/marketplace-exchange-offer-fields.php:15
+msgid "I pay the other seller"
+msgstr ""
+
+#: templates/public/marketplace-exchange-offer-fields.php:16
+msgid "The other seller pays me"
+msgstr ""
+
+#: templates/public/marketplace-exchange-offer-fields.php:17
+msgid "Nobody pays: an even swap"
+msgstr ""
+
+#: templates/public/marketplace-exchange-offer-fields.php:22
+msgid "Price difference"
+msgstr ""
+
+#: templates/public/marketplace-exchange-offer-fields.php:33
+msgid "Amount of the difference"
+msgstr ""
+
+#: templates/public/marketplace-exchange-offer-fields.php:35
+msgid ""
+"In the shop currency, 0 or more. Paid through the shop when the exchange is "
+"accepted."
+msgstr ""
+
+#: templates/public/marketplace-exchange-offer-fields.php:45
+#: templates/public/marketplace-seller-exchange.php:57
+msgid "Message to the other seller (optional)"
+msgstr ""
+
+#: templates/public/marketplace-seller-apply.php:16
+msgid "Go to my shop"
+msgstr ""
+
+#: templates/public/marketplace-seller-apply.php:18
+msgid ""
+"Sell your own products here. Tell us about your shop; we check every "
+"application and write to you by email."
+msgstr ""
+
+#. translators: %s: reason written by the shop.
+#: templates/public/marketplace-seller-apply.php:21
+#, php-format
+msgid "Your last application was not accepted: %s"
+msgstr ""
+
+#: templates/public/marketplace-seller-dashboard.php:17
+#: templates/public/marketplace-seller-payouts.php:19
+msgid "Paid to you"
+msgstr ""
+
+#: templates/public/marketplace-seller-dashboard.php:18
+msgid "Sales"
+msgstr ""
+
+#: templates/public/marketplace-seller-dashboard.php:23
+msgid "See your shop page"
+msgstr ""
+
+#: templates/public/marketplace-seller-dashboard.php:30
+msgid ""
+"Waiting: sales of orders not delivered yet, or still within the waiting "
+"days. Available: what we will pay you next."
+msgstr ""
+
+#: templates/public/marketplace-seller-dashboard.php:31
+msgid "Orders to ship"
+msgstr ""
+
+#: templates/public/marketplace-seller-dashboard.php:33
+msgid "Nothing to ship."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:23
+msgid "Back to the exchange"
+msgstr ""
+
+#. translators: %d: exchange number.
+#: templates/public/marketplace-seller-exchange-checkout.php:25
+#, php-format
+msgid "Exchange #%d"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:30
+#: templates/public/marketplace-seller-exchange.php:36
+msgid "Platform fee"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:31
+msgid "Credited to your balance when the exchange is completed"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:33
+msgid "Shipping"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:35
+msgid "Payment"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:36
+msgid "Order placed, waiting for the payment to arrive"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:36
+msgid "Not paid yet"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:43
+msgid ""
+"Add an address to your account first: the other seller sends your item there."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:43
+msgid "Add an address"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:50
+msgid "Where do you want to receive the item?"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:57
+msgid "Add another address"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:61
+msgid "Payment method"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:66
+msgid "No payment method can be used for this payment. Please contact us."
+msgstr ""
+
+#. translators: %s: amount with currency.
+#: templates/public/marketplace-seller-exchange-checkout.php:73
+#, php-format
+msgid "Pay %s"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:75
+msgid "Confirm my address"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-checkout.php:80
+msgid ""
+"Your address is saved. The exchange is agreed as soon as the other seller "
+"has given theirs and the difference, if any, is paid."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:18
+msgid "Choose one of your products"
+msgstr ""
+
+#. translators: 1: product name, 2: price.
+#: templates/public/marketplace-seller-exchange-offer.php:23
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#. translators: 1: product name, 2: variant, 3: price of the product.
+#: templates/public/marketplace-seller-exchange-offer.php:28
+#, php-format
+msgid "%1$s – %2$s (%3$s)"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:32
+#: templates/public/marketplace-seller-exchange.php:25
+msgid "Back to the exchanges"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:34
+msgid "Exchanges are switched off by the shop."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:36
+msgid "You can offer exchanges once your shop is open."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:38
+msgid ""
+"You need at least one product for sale in your shop to offer an exchange."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:38
+#: templates/public/marketplace-seller-products.php:20
+msgid "Add a product"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:41
+msgid "You ask for"
+msgstr ""
+
+#. translators: 1: price, 2: shop name.
+#: templates/public/marketplace-seller-exchange-offer.php:47
+#, php-format
+msgid "Price in the shop now: %1$s · sold by %2$s"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:54
+msgid "Your offer"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:62
+msgid "Variant you want"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:76
+msgid "Your product you give for it"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:82
+msgid ""
+"One piece of each product is exchanged. The prices are a hint for the "
+"difference."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange-offer.php:96
+msgid "Send the offer"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:37
+msgid "Credited to your balance"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:40
+msgid "Open until"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:64
+msgid "Accept the exchange"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:67
+msgid "Refuse"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:70
+msgid "Withdraw the offer"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:74
+msgid ""
+"Accepting holds both products: they are taken off sale until the exchange "
+"ends."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:84
+msgid "Make a counter-offer"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:95
+msgid "Send the counter-offer"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:102
+msgid "Next: choose where you want to receive the item and pay the difference."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:102
+msgid "Next: choose where you want to receive the item."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:103
+msgid "Continue to the exchange checkout"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:106
+msgid ""
+"Waiting for the other seller to give their address or pay the difference."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:106
+msgid "See the exchange checkout"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:112
+msgid "Send your item to"
+msgstr ""
+
+#. translators: 1: date, 2: tracking number.
+#: templates/public/marketplace-seller-exchange.php:116
+#, php-format
+msgid "Sent on %1$s. Tracking number: %2$s"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:120
+msgid "You receive at"
+msgstr ""
+
+#. translators: 1: date, 2: tracking number.
+#: templates/public/marketplace-seller-exchange.php:124
+#, php-format
+msgid "The other seller sent it on %1$s. Tracking number: %2$s"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:140
+msgid "Optional. The other seller gets it by email."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:145
+msgid "Mark my item as sent"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:152
+msgid "I received the item"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchange.php:155
+msgid "You confirmed receipt. Waiting for the other seller to confirm theirs."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchanges.php:14
+msgid "Waiting for your answer"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchanges.php:15
+msgid "Waiting for the other seller"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchanges.php:16
+msgid "In progress"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchanges.php:17
+msgid "Finished"
+msgstr ""
+
+#: templates/public/marketplace-seller-exchanges.php:22
+msgid ""
+"Exchanges are switched off by the shop. You can still finish the exchanges "
+"in progress."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchanges.php:24
+msgid ""
+"To offer an exchange, open a product of another seller that is open to "
+"exchange and press \"Offer an exchange\". To receive offers, tick \"Open to "
+"exchange\" on your products."
+msgstr ""
+
+#: templates/public/marketplace-seller-exchanges.php:34
+msgid "No exchanges here."
+msgstr ""
+
+#. translators: %s: date.
+#: templates/public/marketplace-seller-exchanges.php:58
+#, php-format
+msgid "Until %s"
+msgstr ""
+
+#: templates/public/marketplace-seller-order.php:23
+msgid "Back to the orders"
+msgstr ""
+
+#. translators: 1: order reference, 2: status.
+#: templates/public/marketplace-seller-order.php:27
+#, php-format
+msgid "Order %1$s: %2$s"
+msgstr ""
+
+#: templates/public/marketplace-seller-order.php:35
+#: templates/public/marketplace-seller-product.php:166
+#: templates/public/marketplace-seller-product.php:173
+#: templates/public/marketplace-seller-product.php:204
+#: templates/public/marketplace-seller-products.php:31
+msgid "Quantity"
+msgstr ""
+
+#: templates/public/marketplace-seller-order.php:36
+msgid "Total"
+msgstr ""
+
+#: templates/public/marketplace-seller-order.php:55
+msgid "Your share of shipping"
+msgstr ""
+
+#: templates/public/marketplace-seller-order.php:57
+msgid "Your earning for this order"
+msgstr ""
+
+#: templates/public/marketplace-seller-order.php:60
+msgid "Send to"
+msgstr ""
+
+#: templates/public/marketplace-seller-order.php:79
+msgid "Optional. The customer gets it by email."
+msgstr ""
+
+#: templates/public/marketplace-seller-order.php:84
+msgid "Mark as shipped"
+msgstr ""
+
+#. translators: %s: tracking number.
+#: templates/public/marketplace-seller-order.php:88
+#, php-format
+msgid "Tracking number: %s"
+msgstr ""
+
+#: templates/public/marketplace-seller-orders.php:21
+msgid "No orders yet."
+msgstr ""
+
+#: templates/public/marketplace-seller-orders.php:29
+msgid "Customer"
+msgstr ""
+
+#: templates/public/marketplace-seller-payouts.php:16
+msgid "Earned in total"
+msgstr ""
+
+#: templates/public/marketplace-seller-payouts.php:21
+msgid "Payments to you"
+msgstr ""
+
+#: templates/public/marketplace-seller-payouts.php:23
+msgid "No payments yet."
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:43
+msgid "A product that is shipped"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:44
+msgid "A virtual product (nothing is shipped)"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:58
+msgid "Back to my products"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:60
+msgid "You can add and change products once your shop is open."
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:62
+msgid "No category is open to sellers yet. Please contact us."
+msgstr ""
+
+#. translators: %s: reason written by the shop.
+#: templates/public/marketplace-seller-product.php:66
+#, php-format
+msgid ""
+"This product was not accepted: %s Change it and save it to send it for "
+"approval again."
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:68
+msgid "This product waits for approval before it is shown in the shop."
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:77
+msgid "Name"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:83
+msgid "Choose a category"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:89
+msgid "Kind"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:97
+msgid "Summary"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:100
+msgid "Shown next to the price, up to 800 characters."
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:106
+msgid "Show this product in my shop"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:115
+msgid "Open to exchange"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:119
+msgid ""
+"Other sellers may offer one of their products for this one. You accept, "
+"refuse or answer each offer."
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:126
+msgid "Price and stock"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:130
+#: templates/public/marketplace-seller-products.php:30
+msgid "Price without tax"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:138
+msgid "Tax"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:141
+msgid "No tax"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:142
+msgid "Customers pay the price plus this tax."
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:148
+msgid "Quantity in stock"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:162
+msgid "Combinations (sizes, colours, …)"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:166
+msgid "Combination"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:166
+#: templates/public/marketplace-seller-product.php:201
+msgid "Price change"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:166
+#: templates/public/marketplace-seller-product.php:174
+#: templates/public/marketplace-seller-product.php:224
+msgid "Remove"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:181
+msgid ""
+"Add a combination: choose one value in each list you need, its price change "
+"(for example 2 or -1.50) and its quantity. Once a product has combinations, "
+"its quantity is the sum of theirs."
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:218
+msgid "Images"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:230
+msgid "Add images"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:232
+msgid "JPEG, PNG, GIF or WebP, up to 10 images. The first image is the cover."
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:236
+msgid "Save the product"
+msgstr ""
+
+#: templates/public/marketplace-seller-product.php:243
+msgid "Delete this product"
+msgstr ""
+
+#: templates/public/marketplace-seller-products.php:16
+msgid "Not accepted"
+msgstr ""
+
+#: templates/public/marketplace-seller-products.php:23
+msgid "You have no products yet."
+msgstr ""
+
+#: templates/public/marketplace-seller-products.php:33
+msgid "In the shop"
+msgstr ""
+
+#: templates/public/marketplace-seller-products.php:50
+msgid "Shown"
+msgstr ""
+
+#: templates/public/marketplace-seller-products.php:52
+msgid "Hidden"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:44
+msgid "Your shop"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:46
+msgid "Shop name"
+msgstr ""
+
+#. translators: %s: example address of a shop page.
+#: templates/public/marketplace-seller-profile.php:51
+#, php-format
+msgid ""
+"Your shop page will be %s. Lower-case latin letters, digits and dashes; "
+"leave empty to make it from the name."
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:53
+msgid "About your shop"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:58
+msgid "Logo"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:59
+msgid "Banner"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:74
+msgid "Contact"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:82
+msgid "We send new orders and news about your shop here."
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:87
+msgid "Postcode"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:88
+msgid "City"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:91
+msgid "Country"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:94
+msgid "Choose a country"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:100
+msgid "How we pay you"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:104
+msgid "Payment by"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:115
+msgid "Account details"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:118
+msgid ""
+"Bank: account holder, IBAN and bank name. PayPal: the email address of your "
+"PayPal account. Only you and the shop's staff can see this."
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:124
+msgid "Send my application"
+msgstr ""
+
+#: templates/public/marketplace-seller-profile.php:124
+msgid "Save the profile"
+msgstr ""
+
+#: templates/public/marketplace-seller.php:15
+msgid "Thank you! Your application was sent."
+msgstr ""
+
+#: templates/public/marketplace-seller.php:17
+msgid "The product was deleted."
+msgstr ""
+
+#: templates/public/marketplace-seller.php:18
+msgid ""
+"The product was already ordered, so it was switched off instead of deleted."
+msgstr ""
+
+#: templates/public/marketplace-seller.php:19
+msgid "The order is marked as shipped and the customer was told."
+msgstr ""
+
+#: templates/public/marketplace-seller.php:20
+msgid "Please check the fields marked below."
+msgstr ""
+
+#: templates/public/marketplace-seller.php:21
+msgid "Your exchange offer was sent. The other seller gets an email."
+msgstr ""
+
+#: templates/public/marketplace-seller.php:22
+msgid "Done. The other seller gets an email."
+msgstr ""
+
+#: templates/public/marketplace-seller.php:29
+msgid "Please sign in to open or manage your shop."
+msgstr ""
+
+#: templates/public/marketplace-seller.php:29
+msgid "Sign in"
+msgstr ""

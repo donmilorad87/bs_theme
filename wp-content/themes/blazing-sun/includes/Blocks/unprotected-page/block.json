@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/unprotected-page",
+	"title": "BS Unprotected Page",
+	"category": "blazing-sun",
+	"icon": "unlock",
+	"description": "Marks this page as guests-only. Logged-in users will be redirected away.",
+	"example": {},
+	"keywords": [ "access", "guest", "public", "unprotected" ],
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"multiple": false,
+		"inserter": true
+	},
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

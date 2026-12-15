@@ -1,0 +1,581 @@
+@use "variables" as *;
+
+// --- Topbar ---
+.bs-tb {
+    padding: $space-sm 0;
+}
+
+.bs-tb-c {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+}
+
+.bs-tb-r {
+    gap: 0;
+}
+
+.bs-tb-r .menu {
+    gap: 5px;
+    list-style: none;
+}
+
+// --- Header ---
+.bs-hd-c {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+}
+
+.bs-nav .menu {
+    list-style: none;
+}
+
+.bs-nav .menu > li {
+    position: relative;
+}
+
+.bs-nav .menu > li > a {
+    padding: 10px 0;
+}
+
+// --- Submenu panels ---
+// Auto-width from content with a shared minimum; applies to all levels.
+.bs-nav .sub-menu {
+    display: none;
+    position: absolute;
+    min-width: $submenu-min-width;
+    width: max-content;
+    list-style: none;
+    z-index: 1000;
+}
+
+// First-level dropdown drops below the top-level item.
+.bs-nav .menu > li > .sub-menu {
+    top: 100%;
+    left: 0;
+}
+
+// Right-aligned first-level dropdown when it would overflow the viewport.
+// The .sub-menu--right class is added by JS on load/resize.
+.bs-nav .menu > li.sub-menu--right > .sub-menu {
+    left: auto;
+    right: 0;
+}
+
+.bs-nav .menu > li:hover > .sub-menu {
+    display: block;
+}
+
+.bs-nav .sub-menu li {
+    position: relative;
+}
+
+.bs-nav .sub-menu li a {
+    padding: $submenu-padding-v $submenu-padding-h;
+    white-space: nowrap;
+}
+
+// Nested submenus (3rd, 4th level, etc.) fly out to the side.
+.bs-nav .sub-menu .sub-menu {
+    top: 0;
+    left: 100%;
+}
+
+.bs-nav .sub-menu li:hover > .sub-menu {
+    display: block;
+}
+
+// --- Dropdown arrow indicators ---
+// Uses CSS borders rotated into chevrons; inherits currentColor
+// so the arrow matches whatever text colour the theme applies.
+
+// Top-level: down-pointing chevron on the right.
+.bs-nav .menu > .menu-item-has-children > a {
+    padding-right: $submenu-padding-h + 2px;
+    position: relative;
+}
+
+.bs-nav .menu > .menu-item-has-children > a::after {
+    content: "";
+    position: absolute;
+    right: $space-xs;
+    top: 50%;
+    width: $arrow-size;
+    height: $arrow-size;
+    border-right: $arrow-thickness solid currentColor;
+    border-bottom: $arrow-thickness solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+// Sub-menu items: right-pointing chevron (default — submenu opens right).
+.bs-nav .sub-menu .menu-item-has-children > a {
+    padding-right: $submenu-padding-h + $space-sm;
+    position: relative;
+}
+
+.bs-nav .sub-menu .menu-item-has-children > a::after {
+    content: "";
+    position: absolute;
+    right: $submenu-padding-v + 2px;
+    top: 50%;
+    width: $arrow-size;
+    height: $arrow-size;
+    border-right: $arrow-thickness solid currentColor;
+    border-bottom: $arrow-thickness solid currentColor;
+    transform: translateY(-50%) rotate(-45deg);
+}
+
+// Flipped sub-menu items: left-pointing chevron (submenu opens left).
+// The .sub-menu--left class is added by JS when the panel would overflow.
+.bs-nav .sub-menu .menu-item-has-children.sub-menu--left > a {
+    padding-right: $submenu-padding-h;
+    padding-left: $submenu-padding-h + $space-sm;
+}
+
+.bs-nav .sub-menu .menu-item-has-children.sub-menu--left > a::after {
+    right: auto;
+    left: $submenu-padding-v + 2px;
+    transform: translateY(-50%) rotate(135deg);
+}
+
+// Flipped submenu panel positioning.
+.bs-nav .sub-menu--left > .sub-menu {
+    left: auto;
+    right: 100%;
+}
+
+// Hamburger toggle (hidden on desktop)
+.bs-nav-tg {
+    display: none;
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    color: var(--bs-menu-top-color);
+}
+
+// --- Breadcrumbs ---
+.bs-bc {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 20px $container-padding;
+}
+
+// --- Contact Article ---
+.bs-ct .bs-c {
+    padding-top: $space-xl;
+    padding-bottom: $space-lg;
+}
+
+.bs-ct .entry-content {
+}
+
+// --- Homepage: Hero Section ---
+.bs-hr {
+    padding: $space-xxl 0 $space-xl;
+}
+
+.bs-hr-t {
+}
+
+.bs-hr-d {
+    max-width: 800px;
+}
+
+// --- Homepage: Image Grid ---
+.bs-ig {
+    padding: $space-lg 0;
+}
+
+.bs-ig-cols {
+    gap: $space-lg;
+}
+
+.bs-ig-it {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.bs-ig-card {
+    text-decoration: none;
+    color: inherit;
+}
+
+a.bs-ig-card:hover {
+    opacity: 0.9;
+}
+
+.bs-ig-it img,
+.bs-ig-it svg {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.bs-ig-cap {
+    margin-top: $space-sm;
+}
+
+// --- Homepage: Content Section ---
+.bs-cs {
+    padding: $space-xl 0 $space-xxl;
+}
+
+.bs-cs-t {
+}
+
+.bs-cs-d {
+    max-width: 800px;
+}
+
+// --- Contact Section ---
+.bs-ct-sec {
+    gap: $space-xxl;
+    padding: $space-xl 0;
+    max-width: $container-width;
+    margin: 0 auto;
+    padding-left: $container-padding;
+    padding-right: $container-padding;
+}
+
+.bs-ct-f,
+.bs-ct-i {
+    flex: 1 1 0%;
+    min-width: 0;
+}
+
+.bs-ct-sec .bs-sec-t {
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.bs-ct-sec .bs-sec-t::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+}
+
+// --- Form Fields Layout ---
+.bs-cf input[type="text"],
+.bs-cf input[type="email"],
+.bs-cf input[type="tel"],
+.bs-cf textarea {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+.bs-cf textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.bs-cf .bs-cf-nr {
+    gap: 12px;
+}
+
+.bs-cf .bs-cf-nr > .bs-cf-f {
+    flex: 1;
+}
+
+.bs-cf-sub {
+    border: none;
+    padding: 12px 32px;
+    letter-spacing: 1px;
+}
+
+// --- Social Icons ---
+.bs-si {
+    flex-wrap: wrap;
+    gap: $space-sm;
+    margin-top: $space-lg;
+}
+
+.bs-si a {
+    background: none;
+}
+
+.bs-si a img {
+    object-fit: contain;
+}
+
+// --- Share Button ---
+.bs-si-sh {
+    border-radius: 4px;
+    overflow: hidden;
+    border: none;
+    color: #fff;
+}
+
+// --- Reach Us ---
+.bs-ru-co {
+}
+
+.bs-ru-ad {
+}
+
+.bs-ru-ph,
+.bs-ru-fx,
+.bs-ru-em {
+}
+
+// --- Site Content ---
+.bs-sc {
+    min-height: 50vh;
+}
+
+// --- Footer ---
+.bs-ft-w {
+    padding: $space-xl 0;
+}
+
+.bs-ft-cols {
+    display: grid;
+    gap: $space-lg;
+}
+
+.bs-ft-c2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.bs-ft-c3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.bs-ft-c4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.bs-ft-c5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.bs-fw {
+}
+
+.bs-fw-t {
+}
+
+.bs-fw .menu {
+    list-style: none;
+}
+
+.bs-fw .menu li {
+}
+
+.bs-fw .menu li a {
+    text-decoration: none;
+}
+
+.bs-fw .menu .sub-menu {
+    list-style: none;
+    padding: $space-xs 0 0 $space-md;
+}
+
+.bs-fw .menu .sub-menu .sub-menu {
+    padding-top: $space-xs;
+    padding-left: $space-md;
+}
+
+.bs-wci-lg {
+}
+
+.bs-wci-lg img {
+    max-width: 200px;
+    height: auto;
+}
+
+.bs-wci-dl {
+}
+
+.bs-wci-dl dt {
+    float: left;
+    margin-right: $space-sm;
+}
+
+.bs-wci-dl dd {
+}
+
+.bs-wci-ds {
+    line-height: 1.6;
+}
+
+.bs-wsi .bs-si {
+    margin-top: 0;
+    flex-wrap: wrap;
+}
+
+.bs-wcp-ad {
+    font-style: normal;
+    line-height: 1.6;
+}
+
+.bs-wcp-ls {
+    list-style: none;
+}
+
+.bs-wcp-it {
+}
+
+.bs-cp-h {
+    display: none;
+}
+
+.bs-cp-h + br {
+    display: none;
+}
+
+.bs-ft-copy {
+    padding: $space-md 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bs-ft-nav {
+}
+
+.bs-ft-menu {
+    gap: $space-xs $space-md;
+
+    li a {
+        color: inherit;
+        opacity: 0.75;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+
+        &:hover,
+        &:focus-visible {
+            opacity: 1;
+        }
+    }
+}
+
+.bs-ft-sep {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin: $space-sm auto;
+    max-width: 200px;
+}
+
+// --- Back to Top Button ---
+.bs-btt {
+    position: fixed;
+    bottom: 32px;
+    z-index: 999;
+    width: 44px;
+    height: 44px;
+    background: var(--bs-btt-bg);
+    color: #fff;
+    border: var(--bs-btt-border-width, 1px) solid var(--bs-btt-border-color);
+    border-radius: var(--bs-btt-border-radius, 8px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        background 0.2s ease;
+    line-height: 1;
+}
+
+.bs-btt-f {
+    position: static;
+    right: auto;
+    left: auto;
+    bottom: auto;
+}
+
+.bs-btt-f:not(.bs-btt-v) {
+    display: none;
+}
+
+.bs-btt:hover {
+    opacity: 0.85 !important;
+}
+
+.bs-btt:focus-visible {
+    outline: 2px solid var(--bs-btt-bg);
+    outline-offset: 2px;
+}
+
+.bs-btt-v {
+    opacity: 1;
+    visibility: visible;
+}
+
+.bs-btt-r {
+    right: 32px;
+}
+
+.bs-btt-l {
+    left: 32px;
+}
+
+.bs-btt-d {
+    display: none !important;
+}
+
+.bs-btt-ic img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.bs-btt-lb {
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+.bs-btt-hl {
+    width: auto;
+    padding: 0 12px;
+}
+
+// --- Footer Controls ---
+.bs-ft-ctl {
+    justify-content: center;
+    margin: 12px 0 0;
+}
+
+.bs-ft-ctl-b {
+    margin-top: 12px;
+}
+
+.bs-ft-ctl .bs-ls,
+.bs-fl .bs-ls,
+.bs-ft-ctl .bs-al,
+.bs-fl .bs-al {
+    margin-left: 0;
+}
+
+// --- Floating Controls ---
+.bs-fl {
+    position: fixed;
+    z-index: 1200;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.bs-fl-tl {
+    top: 20px;
+    left: 20px;
+}
+
+.bs-fl-tr {
+    top: 20px;
+    right: 20px;
+    align-items: flex-end;
+}
+
+.bs-fl-bl {
+    bottom: 20px;
+    left: 20px;
+}
+
+.bs-fl-br {
+    bottom: 20px;
+    right: 20px;
+    align-items: flex-end;
+}

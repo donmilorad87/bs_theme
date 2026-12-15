@@ -1,0 +1,72 @@
+.bs-experts {
+	padding: 24px;
+	border: 1px solid var(--bs-header-border-color);
+	border-radius: 16px;
+	background: var(--bs-menu-sub-hover-bg-color);
+}
+
+.bs-experts__title {
+	margin: 0 0 8px;
+	font-size: 22px;
+	text-transform: none;
+}
+
+.bs-experts__intro {
+	color: var(--bs-paragraph-color);
+}
+
+.bs-experts__grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-experts__item {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.bs-experts__photo {
+	flex: 0 0 64px;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.bs-experts__name {
+	margin: 0;
+	color: var(--bs-menu-top-color);
+	font-weight: 700;
+}
+
+.bs-experts__name a {
+	color: inherit;
+}
+
+.bs-experts__text {
+	margin: 2px 0 0;
+	color: var(--bs-breadcrumb-color);
+	font-size: 14px;
+}
+
+.bs-experts__btn {
+	display: inline-block;
+	margin-top: 20px;
+	padding: 10px 22px;
+	border: 1px solid var(--bs-topbar-bg-color);
+	border-radius: 999px;
+	color: var(--bs-topbar-bg-color);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.bs-experts__btn:hover,
+.bs-experts__btn:focus-visible {
+	background: var(--bs-topbar-bg-color);
+	color: var(--bs-topbar-text1-color);
+}

@@ -1,0 +1,56 @@
+.bs-timeline__title,
+.bs-timeline__intro {
+	margin-bottom: 16px;
+}
+
+.bs-timeline__list {
+	margin: 24px 0 0;
+	padding: 0;
+	list-style: none;
+	border-left: 2px solid var(--bs-header-border-color);
+}
+
+.bs-timeline__item {
+	position: relative;
+	padding: 0 0 32px 28px;
+}
+
+.bs-timeline__item:last-child {
+	padding-bottom: 0;
+}
+
+.bs-timeline__item::before {
+	content: "";
+	position: absolute;
+	top: 4px;
+	left: -8px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--bs-topbar-bg-color);
+	box-shadow: 0 0 0 4px var(--bs-body-bg-color);
+}
+
+.bs-timeline__date {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--bs-topbar-bg-color);
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.bs-timeline__heading {
+	margin: 0 0 8px;
+	font-size: 20px;
+	text-transform: none;
+}
+
+.bs-timeline__text {
+	color: var(--bs-paragraph-color);
+}
+
+.bs-timeline__text > * + * {
+	margin-top: 8px;
+}

@@ -1,4 +1,4 @@
-FROM phpmyadmin:5.2.3-fpm
+FROM phpmyadmin:fpm
 
 COPY config.inc.php /etc/phpmyadmin/config.user.inc.php
 

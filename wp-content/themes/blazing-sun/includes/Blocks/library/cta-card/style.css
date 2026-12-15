@@ -1,0 +1,50 @@
+.bs-cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px 24px;
+	padding: 20px 24px;
+	border: 1px solid var(--bs-header-border-color);
+	border-left: 4px solid var(--bs-topbar-bg-color);
+	border-radius: 16px;
+	background: var(--bs-menu-sub-hover-bg-color);
+}
+
+.bs-cta__img {
+	flex: 0 0 64px;
+	width: 64px;
+	height: 64px;
+	object-fit: contain;
+}
+
+.bs-cta__copy {
+	flex: 1 1 240px;
+}
+
+.bs-cta__title {
+	margin: 0;
+	color: var(--bs-menu-top-color);
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.bs-cta__text {
+	margin-top: 4px;
+	color: var(--bs-paragraph-color);
+	font-size: 14px;
+}
+
+.bs-cta__btn {
+	flex: 0 0 auto;
+	padding: 12px 24px;
+	border-radius: 999px;
+	background: var(--bs-topbar-bg-color);
+	color: var(--bs-topbar-text1-color);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.bs-cta__btn:hover,
+.bs-cta__btn:focus-visible {
+	background: var(--bs-form-submit-hover-color);
+}

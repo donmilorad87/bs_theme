@@ -1,0 +1,75 @@
+{
+  "translation-revision-date": "2026-12-09 00:00+0000",
+  "generator": "hand",
+  "source": "includes/Blocks/shared/sidebar-settings-panel.js",
+  "domain": "blazing-sun",
+  "locale_data": {
+    "blazing-sun": {
+      "": {
+        "domain": "blazing-sun",
+        "lang": "sr_RS",
+        "plural-forms": "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
+      },
+      "On this page": [
+        "На овој страници"
+      ],
+      "Content": [
+        "Садржај"
+      ],
+      "Left sidebar": [
+        "Леви бочни панел"
+      ],
+      "Right sidebar": [
+        "Десни бочни панел"
+      ],
+      "not shown": [
+        "не приказује се"
+      ],
+      "this page's own content": [
+        "сопствени садржај ове странице"
+      ],
+      "empty: add blocks to the \"BS Sidebar Content\" block of this page": [
+        "празно: додајте блокове у блок „BS Sidebar Content” ове странице"
+      ],
+      "global sidebar": [
+        "глобални бочни панел"
+      ],
+      "global sidebar (nothing written yet)": [
+        "глобални бочни панел (још ништа није написано)"
+      ],
+      "As the global setting (shown here)": [
+        "Као у глобалном подешавању (овде се приказује)"
+      ],
+      "As the global setting (hidden here)": [
+        "Као у глобалном подешавању (овде се не приказује)"
+      ],
+      "Show": [
+        "Прикажи"
+      ],
+      "Hide": [
+        "Сакриј"
+      ],
+      "Global sidebar": [
+        "Глобални бочни панел"
+      ],
+      "This page's own content": [
+        "Сопствени садржај ове странице"
+      ],
+      "Page layout": [
+        "Изглед странице"
+      ],
+      "Full width": [
+        "Пуна ширина"
+      ],
+      "The content uses the whole window width. Both sidebars are hidden unless set to \"Show\" above.": [
+        "Садржај заузима целу ширину прозора. Оба бочна панела су сакривена, осим ако је изнад изабрано „Прикажи”."
+      ],
+      "Edit the global sidebars": [
+        "Уреди глобалне бочне панеле"
+      ],
+      "Where they show": [
+        "Где се приказују"
+      ]
+    }
+  }
+}

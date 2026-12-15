@@ -1,0 +1,370 @@
+@use "variables" as *;
+
+.bs-admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .bs-admin-field {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        position: relative;
+
+        label {
+            min-width: 140px;
+            font-weight: 600;
+            font-size: 13px;
+            color: $bs-dark-soft;
+        }
+
+        &.bs-admin-field--toggle {
+            label.bs-seo-toggle {
+                min-width: auto;
+                width: 36px;
+                flex: 0 0 auto;
+            }
+        }
+
+        &.bs-admin-field--stack {
+            flex-direction: column;
+            align-items: flex-start;
+
+            label {
+                margin-bottom: 4px;
+                min-width: 0;
+            }
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="email"],
+        input[type="number"],
+        input[type="password"],
+        select,
+        textarea {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1px solid $bs-border;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+            background: $bs-white;
+            color: $bs-dark;
+            transition:
+                border-color $bs-admin-transition,
+                box-shadow $bs-admin-transition;
+
+            &:focus {
+                border-color: $bs-primary;
+                outline: none;
+                box-shadow: 0 0 0 3px rgba($bs-primary, 0.1);
+            }
+
+            &::placeholder {
+                color: $bs-gray-light;
+            }
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 32px;
+            cursor: pointer;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        &::after {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        &.bs-field--saving {
+            &::after {
+                content: "";
+                width: 16px;
+                height: 16px;
+                border: 2px solid $bs-border;
+                border-top-color: $bs-primary;
+                border-radius: 50%;
+                animation: bs-spin 0.6s linear infinite;
+                opacity: 1;
+            }
+
+            input,
+            select,
+            textarea {
+                padding-right: 32px;
+            }
+        }
+
+        &.bs-field--saved {
+            &::after {
+                content: "\2713";
+                color: $bs-success;
+                font-weight: 700;
+                font-size: 15px;
+                opacity: 1;
+            }
+
+            input,
+            select,
+            textarea {
+                border-color: $bs-success;
+                padding-right: 32px;
+            }
+        }
+
+        &.bs-field--error {
+            &::after {
+                content: "\2717";
+                color: $bs-error;
+                font-weight: 700;
+                font-size: 15px;
+                opacity: 1;
+            }
+
+            input,
+            select,
+            textarea {
+                border-color: $bs-error;
+                padding-right: 32px;
+            }
+        }
+    }
+
+    .bs-admin-form-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: $bs-admin-spacing-sm;
+    }
+
+    .bs-admin-submit {
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    .bs-admin-cancel-edit {
+        color: $bs-gray;
+        font-size: 13px;
+        font-weight: 500;
+
+        &:hover {
+            color: $bs-error;
+        }
+    }
+
+    .button {
+        border-radius: 6px;
+        padding: 8px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all $bs-admin-transition;
+        line-height: 1.5;
+    }
+
+    .button-primary {
+        background: $bs-primary;
+        border-color: $bs-primary-dark;
+        color: $bs-white;
+        box-shadow: $bs-shadow-sm;
+
+        &:hover {
+            background: $bs-primary-dark;
+            box-shadow: $bs-shadow-primary;
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 3px rgba($bs-primary, 0.25);
+        }
+    }
+}
+
+@keyframes bs-spin {
+    to {
+        transform: translateY(-50%) rotate(360deg);
+    }
+}
+
+// --- Per-button loading states ---
+.bs-btn--loading,
+.bs-btn--success,
+.bs-btn--error {
+    position: relative;
+    min-width: 100px;
+    min-height: 36px;
+    color: transparent !important;
+    pointer-events: none;
+
+    &::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.bs-btn--loading::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba($bs-white, 0.3);
+    border-top-color: $bs-white;
+    border-radius: 50%;
+    animation: bs-btn-spin 0.6s linear infinite;
+}
+
+.bs-btn--success {
+    background: $bs-success !important;
+    border-color: $bs-success !important;
+
+    &::after {
+        content: "\2713";
+        color: $bs-white;
+        font-weight: 700;
+        font-size: 16px;
+    }
+}
+
+.bs-btn--error {
+    background: $bs-error !important;
+    border-color: $bs-error !important;
+
+    &::after {
+        content: "\2717";
+        color: $bs-white;
+        font-weight: 700;
+        font-size: 16px;
+    }
+}
+
+@keyframes bs-btn-spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.bs-admin-image-preview {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: $bs-admin-spacing-sm;
+    border: 2px dashed $bs-border;
+    border-radius: $bs-admin-radius;
+    min-height: 60px;
+    background: $bs-off-white;
+    transition: border-color $bs-admin-transition;
+
+    &:hover {
+        border-color: $bs-gray-light;
+    }
+
+    img {
+        max-height: 128px;
+        width: auto;
+        border-radius: $bs-admin-radius;
+    }
+
+    .bs-admin-no-image {
+        color: $bs-gray-light;
+        font-style: italic;
+        font-size: 13px;
+    }
+}
+
+.bs-admin-color-pair {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+
+    input[type="color"] {
+        width: 40px;
+        height: 36px;
+        padding: 2px;
+        border: 1px solid $bs-border;
+        border-radius: 6px;
+        cursor: pointer;
+        flex-shrink: 0;
+        background: $bs-white;
+
+        &::-webkit-color-swatch-wrapper {
+            padding: 2px;
+        }
+
+        &::-webkit-color-swatch {
+            border: none;
+            border-radius: 4px;
+        }
+    }
+
+    input[type="text"] {
+        flex: 1;
+        min-width: 90px;
+    }
+}
+
+/* Toggle switch — used on every admin page for boolean settings. */
+.bs-seo-toggle {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+
+    &__input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+
+        &:checked + .bs-seo-toggle__slider {
+            background: $bs-success;
+
+            &::before {
+                transform: translateX(16px);
+            }
+        }
+
+        &:disabled + .bs-seo-toggle__slider {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    &__slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: $bs-border;
+        border-radius: 10px;
+        transition: background $bs-admin-transition;
+
+        &::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 2px;
+            bottom: 2px;
+            background: $bs-white;
+            border-radius: 50%;
+            transition: transform $bs-admin-transition;
+        }
+    }
+}

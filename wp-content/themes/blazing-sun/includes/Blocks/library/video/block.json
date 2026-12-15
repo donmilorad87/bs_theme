@@ -1,0 +1,70 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/video",
+	"title": "BS Video",
+	"category": "blazing-sun",
+	"icon": "video-alt3",
+	"description": "A YouTube or Vimeo video that loads only when the visitor presses play.",
+	"keywords": [
+		"video",
+		"youtube",
+		"vimeo",
+		"embed"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"posterId": {
+			"type": "number",
+			"default": 0
+		},
+		"posterUrl": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"url": "https://vimeo.com/76979871",
+			"title": "Video",
+			"posterUrl": "/wp-content/themes/blazing-sun/screenshot.png"
+		}
+	},
+	"bsFields": [
+		{
+			"key": "url",
+			"label": "YouTube or Vimeo address",
+			"type": "url"
+		},
+		{
+			"key": "title",
+			"label": "Title (read to screen readers)",
+			"type": "text"
+		},
+		{
+			"key": "poster",
+			"label": "Preview image (optional)",
+			"type": "image"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "blazing-sun/library-view"
+}

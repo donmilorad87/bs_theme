@@ -1,0 +1,109 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/loyalty-promo",
+	"title": "BS Loyalty: Grand Prize",
+	"category": "blazing-sun",
+	"icon": "awards",
+	"description": "A big prize card under a heading: label, prize title, text and a picture.",
+	"keywords": [
+		"loyalty",
+		"rewards",
+		"prize",
+		"spin",
+		"level up",
+		"promo"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"cardTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"cardText": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Level up rewards",
+			"title": "A prize at every level",
+			"label": "Grand prize",
+			"cardTitle": "Win a trip",
+			"cardText": "Every new level gives you a chance to win.",
+			"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png"
+		}
+	},
+	"bsFields": [
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "label",
+			"label": "Card label, for example Grand prize",
+			"type": "text"
+		},
+		{
+			"key": "cardTitle",
+			"label": "Card title",
+			"type": "text"
+		},
+		{
+			"key": "cardText",
+			"label": "Card text",
+			"type": "text"
+		},
+		{
+			"key": "image",
+			"label": "Card picture",
+			"type": "image"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

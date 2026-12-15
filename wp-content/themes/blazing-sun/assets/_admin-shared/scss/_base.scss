@@ -1,0 +1,103 @@
+@use "sass:color";
+@use "variables" as *;
+@use "forms";
+@use "fields";
+@use "tabs";
+@use "loading";
+@use "toast";
+
+/* Every per-page admin bundle consumes this base. It provides:
+ *   - Variables          (via the `variables as *` re-export above, used in this file)
+ *   - Input / button / card / toggle styles    (_forms.scss)
+ *   - Settings form / field primitives         (_fields.scss)
+ *   - CSS-only tab strip and panels            (_tabs.scss)
+ *   - Loading spinner                          (_loading.scss)
+ *   - Toast notifications                      (_toast.scss)
+ *
+ * Page-specific SCSS (SEO tables, Language CRUD, Contact cards, ...)
+ * belongs in that page's own vite/src/scss directory, not here. */
+
+.bs-admin-page {
+    padding: $bs-admin-spacing-lg 0;
+
+    .bs-admin-header {
+        margin-bottom: $bs-admin-spacing-lg;
+        padding-bottom: $bs-admin-spacing;
+        border-bottom: 2px solid $bs-primary;
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: $bs-dark;
+            line-height: 1.2;
+            letter-spacing: -0.3px;
+            margin: 0;
+
+            &::before {
+                content: "";
+                display: inline-block;
+                width: 4px;
+                height: 22px;
+                background: $bs-primary;
+                border-radius: 2px;
+                margin-right: 12px;
+                vertical-align: middle;
+                position: relative;
+                top: -1px;
+            }
+        }
+    }
+
+    .bs-admin-section {
+        background: $bs-white;
+        border: 1px solid $bs-border;
+        border-radius: $bs-admin-radius-lg;
+        padding: $bs-admin-spacing-lg;
+
+        h2 {
+            font-size: 17px;
+            font-weight: 700;
+            color: $bs-dark;
+            margin: 0 0 $bs-admin-spacing 0;
+            padding-bottom: $bs-admin-spacing-sm;
+            border-bottom: 1px solid $bs-border-light;
+            letter-spacing: -0.2px;
+        }
+
+        h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: $bs-dark-soft;
+            margin: $bs-admin-spacing 0 $bs-admin-spacing-sm 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .description {
+            font-size: 13px;
+            color: $bs-gray;
+            line-height: 1.6;
+            margin: 0 0 $bs-admin-spacing 0;
+        }
+
+        hr,
+        .bs-admin-divider {
+            border: none;
+            height: 1px;
+            background: $bs-border-light;
+            margin: $bs-admin-spacing 0;
+        }
+    }
+
+    .bs-admin-notice {
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin-bottom: $bs-admin-spacing;
+        font-size: 13px;
+        font-weight: 600;
+
+        &--success { background: $bs-success-light; color: $bs-success; }
+        &--warning { background: $bs-warning-light; color: $bs-warning; }
+        &--error   { background: $bs-error-light;  color: $bs-error;  }
+    }
+}

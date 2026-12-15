@@ -1,0 +1,964 @@
+# Serbian (sr_RS, Latin script) translation for BS Abandoned Carts.
+# Copyright (C) 2026 Blazing Sun
+# This file is distributed under the same license as the BS Abandoned Carts package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: BS Abandoned Carts 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bs-store-"
+"recovery\n"
+"POT-Creation-Date: 2026-12-09T16:56:14+00:00\n"
+"PO-Revision-Date: 2026-12-09T17:00:00+00:00\n"
+"Last-Translator: Blazing Sun\n"
+"Language-Team: Serbian <sr@li.org>\n"
+"Language: sr_RS\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: bs-store-recovery\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Plugin Name of the plugin
+#: bs-store-recovery.php:3 src/Controller/AddonController.php:57
+#: templates/admin/addon.php:18
+msgid "BS Abandoned Carts"
+msgstr "BS Abandoned Carts"
+
+#. Description of the plugin
+#: bs-store-recovery.php:4
+msgid ""
+"Abandoned carts and abandoned checkouts for BS Store: who left products in a "
+"cart or did not finish a checkout, reminders by email, SMS or push with an "
+"optional voucher, a link that restores the cart, and the revenue the "
+"reminders brought back."
+msgstr ""
+"Napuštene korpe i napuštene kupovine za BS Store: ko je ostavio proizvode u "
+"korpi ili nije završio kupovinu, podsetnici e-poštom, SMS-om ili push "
+"obaveštenjem uz vaučer po izboru, link koji vraća korpu i prihod koji su "
+"podsetnici vratili."
+
+#. Author of the plugin
+#: bs-store-recovery.php:9
+msgid "Blazing Sun"
+msgstr "Blazing Sun"
+
+#: src/Admin/Pages/CartsPage.php:60
+msgid "In progress"
+msgstr "U toku"
+
+#: src/Admin/Pages/CartsPage.php:61 templates/admin/cart.php:27
+#: templates/admin/dashboard.php:41
+msgid "Abandoned"
+msgstr "Napuštena"
+
+#: src/Admin/Pages/CartsPage.php:62 templates/admin/dashboard.php:49
+msgid "Recovered"
+msgstr "Vraćena"
+
+#: src/Admin/Pages/CartsPage.php:63
+msgid "Ordered"
+msgstr "Poručena"
+
+#: src/Admin/Pages/CartsPage.php:64 templates/admin/cart.php:35
+msgid "Lost"
+msgstr "Izgubljena"
+
+#: src/Admin/Pages/CartsPage.php:75
+msgid "Cart only"
+msgstr "Samo korpa"
+
+#: src/Admin/Pages/CartsPage.php:76
+msgid "Checkout: summary"
+msgstr "Završetak kupovine: pregled"
+
+#: src/Admin/Pages/CartsPage.php:77
+msgid "Checkout: sign in or guest"
+msgstr "Završetak kupovine: prijava ili gost"
+
+#: src/Admin/Pages/CartsPage.php:78
+msgid "Checkout: address"
+msgstr "Završetak kupovine: adresa"
+
+#: src/Admin/Pages/CartsPage.php:79
+msgid "Checkout: shipping"
+msgstr "Završetak kupovine: dostava"
+
+#: src/Admin/Pages/CartsPage.php:80
+msgid "Checkout: payment"
+msgstr "Završetak kupovine: plaćanje"
+
+#: src/Admin/Pages/CartsPage.php:81
+msgid "Payment started, not finished"
+msgstr "Plaćanje započeto, nije završeno"
+
+#. translators: 1: channel, 2: reason.
+#: src/Admin/Pages/CartsPage.php:104
+#, php-format
+msgid "Not sent (%1$s): %2$s"
+msgstr "Nije poslato (%1$s): %2$s"
+
+#: src/Admin/Pages/CartsPage.php:195
+msgid "Guest"
+msgstr "Gost"
+
+#: src/Admin/Pages/CartsPage.php:195 templates/admin/cart.php:61
+msgid "Customer"
+msgstr "Kupac"
+
+#: src/Admin/Sections/Recovery.php:32 src/Admin/Sections/Recovery.php:37
+#: src/Service/TemplateTexts.php:29 templates/admin/addon.php:32
+#: templates/admin/carts.php:19 templates/admin/dashboard.php:30
+#: templates/admin/dashboard.php:93
+msgid "Abandoned carts"
+msgstr "Napuštene korpe"
+
+#: src/Admin/Sections/Recovery.php:36
+msgid "Dashboard"
+msgstr "Kontrolna tabla"
+
+#: src/Admin/Sections/Recovery.php:49 templates/admin/carts.php:41
+msgid "Abandoned cart"
+msgstr "Napuštena korpa"
+
+#: src/Admin/Sections/Recovery.php:50 templates/admin/carts.php:42
+msgid "Abandoned checkout"
+msgstr "Napuštena kupovina"
+
+#: src/Admin/Sections/Recovery.php:55 templates/admin/dashboard.php:94
+msgid "Reminder steps"
+msgstr "Koraci podsetnika"
+
+#: src/Admin/Sections/Recovery.php:58 src/Admin/Sections/Recovery.php:67
+msgid "For"
+msgstr "Za"
+
+#: src/Admin/Sections/Recovery.php:59 src/Admin/Sections/Recovery.php:73
+msgid "Step"
+msgstr "Korak"
+
+#: src/Admin/Sections/Recovery.php:60
+msgid "After (minutes)"
+msgstr "Posle (minuta)"
+
+#: src/Admin/Sections/Recovery.php:61 src/Admin/Sections/Recovery.php:92
+msgid "Channels"
+msgstr "Kanali"
+
+#: src/Admin/Sections/Recovery.php:62
+msgid "Voucher"
+msgstr "Vaučer"
+
+#: src/Admin/Sections/Recovery.php:63 src/Admin/Sections/Recovery.php:83
+msgid "On"
+msgstr "Uključeno"
+
+#: src/Admin/Sections/Recovery.php:70
+msgid ""
+"Abandoned cart: products in the cart, checkout not started. Abandoned "
+"checkout: the visitor reached at least the first checkout step."
+msgstr ""
+"Napuštena korpa: proizvodi su u korpi, završetak kupovine nije započet. "
+"Napuštena kupovina: posetilac je stigao bar do prvog koraka završetka "
+"kupovine."
+
+#: src/Admin/Sections/Recovery.php:80
+msgid "Each kind has up to three steps; one step per number."
+msgstr "Svaka vrsta ima najviše tri koraka; jedan korak po broju."
+
+#: src/Admin/Sections/Recovery.php:87
+msgid "Send after (minutes)"
+msgstr "Pošalji posle (minuta)"
+
+#: src/Admin/Sections/Recovery.php:89
+msgid ""
+"Counted from the visitor's last activity: 60 = one hour, 1440 = one day, "
+"4320 = three days."
+msgstr ""
+"Računa se od poslednje aktivnosti posetioca: 60 = jedan sat, 1440 = jedan "
+"dan, 4320 = tri dana."
+
+#: src/Admin/Sections/Recovery.php:95
+msgid ""
+"Tried in this order; the next one only when the one before cannot deliver "
+"(no consent, no number, not switched on). SMS and push wait during the quiet "
+"hours."
+msgstr ""
+"Pokušavaju se ovim redom; sledeći tek kada prethodni ne može da isporuči "
+"(nema saglasnosti, nema broja, nije uključen). SMS i push čekaju tokom tihih "
+"sati."
+
+#: src/Admin/Sections/Recovery.php:98
+msgid "Add a voucher"
+msgstr "Dodaj vaučer"
+
+#: src/Admin/Sections/Recovery.php:100
+msgid ""
+"A single-use code made for this cart only, shown in the message as "
+"{voucher_code}."
+msgstr ""
+"Kod za jednokratnu upotrebu napravljen samo za ovu korpu, prikazan u poruci "
+"kao {voucher_code}."
+
+#: src/Admin/Sections/Recovery.php:103
+msgid "Voucher type"
+msgstr "Vrsta vaučera"
+
+#: src/Admin/Sections/Recovery.php:106
+msgid "Percent off"
+msgstr "Popust u procentima"
+
+#: src/Admin/Sections/Recovery.php:107
+msgid "Amount off (tax incl.)"
+msgstr "Popust u iznosu (sa PDV-om)"
+
+#: src/Admin/Sections/Recovery.php:111
+msgid "Voucher value"
+msgstr "Vrednost vaučera"
+
+#: src/Admin/Sections/Recovery.php:115
+msgid "Voucher valid for (days)"
+msgstr "Vaučer važi (dana)"
+
+#: src/Admin/Sections/Recovery.php:119
+msgid "Minimum order for the voucher"
+msgstr "Minimalna porudžbina za vaučer"
+
+#: src/Admin/Sections/Recovery.php:121
+msgid "Tax included; 0 for none."
+msgstr "Sa PDV-om; 0 ako nema."
+
+#: src/Admin/Sections/Recovery.php:140
+msgid "Abandoned cart settings"
+msgstr "Podešavanja napuštenih korpi"
+
+#: src/Admin/Sections/Recovery.php:142
+msgid "Abandoned after (minutes without activity)"
+msgstr "Napuštena posle (minuta bez aktivnosti)"
+
+#: src/Admin/Sections/Recovery.php:142
+msgid ""
+"A cart with products that nobody touched for this long counts as abandoned. "
+"At least 5."
+msgstr ""
+"Korpa sa proizvodima koju niko nije dirao ovoliko dugo smatra se napuštenom. "
+"Najmanje 5."
+
+#: src/Admin/Sections/Recovery.php:143
+msgid "Give up after (days)"
+msgstr "Odustani posle (dana)"
+
+#: src/Admin/Sections/Recovery.php:143
+msgid "Older carts count as lost and get no more reminders."
+msgstr "Starije korpe smatraju se izgubljenim i više ne dobijaju podsetnike."
+
+#: src/Admin/Sections/Recovery.php:144
+msgid "Quiet hours start (hour)"
+msgstr "Početak tihih sati (sat)"
+
+#: src/Admin/Sections/Recovery.php:144
+msgid ""
+"No SMS or push from this hour (0–23, the shop's time zone). Same start and "
+"end: no quiet hours."
+msgstr ""
+"Bez SMS-a i push obaveštenja od ovog sata (0–23, vremenska zona prodavnice). "
+"Isti početak i kraj: nema tihih sati."
+
+#: src/Admin/Sections/Recovery.php:145
+msgid "Quiet hours end (hour)"
+msgstr "Kraj tihih sati (sat)"
+
+#: src/Admin/Sections/Recovery.php:145
+msgid "SMS and push that waited go out from this hour."
+msgstr "SMS i push poruke koje su čekale šalju se od ovog sata."
+
+#: src/Admin/Sections/Recovery.php:146
+msgid "At most one reminder per customer in (hours)"
+msgstr "Najviše jedan podsetnik po kupcu na svakih (sati)"
+
+#: src/Admin/Sections/Recovery.php:146
+msgid "Across all their carts. 0 for no limit."
+msgstr "Računajući sve njegove korpe. 0 znači bez ograničenja."
+
+#: src/Admin/Sections/Recovery.php:147
+msgid "Cart link valid for (days)"
+msgstr "Link korpe važi (dana)"
+
+#: src/Admin/Sections/Recovery.php:147
+msgid "How long the link in a reminder brings the cart back."
+msgstr "Koliko dugo link u podsetniku vraća korpu."
+
+#: src/Admin/Sections/Recovery.php:148
+msgid "Reminders per run"
+msgstr "Podsetnika po pokretanju"
+
+#: src/Admin/Sections/Recovery.php:148
+msgid ""
+"The check runs every five minutes; a small number keeps shared hosting fast."
+msgstr ""
+"Provera se pokreće svakih pet minuta; mali broj čuva brzinu deljenog "
+"hostinga."
+
+#: src/Admin/Sections/Recovery.php:150
+msgid "Remember emails typed at checkout"
+msgstr "Zapamti adrese e-pošte unete pri završetku kupovine"
+
+#: src/Admin/Sections/Recovery.php:152
+msgid ""
+"A visitor's email is kept with the cart as soon as it is typed (with GDPR "
+"mode on: only after they tick the reminder box), and the cart page offers "
+"\"Email me this cart\"."
+msgstr ""
+"Adresa e-pošte posetioca čuva se uz korpu čim je unese (kada je GDPR režim "
+"uključen: tek pošto označi polje za podsetnik), a stranica korpe nudi "
+"\"Pošaljite mi ovu korpu e-poštom\"."
+
+#: src/Controller/AddonController.php:103
+msgid "You are not allowed to manage the store."
+msgstr "Nemate dozvolu da upravljate prodavnicom."
+
+#: src/Controller/TrackingController.php:191
+msgid "Email me a reminder if I do not finish my order"
+msgstr "Pošaljite mi podsetnik e-poštom ako ne završim porudžbinu"
+
+#: src/Controller/TrackingController.php:192
+msgid "Email me this cart"
+msgstr "Pošaljite mi ovu korpu e-poštom"
+
+#: src/Controller/TrackingController.php:193
+msgid "Send"
+msgstr "Pošalji"
+
+#: src/Controller/TrackingController.php:194
+msgid ""
+"We send you a link to this cart, so you can finish on any device. One "
+"reminder at most; unsubscribe at any time."
+msgstr ""
+"Poslaćemo vam link do ove korpe, da kupovinu možete da završite na bilo kom "
+"uređaju. Najviše jedan podsetnik; odjava u bilo kom trenutku."
+
+#: src/Controller/TrackingController.php:195
+msgid "Email address"
+msgstr "Adresa e-pošte"
+
+#: src/Controller/TrackingController.php:196
+msgid "Saved. Check your inbox later."
+msgstr "Sačuvano. Kasnije proverite svoje prijemno sanduče."
+
+#: src/Controller/TrackingController.php:197
+msgid "Please enter a valid email address."
+msgstr "Unesite ispravnu adresu e-pošte."
+
+#: src/Model/RecoveryStep.php:22 templates/admin/cart.php:68
+#: templates/admin/dashboard.php:22
+msgid "Email"
+msgstr "E-pošta"
+
+#: src/Model/RecoveryStep.php:23
+msgid "Push, else email"
+msgstr "Push, inače e-pošta"
+
+#: src/Model/RecoveryStep.php:24
+msgid "SMS, else email"
+msgstr "SMS, inače e-pošta"
+
+#: src/Model/RecoveryStep.php:25
+msgid "Push, else SMS, else email"
+msgstr "Push, inače SMS, inače e-pošta"
+
+#: src/Model/RecoveryStep.php:26
+msgid "Push, else SMS"
+msgstr "Push, inače SMS"
+
+#: src/Model/RecoveryStep.php:27
+msgid "SMS only"
+msgstr "Samo SMS"
+
+#: src/Model/RecoveryStep.php:28
+msgid "Push only"
+msgstr "Samo push"
+
+#: src/Service/Sender.php:184
+msgid "will be retried"
+msgstr "pokušaće se ponovo"
+
+#: src/Service/Sender.php:219
+msgid "dear customer"
+msgstr "dragi kupče"
+
+#. translators: %d: number of the followed cart.
+#: src/Service/Sender.php:238
+#, php-format
+msgid "Come back voucher (cart %d)"
+msgstr "Vaučer za povratak (korpa %d)"
+
+#: src/Service/TemplateTexts.php:46
+msgid "Customer's first name (empty for a visitor)"
+msgstr "Ime kupca (prazno za posetioca)"
+
+#: src/Service/TemplateTexts.php:47
+msgid "Shop name"
+msgstr "Naziv prodavnice"
+
+#: src/Service/TemplateTexts.php:48
+msgid "Link that brings the cart back"
+msgstr "Link koji vraća korpu"
+
+#: src/Service/TemplateTexts.php:49
+msgid "Cart total"
+msgstr "Ukupan iznos korpe"
+
+#: src/Service/TemplateTexts.php:50
+msgid "Products, one per line"
+msgstr "Proizvodi, jedan po redu"
+
+#: src/Service/TemplateTexts.php:51
+msgid "Voucher code (steps with a voucher)"
+msgstr "Kod vaučera (koraci sa vaučerom)"
+
+#: src/Service/TemplateTexts.php:52
+msgid "Voucher value, for example 10%"
+msgstr "Vrednost vaučera, na primer 10%"
+
+#: src/Service/TemplateTexts.php:53
+msgid "Last day of the voucher"
+msgstr "Poslednji dan važenja vaučera"
+
+#: src/Service/TemplateTexts.php:54
+msgid "Unsubscribe link (added to every email anyway)"
+msgstr "Link za odjavu (svakako se dodaje u svaku e-poruku)"
+
+#: src/Service/TemplateTexts.php:67
+msgid "Back to my cart"
+msgstr "Nazad na moju korpu"
+
+#: src/Service/TemplateTexts.php:67
+msgid "Finish my order"
+msgstr "Završite porudžbinu"
+
+#: src/Service/TemplateTexts.php:68
+msgid "Total: {cart_total}"
+msgstr "Ukupno: {cart_total}"
+
+#: src/Service/TemplateTexts.php:71
+msgid "Abandoned cart, reminder 3 (voucher)"
+msgstr "Napuštena korpa, podsetnik 3 (vaučer)"
+
+#: src/Service/TemplateTexts.php:71
+msgid "Abandoned checkout, reminder 3 (voucher)"
+msgstr "Napuštena kupovina, podsetnik 3 (vaučer)"
+
+#: src/Service/TemplateTexts.php:72
+msgid "{voucher_value} off your order at {shop}"
+msgstr "{voucher_value} popusta na vašu porudžbinu u prodavnici {shop}"
+
+#: src/Service/TemplateTexts.php:73 src/Service/TemplateTexts.php:83
+#: src/Service/TemplateTexts.php:93
+msgid "Hello {firstname},"
+msgstr "Zdravo {firstname},"
+
+#: src/Service/TemplateTexts.php:73
+msgid ""
+"Your products are still waiting. Here is {voucher_value} off to help you "
+"decide: use the code {voucher_code} until {voucher_expires}."
+msgstr ""
+"Vaši proizvodi vas i dalje čekaju. Evo {voucher_value} popusta da vam "
+"olakšamo odluku: upotrebite kod {voucher_code} do {voucher_expires}."
+
+#: src/Service/TemplateTexts.php:74
+msgid ""
+"{shop}: {voucher_value} off your cart with code {voucher_code} until "
+"{voucher_expires}: {cart_url}"
+msgstr ""
+"{shop}: {voucher_value} popusta na korpu uz kod {voucher_code} do "
+"{voucher_expires}: {cart_url}"
+
+#: src/Service/TemplateTexts.php:75
+msgid "{voucher_value} off your cart"
+msgstr "{voucher_value} popusta na vašu korpu"
+
+#: src/Service/TemplateTexts.php:76
+msgid "Use the code {voucher_code} until {voucher_expires}."
+msgstr "Upotrebite kod {voucher_code} do {voucher_expires}."
+
+#: src/Service/TemplateTexts.php:81
+msgid "Abandoned cart, reminder 2"
+msgstr "Napuštena korpa, podsetnik 2"
+
+#: src/Service/TemplateTexts.php:81
+msgid "Abandoned checkout, reminder 2"
+msgstr "Napuštena kupovina, podsetnik 2"
+
+#: src/Service/TemplateTexts.php:82
+msgid "Still thinking about it?"
+msgstr "Još razmišljate?"
+
+#: src/Service/TemplateTexts.php:82
+msgid "Need help finishing your order?"
+msgstr "Treba vam pomoć da završite porudžbinu?"
+
+#: src/Service/TemplateTexts.php:83
+msgid "We kept your cart for you. Products sell out, so do not wait too long."
+msgstr ""
+"Sačuvali smo vašu korpu. Proizvodi se rasprodaju, zato nemojte predugo "
+"čekati."
+
+#: src/Service/TemplateTexts.php:83
+msgid ""
+"Your order stopped at checkout. If something did not work, just reply to "
+"this email and we will help."
+msgstr ""
+"Vaša porudžbina je stala na završetku kupovine. Ako nešto nije radilo, samo "
+"odgovorite na ovu e-poruku i pomoći ćemo vam."
+
+#: src/Service/TemplateTexts.php:84
+msgid "{shop}: your cart ({cart_total}) is still saved: {cart_url}"
+msgstr "{shop}: korpa ({cart_total}) je i dalje tu: {cart_url}"
+
+#: src/Service/TemplateTexts.php:85
+msgid "Your cart is still here"
+msgstr "Vaša korpa je i dalje tu"
+
+#: src/Service/TemplateTexts.php:85 src/Service/TemplateTexts.php:92
+#: src/Service/TemplateTexts.php:95
+msgid "Your order is almost done"
+msgstr "Vaša porudžbina je skoro gotova"
+
+#: src/Service/TemplateTexts.php:86 src/Service/TemplateTexts.php:96
+msgid "Total {cart_total}. Tap to continue."
+msgstr "Ukupno {cart_total}. Dodirnite da nastavite."
+
+#: src/Service/TemplateTexts.php:91
+msgid "Abandoned cart, reminder 1"
+msgstr "Napuštena korpa, podsetnik 1"
+
+#: src/Service/TemplateTexts.php:91
+msgid "Abandoned checkout, reminder 1"
+msgstr "Napuštena kupovina, podsetnik 1"
+
+#: src/Service/TemplateTexts.php:92 src/Service/TemplateTexts.php:95
+msgid "You left something in your cart"
+msgstr "Ostavili ste nešto u korpi"
+
+#: src/Service/TemplateTexts.php:93
+msgid "Your cart at {shop} is waiting for you:"
+msgstr "Vaša korpa u prodavnici {shop} vas čeka:"
+
+#: src/Service/TemplateTexts.php:93
+msgid ""
+"You stopped just before the end of your order. Everything you chose is saved:"
+msgstr "Stali ste tik pred kraj porudžbine. Sve što ste izabrali je sačuvano:"
+
+#: src/Service/TemplateTexts.php:94
+msgid ""
+"{shop}: you left products in your cart ({cart_total}). Continue here: "
+"{cart_url}"
+msgstr ""
+"{shop}: ostavili ste proizvode u korpi ({cart_total}). Nastavite ovde: "
+"{cart_url}"
+
+#: templates/admin/addon.php:22
+msgid "Saved."
+msgstr "Sačuvano."
+
+#: templates/admin/addon.php:26
+msgid ""
+"Abandoned-cart reminders work inside the store. Switch the store on first:"
+msgstr ""
+"Podsetnici za napuštene korpe rade unutar prodavnice. Prvo uključite "
+"prodavnicu:"
+
+#: templates/admin/addon.php:27
+msgid "BS Store"
+msgstr "BS Store"
+
+#: templates/admin/addon.php:37
+msgid "Follow abandoned carts and send reminders"
+msgstr "Pratite napuštene korpe i šaljite podsetnike"
+
+#: templates/admin/addon.php:39
+msgid ""
+"Adds an \"Abandoned carts\" menu to the store: who left products in a cart "
+"or stopped at checkout, reminders by email, SMS or push (with a voucher if "
+"you want), and the orders they brought back. Switching it off stops the "
+"reminders; no data is deleted."
+msgstr ""
+"Dodaje meni \"Napuštene korpe\" u prodavnicu: ko je ostavio proizvode u "
+"korpi ili stao na završetku kupovine, podsetnici e-poštom, SMS-om ili push "
+"obaveštenjem (uz vaučer ako želite) i porudžbine koje su oni vratili. "
+"Isključivanje zaustavlja podsetnike; nijedan podatak se ne briše."
+
+#: templates/admin/addon.php:40
+msgid "Save"
+msgstr "Sačuvaj"
+
+#: templates/admin/addon.php:43
+msgid "Open the abandoned carts"
+msgstr "Otvori napuštene korpe"
+
+#: templates/admin/addon.php:48
+msgid "When reminders go out"
+msgstr "Kada se šalju podsetnici"
+
+#: templates/admin/addon.php:50
+msgid ""
+"The check has not run in the last hour. WordPress' own cron only runs when "
+"someone visits the site; on a quiet site, or with DISABLE_WP_CRON set, add a "
+"real cron job as described below."
+msgstr ""
+"Provera nije pokrenuta u poslednjih sat vremena. WordPress-ov cron radi samo "
+"kada neko poseti sajt; na sajtu sa malo poseta, ili kada je postavljen "
+"DISABLE_WP_CRON, dodajte pravi cron zadatak kako je opisano ispod."
+
+#: templates/admin/addon.php:56
+msgid "Last check: never."
+msgstr "Poslednja provera: nikad."
+
+#: templates/admin/addon.php:58
+#, php-format
+msgid "Last check: %1$s (%2$s ago)."
+msgstr "Poslednja provera: %1$s (pre %2$s)."
+
+#. translators: %s: date and time.
+#: templates/admin/addon.php:64
+#, php-format
+msgid "Next check: %s."
+msgstr "Sledeća provera: %s."
+
+#: templates/admin/addon.php:68
+msgid ""
+"Shared hosting: nothing to do. The check runs every five minutes through "
+"WordPress' cron, which starts when someone opens a page; each run handles a "
+"small batch and never runs twice at once."
+msgstr ""
+"Deljeni hosting: ne morate ništa da radite. Provera se pokreće svakih pet "
+"minuta preko WordPress-ovog crona, koji kreće kada neko otvori stranicu; "
+"svako pokretanje obrađuje malu grupu i nikad se ne pokreće dvaput u isto "
+"vreme."
+
+#: templates/admin/addon.php:69
+msgid ""
+"VPS or a busy site: let the server start it on time instead. Add "
+"DISABLE_WP_CRON to wp-config.php and one of these to the system crontab "
+"(crontab -e):"
+msgstr ""
+"VPS ili sajt sa mnogo poseta: neka server pokreće proveru na vreme. Dodajte "
+"DISABLE_WP_CRON u wp-config.php i jedan od ovih redova u sistemski crontab "
+"(crontab -e):"
+
+#: templates/admin/addon.php:74
+msgid ""
+"DISABLE_WP_CRON is set on this site: a system cron job must run the check."
+msgstr ""
+"DISABLE_WP_CRON je postavljen na ovom sajtu: proveru mora da pokreće "
+"sistemski cron zadatak."
+
+#: templates/admin/cart.php:19
+msgid "no consent for this channel"
+msgstr "nema saglasnosti za ovaj kanal"
+
+#: templates/admin/cart.php:20
+msgid "no address for this channel"
+msgstr "nema adrese za ovaj kanal"
+
+#: templates/admin/cart.php:21
+msgid "channel settings missing"
+msgstr "nedostaju podešavanja kanala"
+
+#: templates/admin/cart.php:24
+msgid "Cart started"
+msgstr "Korpa započeta"
+
+#: templates/admin/cart.php:25
+msgid "Contact saved"
+msgstr "Kontakt sačuvan"
+
+#: templates/admin/cart.php:26
+msgid "Checkout step reached"
+msgstr "Dostignut korak završetka kupovine"
+
+#: templates/admin/cart.php:28
+msgid "Visitor came back"
+msgstr "Posetilac se vratio"
+
+#: templates/admin/cart.php:29
+msgid "Reminder sent"
+msgstr "Podsetnik poslat"
+
+#: templates/admin/cart.php:30
+msgid "Reminder not delivered"
+msgstr "Podsetnik nije isporučen"
+
+#: templates/admin/cart.php:31
+msgid "Link clicked"
+msgstr "Link kliknut"
+
+#: templates/admin/cart.php:32
+msgid "Products added to the visitor's current cart"
+msgstr "Proizvodi dodati u trenutnu korpu posetioca"
+
+#: templates/admin/cart.php:33
+msgid "Recovered: order placed"
+msgstr "Vraćena: porudžbina napravljena"
+
+#: templates/admin/cart.php:34
+msgid "Order placed"
+msgstr "Porudžbina napravljena"
+
+#. translators: %d: store cart id.
+#: templates/admin/cart.php:43
+#, php-format
+msgid "Cart %d"
+msgstr "Korpa %d"
+
+#: templates/admin/cart.php:48
+msgid "All carts"
+msgstr "Sve korpe"
+
+#: templates/admin/cart.php:59
+msgid "Cart"
+msgstr "Korpa"
+
+#: templates/admin/cart.php:65
+msgid "Visitor"
+msgstr "Posetilac"
+
+#: templates/admin/cart.php:69
+msgid "Mobile (SMS opt-in)"
+msgstr "Mobilni (pristanak na SMS)"
+
+#: templates/admin/cart.php:70 templates/admin/carts.php:62
+msgid "Furthest step"
+msgstr "Najdalji korak"
+
+#: templates/admin/cart.php:71 templates/admin/carts.php:61
+msgid "Value"
+msgstr "Vrednost"
+
+#: templates/admin/cart.php:72 templates/admin/dashboard.php:64
+msgid "Reminders sent"
+msgstr "Poslati podsetnici"
+
+#: templates/admin/cart.php:74
+msgid "Order"
+msgstr "Porudžbina"
+
+#: templates/admin/cart.php:78
+msgid "Product"
+msgstr "Proizvod"
+
+#: templates/admin/cart.php:78
+msgid "Quantity"
+msgstr "Količina"
+
+#: templates/admin/cart.php:78
+msgid "Total"
+msgstr "Ukupno"
+
+#: templates/admin/cart.php:88
+msgid "Actions"
+msgstr "Radnje"
+
+#: templates/admin/cart.php:94
+msgid "Send next reminder now"
+msgstr "Pošalji sledeći podsetnik sada"
+
+#: templates/admin/cart.php:95
+msgid ""
+"Ignores the waiting time, quiet hours and the one-per-day limit; consent "
+"still applies."
+msgstr ""
+"Zanemaruje vreme čekanja, tihe sate i ograničenje od jednog dnevno; "
+"saglasnost i dalje važi."
+
+#: templates/admin/cart.php:103
+msgid "No more reminders for this cart?"
+msgstr "Bez daljih podsetnika za ovu korpu?"
+
+#: templates/admin/cart.php:103
+msgid "Mark as lost"
+msgstr "Označi kao izgubljenu"
+
+#: templates/admin/cart.php:107
+msgid "Link that brings this cart back (to send by hand):"
+msgstr "Link koji vraća ovu korpu (za ručno slanje):"
+
+#: templates/admin/cart.php:115
+msgid "Timeline (UTC)"
+msgstr "Vremenska linija (UTC)"
+
+#. translators: %d: reminder step.
+#: templates/admin/cart.php:124
+#, php-format
+msgid "step %d"
+msgstr "korak %d"
+
+#. translators: %d: voucher id.
+#: templates/admin/cart.php:127
+#, php-format
+msgid "voucher #%d"
+msgstr "vaučer #%d"
+
+#: templates/admin/cart.php:140
+msgid "Messages"
+msgstr "Poruke"
+
+#: templates/admin/cart.php:142
+msgid "No message sent for this cart yet."
+msgstr "Za ovu korpu još nije poslata nijedna poruka."
+
+#: templates/admin/cart.php:145
+msgid "Date (UTC)"
+msgstr "Datum (UTC)"
+
+#: templates/admin/cart.php:145
+msgid "Channel"
+msgstr "Kanal"
+
+#: templates/admin/cart.php:145 templates/admin/carts.php:47
+msgid "To"
+msgstr "Primalac"
+
+#: templates/admin/cart.php:145 templates/admin/carts.php:30
+#: templates/admin/carts.php:64
+msgid "Status"
+msgstr "Status"
+
+#: templates/admin/carts.php:27
+msgid "Carts"
+msgstr "Korpe"
+
+#: templates/admin/carts.php:32 templates/admin/carts.php:40
+msgid "All"
+msgstr "Sve"
+
+#: templates/admin/carts.php:38
+msgid "Kind"
+msgstr "Vrsta"
+
+#: templates/admin/carts.php:45
+msgid "Email or phone"
+msgstr "E-pošta ili telefon"
+
+#: templates/admin/carts.php:46
+msgid "From"
+msgstr "Od"
+
+#: templates/admin/carts.php:48
+msgid "Filter"
+msgstr "Filtriraj"
+
+#: templates/admin/carts.php:52
+msgid "No carts here yet. Carts appear as soon as visitors add products."
+msgstr ""
+"Ovde još nema korpi. Korpe se pojavljuju čim posetioci dodaju proizvode."
+
+#: templates/admin/carts.php:58
+msgid "Last activity (UTC)"
+msgstr "Poslednja aktivnost (UTC)"
+
+#: templates/admin/carts.php:59
+msgid "Contact"
+msgstr "Kontakt"
+
+#: templates/admin/carts.php:60
+msgid "Products"
+msgstr "Proizvodi"
+
+#: templates/admin/carts.php:63
+msgid "Reminders"
+msgstr "Podsetnici"
+
+#: templates/admin/carts.php:75
+msgid "No contact"
+msgstr "Nema kontakta"
+
+#. translators: %d: number of days.
+#: templates/admin/dashboard.php:20
+#, php-format
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "Poslednji %d dan"
+msgstr[1] "Poslednja %d dana"
+msgstr[2] "Poslednjih %d dana"
+
+#: templates/admin/dashboard.php:23
+msgid "Came back without a link"
+msgstr "Vratio se bez linka"
+
+#: templates/admin/dashboard.php:24
+msgid "Link from wp-admin"
+msgstr "Link iz wp-admin"
+
+#: templates/admin/dashboard.php:25
+msgid "Web Push"
+msgstr "Web Push"
+
+#: templates/admin/dashboard.php:32
+msgid "Last 7 days"
+msgstr "Poslednjih 7 dana"
+
+#: templates/admin/dashboard.php:33
+msgid "Last 30 days"
+msgstr "Poslednjih 30 dana"
+
+#. translators: 1: number of carts, 2: period.
+#: templates/admin/dashboard.php:44
+#, php-format
+msgid "%1$d carts · %2$s"
+msgstr "Korpe: %1$d · %2$s"
+
+#. translators: 1: number of orders, 2: period.
+#: templates/admin/dashboard.php:52
+#, php-format
+msgid "%1$d orders · %2$s"
+msgstr "Porudžbine: %1$d · %2$s"
+
+#: templates/admin/dashboard.php:57
+msgid "Recovery rate"
+msgstr "Stopa vraćanja"
+
+#: templates/admin/dashboard.php:59
+msgid "Recovered carts out of abandoned ones"
+msgstr "Vraćene korpe od napuštenih"
+
+#: templates/admin/dashboard.php:75
+msgid "Recovered revenue by channel"
+msgstr "Vraćeni prihod po kanalu"
+
+#: templates/admin/dashboard.php:77
+msgid "No recovered orders in this period yet."
+msgstr "U ovom periodu još nema vraćenih porudžbina."
+
+#: templates/admin/dashboard.php:80
+msgid "Channel of the clicked reminder"
+msgstr "Kanal kliknutog podsetnika"
+
+#: templates/admin/dashboard.php:80
+msgid "Revenue"
+msgstr "Prihod"
+
+#: templates/admin/dashboard.php:91
+msgid "Set up"
+msgstr "Podešavanje"
+
+#: templates/admin/dashboard.php:95
+msgid "Message texts"
+msgstr "Tekstovi poruka"
+
+#: templates/admin/dashboard.php:96
+msgid "Email, SMS and push channels"
+msgstr "Kanali e-pošte, SMS-a i push obaveštenja"
+
+#: templates/admin/dashboard.php:102
+msgid ""
+"The reminder check has not run yet. It runs every five minutes with "
+"WordPress' cron; see the add-on page if this stays empty."
+msgstr ""
+"Provera podsetnika još nije pokrenuta. Pokreće se svakih pet minuta preko "
+"WordPress-ovog crona; pogledajte stranicu dodatka ako ovo ostane prazno."
+
+#: templates/admin/dashboard.php:104
+#, php-format
+msgid "Last check: %s ago."
+msgstr "Poslednja provera: pre %s."

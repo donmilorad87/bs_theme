@@ -1,0 +1,23 @@
+.bs-logos__title {
+	margin-bottom: 16px;
+	text-align: center;
+}
+
+.bs-logos__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 24px 40px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-logos__img {
+	display: block;
+	width: auto;
+	max-width: 160px;
+	height: auto;
+	max-height: 56px;
+}

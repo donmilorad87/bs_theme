@@ -1,0 +1,209 @@
+@use "variables" as *;
+
+/* Email Templates list (edit.php?post_type=bs_email_template): WordPress'
+ * own list screen, dressed like the other Blazing Sun pages. Only looks
+ * change; the markup and behaviour stay WordPress'. */
+body.post-type-bs_email_template.edit-php .wrap {
+    padding: $bs-admin-spacing-lg 0;
+
+    .wp-heading-inline {
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.3px;
+        color: $bs-dark;
+
+        &::before {
+            content: "";
+            position: relative;
+            top: -1px;
+            display: inline-block;
+            width: 4px;
+            height: 22px;
+            margin-right: 12px;
+            border-radius: 2px;
+            background: $bs-primary;
+            vertical-align: middle;
+        }
+    }
+
+    .page-title-action,
+    .button-primary {
+        border-color: $bs-primary-dark;
+        border-radius: 6px;
+        background: $bs-primary;
+        color: $bs-white;
+        font-weight: 600;
+        box-shadow: $bs-shadow-sm;
+
+        &:hover,
+        &:focus {
+            border-color: $bs-primary-dark;
+            background: $bs-primary-dark;
+            color: $bs-white;
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 3px rgba($bs-primary, 0.25);
+        }
+    }
+
+    .page-title-action {
+        top: -6px;
+        padding: 6px 16px;
+    }
+
+    .wp-header-end {
+        visibility: visible;
+        height: 2px;
+        margin: $bs-admin-spacing 0 $bs-admin-spacing-lg;
+        border: 0;
+        background: $bs-primary;
+    }
+
+    .notice {
+        margin: 0 0 $bs-admin-spacing;
+        padding: $bs-admin-spacing;
+        border: 1px solid $bs-border;
+        border-left: 4px solid $bs-primary;
+        border-radius: $bs-admin-radius;
+        background: $bs-white;
+        box-shadow: none;
+
+        p {
+            margin: 0 0 $bs-admin-spacing-sm;
+            font-size: 13px;
+            line-height: 1.6;
+            color: $bs-dark-soft;
+        }
+
+        form p:last-child {
+            margin-bottom: 0;
+        }
+
+        .description {
+            margin-left: 8px;
+            color: $bs-gray;
+        }
+    }
+
+    .button {
+        border-radius: 6px;
+    }
+
+    .button:not(.button-primary) {
+        border-color: $bs-border;
+        color: $bs-dark;
+
+        &:hover,
+        &:focus {
+            border-color: $bs-primary;
+            color: $bs-primary-dark;
+        }
+    }
+
+    .subsubsub a,
+    .row-actions a,
+    .row-title {
+        color: $bs-dark;
+
+        &:hover,
+        &:focus {
+            color: $bs-primary-dark;
+        }
+    }
+
+    .subsubsub .current {
+        color: $bs-primary-dark;
+    }
+
+    .row-actions .trash a,
+    .row-actions .delete a {
+        color: $bs-error;
+    }
+
+    .search-box input[type="search"],
+    .tablenav select,
+    .tablenav input[type="text"],
+    .tablenav input[type="number"] {
+        min-height: 34px;
+        border-color: $bs-border;
+        border-radius: 6px;
+
+        &:focus {
+            border-color: $bs-primary;
+            box-shadow: 0 0 0 3px rgba($bs-primary, 0.1);
+        }
+    }
+
+    .wp-list-table {
+        overflow: hidden;
+        border: 1px solid $bs-border;
+        border-radius: $bs-admin-radius-lg;
+        box-shadow: none;
+
+        thead th,
+        thead td,
+        tfoot th,
+        tfoot td {
+            border-color: $bs-border;
+            background: $bs-off-white;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: $bs-dark-soft;
+
+            a {
+                color: $bs-dark-soft;
+            }
+        }
+
+        tbody tr {
+            background: $bs-white;
+        }
+
+        &.striped > tbody > :nth-child(odd) {
+            background: $bs-off-white;
+        }
+
+        tbody td,
+        tbody th {
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+
+        .row-title {
+            font-weight: 600;
+        }
+    }
+
+    input[type="checkbox"]:checked::before {
+        filter: hue-rotate(160deg) saturate(3);
+    }
+}
+
+/* The Email page's two tabs are links (Email Templates is WordPress' list
+ * screen, Configuration the theme's page), so the current one is marked
+ * with a class instead of the radio state the other pages use. */
+.bs-email-tabs {
+    .bs-seo-tabs__label {
+        text-decoration: none;
+
+        &:focus-visible {
+            outline: 2px solid $bs-primary;
+            outline-offset: -2px;
+            box-shadow: none;
+        }
+    }
+
+    &__label--active {
+        border-bottom-color: $bs-primary;
+        color: $bs-dark;
+    }
+}
+
+/* On the list screen the tabs are printed above WordPress' .wrap. */
+body.post-type-bs_email_template.edit-php .bs-email-tabs {
+    margin: $bs-admin-spacing-lg 20px 0 0;
+}

@@ -1,0 +1,70 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/tabs",
+	"title": "BS Tabs",
+	"category": "blazing-sun",
+	"icon": "table-row-after",
+	"description": "Tabs that show one panel of content at a time.",
+	"keywords": [
+		"tabs",
+		"panels",
+		"switch"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"items": [
+				{
+					"label": "One",
+					"content": "The first panel."
+				},
+				{
+					"label": "Two",
+					"content": "The second panel."
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "items",
+			"label": "Tabs",
+			"type": "repeater",
+			"addLabel": "Add tab",
+			"fields": [
+				{
+					"key": "label",
+					"label": "Tab label",
+					"type": "text"
+				},
+				{
+					"key": "content",
+					"label": "Content",
+					"type": "textarea"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "blazing-sun/library-view"
+}

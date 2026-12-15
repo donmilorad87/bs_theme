@@ -1,0 +1,133 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/loyalty-rewards",
+	"title": "BS Loyalty: Reward Packages",
+	"category": "blazing-sun",
+	"icon": "cart",
+	"description": "A sideways-scrolling row of rewards to redeem: picture, badge, name, prize, price and a redeem link.",
+	"keywords": [
+		"loyalty",
+		"rewards",
+		"packages",
+		"redeem",
+		"carousel"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"title": "Reward packages",
+			"items": [
+				{
+					"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png",
+					"badge": "Level 1",
+					"title": "Rookie pack",
+					"text": "Cap and sticker set",
+					"cost": "400 coins",
+					"url": "#"
+				},
+				{
+					"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png",
+					"badge": "Level 2",
+					"title": "Scout pack",
+					"text": "Hoodie",
+					"cost": "1,200 coins",
+					"url": "#"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "items",
+			"label": "Rewards",
+			"type": "repeater",
+			"addLabel": "Add reward",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Picture",
+					"type": "image"
+				},
+				{
+					"key": "badge",
+					"label": "Badge on the picture",
+					"type": "text"
+				},
+				{
+					"key": "title",
+					"label": "Name",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "Prize",
+					"type": "text"
+				},
+				{
+					"key": "cost",
+					"label": "Price, for example 400 coins",
+					"type": "text"
+				},
+				{
+					"key": "buttonText",
+					"label": "Link text (default: Redeem)",
+					"type": "text"
+				},
+				{
+					"key": "url",
+					"label": "Link address",
+					"type": "url"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "blazing-sun/library-view"
+}

@@ -1,0 +1,257 @@
+name: CI/CD
+
+# Pull request, push or merge to master (or a refactor/** branch) → tests only. Never deploys.
+# Push a release tag vX.Y.Z → the same tests, then 🏷️ Release check, 📦 bundle, 🚀 Deploy to wordpress.blazingsun.space
+#   (WordPress core + the theme + the bs-* plugins over SSH: only changed files are sent; maintenance page while it runs).
+#   Release check: tag looks like vX.Y.Z, is higher than every earlier release, commit already on master.
+#   The tag is the version (written into the theme's style.css by the bundle): git tag v1.2.3 && git push origin v1.2.3
+# Manual run (Actions → Run workflow): on a branch = tests only; on a tag = tests + redeploy of that release.
+# Deploy-only flag: `[deploy-only]` in the release commit's message, or the "Deploy only" box of a manual run on a tag,
+#   skips every test job: the release is only checked (🏷️), built and deployed.
+run-name: >-
+  ${{ startsWith(github.ref, 'refs/tags/')
+      && format('🚀 Release {0}', github.ref_name)
+      || github.event_name == 'pull_request'
+      && format('🔎 PR #{0}: {1}', github.event.pull_request.number, github.event.pull_request.title)
+      || github.event_name == 'workflow_dispatch'
+      && format('🔁 Manual checks on {0} by {1}', github.ref_name, github.actor)
+      || format('✅ {0}: {1}', github.ref_name, github.event.head_commit.message) }}
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - refactor/**
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      deploy_only:
+        description: 'Deploy only: skip the tests (same as [deploy-only] in the release commit message)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  # Cancel superseded branch and PR runs; never cancel a running deploy.
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+env:
+  PHP_VERSION: '8.5' # the version production runs (Hostinger)
+
+jobs:
+  php-quality:
+    name: PHP (phpcs + phpstan + phpunit)
+    # Skipped by the deploy-only flag (see the header).
+    if: ${{ !(inputs.deploy_only || contains(github.event.head_commit.message, '[deploy-only]')) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: mbstring, intl, xml, curl, zip, sqlite3, pdo_sqlite
+          coverage: none
+          tools: composer:v2
+
+      - name: Cache Composer (root)
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock', 'wp-content/themes/blazing-sun/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install root composer deps
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Install theme composer deps
+        run: composer install --prefer-dist --no-interaction --no-progress
+        working-directory: wp-content/themes/blazing-sun
+
+      - name: Lint (phpcs)
+        run: composer lint:summary
+
+      - name: Static analysis (phpstan)
+        run: composer phpstan
+
+      - name: PHPUnit (theme)
+        run: vendor/bin/phpunit
+        working-directory: wp-content/themes/blazing-sun
+
+      - name: PHPUnit (bs-* plugins, with the theme's PHPUnit)
+        run: |
+          composer install --working-dir=wp-content/plugins/bs-store --no-interaction --no-progress
+          for config in wp-content/plugins/bs-*/phpunit.xml; do
+            echo "::group::$(dirname "$config")"
+            (cd "$(dirname "$config")" && ../../themes/blazing-sun/vendor/bin/phpunit)
+            echo "::endgroup::"
+          done
+
+      - name: Release-rules tests (check-release.sh)
+        run: tests/ci/check-release.test.sh
+
+  js-quality:
+    name: JS (${{ matrix.build }})
+    # Skipped by the deploy-only flag (see the header).
+    if: ${{ !(inputs.deploy_only || contains(github.event.head_commit.message, '[deploy-only]')) }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        build:
+          - frontend
+          - admin-blog
+          - admin-contact
+          - admin-email
+          - admin-export-import
+          - admin-gdpr
+          - admin-general
+          - admin-jwt
+          - admin-languages
+          - admin-optimization
+          - admin-search
+          - admin-seo
+          - frontend-auth
+          - frontend-profile
+          - customizer
+    defaults:
+      run:
+        working-directory: wp-content/themes/blazing-sun/assets/${{ matrix.build }}/vite
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+          cache-dependency-path: wp-content/themes/blazing-sun/assets/${{ matrix.build }}/vite/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Quality (lint + typecheck + format:check + vitest + build)
+        run: npm run quality
+
+  docker-build:
+    name: Docker compose build
+    # Skipped by the deploy-only flag (see the header).
+    if: ${{ !(inputs.deploy_only || contains(github.event.head_commit.message, '[deploy-only]')) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare .env
+        run: |
+          if [ ! -f .env ] && [ -f .env.example ]; then
+            cp .env.example .env
+          fi
+
+      - name: Build images
+        run: docker compose build --pull
+
+  release:
+    name: 🏷️ Release check
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # all tags and master, to compare versions and write release notes
+
+      - name: Validate tag (higher than the last release, on master)
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          MAIN_BRANCH_REF: origin/master
+        run: scripts/ci/check-release.sh
+
+  bundle:
+    name: 📦 Release bundle
+    needs: [php-quality, js-quality, release]
+    # Skipped tests (deploy-only flag) must not stop it; a failed or cancelled job still does.
+    if: ${{ !cancelled() && !failure() && startsWith(github.ref, 'refs/tags/') && needs.release.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Build release bundle (theme + bs-* plugins + composer install --no-dev)
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          RELEASE_VERSION="${RELEASE_TAG#v}" scripts/build-release.sh
+          tar -czf release.tar.gz release
+          echo "## 📦 Release bundle: $(find release -type f | wc -l) files, $(du -sh release.tar.gz | cut -f1) compressed" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: release.tar.gz
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: 🚀 Deploy to wordpress.blazingsun.space
+    needs: [bundle]
+    # Skipped tests (deploy-only flag) must not stop it; a failed or cancelled job still does.
+    if: ${{ !cancelled() && !failure() && startsWith(github.ref, 'refs/tags/') && needs.bundle.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://wordpress.blazingsun.space/
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: What is being deployed
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          line="Deploying $RELEASE_TAG (commit ${GITHUB_SHA:0:7}, by $ACTOR)"
+          echo "$line"
+          echo "## 🚀 $line" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+
+      - name: Unpack release bundle
+        run: tar -xzf release.tar.gz
+
+      - name: Deploy over SSH (maintenance → core update → rsync theme + plugins → DB upgrade → live → smoke test)
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          DB_NAME: ${{ vars.DB_NAME }}
+          DB_USER: ${{ vars.DB_USER }}
+          DB_HOST: ${{ vars.DB_HOST }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          # Only used by the first deploy (WordPress install); harmless afterwards.
+          WP_ADMIN_USER: ${{ secrets.WP_ADMIN_USER }}
+          WP_ADMIN_PASSWORD: ${{ secrets.WP_ADMIN_PASSWORD }}
+          WP_ADMIN_EMAIL: ${{ secrets.WP_ADMIN_EMAIL }}
+        run: |
+          key="$(mktemp)"
+          trap 'rm -f "$key"' EXIT
+          chmod 600 "$key"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$key"
+          SSH_KEY_FILE="$key" scripts/deploy.sh

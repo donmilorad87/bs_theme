@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs-store/store-brands",
+	"title": "BS Store Brands",
+	"category": "bs-store",
+	"icon": "tag",
+	"description": "Tiles of the shop's brands or suppliers.",
+	"keywords": [
+		"brands",
+		"manufacturers",
+		"suppliers"
+	],
+	"textdomain": "bs-store",
+	"attributes": {
+		"kind": {
+			"type": "string",
+			"default": "manufacturer"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "bs-store-blocks-editor",
+	"style": "bs-store-public",
+	"render": "file:./render.php"
+}

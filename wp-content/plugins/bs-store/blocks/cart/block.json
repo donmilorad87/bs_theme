@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs-store/cart",
+	"title": "BS Store Cart",
+	"category": "bs-store",
+	"icon": "cart",
+	"description": "The cart: products, quantities, delivery, vouchers and totals.",
+	"keywords": [
+		"cart",
+		"basket"
+	],
+	"textdomain": "bs-store",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "bs-store-blocks-editor",
+	"style": "bs-store-public",
+	"render": "file:./render.php"
+}

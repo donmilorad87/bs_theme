@@ -1,0 +1,116 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/hero",
+	"title": "BS Hero",
+	"category": "blazing-sun",
+	"icon": "cover-image",
+	"description": "A large opening banner: small label, title, text, a button and an optional background image.",
+	"keywords": [
+		"hero",
+		"banner",
+		"header",
+		"intro"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonText": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"layout": {
+			"type": "string",
+			"default": "center"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Welcome",
+			"title": "A big opening line",
+			"text": "One sentence that says what this page is about.",
+			"buttonText": "Get started",
+			"buttonUrl": "#"
+		}
+	},
+	"bsFields": [
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Text",
+			"type": "textarea"
+		},
+		{
+			"key": "buttonText",
+			"label": "Button text",
+			"type": "text"
+		},
+		{
+			"key": "buttonUrl",
+			"label": "Button address",
+			"type": "url"
+		},
+		{
+			"key": "image",
+			"label": "Background image",
+			"type": "image"
+		},
+		{
+			"key": "layout",
+			"label": "Text position",
+			"type": "select",
+			"options": [
+				{
+					"label": "Centre",
+					"value": "center"
+				},
+				{
+					"label": "Left",
+					"value": "left"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

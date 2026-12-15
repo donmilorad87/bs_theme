@@ -1,0 +1,50 @@
+.bs-countdown {
+	padding: 24px;
+	border-radius: 12px;
+	background: var(--bs-menu-sub-hover-bg-color);
+	text-align: center;
+}
+
+.bs-countdown__title {
+	margin-bottom: 16px;
+	color: var(--bs-menu-top-color);
+	font-weight: 700;
+}
+
+.bs-countdown__units {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+}
+
+.bs-countdown__units[hidden] {
+	display: none;
+}
+
+.bs-countdown__unit {
+	min-width: 72px;
+	padding: 12px 8px;
+	border: 1px solid var(--bs-header-border-color);
+	border-radius: 8px;
+	background: var(--bs-body-bg-color);
+}
+
+.bs-countdown__value {
+	display: block;
+	color: var(--bs-topbar-bg-color);
+	font-size: 28px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.bs-countdown__label {
+	color: var(--bs-breadcrumb-color);
+	font-size: 12px;
+	text-transform: uppercase;
+}
+
+.bs-countdown__done {
+	color: var(--bs-topbar-bg-color);
+	font-size: 20px;
+	font-weight: 700;
+}

@@ -1,0 +1,42 @@
+.bs-features__title,
+.bs-features__intro {
+	margin-bottom: 16px;
+}
+
+.bs-features__grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-features__card {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	padding: 20px;
+	border: 1px solid var(--bs-header-border-color);
+	border-radius: 12px;
+	background: var(--bs-menu-sub-hover-bg-color);
+}
+
+.bs-features__icon {
+	flex: 0 0 44px;
+	width: 44px;
+	height: 44px;
+	object-fit: contain;
+}
+
+.bs-features__heading {
+	margin: 0;
+	font-size: 17px;
+	text-transform: none;
+}
+
+.bs-features__text {
+	margin: 4px 0 0;
+	color: var(--bs-paragraph-color);
+	font-size: 14px;
+}

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs/related-pages",
+	"version": "1.0.0",
+	"title": "BS Related Pages",
+	"category": "widgets",
+	"icon": "admin-links",
+	"description": "Links to the pages related to the page it is on, as chosen in that page's \"BS Related Pages\" box.",
+	"keywords": [ "related", "links", "pages" ],
+	"textdomain": "bs-related-pages",
+	"usesContext": [ "postId" ],
+	"attributes": {
+		"heading": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

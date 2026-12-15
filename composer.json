@@ -1,0 +1,34 @@
+{
+	"name": "blazing-sun/project",
+	"description": "Blazing Sun project — PHP coding standards & developer tooling for the entire WordPress install (theme, plugins, mu-plugins, root scripts).",
+	"type": "project",
+	"license": "GPL-2.0-or-later",
+	"require-dev": {
+		"automattic/vipwpcs": "^3.0",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"php-stubs/wordpress-stubs": "^6.9",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"phpstan/extension-installer": "^1.4",
+		"phpstan/phpstan": "^2.1",
+		"phpstan/phpstan-strict-rules": "^2.0",
+		"szepeviktor/phpstan-wordpress": "^2.0"
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"lint:summary": "phpcs --report=summary",
+		"fix": "phpcbf",
+		"phpstan": "phpstan analyse --no-progress",
+		"quality": [
+			"@lint:summary",
+			"@phpstan"
+		]
+	},
+	"config": {
+		"optimize-autoloader": true,
+		"sort-packages": true,
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"phpstan/extension-installer": true
+		}
+	}
+}

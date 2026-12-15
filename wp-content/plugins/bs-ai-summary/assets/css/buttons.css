@@ -1,0 +1,67 @@
+/* BS AI Summary — "summarize with AI" buttons above the content. */
+.bs-ai-summary {
+	--bs-ais-bg: #f1f3f4;
+	--bs-ais-border: #dadce0;
+	--bs-ais-text: #202124;
+	--bs-ais-muted: #5f6368;
+
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 1rem 0;
+	padding: 10px 16px;
+	border: 1px solid var(--bs-ais-border);
+	border-radius: 16px;
+	background: var(--bs-ais-bg);
+	color: var(--bs-ais-text);
+}
+
+html[data-theme="dark"] .bs-ai-summary {
+	--bs-ais-bg: #202124;
+	--bs-ais-border: #3c4043;
+	--bs-ais-text: #e8eaed;
+	--bs-ais-muted: #bdc1c6;
+}
+
+.bs-ai-summary__title {
+	color: var(--bs-ais-muted);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.bs-ai-summary__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-ai-summary__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 4px 14px;
+	border: 1px solid var(--bs-ais-border);
+	border-radius: 999px;
+	color: inherit;
+	font-size: 0.875rem;
+	text-decoration: none;
+}
+
+.bs-ai-summary__link:hover,
+.bs-ai-summary__link:focus-visible {
+	border-color: currentColor;
+	text-decoration: underline;
+}
+
+.bs-ai-summary .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

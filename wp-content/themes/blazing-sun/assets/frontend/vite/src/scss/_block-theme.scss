@@ -1,0 +1,141 @@
+@use "variables" as *;
+
+// --- Block templates (templates/*.html): page frame, main then the sidebars (grid in _sidebar.scss) ---
+
+.bs-bt {
+    max-width: $container-width;
+    min-height: 50vh;
+    margin-inline: auto;
+    padding: $space-lg $container-padding;
+}
+
+.bs-bt-main {
+    min-width: 0;
+}
+
+// Legal and policy pages: one readable column.
+.bs-bt--narrow .bs-bt-main {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+// The reset zeroes every margin, so stacked blocks get their rhythm back here.
+.bs-bt-main > * + *,
+.bs-sb > * + *,
+.bs-flow > * + * {
+    margin-top: $space-lg;
+}
+
+// Header and footer rows (parts/header-*.html, parts/footer-*.html).
+.bs-row {
+    max-width: $container-width;
+    margin-inline: auto;
+    padding: $space-sm $container-padding;
+}
+
+// Slots: named empty groups a module (shop, booking, …) fills with its own blocks.
+.bs-slot:empty {
+    display: none;
+}
+
+// Trust line under a title: author, dates, reviewer.
+.bs-trust {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.bs-trust-l {
+    font-weight: 600;
+}
+
+.bs-trust,
+.bs-shop-bar {
+    gap: $space-sm;
+}
+
+// A site element adds no box of its own: its markup sits straight in the row.
+.wp-block-blazing-sun-site-element {
+    display: contents;
+}
+
+// Card grids (products, account tiles) and two-column pages (product, cart, checkout).
+.bs-grid,
+.bs-cols {
+    display: grid;
+    gap: $space-lg;
+    grid-template-columns: 1fr;
+}
+
+.bs-posts > * + * {
+    margin-top: $space-xl;
+}
+
+@media (min-width: #{$breakpoint-md + 1}) {
+    .bs-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+
+    .bs-cols {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bs-cols--side {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+// Hero banner: the page's featured image under a colour wash, or the wash alone.
+.bs-hero {
+    border-radius: 12px;
+    overflow: hidden;
+    padding: $space-xl $space-lg;
+    text-align: center;
+    background: linear-gradient(135deg, var(--bs-topbar-bg-color), var(--bs-form-submit-hover-color));
+}
+
+// The wash and its text follow the top bar colours from the Customizer.
+.wp-block-cover.bs-hero .wp-block-cover__background {
+    background: var(--bs-topbar-bg-color);
+}
+
+.bs-hero .wp-block-cover__inner-container > * {
+    color: var(--bs-topbar-text1-color);
+}
+
+.bs-hero .wp-block-cover__inner-container > * + *,
+.bs-card > * + * {
+    margin-top: $space-sm;
+}
+
+// Detail cards.
+.bs-card {
+    padding: $space-lg;
+    border: 1px solid var(--bs-header-border-color);
+    border-radius: 12px;
+    background: var(--bs-menu-sub-hover-bg-color);
+}
+
+// Inside a block template the page frame already gives the contact section its gutters.
+.bs-bt-main .bs-ct-sec {
+    margin-top: $space-lg;
+    padding-inline: 0;
+}
+
+@media (min-width: #{$breakpoint-md + 1}) {
+    .bs-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+// Text for screen readers only (core's class; the theme did not style it).
+.screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

@@ -1,0 +1,875 @@
+@use "variables" as *;
+
+/* ═══ Sub-Tab Navigation (CSS-only radio buttons) ═══ */
+
+/* Radio inputs are direct children of .bs-lang-section (hidden) */
+.bs-lang-section > .bs-lang-tabs__radio {
+    display: none !important;
+}
+
+.bs-lang-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: $bs-admin-spacing;
+    border-bottom: 2px solid $bs-border;
+
+    &__label {
+        padding: $bs-admin-spacing-sm $bs-admin-spacing;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        color: $bs-gray;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition:
+            color $bs-admin-transition,
+            border-color $bs-admin-transition;
+
+        &:hover {
+            color: $bs-dark;
+        }
+    }
+}
+
+/* Active tab label highlighting — radios are siblings of .bs-lang-tabs */
+#bs_lang_tab_manage:checked ~ .bs-lang-tabs .bs-lang-tabs__label[for="bs_lang_tab_manage"],
+#bs_lang_tab_translate:checked ~ .bs-lang-tabs .bs-lang-tabs__label[for="bs_lang_tab_translate"],
+#bs_lang_tab_pages:checked ~ .bs-lang-tabs .bs-lang-tabs__label[for="bs_lang_tab_pages"] {
+    color: $bs-primary;
+    border-bottom-color: $bs-primary;
+}
+
+/* Panels: hidden by default, shown via sibling radio state */
+.bs-lang-panel {
+    display: none;
+}
+
+#bs_lang_tab_manage:checked ~ .bs-lang-panel--manage {
+    display: block;
+}
+
+#bs_lang_tab_translate:checked ~ .bs-lang-panel--translate {
+    display: block;
+}
+
+#bs_lang_tab_pages:checked ~ .bs-lang-panel--pages {
+    display: block;
+}
+
+/* ═══ Language Add Form ═══ */
+
+.bs-lang-add-form {
+    background: $bs-white;
+    border: 1px solid $bs-border;
+    border-radius: $bs-admin-radius;
+    padding: $bs-admin-spacing-lg $bs-admin-spacing;
+    margin-bottom: $bs-admin-spacing;
+
+    &__row {
+        display: flex;
+        gap: $bs-admin-spacing;
+        margin-bottom: $bs-admin-spacing;
+    }
+
+    &__field {
+        flex: 1;
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: $bs-dark-soft;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid $bs-border;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+            background: $bs-white;
+            color: $bs-dark;
+            transition:
+                border-color $bs-admin-transition,
+                box-shadow $bs-admin-transition;
+            box-sizing: border-box;
+
+            &:focus {
+                outline: none;
+                border-color: $bs-primary;
+                box-shadow: 0 0 0 3px rgba($bs-primary, 0.1);
+            }
+
+            &::placeholder {
+                color: $bs-gray-light;
+            }
+        }
+
+        &.bs-field--invalid input[type="text"] {
+            border-color: $bs-error;
+        }
+
+        &.bs-field--invalid .bs-lang-add-form__error {
+            display: block;
+        }
+    }
+
+    &__error {
+        display: none;
+        font-size: 12px;
+        color: $bs-error;
+        margin-top: 4px;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        margin-top: $bs-admin-spacing-sm;
+    }
+
+    &__status {
+        margin-left: $bs-admin-spacing-sm;
+        font-size: 13px;
+        color: $bs-gray;
+    }
+
+    .button {
+        border-radius: 6px;
+        padding: 8px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all $bs-admin-transition;
+        line-height: 1.5;
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    .button-primary {
+        background: $bs-primary;
+        border-color: $bs-primary-dark;
+        color: $bs-white;
+        box-shadow: $bs-shadow-sm;
+
+        &:hover:not(:disabled) {
+            background: $bs-primary-dark;
+            box-shadow: $bs-shadow-primary;
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 3px rgba($bs-primary, 0.25);
+        }
+    }
+}
+
+/* Flag Picker */
+
+.bs-lang-flag-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &__preview {
+        width: 32px;
+        height: 22px;
+        object-fit: cover;
+        border-radius: 3px;
+        border: 1px solid $bs-border;
+    }
+
+    &__remove {
+        padding: 4px 8px;
+        line-height: 1;
+        color: $bs-error;
+    }
+}
+
+/* ═══ Language Table ═══ */
+
+.bs-lang-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+
+    th,
+    td {
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 1px solid $bs-border-light;
+    }
+
+    th {
+        font-weight: 600;
+        color: $bs-dark-soft;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: $bs-off-white;
+    }
+
+    &__flag {
+        width: 28px;
+        height: 19px;
+        object-fit: cover;
+        border-radius: 3px;
+        border: 1px solid $bs-border-light;
+    }
+
+    &__flag-placeholder {
+        display: inline-block;
+        width: 28px;
+        height: 19px;
+        line-height: 19px;
+        text-align: center;
+        background: $bs-light-gray;
+        border-radius: 3px;
+        font-size: 9px;
+        font-weight: 700;
+        color: $bs-gray;
+    }
+
+    &__badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 600;
+
+        &--default {
+            background: $bs-primary-light;
+            color: $bs-primary;
+        }
+    }
+
+    /* Actions column: gap between Edit and Remove buttons */
+    td:last-child {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+}
+
+/* Toggle Switch */
+
+.bs-lang-toggle {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+
+    &__input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+
+        &:checked + .bs-lang-toggle__slider {
+            background: $bs-success;
+
+            &::before {
+                transform: translateX(16px);
+            }
+        }
+
+        &:disabled + .bs-lang-toggle__slider {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    &__slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: $bs-border;
+        border-radius: 10px;
+        transition: background $bs-admin-transition;
+
+        &::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 2px;
+            bottom: 2px;
+            background: $bs-white;
+            border-radius: 50%;
+            transition: transform $bs-admin-transition;
+        }
+    }
+}
+
+/* ═══ Edit Language Modal ═══ */
+
+.bs-lang-edit-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    &__panel {
+        position: relative;
+        width: 520px;
+        max-width: 90vw;
+        max-height: 85vh;
+        overflow-y: auto;
+        background: $bs-white;
+        border-radius: $bs-admin-radius-lg;
+        box-shadow: $bs-shadow-lg;
+        padding: $bs-admin-spacing-lg;
+    }
+
+    &__title {
+        font-size: 16px;
+        font-weight: 700;
+        color: $bs-dark;
+        margin: 0 0 $bs-admin-spacing 0;
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+    }
+
+    &__badge {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        background: $bs-primary-light;
+        color: $bs-primary;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        margin-top: $bs-admin-spacing;
+        padding-top: $bs-admin-spacing;
+        border-top: 1px solid $bs-border-light;
+    }
+
+    &__status {
+        margin-left: auto;
+        font-size: 13px;
+        color: $bs-gray;
+    }
+}
+
+/* ═══ Confirm Modal (reusable) ═══ */
+
+.bs-confirm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    &__panel {
+        position: relative;
+        width: 420px;
+        max-width: 90vw;
+        background: $bs-white;
+        border-radius: $bs-admin-radius-lg;
+        box-shadow: $bs-shadow-lg;
+        padding: $bs-admin-spacing-lg;
+    }
+
+    &__title {
+        font-size: 16px;
+        font-weight: 700;
+        color: $bs-dark;
+        margin: 0 0 $bs-admin-spacing-sm 0;
+    }
+
+    &__body {
+        font-size: 13px;
+        color: $bs-dark-soft;
+        line-height: 1.5;
+
+        p {
+            margin: 0 0 $bs-admin-spacing-sm 0;
+        }
+    }
+
+    &__checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: $bs-dark-soft;
+        cursor: pointer;
+        margin-top: $bs-admin-spacing-sm;
+    }
+
+    &__checkbox {
+        width: 16px;
+        height: 16px;
+        accent-color: $bs-error;
+        cursor: pointer;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        margin-top: $bs-admin-spacing;
+        padding-top: $bs-admin-spacing;
+        border-top: 1px solid $bs-border-light;
+    }
+
+    &__confirm {
+        margin-left: auto;
+    }
+}
+
+/* ═══ Add Translation Key Modal ═══ */
+
+.bs-add-key-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    &__panel {
+        position: relative;
+        width: 420px;
+        max-width: 90vw;
+        background: $bs-white;
+        border-radius: $bs-admin-radius-lg;
+        box-shadow: $bs-shadow-lg;
+        padding: $bs-admin-spacing-lg;
+    }
+
+    &__title {
+        font-size: 16px;
+        font-weight: 700;
+        color: $bs-dark;
+        margin: 0 0 $bs-admin-spacing 0;
+    }
+
+    &__body {
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: $bs-dark;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid $bs-border;
+            border-radius: $bs-admin-radius;
+            font-size: 14px;
+            box-sizing: border-box;
+
+            &:focus {
+                border-color: $bs-primary;
+                outline: none;
+                box-shadow: 0 0 0 1px $bs-primary;
+            }
+        }
+    }
+
+    &__hint {
+        font-size: 12px;
+        color: $bs-gray;
+        margin: 6px 0 0 0;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        margin-top: $bs-admin-spacing;
+        padding-top: $bs-admin-spacing;
+        border-top: 1px solid $bs-border-light;
+        justify-content: flex-end;
+    }
+}
+
+/* ═══ Translation Editor ═══ */
+
+.bs-trans-editor {
+    display: flex;
+    gap: $bs-admin-spacing;
+    min-height: 400px;
+    border: 1px solid $bs-border;
+    border-radius: $bs-admin-radius;
+    overflow: hidden;
+
+    &__sidebar {
+        width: 220px;
+        min-width: 220px;
+        border-right: 1px solid $bs-border-light;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__search {
+        padding: $bs-admin-spacing-sm;
+        border-bottom: 1px solid $bs-border-light;
+
+        input {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid $bs-border;
+            border-radius: 4px;
+            font-size: 12px;
+            box-sizing: border-box;
+
+            &:focus {
+                outline: none;
+                border-color: $bs-primary;
+            }
+        }
+    }
+
+    &__actions {
+        padding: 8px $bs-admin-spacing-sm;
+        border-bottom: 1px solid $bs-border-light;
+    }
+
+    &__key-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        overflow-y: auto;
+        flex: 1;
+    }
+
+    &__key-item {
+        padding: 8px $bs-admin-spacing-sm;
+        font-size: 12px;
+        font-family: monospace;
+        cursor: pointer;
+        border-bottom: 1px solid $bs-border-light;
+        transition: background $bs-admin-transition;
+        word-break: break-all;
+
+        &:hover {
+            background: $bs-light-gray;
+        }
+
+        &--active {
+            background: $bs-primary-light;
+            color: $bs-primary;
+            font-weight: 600;
+        }
+    }
+
+    &__key-loading,
+    &__key-empty {
+        padding: 12px;
+        font-size: 12px;
+        color: $bs-gray;
+    }
+
+    &__main {
+        flex: 1;
+        padding: $bs-admin-spacing;
+        overflow-y: auto;
+    }
+
+    &__placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: $bs-gray;
+        font-size: 14px;
+    }
+
+    &__key-header {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        margin-bottom: $bs-admin-spacing;
+
+        h4 {
+            font-size: 14px;
+            font-family: monospace;
+            color: $bs-dark;
+            margin: 0;
+            flex: 1;
+        }
+    }
+
+    &__delete {
+        color: $bs-error !important;
+        border-color: $bs-error !important;
+    }
+
+    &__lang-field {
+        margin-bottom: $bs-admin-spacing;
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: $bs-dark-soft;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid $bs-border;
+            border-radius: 6px;
+            font-size: 13px;
+            box-sizing: border-box;
+            transition: border-color $bs-admin-transition;
+
+            &:focus {
+                outline: none;
+                border-color: $bs-primary;
+            }
+        }
+    }
+
+    &__plural-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+    }
+
+    &__plural-label {
+        min-width: 40px;
+        font-size: 11px;
+        font-weight: 600;
+        color: $bs-gray;
+        text-transform: uppercase;
+    }
+
+    &__status {
+        font-size: 12px;
+        color: $bs-success;
+        margin-top: 8px;
+        display: inline-block;
+    }
+}
+
+/* Type Toggle (Singular / Plural) */
+
+.bs-trans-type-toggle {
+    display: flex;
+    border: 1px solid $bs-border;
+    border-radius: 6px;
+    overflow: hidden;
+
+    &__btn {
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        border: none;
+        background: $bs-white;
+        color: $bs-gray;
+        cursor: pointer;
+        transition: all $bs-admin-transition;
+
+        &--active {
+            background: $bs-primary;
+            color: $bs-white;
+        }
+
+        & + & {
+            border-left: 1px solid $bs-border;
+        }
+    }
+}
+
+/* Placeholder Badges */
+
+.bs-trans-placeholders {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 0;
+    margin-bottom: $bs-admin-spacing-sm;
+    border-bottom: 1px solid $bs-border-light;
+
+    &__label {
+        font-size: 11px;
+        font-weight: 600;
+        color: $bs-dark-soft;
+        text-transform: uppercase;
+    }
+
+    &__badge {
+        display: inline-block;
+        padding: 2px 8px;
+        background: $bs-info-light;
+        color: $bs-info;
+        border-radius: 4px;
+        font-size: 11px;
+        font-family: monospace;
+        font-weight: 600;
+    }
+
+    &__hint {
+        font-size: 11px;
+        color: $bs-gray-light;
+        margin-left: auto;
+    }
+}
+
+/* Bulk export/import */
+
+.bs-trans-bulk {
+    display: flex;
+    gap: $bs-admin-spacing-sm;
+}
+
+/* ═══ Page Translations ═══ */
+
+.bs-page-trans {
+    &__filter {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        margin-bottom: $bs-admin-spacing;
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: $bs-dark-soft;
+        }
+
+        select {
+            min-width: 150px;
+            padding: 6px 28px 6px 12px;
+            border: 1px solid $bs-border;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+    }
+
+    &__loading {
+        color: $bs-gray;
+        font-size: 13px;
+    }
+
+    &__card {
+        border: 1px solid $bs-border;
+        border-radius: $bs-admin-radius;
+        margin-bottom: $bs-admin-spacing-sm;
+        overflow: hidden;
+    }
+
+    &__card-header {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        padding: 10px $bs-admin-spacing-sm;
+        background: $bs-off-white;
+        cursor: pointer;
+        transition: background $bs-admin-transition;
+
+        &:hover {
+            background: $bs-light-gray;
+        }
+
+        strong {
+            flex: 1;
+            font-size: 13px;
+        }
+    }
+
+    &__card-status {
+        font-size: 11px;
+        font-weight: 600;
+        color: $bs-gray;
+        text-transform: uppercase;
+    }
+
+    &__card-slug {
+        font-size: 12px;
+        color: $bs-gray;
+        font-family: monospace;
+    }
+
+    &__card-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-left: auto;
+    }
+
+    &__quick-edit {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 10px $bs-admin-spacing-sm;
+        border-top: 1px solid $bs-border-light;
+        background: $bs-white;
+    }
+
+    &__quick-edit-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex: 1;
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            color: $bs-dark-soft;
+            white-space: nowrap;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid $bs-border;
+            border-radius: 6px;
+            font-size: 13px;
+            box-sizing: border-box;
+
+            &:focus {
+                outline: none;
+                border-color: $bs-primary;
+            }
+        }
+    }
+
+    &__quick-edit-buttons {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+}

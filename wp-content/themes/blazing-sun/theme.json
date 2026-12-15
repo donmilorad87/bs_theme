@@ -1,0 +1,180 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"border": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"color": {
+			"link": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"units": [
+				"px",
+				"rem",
+				"%",
+				"vw"
+			]
+		},
+		"typography": {
+			"lineHeight": true
+		}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "header-top",
+			"title": "Header top",
+			"area": "header"
+		},
+		{
+			"name": "header-main",
+			"title": "Header main",
+			"area": "header"
+		},
+		{
+			"name": "header-bottom",
+			"title": "Header bottom",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		},
+		{
+			"name": "footer-top",
+			"title": "Footer top",
+			"area": "footer"
+		},
+		{
+			"name": "footer-main",
+			"title": "Footer main",
+			"area": "footer"
+		},
+		{
+			"name": "footer-bottom",
+			"title": "Footer bottom",
+			"area": "footer"
+		},
+		{
+			"name": "aside-blog",
+			"title": "Aside: blog",
+			"area": "uncategorized"
+		},
+		{
+			"name": "aside-shop",
+			"title": "Aside: shop",
+			"area": "uncategorized"
+		}
+	],
+	"customTemplates": [
+		{
+			"name": "site-wide",
+			"title": "Page: no asides",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "site-blank",
+			"title": "Page: content only (no title, no asides)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "eeat-about",
+			"title": "E-E-A-T: About us",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "eeat-contact",
+			"title": "E-E-A-T: Contact us",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "eeat-team",
+			"title": "E-E-A-T: Team",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "eeat-publisher",
+			"title": "E-E-A-T: Publisher",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "eeat-fact-checkers",
+			"title": "E-E-A-T: Fact checkers",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "eeat-editorial-policy",
+			"title": "E-E-A-T: Editorial policy",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "eeat-privacy",
+			"title": "E-E-A-T: Privacy policy",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "eeat-terms",
+			"title": "E-E-A-T: Terms and conditions",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "shop-cart",
+			"title": "Shop: Cart",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "shop-checkout",
+			"title": "Shop: Checkout",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "shop-order-confirmation",
+			"title": "Shop: Order confirmation",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "shop-account",
+			"title": "Shop: My account",
+			"postTypes": [
+				"page"
+			]
+		}
+	]
+}

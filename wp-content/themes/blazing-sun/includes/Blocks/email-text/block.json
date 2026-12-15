@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/email-text",
+	"title": "BS Email Text",
+	"category": "blazing-sun",
+	"icon": "editor-paragraph",
+	"description": "A paragraph of text in an email template. Bold, italic and links are kept.",
+	"keywords": [
+		"email"
+	],
+	"attributes": {
+		"content": {
+			"type": "string",
+			"default": ""
+		},
+		"align": {
+			"type": "string",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			],
+			"default": "left"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"editorScript": "bs-email-blocks",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,137 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/fact-cards",
+	"title": "BS Fact Cards",
+	"category": "blazing-sun",
+	"icon": "index-card",
+	"description": "An info card holding a row of facts: picture or icon, label, title, subtitle and text.",
+	"keywords": [
+		"facts",
+		"cards",
+		"pillars"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"iconId": {
+			"type": "number",
+			"default": 0
+		},
+		"iconUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"subtitle": {
+			"type": "string",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Quick facts",
+			"title": "Card title",
+			"subtitle": "A short line under the title.",
+			"items": [
+				{
+					"label": "Fact",
+					"title": "24/7",
+					"text": "Support hours"
+				},
+				{
+					"label": "Fact",
+					"title": "2 days",
+					"text": "Typical reply time"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "icon",
+			"label": "Icon",
+			"type": "image"
+		},
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "subtitle",
+			"label": "Subtitle",
+			"type": "text"
+		},
+		{
+			"key": "items",
+			"label": "Facts",
+			"type": "repeater",
+			"addLabel": "Add fact",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Picture or icon",
+					"type": "image"
+				},
+				{
+					"key": "label",
+					"label": "Label",
+					"type": "text"
+				},
+				{
+					"key": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"key": "subtitle",
+					"label": "Subtitle",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"key": "note",
+			"label": "Note under the card (optional)",
+			"type": "text"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

@@ -15,12 +15,32 @@ services:
       timeout: 5s
       retries: 5
 
+  redis:
+    build: ./docker/redis
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Optional cache backend; nothing depends on it, the theme falls back when it is down.
+  memcached:
+    image: memcached:latest
+    restart: unless-stopped
+    command: ["memcached", "-m", "128"]
+
   wordpress:
     build: ./docker/wordpress
     restart: unless-stopped
     shm_size: 256m
     depends_on:
       mysql:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     environment:
       WORDPRESS_DB_HOST: ${WORDPRESS_DB_HOST}
@@ -32,11 +52,28 @@ services:
       WP_ADMIN_USER: ${WP_ADMIN_USER}
       WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD}
       WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL}
+      WP_DEBUG: ${WP_DEBUG:-false}
+      WORDPRESS_REDIS_HOST: ${WORDPRESS_REDIS_HOST}
+      WORDPRESS_REDIS_PORT: ${WORDPRESS_REDIS_PORT}
+      WORDPRESS_REDIS_PASSWORD: ${WORDPRESS_REDIS_PASSWORD}
+      WORDPRESS_REDIS_DB: ${WORDPRESS_REDIS_DB}
+      WORDPRESS_CACHE_BACKEND: ${WORDPRESS_CACHE_BACKEND}
+      WORDPRESS_MEMCACHED_HOST: ${WORDPRESS_MEMCACHED_HOST:-memcached}
+      WORDPRESS_MEMCACHED_PORT: ${WORDPRESS_MEMCACHED_PORT:-11211}
+      # Search engine when nothing is saved on the Search admin page: mysql | elasticsearch
+      WORDPRESS_SEARCH_BACKEND: ${WORDPRESS_SEARCH_BACKEND:-mysql}
+      WORDPRESS_ELASTICSEARCH_URL: ${WORDPRESS_ELASTICSEARCH_URL:-http://elasticsearch:9200}
     volumes:
       - wp_data:/var/www/html
       - ./wp-content/themes:/var/www/html/wp-content/themes
       - ./wp-content/plugins:/var/www/html/wp-content/plugins
       - ./wp-content/uploads:/var/www/html/wp-content/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   phpmyadmin:
     build: ./docker/phpmyadmin
@@ -55,8 +92,10 @@ services:
     build: ./docker/nginx
     restart: unless-stopped
     depends_on:
-      - wordpress
-      - phpmyadmin
+      wordpress:
+        condition: service_healthy
+      phpmyadmin:
+        condition: service_started
     ports:
       - "${NGINX_PORT}:80"
       - "${NGINX_SSL_PORT}:443/tcp"
@@ -68,7 +107,45 @@ services:
       - ./wp-content/uploads:/var/www/html/wp-content/uploads
       - phpmyadmin_data:/var/www/phpmyadmin
 
+  # ── Elasticsearch (VPS setup only) ────────────────────────────────────
+  # Not started by `docker compose up` (shared-hosting-like stack, search on MySQL).
+  # Start it with: docker compose --profile vps up -d
+  # Elastic publishes no `latest` tag: pinned to the newest 9.x release.
+  # Local only: security is off, and the port is not published — only the
+  # wordpress container reaches it, as http://elasticsearch:9200.
+  elasticsearch:
+    image: elasticsearch:9.5.7
+    profiles: ["vps"]
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      xpack.ml.enabled: "false"
+      # Local only: do not refuse to store the index when the developer's disk is nearly full.
+      cluster.routing.allocation.disk.threshold_enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 40s
+
+  # ── Frontend build container ──────────────────────────────────────────
+  # Not started by default. Run on demand from the project root:
+  #   docker compose run --rm node-build sh -c "for d in frontend backend frontend-auth frontend-profile customizer; do (cd /assets/$d/vite && npm ci && npm run build); done"
+  node-build:
+    image: node:latest
+    profiles: ["build"]
+    working_dir: /assets
+    volumes:
+      - ./wp-content/themes/blazing-sun/assets:/assets
+
 volumes:
   mysql_data:
   phpmyadmin_data:
   wp_data:
+  redis_data:
+  elasticsearch_data:

@@ -1,0 +1,50 @@
+/* BS Related Pages — heading and a grid of links: one column on phones, up to three on wide screens. */
+.bs-related-pages {
+	margin: 2rem 0;
+}
+
+.bs-related-pages__title {
+	margin: 0 0 1rem;
+}
+
+.bs-related-pages__list {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 8px 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-related-pages__item {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+}
+
+/* Chevron in front of every link. */
+.bs-related-pages__item::before {
+	content: "";
+	flex: none;
+	width: 0;
+	height: 0;
+	border: 5px solid transparent;
+	border-left-color: currentColor;
+	border-right-width: 0;
+}
+
+.bs-related-pages__link {
+	font-weight: 600;
+}
+
+@media (min-width: 600px) {
+	.bs-related-pages__list {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 900px) {
+	.bs-related-pages__list {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}

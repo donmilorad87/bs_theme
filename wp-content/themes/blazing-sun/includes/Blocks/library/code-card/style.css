@@ -1,0 +1,55 @@
+.bs-code-card {
+	padding: 24px;
+	border: 2px dashed var(--bs-topbar-bg-color);
+	border-radius: 16px;
+	background: var(--bs-menu-sub-hover-bg-color);
+	text-align: center;
+}
+
+.bs-code-card__title {
+	margin: 0;
+	color: var(--bs-menu-top-color);
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.bs-code-card__label {
+	margin: 8px 0 0;
+	color: var(--bs-breadcrumb-color);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.bs-code-card__code {
+	margin: 4px 0 12px;
+	color: var(--bs-topbar-bg-color);
+	font-size: clamp(26px, 5vw, 36px);
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	overflow-wrap: anywhere;
+}
+
+.bs-code-card__copy {
+	padding: 8px 18px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--bs-topbar-bg-color);
+	color: var(--bs-topbar-text1-color);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.bs-code-card__copy:hover,
+.bs-code-card__copy:focus-visible {
+	background: var(--bs-form-submit-hover-color);
+}
+
+.bs-code-card__text {
+	margin-top: 12px;
+	color: var(--bs-paragraph-color);
+	font-size: 14px;
+}

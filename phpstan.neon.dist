@@ -1,0 +1,88 @@
+# szepeviktor/phpstan-wordpress + phpstan-strict-rules are auto-loaded by
+# phpstan/extension-installer. Adding explicit `includes:` would double-load.
+
+parameters:
+    # Enforced floor: level 3 (0-errors, no baseline). Aspirational target is
+    # level max — levels 4-8 together report 1000+ errors, mostly
+    # missing-iterable-type-hints and mixed-type access on WP array returns.
+    # Incremental work tracked under "Phase D follow-up" in memory.
+    level: 3
+
+    # Autoload the theme's Composer autoloader so PSR-4 + function helpers
+    # (e.g. PHP-DI's DI\get / DI\autowire) resolve during static analysis.
+    bootstrapFiles:
+        - wp-content/themes/blazing-sun/vendor/autoload.php
+
+    # Bleeding-edge previews next-major sniffs early so the codebase doesn't
+    # accumulate debt against the upcoming PHPStan release.
+    featureToggles:
+        bleedingEdge: true
+
+    # Analyse only our code — theme + cleanup plugin. Excludes WP core,
+    # default themes, vendored libraries.
+    paths:
+        - wp-content/themes/blazing-sun/includes
+        - wp-content/themes/blazing-sun/functions.php
+        - wp-content/plugins/bs-theme-cleaner
+
+    excludePaths:
+        analyseAndScan:
+            - vendor
+            - wp-content/themes/blazing-sun/vendor
+            - wp-content/themes/blazing-sun/tests
+            - wp-content/themes/blazing-sun/node_modules (?)
+            - wp-content/themes/blazing-sun/assets
+            - wp-content/themes/blazing-sun/.phpunit.cache (?)
+
+    # Treat undefined functions / constants as errors (the WP stubs cover real WP API).
+    treatPhpDocTypesAsCertain: true
+
+    # Allow theme template files at root (header.php, footer.php, etc.) to
+    # use template-scope vars without requiring all-caps declarations.
+    universalObjectCratesClasses:
+        - WP_REST_Request
+        - WP_REST_Response
+
+    # Inline annotations stay authoritative; we don't trust @return mixed
+    # to actually mean mixed — narrow types in code where possible.
+    reportUnmatchedIgnoredErrors: false
+
+    # Strict-rules tunables — disable a few that fight WP idioms.
+    strictRules:
+        allRules: false
+        # WP APIs return `mixed` pervasively (get_option, get_theme_mod,
+        # get_post_meta, $_POST, wp_parse_args), so booleansInConditions
+        # fires in every WP idiom like `if (!$opt)` — too noisy to enforce.
+        booleansInConditions: false
+        uselessCast: false  # 200+ (string)$var sites; tracked for follow-up cleanup
+        requireParentConstructorCall: true
+        disallowedLooseComparison: false  # WP idiom: `'1' === $value` mix is common
+        disallowedShortTernary: true
+        overwriteVariablesWithLoop: true
+        closureUsesThis: true
+        matchingInheritedMethodNames: true
+        numericOperandsInArithmeticOperators: false  # too noisy with WP filters
+        switchConditionsMatchingType: true
+        noVariableVariables: true
+
+    # Ignore patterns that are unavoidable in a WP theme.
+    ignoreErrors:
+        # WP global $wpdb / $wp_object_cache are typed as WP_* objects but
+        # PHPStan can't always see the property layout via the stubs.
+        -
+            message: '#Access to an undefined property wpdb::\$#'
+            paths:
+                - wp-content/themes/blazing-sun/includes/Search/*
+                - wp-content/themes/blazing-sun/includes/Seo/SitemapPages.php
+        # Drop-in pattern: object-cache.php sets the global $wp_object_cache.
+        -
+            message: '#Variable \$wp_object_cache#'
+            path: wp-content/themes/blazing-sun/includes/Cache/wp-cache-shims.php
+        # Block render.php files: WordPress passes $attributes, $content and $block into their scope.
+        -
+            message: '#^(Undefined variable: |Variable )\$(attributes|content|block)\b#'
+            path: wp-content/themes/blazing-sun/includes/Blocks/*/render.php
+        # WPINC is defined by wp-settings.php; the WordPress stubs do not declare it.
+        -
+            message: '#^Constant WPINC not found\.#'
+            path: wp-content/themes/blazing-sun/includes/Security/LoginGateSubscriber.php

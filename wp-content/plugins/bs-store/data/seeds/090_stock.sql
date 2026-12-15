@@ -1,0 +1,23 @@
+-- First-install data of Stock: movement reasons and supply order states with the thirty bees ids (install-dev/data/xml/stock_mvt_reason.xml, supply_order_state.xml), and the settings that point at them. Run once (see Migrator::migrate).
+INSERT IGNORE INTO {prefix}bs_store_stock_mvt_reason (id_stock_mvt_reason, sign, name, deleted) VALUES (1, 1, 'Increase', 0);
+INSERT IGNORE INTO {prefix}bs_store_stock_mvt_reason (id_stock_mvt_reason, sign, name, deleted) VALUES (2, -1, 'Decrease', 0);
+INSERT IGNORE INTO {prefix}bs_store_stock_mvt_reason (id_stock_mvt_reason, sign, name, deleted) VALUES (3, -1, 'Customer Order', 0);
+INSERT IGNORE INTO {prefix}bs_store_stock_mvt_reason (id_stock_mvt_reason, sign, name, deleted) VALUES (4, -1, 'Regulation following an inventory of stock', 0);
+INSERT IGNORE INTO {prefix}bs_store_stock_mvt_reason (id_stock_mvt_reason, sign, name, deleted) VALUES (5, 1, 'Regulation following an inventory of stock', 0);
+INSERT IGNORE INTO {prefix}bs_store_stock_mvt_reason (id_stock_mvt_reason, sign, name, deleted) VALUES (6, -1, 'Transfer to another warehouse', 0);
+INSERT IGNORE INTO {prefix}bs_store_stock_mvt_reason (id_stock_mvt_reason, sign, name, deleted) VALUES (7, 1, 'Transfer from another warehouse', 0);
+INSERT IGNORE INTO {prefix}bs_store_stock_mvt_reason (id_stock_mvt_reason, sign, name, deleted) VALUES (8, 1, 'Supply Order', 0);
+INSERT IGNORE INTO {prefix}bs_store_supply_order_state (id_supply_order_state, delivery_note, editable, receipt_state, pending_receipt, `enclosed`, color, name) VALUES (1, 0, 1, 0, 0, 0, '#faab00', '1 - Creation in progress');
+INSERT IGNORE INTO {prefix}bs_store_supply_order_state (id_supply_order_state, delivery_note, editable, receipt_state, pending_receipt, `enclosed`, color, name) VALUES (2, 1, 0, 0, 0, 0, '#273cff', '2 - Order validated');
+INSERT IGNORE INTO {prefix}bs_store_supply_order_state (id_supply_order_state, delivery_note, editable, receipt_state, pending_receipt, `enclosed`, color, name) VALUES (3, 0, 0, 0, 1, 0, '#ff37f5', '3 - Pending receipt');
+INSERT IGNORE INTO {prefix}bs_store_supply_order_state (id_supply_order_state, delivery_note, editable, receipt_state, pending_receipt, `enclosed`, color, name) VALUES (4, 0, 0, 1, 1, 0, '#ff3e33', '4 - Order received in part');
+INSERT IGNORE INTO {prefix}bs_store_supply_order_state (id_supply_order_state, delivery_note, editable, receipt_state, pending_receipt, `enclosed`, color, name) VALUES (5, 0, 0, 1, 0, 1, '#00d60c', '5 - Order received completely');
+INSERT IGNORE INTO {prefix}bs_store_supply_order_state (id_supply_order_state, delivery_note, editable, receipt_state, pending_receipt, `enclosed`, color, name) VALUES (6, 0, 0, 0, 0, 1, '#666666', '6 - Order canceled');
+INSERT IGNORE INTO {prefix}bs_store_configuration (name, value) VALUES ('BS_STOCK_MVT_INC_REASON_DEFAULT', '1');
+INSERT IGNORE INTO {prefix}bs_store_configuration (name, value) VALUES ('BS_STOCK_MVT_DEC_REASON_DEFAULT', '2');
+INSERT IGNORE INTO {prefix}bs_store_configuration (name, value) VALUES ('BS_STOCK_CUSTOMER_ORDER_REASON', '3');
+INSERT IGNORE INTO {prefix}bs_store_configuration (name, value) VALUES ('BS_STOCK_MVT_TRANSFER_FROM', '6');
+INSERT IGNORE INTO {prefix}bs_store_configuration (name, value) VALUES ('BS_STOCK_MVT_TRANSFER_TO', '7');
+INSERT IGNORE INTO {prefix}bs_store_configuration (name, value) VALUES ('BS_STOCK_MVT_SUPPLY_ORDER', '8');
+INSERT IGNORE INTO {prefix}bs_store_configuration (name, value) VALUES ('BS_STOCK_MVT_REASON_DEFAULT', '3');
+INSERT IGNORE INTO {prefix}bs_store_configuration (name, value) VALUES ('BS_STOCK_COVER_DAYS', '7');

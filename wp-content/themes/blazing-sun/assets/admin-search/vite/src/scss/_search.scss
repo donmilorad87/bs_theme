@@ -1,0 +1,119 @@
+@use "variables" as *;
+
+.bs-search-section {
+    .bs-search-actions {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing;
+        margin-bottom: $bs-admin-spacing;
+    }
+
+    .bs-search-status {
+        font-size: 13px;
+        color: $bs-success;
+        font-weight: 500;
+    }
+
+    .bs-search-filter {
+        margin-bottom: $bs-admin-spacing;
+    }
+
+    .bs-search-filter__input {
+        width: 100%;
+        max-width: 400px;
+        padding: 8px 14px;
+        border: 1px solid $bs-border;
+        border-radius: 6px;
+        font-size: 13px;
+        transition: border-color $bs-admin-transition;
+
+        &:focus {
+            outline: none;
+            border-color: $bs-primary;
+        }
+    }
+
+    .bs-search-pages {
+        max-height: 500px;
+        overflow-y: auto;
+        border: 1px solid $bs-border-light;
+        border-radius: $bs-admin-radius;
+        background: $bs-white;
+    }
+
+    .bs-search-page-item {
+        border-bottom: 1px solid $bs-border-light;
+        transition: background $bs-admin-transition;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        &:hover {
+            background: $bs-off-white;
+        }
+    }
+
+    .bs-search-page-label {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        padding: 10px $bs-admin-spacing-sm;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .bs-search-page-cb {
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+        accent-color: $bs-primary;
+        cursor: pointer;
+    }
+
+    .bs-search-page-title {
+        flex: 1;
+        color: $bs-dark;
+        font-weight: 500;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .bs-search-page-type {
+        flex-shrink: 0;
+        font-size: 11px;
+        color: $bs-gray-light;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 2px 8px;
+        background: $bs-light-gray;
+        border-radius: 4px;
+    }
+
+    .bs-search-loading,
+    .bs-search-empty {
+        padding: $bs-admin-spacing;
+        color: $bs-gray;
+        font-size: 13px;
+        text-align: center;
+        font-style: italic;
+    }
+}
+
+.bs-search-engine {
+    margin-bottom: $bs-admin-spacing;
+
+    &__check {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        text-transform: none;
+        font-weight: 400;
+    }
+
+    &__status:empty {
+        display: none;
+    }
+}

@@ -1,0 +1,127 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/comparison-card",
+	"title": "BS Comparison Card",
+	"category": "blazing-sun",
+	"icon": "editor-table",
+	"description": "An info card holding rows to compare: a name, then labelled values or a star rating.",
+	"keywords": [
+		"comparison",
+		"compare",
+		"rows",
+		"rating"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"iconId": {
+			"type": "number",
+			"default": 0
+		},
+		"iconUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"subtitle": {
+			"type": "string",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Quick facts",
+			"title": "Delivery times",
+			"subtitle": "A short line under the title.",
+			"items": [
+				{
+					"title": "Standard",
+					"cells": "Time | 3-5 days\nPrice | Free\nRating | 4*"
+				},
+				{
+					"title": "Express",
+					"cells": "Time | 1 day\nPrice | 5\nRating | 5*"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "icon",
+			"label": "Icon",
+			"type": "image"
+		},
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "subtitle",
+			"label": "Subtitle",
+			"type": "text"
+		},
+		{
+			"key": "items",
+			"label": "Rows",
+			"type": "repeater",
+			"addLabel": "Add row",
+			"fields": [
+				{
+					"key": "title",
+					"label": "Name",
+					"type": "text"
+				},
+				{
+					"key": "url",
+					"label": "Name link (optional)",
+					"type": "url"
+				},
+				{
+					"key": "cells",
+					"label": "Values",
+					"type": "textarea",
+					"help": "One per line as Label | Value. Write a number and a star, for example Rating | 4*, for a star rating out of five."
+				}
+			]
+		},
+		{
+			"key": "note",
+			"label": "Note under the card (optional)",
+			"type": "text"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

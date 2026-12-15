@@ -1,0 +1,181 @@
+/* Booking → Calendar. Uses the tokens of bs-admin.css (loaded by BS Store on every store screen).
+   Phones: every view is a list of days with bookings; from 782px (WordPress' admin breakpoint) week and month are grids. */
+.bs-booking-cal__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.bs-booking-cal__nav,
+.bs-booking-cal__views,
+.bs-booking-cal__filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.bs-admin-page .bs-admin-section h2.bs-booking-cal__title {
+	flex: 1 1 200px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.bs-booking-cal__legend {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	color: var(--bs-gray);
+}
+
+.bs-booking-cal__key {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border-radius: 3px;
+	vertical-align: middle;
+}
+
+.bs-booking-cal__weekdays,
+.bs-booking-cal__days,
+.bs-booking-cal__items {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-booking-cal__weekdays {
+	display: none;
+}
+
+.bs-booking-cal__days {
+	display: grid;
+	gap: 8px;
+}
+
+.bs-booking-cal__day {
+	margin: 0;
+	padding: 8px;
+	border: 1px solid var(--bs-border);
+	border-radius: 8px;
+	background: #fff;
+}
+
+/* Phones: only days with something on them (the day view keeps its empty day). */
+.bs-booking-cal--month .bs-booking-cal__day--empty,
+.bs-booking-cal--week .bs-booking-cal__day--empty {
+	display: none;
+}
+
+.bs-booking-cal__day--today {
+	border-color: var(--bs-primary);
+	box-shadow: inset 0 3px 0 var(--bs-primary);
+}
+
+.bs-booking-cal__day--other {
+	background: var(--bs-off-white);
+}
+
+.bs-admin-page .bs-admin-section h3.bs-booking-cal__date {
+	margin: 0 0 6px;
+	font-size: 13px;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.bs-booking-cal__items {
+	display: grid;
+	gap: 6px;
+}
+
+.bs-booking-cal__item {
+	margin: 0;
+	overflow: hidden;
+	border-left: 4px solid var(--bs-primary);
+	border-radius: 4px;
+	background: var(--bs-primary-light);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.bs-booking-cal__item--held {
+	border-left-color: var(--bs-gray);
+	background: var(--bs-light-gray);
+}
+
+.bs-booking-cal__item--block {
+	border-left-color: var(--bs-dark-soft);
+	background: var(--bs-border);
+}
+
+.bs-booking-cal__body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 4px 6px;
+	overflow-wrap: anywhere;
+}
+
+.bs-booking-cal__note,
+.bs-booking-cal__customer {
+	color: var(--bs-dark-soft);
+}
+
+/* Buffers: striped, never for sale. */
+.bs-booking-cal__buffer,
+.bs-booking-cal__key--buffer {
+	background: repeating-linear-gradient(135deg, var(--bs-border) 0 4px, #fff 4px 8px);
+}
+
+.bs-booking-cal__buffer {
+	display: block;
+	padding: 1px 6px;
+	color: var(--bs-dark-soft);
+	font-size: 11px;
+}
+
+.bs-booking-cal__key--booking {
+	background: var(--bs-primary);
+}
+
+.bs-booking-cal__key--held {
+	background: var(--bs-gray);
+}
+
+.bs-booking-cal__key--block {
+	background: var(--bs-dark-soft);
+}
+
+@media (min-width: 782px) {
+	.bs-booking-cal--month .bs-booking-cal__weekdays {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: 8px;
+		margin-bottom: 4px;
+		color: var(--bs-gray);
+		font-weight: 600;
+		text-align: center;
+	}
+
+	.bs-booking-cal--month .bs-booking-cal__days,
+	.bs-booking-cal--week .bs-booking-cal__days {
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+	}
+
+	.bs-booking-cal--month .bs-booking-cal__day--empty,
+	.bs-booking-cal--week .bs-booking-cal__day--empty {
+		display: block;
+	}
+
+	.bs-booking-cal--month .bs-booking-cal__day {
+		min-height: 96px;
+	}
+
+	.bs-booking-cal--week .bs-booking-cal__day {
+		min-height: 320px;
+	}
+}

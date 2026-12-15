@@ -1,0 +1,19 @@
+{
+  "translation-revision-date": "2026-04-19 00:00+0000",
+  "generator": "hand",
+  "source": "includes/Blocks/shared/custom-assets-sidebar-panel.js",
+  "domain": "blazing-sun",
+  "locale_data": {
+    "blazing-sun": {
+      "": {
+        "domain": "blazing-sun",
+        "lang": "sr_RS",
+        "plural-forms": "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
+      },
+      "Custom CSS & JS": ["Прилагођени CSS и JS"],
+      "Custom CSS": ["Прилагођени CSS"],
+      "Custom JavaScript": ["Прилагођени JavaScript"],
+      "Code entered here is emitted on the front-end of this page only, at the highest priority so it overrides theme and plugin CSS/JS.": ["Код унет овде се приказује само на овој страници, са највишим приоритетом тако да надјачава CSS/JS теме и додатака."]
+    }
+  }
+}

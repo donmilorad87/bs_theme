@@ -1,0 +1,76 @@
+/* BS Author Section — a card per person; stacked on phones, photo | name | text on wide screens. */
+.bs-author-section {
+	--bs-authors-border: #dadce0;
+	--bs-authors-muted: #5f6368;
+
+	display: grid;
+	gap: 16px;
+	margin: 1.5rem 0;
+}
+
+html[data-theme="dark"] .bs-author-section {
+	--bs-authors-border: #3c4043;
+	--bs-authors-muted: #bdc1c6;
+}
+
+.bs-author-section__card {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 12px 16px;
+	align-items: center;
+	padding: 16px;
+	border: 1px solid var(--bs-authors-border);
+	border-radius: 12px;
+}
+
+.bs-author-section__image {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.bs-author-section__card p {
+	margin: 0;
+}
+
+.bs-author-section__role,
+.bs-author-section__job {
+	color: var(--bs-authors-muted);
+	font-size: 0.8125rem;
+}
+
+.bs-author-section__name {
+	font-weight: 700;
+}
+
+.bs-author-section__name a {
+	color: inherit;
+}
+
+.bs-author-section__text {
+	grid-column: 1 / -1;
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+.bs-author-section__socials {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+	.bs-author-section__card {
+		grid-template-columns: auto minmax(160px, 220px) 1fr;
+		align-items: start;
+	}
+
+	.bs-author-section__text {
+		grid-column: auto;
+	}
+}

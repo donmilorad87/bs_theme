@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs-store/product-description",
+	"title": "BS Product Description",
+	"category": "bs-store",
+	"icon": "editor-alignleft",
+	"description": "Full description of the product.",
+	"keywords": [
+		"description"
+	],
+	"textdomain": "bs-store",
+	"attributes": {
+		"sample": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "bs-store-blocks-editor",
+	"style": "bs-store-public",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,1002 @@
+@use "variables" as *;
+
+/* ═══ SEO Sub-Tab Navigation (CSS-only radio buttons) ═══ */
+
+/* Radio inputs are direct children of .bs-seo-section (hidden) */
+.bs-seo-section > .bs-seo-tabs__radio {
+    display: none !important;
+}
+
+/* Active tab label highlighting */
+#bs_seo_tab_global:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_global"],
+#bs_seo_tab_social:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_social"],
+#bs_seo_tab_sitemap:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_sitemap"],
+#bs_seo_tab_llms:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_llms"],
+#bs_seo_tab_robots_txt:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_robots_txt"],
+#bs_seo_tab_redirects:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_redirects"],
+#bs_seo_tab_hreflang:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_hreflang"],
+#bs_seo_tab_breadcrumbs:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_breadcrumbs"],
+#bs_seo_tab_dashboard:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_dashboard"] {
+    color: $bs-primary;
+    border-bottom-color: $bs-primary;
+}
+
+#bs_seo_tab_global:checked ~ .bs-seo-panel--global {
+    display: block;
+}
+#bs_seo_tab_social:checked ~ .bs-seo-panel--social {
+    display: block;
+}
+#bs_seo_tab_sitemap:checked ~ .bs-seo-panel--sitemap {
+    display: block;
+}
+#bs_seo_tab_llms:checked ~ .bs-seo-panel--llms {
+    display: block;
+}
+#bs_seo_tab_robots_txt:checked ~ .bs-seo-panel--robots-txt {
+    display: block;
+}
+#bs_seo_tab_redirects:checked ~ .bs-seo-panel--redirects {
+    display: block;
+}
+#bs_seo_tab_hreflang:checked ~ .bs-seo-panel--hreflang {
+    display: block;
+}
+#bs_seo_tab_breadcrumbs:checked ~ .bs-seo-panel--bs-bc {
+    display: block;
+}
+#bs_seo_tab_dashboard:checked ~ .bs-seo-panel--dashboard {
+    display: block;
+}
+
+/* ═══ Hreflang Table ═══ */
+.bs-seo-hreflang {
+    border: 1px solid $bs-border;
+    border-radius: $bs-admin-radius;
+    background: $bs-white;
+    overflow: auto;
+    max-height: 520px;
+}
+
+.bs-seo-hreflang__loading,
+.bs-seo-hreflang__empty {
+    padding: $bs-admin-spacing;
+    font-size: 13px;
+    color: $bs-gray;
+    margin: 0;
+}
+
+.bs-seo-hreflang-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+
+    th,
+    td {
+        border-bottom: 1px solid $bs-border-light;
+        padding: 10px 12px;
+        vertical-align: top;
+        text-align: left;
+        font-size: 12px;
+        color: $bs-dark;
+    }
+
+    th {
+        background: $bs-off-white;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: $bs-dark-soft;
+    }
+}
+
+.bs-hreflang-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bs-hreflang-item {
+    text-align: left;
+    border: 1px solid $bs-border-light;
+    background: $bs-off-white;
+    border-radius: 6px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition:
+        border-color $bs-admin-transition,
+        box-shadow $bs-admin-transition;
+
+    &:hover {
+        border-color: $bs-primary;
+        box-shadow: 0 0 0 2px rgba($bs-primary, 0.08);
+    }
+}
+
+.bs-hreflang-title {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: $bs-dark;
+    margin-bottom: 2px;
+}
+
+.bs-hreflang-meta {
+    display: block;
+    font-size: 11px;
+    color: $bs-gray;
+    word-break: break-word;
+}
+
+.bs-hreflang-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bs-hreflang-move {
+    border: 1px solid $bs-border;
+    background: $bs-white;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    color: $bs-dark;
+    transition:
+        border-color $bs-admin-transition,
+        background $bs-admin-transition;
+
+    &:hover {
+        border-color: $bs-primary;
+        background: $bs-primary-light;
+    }
+}
+
+.bs-hreflang-index {
+    width: 60px;
+    padding: 6px 8px;
+    border: 1px solid $bs-border;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.bs-hreflang-add {
+    border: 1px dashed $bs-border;
+    background: transparent;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: $bs-gray;
+    cursor: pointer;
+
+    &:hover {
+        border-color: $bs-primary;
+        color: $bs-primary;
+    }
+}
+
+.bs-seo-hreflang-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bs-seo-hreflang-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.bs-seo-hreflang-modal__panel {
+    position: relative;
+    z-index: 1;
+    width: min(520px, 92vw);
+    background: $bs-white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bs-seo-hreflang-modal__meta {
+    margin: 0 0 6px 0;
+    font-size: 12px;
+    color: $bs-gray;
+}
+
+.bs-seo-hreflang-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid $bs-border-light;
+    border-radius: 8px;
+    background: $bs-off-white;
+
+    select {
+        width: 100%;
+        min-height: 160px;
+    }
+
+    .bs-seo-form__actions {
+        gap: 8px;
+        padding-top: 4px;
+    }
+}
+
+/* ═══ Sitemap inner sub-tabs (CSS-only, radios inside .bs-seo-panel--sitemap) ═══ */
+
+.bs-sitemap-subtab__radio {
+    display: none !important;
+}
+
+.bs-sitemap-subtabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: $bs-admin-spacing;
+    border-bottom: 2px solid $bs-border;
+
+    &__label {
+        padding: 9px $bs-admin-spacing;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        color: $bs-gray;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition:
+            color $bs-admin-transition,
+            border-color $bs-admin-transition;
+
+        &:hover {
+            color: $bs-dark;
+        }
+    }
+}
+
+/* Active inner label */
+#bs_sitemap_subtab_general:checked ~ .bs-sitemap-subtabs .bs-sitemap-subtabs__label[for="bs_sitemap_subtab_general"],
+#bs_sitemap_subtab_index:checked ~ .bs-sitemap-subtabs .bs-sitemap-subtabs__label[for="bs_sitemap_subtab_index"] {
+    color: $bs-primary;
+    border-bottom-color: $bs-primary;
+}
+
+/* Inner sub-panels */
+.bs-sitemap-subpanel {
+    display: none;
+}
+
+#bs_sitemap_subtab_general:checked ~ .bs-sitemap-subpanel--general {
+    display: block;
+}
+#bs_sitemap_subtab_index:checked ~ .bs-sitemap-subpanel--index {
+    display: block;
+}
+
+/* Placeholder Buttons */
+
+.bs-seo-placeholder-btn {
+    display: inline-block;
+    padding: 3px 10px;
+    background: $bs-info-light;
+    color: $bs-info;
+    border: 1px solid rgba($bs-info, 0.2);
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: monospace;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all $bs-admin-transition;
+
+    &:hover {
+        background: $bs-info;
+        color: $bs-white;
+        border-color: $bs-info;
+    }
+}
+
+/* ═══ SEO Toggle Switch ═══ */
+
+.bs-seo-toggle {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+
+    &__input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+
+        &:checked + .bs-seo-toggle__slider {
+            background: $bs-success;
+
+            &::before {
+                transform: translateX(16px);
+            }
+        }
+
+        &:disabled + .bs-seo-toggle__slider {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    &__slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: $bs-border;
+        border-radius: 10px;
+        transition: background $bs-admin-transition;
+
+        &::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 2px;
+            bottom: 2px;
+            background: $bs-white;
+            border-radius: 50%;
+            transition: transform $bs-admin-transition;
+        }
+    }
+}
+
+/* ═══ SEO Media Picker ═══ */
+
+.bs-seo-media-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &__preview {
+        width: 60px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid $bs-border;
+
+        &--og {
+            width: 120px;
+            height: 63px;
+        }
+    }
+
+    &__remove {
+        padding: 4px 8px;
+        line-height: 1;
+        color: $bs-error;
+    }
+}
+
+/* ═══ SEO Score Badge ═══ */
+
+.bs-seo-score-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    min-width: 28px;
+
+    &--good {
+        background: $bs-success-light;
+        color: $bs-success;
+    }
+
+    &--ok {
+        background: $bs-warning-light;
+        color: $bs-warning;
+    }
+
+    &--poor {
+        background: $bs-error-light;
+        color: $bs-error;
+    }
+}
+
+/* Dashboard Yes/No cells */
+
+.bs-seo-dash-yes {
+    color: $bs-success;
+    font-weight: 600;
+}
+
+.bs-seo-dash-no {
+    color: $bs-gray-light;
+}
+
+/* ═══ Priorities Panel ═══ */
+
+.bs-seo-priorities {
+    &__toolbar {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        margin-bottom: $bs-admin-spacing;
+        flex-wrap: wrap;
+    }
+
+    &__loading,
+    &__empty {
+        color: $bs-gray;
+        font-size: 13px;
+        padding: $bs-admin-spacing;
+    }
+
+    &__data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        background: $bs-white;
+        border: 1px solid $bs-border;
+        border-radius: $bs-admin-radius;
+        overflow: hidden;
+
+        th {
+            background: $bs-off-white;
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: $bs-dark-soft;
+            border-bottom: 1px solid $bs-border;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid $bs-border-light;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover td {
+            background: $bs-off-white;
+        }
+    }
+
+    &__title-cell {
+        max-width: 320px;
+
+        a {
+            color: $bs-primary;
+            text-decoration: none;
+            font-weight: 600;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__type-badge {
+        display: inline-block;
+        padding: 2px 8px;
+        background: $bs-info-light;
+        color: $bs-info;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: capitalize;
+    }
+
+    &__select {
+        min-width: 130px;
+        font-size: 12px;
+        padding: 5px 28px 5px 8px;
+    }
+}
+
+/* ═══ Sitemap — Post-Type Toggle Grid ═══ */
+
+.bs-sitemap-types {
+    margin: $bs-admin-spacing 0;
+
+    h4 {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: $bs-dark-soft;
+        margin: 0 0 10px;
+    }
+
+    &__grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+.bs-sitemap-type-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: $bs-off-white;
+    border: 1px solid $bs-border;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: $bs-dark-soft;
+    cursor: pointer;
+    transition:
+        background $bs-admin-transition,
+        border-color $bs-admin-transition;
+
+    input[type="checkbox"] {
+        margin: 0;
+        cursor: pointer;
+    }
+
+    &:hover {
+        background: $bs-primary-light;
+        border-color: rgba($bs-primary, 0.35);
+    }
+
+    &:has(input:checked) {
+        background: $bs-primary-light;
+        border-color: $bs-primary;
+        color: $bs-primary-dark;
+    }
+}
+
+/* ═══ Regenerate Button Spinner ═══ */
+
+.bs-sitemap-regen__icon {
+    display: inline-block;
+    font-size: 16px;
+    line-height: 1;
+    vertical-align: middle;
+    transition: transform $bs-admin-transition;
+}
+
+.is-regenerating .bs-sitemap-regen__icon {
+    animation: bs-spin 1s linear infinite;
+}
+
+@keyframes bs-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ═══ Sitemap Tree ═══ */
+
+.bs-sitemap-tree {
+    margin-top: $bs-admin-spacing-lg;
+
+    h4 {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: $bs-dark-soft;
+        margin: 0 0 $bs-admin-spacing-sm;
+    }
+}
+
+/* Language accordion */
+
+.bs-sitemap-lang {
+    border: 1px solid $bs-border;
+    border-radius: $bs-admin-radius;
+    margin-bottom: 8px;
+    overflow: hidden;
+
+    /* Top-level "All" accordion — slightly darker header */
+    &--all {
+        border-color: $bs-primary;
+    }
+
+    &__header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px $bs-admin-spacing-sm;
+        background: $bs-off-white;
+        border: none;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        color: $bs-dark;
+        text-align: left;
+        transition: background $bs-admin-transition;
+
+        &:hover {
+            background: $bs-light-gray;
+        }
+
+        /* "All" header has primary tint */
+        &--all {
+            background: rgba($bs-primary, 0.06);
+            color: $bs-primary-dark;
+
+            &:hover {
+                background: rgba($bs-primary, 0.12);
+            }
+        }
+    }
+
+    &__chevron {
+        display: inline-block;
+        font-size: 10px;
+        color: $bs-gray;
+        transition: transform $bs-admin-transition;
+        flex-shrink: 0;
+    }
+
+    &__body {
+        padding: $bs-admin-spacing-sm;
+        border-top: 1px solid $bs-border-light;
+
+        /* Language accordions nested inside "All" body are indented */
+        &--all {
+            padding: $bs-admin-spacing-sm $bs-admin-spacing-sm $bs-admin-spacing-sm $bs-admin-spacing;
+            background: $bs-white;
+        }
+    }
+
+    /* Child language accordions (nested inside All) */
+    &--child {
+        margin-bottom: 6px;
+
+        .bs-sitemap-lang__header {
+            font-size: 13px;
+            font-weight: 600;
+            background: $bs-off-white;
+        }
+    }
+}
+
+/* Post-type accordion */
+
+.bs-sitemap-type {
+    border: 1px solid $bs-border-light;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    overflow: hidden;
+
+    &__header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px $bs-admin-spacing-sm;
+        background: $bs-white;
+        border: none;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        color: $bs-dark-soft;
+        text-align: left;
+        transition: background $bs-admin-transition;
+
+        &:hover {
+            background: $bs-off-white;
+        }
+    }
+
+    &__chevron {
+        display: inline-block;
+        font-size: 10px;
+        color: $bs-gray-light;
+        transition: transform $bs-admin-transition;
+        flex-shrink: 0;
+    }
+
+    &__body {
+        padding: $bs-admin-spacing-sm;
+        border-top: 1px solid $bs-border-light;
+        background: $bs-white;
+        overflow-x: auto;
+    }
+}
+
+/* Count badge */
+
+.bs-sitemap-count {
+    display: inline-block;
+    padding: 1px 7px;
+    background: $bs-info-light;
+    color: $bs-info;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+/* Spinner / empty / error states */
+
+.bs-sitemap-spinner,
+.bs-sitemap-empty,
+.bs-sitemap-error {
+    font-size: 13px;
+    padding: $bs-admin-spacing-sm;
+    color: $bs-gray;
+}
+
+.bs-sitemap-error {
+    color: $bs-error;
+}
+
+/* ═══ Sitemap Items Table ═══ */
+
+.bs-sitemap-items {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 700px;
+
+    th {
+        padding: 8px 10px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: $bs-dark-soft;
+        background: $bs-off-white;
+        border-bottom: 1px solid $bs-border;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: 8px 10px;
+        border-bottom: 1px solid $bs-border-light;
+        vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    tbody tr:hover td {
+        background: rgba($bs-off-white, 0.7);
+    }
+
+    &__title {
+        max-width: 200px;
+
+        a {
+            color: $bs-dark;
+            text-decoration: none;
+            font-weight: 600;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+
+            &:hover {
+                color: $bs-primary;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__url-cell {
+        max-width: 220px;
+    }
+
+    &__url {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    &__url-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 160px;
+        font-size: 11px;
+        color: $bs-gray;
+        flex: 1 1 auto;
+    }
+
+    &__copy-btn,
+    &__open-btn {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        background: none;
+        border: 1px solid $bs-border;
+        border-radius: 4px;
+        color: $bs-gray;
+        font-size: 12px;
+        cursor: pointer;
+        text-decoration: none;
+        line-height: 1;
+        transition:
+            background $bs-admin-transition,
+            color $bs-admin-transition;
+
+        &:hover {
+            background: $bs-light-gray;
+            color: $bs-dark;
+        }
+    }
+
+    &__exclude-cell {
+        text-align: center;
+    }
+
+    &__lastmod {
+        white-space: nowrap;
+        color: $bs-gray;
+        font-size: 11px;
+    }
+}
+
+/* Language ISO badge */
+
+.bs-sitemap-lang__iso {
+    display: inline-block;
+    padding: 1px 6px;
+    background: $bs-info-light;
+    color: $bs-info;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-left: 4px;
+}
+
+/* Excluded row */
+
+.bs-sitemap-item--excluded {
+    opacity: 0.5;
+
+    td {
+        text-decoration: line-through;
+        color: $bs-gray;
+    }
+
+    .bs-seo-toggle__input:checked + .bs-seo-toggle__slider {
+        background: $bs-error;
+    }
+}
+
+/* ═══ Drag-and-drop ═══ */
+
+.bs-sitemap-items {
+    &__handle-col {
+        width: 24px;
+    }
+
+    &__handle {
+        cursor: grab;
+        color: $bs-gray-light;
+        font-size: 16px;
+        padding: 0 6px;
+        text-align: center;
+        user-select: none;
+        line-height: 1;
+        transition: color $bs-admin-transition;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    tr:hover .bs-sitemap-items__handle {
+        color: $bs-gray;
+    }
+}
+
+/* Row being dragged */
+.bs-sitemap-item--dragging {
+    opacity: 0.35;
+    background: $bs-primary-light !important;
+    outline: 2px dashed $bs-primary;
+    outline-offset: -2px;
+
+    td {
+        color: $bs-primary-dark;
+    }
+}
+
+/* Drop position indicator */
+.bs-sitemap-item--drop-before {
+    border-top: 3px solid $bs-primary !important;
+    background: $bs-primary-light;
+}
+
+/* ═══ Sitemap Select (inline, compact) ═══ */
+
+.bs-sitemap-select {
+    min-width: 100px;
+    font-size: 12px;
+    padding: 4px 24px 4px 8px;
+}
+
+/* ═══ Per-row Save Status ═══ */
+
+.bs-sitemap-item-status {
+    font-size: 11px;
+    white-space: nowrap;
+    min-width: 50px;
+
+    &--saving {
+        color: $bs-gray;
+    }
+
+    &--saved {
+        color: $bs-success;
+        font-weight: 600;
+    }
+
+    &--error {
+        color: $bs-error;
+        font-weight: 600;
+    }
+}
+
+/* ═══ Sitemap Pagination ═══ */
+
+.bs-sitemap-pagination {
+    display: flex;
+    align-items: center;
+    gap: $bs-admin-spacing-sm;
+    padding: $bs-admin-spacing-sm;
+    border-top: 1px solid $bs-border-light;
+
+    button {
+        padding: 5px 12px;
+        font-size: 12px;
+        border: 1px solid $bs-border;
+        border-radius: 4px;
+        background: $bs-white;
+        cursor: pointer;
+        transition: background $bs-admin-transition;
+
+        &:hover:not(:disabled) {
+            background: $bs-off-white;
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
+
+    &__info {
+        font-size: 12px;
+        color: $bs-gray;
+    }
+}
+
+/* ═══ Sitemap Disabled State ═══ */
+
+/* Dims the Sitemap Index sub-tab label when sitemap is disabled */
+.bs-sitemap-subtabs__label.bs-sitemap-subtab--disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Dims the entire Sitemap Index sub-panel content when sitemap is disabled */
+.bs-sitemap-subpanel--disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    user-select: none;
+}

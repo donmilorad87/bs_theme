@@ -1,0 +1,111 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/loyalty-journey",
+	"title": "BS Loyalty: Levels",
+	"category": "blazing-sun",
+	"icon": "chart-line",
+	"description": "The member levels as numbered steps on a line: name, points needed and what the level gives.",
+	"keywords": [
+		"loyalty",
+		"rewards",
+		"levels",
+		"tiers",
+		"journey"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Level up",
+			"title": "Your journey",
+			"items": [
+				{
+					"title": "Rookie",
+					"points": "0 points",
+					"text": "Your starting point"
+				},
+				{
+					"title": "Scout",
+					"points": "1,500 points",
+					"text": "1.3x points"
+				},
+				{
+					"title": "Hunter",
+					"points": "6,000 points",
+					"text": "1.6x points"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "items",
+			"label": "Levels",
+			"type": "repeater",
+			"addLabel": "Add level",
+			"fields": [
+				{
+					"key": "title",
+					"label": "Name",
+					"type": "text"
+				},
+				{
+					"key": "points",
+					"label": "Points needed, for example 1,500 points",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "What it gives",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

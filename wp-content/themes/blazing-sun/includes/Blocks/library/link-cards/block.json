@@ -1,0 +1,141 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/link-cards",
+	"title": "BS Link Cards",
+	"category": "blazing-sun",
+	"icon": "admin-links",
+	"description": "An info card holding a row of cards that link as a whole: label, title, text, a details line and a link.",
+	"keywords": [
+		"links",
+		"cards",
+		"related"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"iconId": {
+			"type": "number",
+			"default": 0
+		},
+		"iconUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"subtitle": {
+			"type": "string",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Quick facts",
+			"title": "Card title",
+			"subtitle": "A short line under the title.",
+			"items": [
+				{
+					"label": "Guide",
+					"title": "Getting started",
+					"text": "The first steps.",
+					"details": "5 min read",
+					"url": "#"
+				},
+				{
+					"label": "Guide",
+					"title": "Going further",
+					"text": "The next steps.",
+					"details": "8 min read",
+					"url": "#"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "icon",
+			"label": "Icon",
+			"type": "image"
+		},
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "subtitle",
+			"label": "Subtitle",
+			"type": "text"
+		},
+		{
+			"key": "items",
+			"label": "Cards",
+			"type": "repeater",
+			"addLabel": "Add card",
+			"fields": [
+				{
+					"key": "label",
+					"label": "Label",
+					"type": "text"
+				},
+				{
+					"key": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "text"
+				},
+				{
+					"key": "details",
+					"label": "Details line",
+					"type": "text"
+				},
+				{
+					"key": "linkText",
+					"label": "Link text (default: Read more)",
+					"type": "text"
+				},
+				{
+					"key": "url",
+					"label": "Link address",
+					"type": "url"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

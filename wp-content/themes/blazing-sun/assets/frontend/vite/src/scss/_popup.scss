@@ -1,0 +1,151 @@
+@use "variables" as *;
+
+// --- Popup: the shared <dialog> every popup in the theme uses (popup.ts) ---
+
+.bs-pop {
+    --bs-pop-bg: var(--bs-form-input-bg-color, #fff);
+    --bs-pop-fg: var(--bs-paragraph-color, #172b4d);
+    --bs-pop-line: var(--bs-form-input-border-color, #d9dce3);
+    --bs-pop-gap: #{$space-md};
+
+    // Mobile first: a sheet that rises from the bottom edge.
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1400;
+    width: 100%;
+    max-width: 100%;
+    max-height: 85dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 16px 16px 0 0;
+    background: var(--bs-pop-bg);
+    color: var(--bs-pop-fg);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+
+    &[open] {
+        display: flex;
+        flex-direction: column;
+    }
+
+    // Only a modal dialog has a backdrop; corner popups are opened non-modal.
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(6px);
+    }
+}
+
+// Swipe bar: touch-action none hands the vertical drag to popup.ts.
+.bs-pop-bar {
+    flex: none;
+    padding: $space-sm 0 $space-xs;
+    cursor: grab;
+    touch-action: none;
+
+    &::before {
+        content: "";
+        display: block;
+        width: 44px;
+        height: 4px;
+        margin-inline: auto;
+        border-radius: 2px;
+        background: var(--bs-pop-line);
+    }
+}
+
+.bs-pop-hd {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bs-pop-gap);
+    padding: $space-sm var(--bs-pop-gap);
+    border-bottom: 1px solid var(--bs-pop-line);
+}
+
+.bs-pop-t {
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.bs-pop-x {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin-right: -$space-sm;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        background: var(--bs-hover-bg, rgba(0, 0, 0, 0.08));
+    }
+}
+
+.bs-pop-bd {
+    padding: var(--bs-pop-gap);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+// Page scroll is blocked while a centred (modal) popup is open.
+.bs-pop-lock {
+    overflow: hidden;
+}
+
+@media (min-width: #{$breakpoint-md + 1}) {
+    .bs-pop {
+        inset: 0;
+        width: min(560px, calc(100% - #{$space-xl}));
+        height: fit-content;
+        max-height: calc(100dvh - #{$space-xl});
+        margin: auto;
+        border-radius: 12px;
+    }
+
+    .bs-pop-bar {
+        display: none;
+    }
+
+    // Corner popups: no backdrop, the page scrolls underneath.
+    .bs-pop[data-bs-popup$="-left"],
+    .bs-pop[data-bs-popup$="-right"] {
+        width: min(400px, calc(100% - #{$space-xl}));
+        margin: $space-lg;
+    }
+
+    .bs-pop[data-bs-popup="top-left"] {
+        inset: 0 auto auto 0;
+    }
+
+    .bs-pop[data-bs-popup="top-right"] {
+        inset: 0 0 auto auto;
+    }
+
+    .bs-pop[data-bs-popup="bottom-left"] {
+        inset: auto auto 0 0;
+    }
+
+    .bs-pop[data-bs-popup="bottom-right"] {
+        inset: auto 0 0 auto;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .bs-pop[open] {
+        animation: bs-pop-in 0.2s ease-out;
+    }
+
+    @keyframes bs-pop-in {
+        from {
+            opacity: 0;
+            translate: 0 16px;
+        }
+    }
+}

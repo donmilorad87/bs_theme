@@ -1,0 +1,875 @@
+# Copyright (C) 2026 Blazing Sun
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-09T16:59:18+00:00\n"
+"Project-Id-Version: BS Abandoned Carts 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bs-store-recovery\n"
+"X-Domain: bs-store-recovery\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: bs-store-recovery.php:3
+#: src/Controller/AddonController.php:57
+#: templates/admin/addon.php:18
+msgid "BS Abandoned Carts"
+msgstr ""
+
+#. Description of the plugin
+#: bs-store-recovery.php:4
+msgid "Abandoned carts and abandoned checkouts for BS Store: who left products in a cart or did not finish a checkout, reminders by email, SMS or push with an optional voucher, a link that restores the cart, and the revenue the reminders brought back."
+msgstr ""
+
+#. Author of the plugin
+#: bs-store-recovery.php:9
+msgid "Blazing Sun"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:60
+msgid "In progress"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:61
+#: templates/admin/cart.php:27
+#: templates/admin/dashboard.php:41
+msgid "Abandoned"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:62
+#: templates/admin/dashboard.php:49
+msgid "Recovered"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:63
+msgid "Ordered"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:64
+#: templates/admin/cart.php:35
+msgid "Lost"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:75
+msgid "Cart only"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:76
+msgid "Checkout: summary"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:77
+msgid "Checkout: sign in or guest"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:78
+msgid "Checkout: address"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:79
+msgid "Checkout: shipping"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:80
+msgid "Checkout: payment"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:81
+msgid "Payment started, not finished"
+msgstr ""
+
+#. translators: 1: channel, 2: reason.
+#: src/Admin/Pages/CartsPage.php:104
+#, php-format
+msgid "Not sent (%1$s): %2$s"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:195
+msgid "Guest"
+msgstr ""
+
+#: src/Admin/Pages/CartsPage.php:195
+#: templates/admin/cart.php:61
+msgid "Customer"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:32
+#: src/Admin/Sections/Recovery.php:37
+#: src/Service/TemplateTexts.php:29
+#: templates/admin/addon.php:32
+#: templates/admin/carts.php:19
+#: templates/admin/dashboard.php:30
+#: templates/admin/dashboard.php:93
+msgid "Abandoned carts"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:36
+msgid "Dashboard"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:49
+#: templates/admin/carts.php:41
+msgid "Abandoned cart"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:50
+#: templates/admin/carts.php:42
+msgid "Abandoned checkout"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:55
+#: templates/admin/dashboard.php:94
+msgid "Reminder steps"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:58
+#: src/Admin/Sections/Recovery.php:67
+msgid "For"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:59
+#: src/Admin/Sections/Recovery.php:73
+msgid "Step"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:60
+msgid "After (minutes)"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:61
+#: src/Admin/Sections/Recovery.php:92
+msgid "Channels"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:62
+msgid "Voucher"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:63
+#: src/Admin/Sections/Recovery.php:83
+msgid "On"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:70
+msgid "Abandoned cart: products in the cart, checkout not started. Abandoned checkout: the visitor reached at least the first checkout step."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:80
+msgid "Each kind has up to three steps; one step per number."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:87
+msgid "Send after (minutes)"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:89
+msgid "Counted from the visitor's last activity: 60 = one hour, 1440 = one day, 4320 = three days."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:95
+msgid "Tried in this order; the next one only when the one before cannot deliver (no consent, no number, not switched on). SMS and push wait during the quiet hours."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:98
+msgid "Add a voucher"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:100
+msgid "A single-use code made for this cart only, shown in the message as {voucher_code}."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:103
+msgid "Voucher type"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:106
+msgid "Percent off"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:107
+msgid "Amount off (tax incl.)"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:111
+msgid "Voucher value"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:115
+msgid "Voucher valid for (days)"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:119
+msgid "Minimum order for the voucher"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:121
+msgid "Tax included; 0 for none."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:140
+msgid "Abandoned cart settings"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:142
+msgid "Abandoned after (minutes without activity)"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:142
+msgid "A cart with products that nobody touched for this long counts as abandoned. At least 5."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:143
+msgid "Give up after (days)"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:143
+msgid "Older carts count as lost and get no more reminders."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:144
+msgid "Quiet hours start (hour)"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:144
+msgid "No SMS or push from this hour (0–23, the shop's time zone). Same start and end: no quiet hours."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:145
+msgid "Quiet hours end (hour)"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:145
+msgid "SMS and push that waited go out from this hour."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:146
+msgid "At most one reminder per customer in (hours)"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:146
+msgid "Across all their carts. 0 for no limit."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:147
+msgid "Cart link valid for (days)"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:147
+msgid "How long the link in a reminder brings the cart back."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:148
+msgid "Reminders per run"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:148
+msgid "The check runs every five minutes; a small number keeps shared hosting fast."
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:150
+msgid "Remember emails typed at checkout"
+msgstr ""
+
+#: src/Admin/Sections/Recovery.php:152
+msgid "A visitor's email is kept with the cart as soon as it is typed (with GDPR mode on: only after they tick the reminder box), and the cart page offers \"Email me this cart\"."
+msgstr ""
+
+#: src/Controller/AddonController.php:103
+msgid "You are not allowed to manage the store."
+msgstr ""
+
+#: src/Controller/TrackingController.php:191
+msgid "Email me a reminder if I do not finish my order"
+msgstr ""
+
+#: src/Controller/TrackingController.php:192
+msgid "Email me this cart"
+msgstr ""
+
+#: src/Controller/TrackingController.php:193
+msgid "Send"
+msgstr ""
+
+#: src/Controller/TrackingController.php:194
+msgid "We send you a link to this cart, so you can finish on any device. One reminder at most; unsubscribe at any time."
+msgstr ""
+
+#: src/Controller/TrackingController.php:195
+msgid "Email address"
+msgstr ""
+
+#: src/Controller/TrackingController.php:196
+msgid "Saved. Check your inbox later."
+msgstr ""
+
+#: src/Controller/TrackingController.php:197
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: src/Model/RecoveryStep.php:22
+#: templates/admin/cart.php:68
+#: templates/admin/dashboard.php:22
+msgid "Email"
+msgstr ""
+
+#: src/Model/RecoveryStep.php:23
+msgid "Push, else email"
+msgstr ""
+
+#: src/Model/RecoveryStep.php:24
+msgid "SMS, else email"
+msgstr ""
+
+#: src/Model/RecoveryStep.php:25
+msgid "Push, else SMS, else email"
+msgstr ""
+
+#: src/Model/RecoveryStep.php:26
+msgid "Push, else SMS"
+msgstr ""
+
+#: src/Model/RecoveryStep.php:27
+msgid "SMS only"
+msgstr ""
+
+#: src/Model/RecoveryStep.php:28
+msgid "Push only"
+msgstr ""
+
+#: src/Service/Sender.php:184
+msgid "will be retried"
+msgstr ""
+
+#: src/Service/Sender.php:219
+msgid "dear customer"
+msgstr ""
+
+#. translators: %d: number of the followed cart.
+#: src/Service/Sender.php:238
+#, php-format
+msgid "Come back voucher (cart %d)"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:46
+msgid "Customer's first name (empty for a visitor)"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:47
+msgid "Shop name"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:48
+msgid "Link that brings the cart back"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:49
+msgid "Cart total"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:50
+msgid "Products, one per line"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:51
+msgid "Voucher code (steps with a voucher)"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:52
+msgid "Voucher value, for example 10%"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:53
+msgid "Last day of the voucher"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:54
+msgid "Unsubscribe link (added to every email anyway)"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:67
+msgid "Back to my cart"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:67
+msgid "Finish my order"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:68
+msgid "Total: {cart_total}"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:71
+msgid "Abandoned cart, reminder 3 (voucher)"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:71
+msgid "Abandoned checkout, reminder 3 (voucher)"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:72
+msgid "{voucher_value} off your order at {shop}"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:73
+#: src/Service/TemplateTexts.php:83
+#: src/Service/TemplateTexts.php:93
+msgid "Hello {firstname},"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:73
+msgid "Your products are still waiting. Here is {voucher_value} off to help you decide: use the code {voucher_code} until {voucher_expires}."
+msgstr ""
+
+#: src/Service/TemplateTexts.php:74
+msgid "{shop}: {voucher_value} off your cart with code {voucher_code} until {voucher_expires}: {cart_url}"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:75
+msgid "{voucher_value} off your cart"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:76
+msgid "Use the code {voucher_code} until {voucher_expires}."
+msgstr ""
+
+#: src/Service/TemplateTexts.php:81
+msgid "Abandoned cart, reminder 2"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:81
+msgid "Abandoned checkout, reminder 2"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:82
+msgid "Still thinking about it?"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:82
+msgid "Need help finishing your order?"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:83
+msgid "We kept your cart for you. Products sell out, so do not wait too long."
+msgstr ""
+
+#: src/Service/TemplateTexts.php:83
+msgid "Your order stopped at checkout. If something did not work, just reply to this email and we will help."
+msgstr ""
+
+#: src/Service/TemplateTexts.php:84
+msgid "{shop}: your cart ({cart_total}) is still saved: {cart_url}"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:85
+msgid "Your cart is still here"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:85
+#: src/Service/TemplateTexts.php:92
+#: src/Service/TemplateTexts.php:95
+msgid "Your order is almost done"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:86
+#: src/Service/TemplateTexts.php:96
+msgid "Total {cart_total}. Tap to continue."
+msgstr ""
+
+#: src/Service/TemplateTexts.php:91
+msgid "Abandoned cart, reminder 1"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:91
+msgid "Abandoned checkout, reminder 1"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:92
+#: src/Service/TemplateTexts.php:95
+msgid "You left something in your cart"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:93
+msgid "Your cart at {shop} is waiting for you:"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:93
+msgid "You stopped just before the end of your order. Everything you chose is saved:"
+msgstr ""
+
+#: src/Service/TemplateTexts.php:94
+msgid "{shop}: you left products in your cart ({cart_total}). Continue here: {cart_url}"
+msgstr ""
+
+#: templates/admin/addon.php:22
+msgid "Saved."
+msgstr ""
+
+#: templates/admin/addon.php:26
+msgid "Abandoned-cart reminders work inside the store. Switch the store on first:"
+msgstr ""
+
+#: templates/admin/addon.php:27
+msgid "BS Store"
+msgstr ""
+
+#: templates/admin/addon.php:37
+msgid "Follow abandoned carts and send reminders"
+msgstr ""
+
+#: templates/admin/addon.php:39
+msgid "Adds an \"Abandoned carts\" menu to the store: who left products in a cart or stopped at checkout, reminders by email, SMS or push (with a voucher if you want), and the orders they brought back. Switching it off stops the reminders; no data is deleted."
+msgstr ""
+
+#: templates/admin/addon.php:40
+msgid "Save"
+msgstr ""
+
+#: templates/admin/addon.php:43
+msgid "Open the abandoned carts"
+msgstr ""
+
+#: templates/admin/addon.php:48
+msgid "When reminders go out"
+msgstr ""
+
+#: templates/admin/addon.php:50
+msgid "The check has not run in the last hour. WordPress' own cron only runs when someone visits the site; on a quiet site, or with DISABLE_WP_CRON set, add a real cron job as described below."
+msgstr ""
+
+#: templates/admin/addon.php:56
+msgid "Last check: never."
+msgstr ""
+
+#: templates/admin/addon.php:58
+#, php-format
+msgid "Last check: %1$s (%2$s ago)."
+msgstr ""
+
+#. translators: %s: date and time.
+#: templates/admin/addon.php:64
+#, php-format
+msgid "Next check: %s."
+msgstr ""
+
+#: templates/admin/addon.php:68
+msgid "Shared hosting: nothing to do. The check runs every five minutes through WordPress' cron, which starts when someone opens a page; each run handles a small batch and never runs twice at once."
+msgstr ""
+
+#: templates/admin/addon.php:69
+msgid "VPS or a busy site: let the server start it on time instead. Add DISABLE_WP_CRON to wp-config.php and one of these to the system crontab (crontab -e):"
+msgstr ""
+
+#: templates/admin/addon.php:74
+msgid "DISABLE_WP_CRON is set on this site: a system cron job must run the check."
+msgstr ""
+
+#: templates/admin/cart.php:19
+msgid "no consent for this channel"
+msgstr ""
+
+#: templates/admin/cart.php:20
+msgid "no address for this channel"
+msgstr ""
+
+#: templates/admin/cart.php:21
+msgid "channel settings missing"
+msgstr ""
+
+#: templates/admin/cart.php:24
+msgid "Cart started"
+msgstr ""
+
+#: templates/admin/cart.php:25
+msgid "Contact saved"
+msgstr ""
+
+#: templates/admin/cart.php:26
+msgid "Checkout step reached"
+msgstr ""
+
+#: templates/admin/cart.php:28
+msgid "Visitor came back"
+msgstr ""
+
+#: templates/admin/cart.php:29
+msgid "Reminder sent"
+msgstr ""
+
+#: templates/admin/cart.php:30
+msgid "Reminder not delivered"
+msgstr ""
+
+#: templates/admin/cart.php:31
+msgid "Link clicked"
+msgstr ""
+
+#: templates/admin/cart.php:32
+msgid "Products added to the visitor's current cart"
+msgstr ""
+
+#: templates/admin/cart.php:33
+msgid "Recovered: order placed"
+msgstr ""
+
+#: templates/admin/cart.php:34
+msgid "Order placed"
+msgstr ""
+
+#. translators: %d: store cart id.
+#: templates/admin/cart.php:43
+#, php-format
+msgid "Cart %d"
+msgstr ""
+
+#: templates/admin/cart.php:48
+msgid "All carts"
+msgstr ""
+
+#: templates/admin/cart.php:59
+msgid "Cart"
+msgstr ""
+
+#: templates/admin/cart.php:65
+msgid "Visitor"
+msgstr ""
+
+#: templates/admin/cart.php:69
+msgid "Mobile (SMS opt-in)"
+msgstr ""
+
+#: templates/admin/cart.php:70
+#: templates/admin/carts.php:62
+msgid "Furthest step"
+msgstr ""
+
+#: templates/admin/cart.php:71
+#: templates/admin/carts.php:61
+msgid "Value"
+msgstr ""
+
+#: templates/admin/cart.php:72
+#: templates/admin/dashboard.php:64
+msgid "Reminders sent"
+msgstr ""
+
+#: templates/admin/cart.php:74
+msgid "Order"
+msgstr ""
+
+#: templates/admin/cart.php:78
+msgid "Product"
+msgstr ""
+
+#: templates/admin/cart.php:78
+msgid "Quantity"
+msgstr ""
+
+#: templates/admin/cart.php:78
+msgid "Total"
+msgstr ""
+
+#: templates/admin/cart.php:88
+msgid "Actions"
+msgstr ""
+
+#: templates/admin/cart.php:94
+msgid "Send next reminder now"
+msgstr ""
+
+#: templates/admin/cart.php:95
+msgid "Ignores the waiting time, quiet hours and the one-per-day limit; consent still applies."
+msgstr ""
+
+#: templates/admin/cart.php:103
+msgid "No more reminders for this cart?"
+msgstr ""
+
+#: templates/admin/cart.php:103
+msgid "Mark as lost"
+msgstr ""
+
+#: templates/admin/cart.php:107
+msgid "Link that brings this cart back (to send by hand):"
+msgstr ""
+
+#: templates/admin/cart.php:115
+msgid "Timeline (UTC)"
+msgstr ""
+
+#. translators: %d: reminder step.
+#: templates/admin/cart.php:124
+#, php-format
+msgid "step %d"
+msgstr ""
+
+#. translators: %d: voucher id.
+#: templates/admin/cart.php:127
+#, php-format
+msgid "voucher #%d"
+msgstr ""
+
+#: templates/admin/cart.php:140
+msgid "Messages"
+msgstr ""
+
+#: templates/admin/cart.php:142
+msgid "No message sent for this cart yet."
+msgstr ""
+
+#: templates/admin/cart.php:145
+msgid "Date (UTC)"
+msgstr ""
+
+#: templates/admin/cart.php:145
+msgid "Channel"
+msgstr ""
+
+#: templates/admin/cart.php:145
+#: templates/admin/carts.php:47
+msgid "To"
+msgstr ""
+
+#: templates/admin/cart.php:145
+#: templates/admin/carts.php:30
+#: templates/admin/carts.php:64
+msgid "Status"
+msgstr ""
+
+#: templates/admin/carts.php:27
+msgid "Carts"
+msgstr ""
+
+#: templates/admin/carts.php:32
+#: templates/admin/carts.php:40
+msgid "All"
+msgstr ""
+
+#: templates/admin/carts.php:38
+msgid "Kind"
+msgstr ""
+
+#: templates/admin/carts.php:45
+msgid "Email or phone"
+msgstr ""
+
+#: templates/admin/carts.php:46
+msgid "From"
+msgstr ""
+
+#: templates/admin/carts.php:48
+msgid "Filter"
+msgstr ""
+
+#: templates/admin/carts.php:52
+msgid "No carts here yet. Carts appear as soon as visitors add products."
+msgstr ""
+
+#: templates/admin/carts.php:58
+msgid "Last activity (UTC)"
+msgstr ""
+
+#: templates/admin/carts.php:59
+msgid "Contact"
+msgstr ""
+
+#: templates/admin/carts.php:60
+msgid "Products"
+msgstr ""
+
+#: templates/admin/carts.php:63
+msgid "Reminders"
+msgstr ""
+
+#: templates/admin/carts.php:75
+msgid "No contact"
+msgstr ""
+
+#. translators: %d: number of days.
+#: templates/admin/dashboard.php:20
+#, php-format
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/admin/dashboard.php:23
+msgid "Came back without a link"
+msgstr ""
+
+#: templates/admin/dashboard.php:24
+msgid "Link from wp-admin"
+msgstr ""
+
+#: templates/admin/dashboard.php:25
+msgid "Web Push"
+msgstr ""
+
+#: templates/admin/dashboard.php:32
+msgid "Last 7 days"
+msgstr ""
+
+#: templates/admin/dashboard.php:33
+msgid "Last 30 days"
+msgstr ""
+
+#. translators: 1: number of carts, 2: period.
+#: templates/admin/dashboard.php:44
+#, php-format
+msgid "%1$d carts · %2$s"
+msgstr ""
+
+#. translators: 1: number of orders, 2: period.
+#: templates/admin/dashboard.php:52
+#, php-format
+msgid "%1$d orders · %2$s"
+msgstr ""
+
+#: templates/admin/dashboard.php:57
+msgid "Recovery rate"
+msgstr ""
+
+#: templates/admin/dashboard.php:59
+msgid "Recovered carts out of abandoned ones"
+msgstr ""
+
+#: templates/admin/dashboard.php:75
+msgid "Recovered revenue by channel"
+msgstr ""
+
+#: templates/admin/dashboard.php:77
+msgid "No recovered orders in this period yet."
+msgstr ""
+
+#: templates/admin/dashboard.php:80
+msgid "Channel of the clicked reminder"
+msgstr ""
+
+#: templates/admin/dashboard.php:80
+msgid "Revenue"
+msgstr ""
+
+#: templates/admin/dashboard.php:91
+msgid "Set up"
+msgstr ""
+
+#: templates/admin/dashboard.php:95
+msgid "Message texts"
+msgstr ""
+
+#: templates/admin/dashboard.php:96
+msgid "Email, SMS and push channels"
+msgstr ""
+
+#: templates/admin/dashboard.php:102
+msgid "The reminder check has not run yet. It runs every five minutes with WordPress' cron; see the add-on page if this stays empty."
+msgstr ""
+
+#: templates/admin/dashboard.php:104
+#, php-format
+msgid "Last check: %s ago."
+msgstr ""

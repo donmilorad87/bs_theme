@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/admin-page",
+	"title": "BS Admin Page",
+	"category": "blazing-sun",
+	"icon": "shield",
+	"description": "Marks this page as admin-only. Non-admin users will be redirected away.",
+	"example": {},
+	"keywords": [ "access", "admin", "restricted", "shield" ],
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"multiple": false,
+		"inserter": true
+	},
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

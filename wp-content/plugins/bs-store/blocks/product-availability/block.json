@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs-store/product-availability",
+	"title": "BS Product Availability",
+	"category": "bs-store",
+	"icon": "yes-alt",
+	"description": "Stock line; changes with the chosen combination.",
+	"keywords": [
+		"stock"
+	],
+	"textdomain": "bs-store",
+	"attributes": {
+		"sample": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "bs-store-blocks-editor",
+	"style": "bs-store-public",
+	"render": "file:./render.php"
+}

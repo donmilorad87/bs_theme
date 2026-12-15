@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs/blackjack-calculator",
+	"version": "1.0.0",
+	"title": "BS Blackjack Calculator",
+	"category": "widgets",
+	"icon": "calculator",
+	"description": "Blackjack odds and basic-strategy calculator.",
+	"keywords": [ "blackjack", "calculator", "odds", "strategy" ],
+	"textdomain": "bs-blackjack-calculator",
+	"attributes": {
+		"decks": {
+			"type": "number",
+			"enum": [ 1, 2, 4, 6, 8 ],
+			"default": 6
+		},
+		"surrender": {
+			"type": "boolean",
+			"default": false
+		},
+		"dealerHitsSoft17": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"interactivity": true,
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"viewScriptModule": "bs-blackjack-calculator/view",
+	"render": "file:./render.php"
+}

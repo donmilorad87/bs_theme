@@ -1,0 +1,102 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/content-boxes",
+	"title": "BS Content Boxes",
+	"category": "blazing-sun",
+	"icon": "screenoptions",
+	"description": "Titled boxes of text with an optional image and jump links, for About us and how-we-work pages.",
+	"keywords": [
+		"content",
+		"boxes",
+		"about",
+		"anchors"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"showAnchors": {
+			"type": "boolean",
+			"default": false
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"title": "How we work",
+			"items": [
+				{
+					"title": "Research",
+					"content": "We check every fact."
+				},
+				{
+					"title": "Review",
+					"content": "A second person reads it."
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "showAnchors",
+			"label": "Show jump links to the boxes",
+			"type": "toggle"
+		},
+		{
+			"key": "items",
+			"label": "Boxes",
+			"type": "repeater",
+			"addLabel": "Add box",
+			"fields": [
+				{
+					"key": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"key": "content",
+					"label": "Content",
+					"type": "textarea"
+				},
+				{
+					"key": "image",
+					"label": "Image",
+					"type": "image"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

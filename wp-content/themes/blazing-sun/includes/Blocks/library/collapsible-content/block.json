@@ -1,0 +1,100 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/collapsible-content",
+	"title": "BS Collapsible Content",
+	"category": "blazing-sun",
+	"icon": "arrow-down-alt2",
+	"description": "A heading that opens and closes the text under it.",
+	"keywords": [
+		"collapse",
+		"expand",
+		"toggle",
+		"accordion"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
+		"titleTag": {
+			"type": "string",
+			"default": "h3"
+		},
+		"open": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"title": "Read the small print",
+			"description": "Press to open and read more."
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "description",
+			"label": "Text",
+			"type": "textarea"
+		},
+		{
+			"key": "titleTag",
+			"label": "Title tag",
+			"type": "select",
+			"options": [
+				{
+					"label": "H2",
+					"value": "h2"
+				},
+				{
+					"label": "H3",
+					"value": "h3"
+				},
+				{
+					"label": "H4",
+					"value": "h4"
+				},
+				{
+					"label": "H5",
+					"value": "h5"
+				},
+				{
+					"label": "H6",
+					"value": "h6"
+				},
+				{
+					"label": "P",
+					"value": "p"
+				}
+			]
+		},
+		{
+			"key": "open",
+			"label": "Open at start",
+			"type": "toggle"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "blazing-sun/library-view"
+}

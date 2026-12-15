@@ -1,0 +1,68 @@
+/**
+ * Menu Language Filter — Select box styling
+ *
+ * Applied on wp-admin/nav-menus.php for:
+ * - Manage Locations tab (above the locations table)
+ * - Edit Menus tab (inside Menu Settings > Display location)
+ * - Pages metabox (above the Most Recent / View All / Search tabs)
+ */
+
+/* ----- Menu location language select ----- */
+
+.bs-menu-lang-filter-bar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 10px 0 16px;
+	padding: 0;
+}
+
+.bs-menu-lang-filter-bar__label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+	white-space: nowrap;
+}
+
+.bs-menu-lang-filter-bar__select {
+	max-width: 200px;
+}
+
+/* Inside Menu Settings fieldset: tighter margins */
+.menu-theme-locations .bs-menu-lang-filter-bar {
+	margin: 8px 0 12px;
+}
+
+.menu-theme-locations .bs-menu-lang-filter-bar__label {
+	font-size: 12px;
+}
+
+/* Hide filtered-out location rows and checkboxes */
+.bs-menu-lang-filter-hidden {
+	display: none !important;
+}
+
+/* ----- Page metabox language select ----- */
+
+.bs-nav-page-lang-filter {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 10px;
+	margin-bottom: 16px;
+	border-bottom: 1px solid #c3c4c7;
+	background: #f6f7f7;
+}
+
+.bs-nav-page-lang-filter__label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #1d2327;
+	white-space: nowrap;
+}
+
+.bs-nav-page-lang-filter__select {
+	max-width: 100%;
+	min-width: 0;
+	flex: 1 1 auto;
+}

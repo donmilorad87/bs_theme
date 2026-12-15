@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/email-button",
+	"title": "BS Email Button",
+	"category": "blazing-sun",
+	"icon": "button",
+	"description": "A button that links somewhere, built so it looks the same in every email program.",
+	"keywords": [
+		"email"
+	],
+	"attributes": {
+		"text": {
+			"type": "string",
+			"default": "Open"
+		},
+		"url": {
+			"type": "string",
+			"default": "{site_url}"
+		},
+		"align": {
+			"type": "string",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			],
+			"default": "center"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"editorScript": "bs-email-blocks",
+	"render": "file:./render.php"
+}

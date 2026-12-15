@@ -1,0 +1,31 @@
+.bs-intro {
+	display: grid;
+	align-items: center;
+	gap: 24px;
+}
+
+.bs-intro__title {
+	margin: 0 0 12px;
+}
+
+.bs-intro__text {
+	color: var(--bs-paragraph-color);
+	font-size: 18px;
+}
+
+.bs-intro__text > * + * {
+	margin-top: 8px;
+}
+
+.bs-intro__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 16px;
+}
+
+@media (min-width: 769px) {
+	.bs-intro:has(.bs-intro__img) {
+		grid-template-columns: 3fr 2fr;
+	}
+}

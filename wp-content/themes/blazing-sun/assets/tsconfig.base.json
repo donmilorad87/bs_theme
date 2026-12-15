@@ -1,0 +1,64 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"compilerOptions": {
+		// Target / module
+		"target": "ES2022",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"lib": ["ES2023", "DOM", "DOM.Iterable"],
+		"jsx": "preserve",
+
+		// Strictness
+		"strict": true,
+		"noImplicitAny": true,
+		"strictNullChecks": true,
+		"strictFunctionTypes": true,
+		"strictBindCallApply": true,
+		"strictPropertyInitialization": true,
+		"noImplicitThis": true,
+		"alwaysStrict": true,
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		"noImplicitOverride": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"useUnknownInCatchVariables": true,
+
+		// Modern decorators (TC39 stage-3 spec, NOT the legacy
+		// `experimentalDecorators` flag). Required by the user's
+		// "future-proof" directive.
+		"experimentalDecorators": false,
+		"useDefineForClassFields": true,
+
+		// Module resolution
+		"esModuleInterop": true,
+		"allowSyntheticDefaultImports": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+
+		// Output
+		"declaration": false,
+		"sourceMap": true,
+		"removeComments": false,
+		"skipLibCheck": true,
+
+		// Vite handles emit; tsc is type-check only
+		"noEmit": true,
+
+		// Quality of life
+		"verbatimModuleSyntax": true,
+		"allowImportingTsExtensions": true,
+
+		// Path aliases. Paths without baseUrl resolve relative to the
+		// tsconfig file (TS 5.4+). Vite mirrors these in each build's
+		// vite.config.js resolve.alias block.
+		"paths": {
+			"@shared/*": ["./_shared/*"],
+			"@shared-types/*": ["./_shared/types/*"],
+			"@admin-shared/*": ["./_admin-shared/ts/*"]
+		}
+	},
+	"exclude": ["node_modules", "dist", "**/*.test.ts.snap"]
+}

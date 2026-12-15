@@ -1,0 +1,74 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs-store/store-products",
+	"title": "BS Store Products",
+	"category": "bs-store",
+	"icon": "grid-view",
+	"description": "Product grid: the page's own list (category, brand, search) with page links, or featured, a category, new, price drops or products you pick.",
+	"keywords": [
+		"products",
+		"grid",
+		"catalogue"
+	],
+	"textdomain": "bs-store",
+	"attributes": {
+		"source": {
+			"type": "string",
+			"default": "current"
+		},
+		"category": {
+			"type": "number",
+			"default": 0
+		},
+		"products": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "number"
+			}
+		},
+		"columns": {
+			"type": "number",
+			"default": 4
+		},
+		"perPage": {
+			"type": "number",
+			"default": 8
+		},
+		"order": {
+			"type": "string",
+			"default": ""
+		},
+		"pagination": {
+			"type": "boolean",
+			"default": true
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"sample": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "bs-store-blocks-editor",
+	"style": "bs-store-public",
+	"render": "file:./render.php"
+}

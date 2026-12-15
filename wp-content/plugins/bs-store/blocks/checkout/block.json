@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs-store/checkout",
+	"title": "BS Store Checkout",
+	"category": "bs-store",
+	"icon": "money",
+	"description": "The whole checkout (steps or one page, as set in the store's preferences).",
+	"keywords": [
+		"checkout",
+		"payment"
+	],
+	"textdomain": "bs-store",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "bs-store-blocks-editor",
+	"style": "bs-store-public",
+	"render": "file:./render.php"
+}

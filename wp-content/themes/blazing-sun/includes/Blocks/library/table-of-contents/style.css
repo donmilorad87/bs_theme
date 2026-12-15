@@ -1,0 +1,198 @@
+/* Headings land below the bar when the reader jumps to them. */
+main :where(h2, h3) {
+	scroll-margin-top: 72px;
+}
+
+.bs-toc {
+	position: fixed;
+	z-index: 90;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	right: 0;
+	left: 0;
+	border-bottom: 1px solid var(--bs-header-border-color);
+	background: var(--bs-header-bg-color);
+	box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+	transform: translateY(-110%);
+	visibility: hidden;
+	transition: transform 0.25s ease, visibility 0.25s;
+}
+
+.bs-toc.is-pinned {
+	transform: translateY(0);
+	visibility: visible;
+}
+
+.bs-toc__inner {
+	position: relative;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.bs-toc__toggle {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 10px 0;
+	border: 0;
+	background: none;
+	color: var(--bs-menu-top-color);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.bs-toc__toggle:focus-visible,
+.bs-toc__link:focus-visible {
+	outline: 2px solid var(--bs-topbar-bg-color);
+	outline-offset: 2px;
+}
+
+.bs-toc__icon,
+.bs-toc__chevron {
+	flex: 0 0 auto;
+	color: var(--bs-topbar-bg-color);
+}
+
+.bs-toc__chevron {
+	transition: transform 0.2s ease;
+}
+
+.bs-toc.is-open .bs-toc__chevron {
+	transform: rotate(180deg);
+}
+
+.bs-toc__meta {
+	display: flex;
+	flex: 0 0 auto;
+	flex-direction: column;
+	line-height: 1.2;
+}
+
+.bs-toc__label {
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.bs-toc__pct {
+	color: var(--bs-breadcrumb-color);
+	font-size: 12px;
+}
+
+.bs-toc__active {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	padding-left: 12px;
+	border-left: 1px solid var(--bs-header-border-color);
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.bs-toc__panel {
+	position: absolute;
+	top: 100%;
+	right: 20px;
+	left: 20px;
+	max-height: 60vh;
+	overflow-y: auto;
+	padding: 8px;
+	border: 1px solid var(--bs-header-border-color);
+	border-radius: 0 0 12px 12px;
+	background: var(--bs-header-bg-color);
+	box-shadow: 0 12px 24px rgb(0 0 0 / 12%);
+}
+
+.bs-toc__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-toc__link {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	color: var(--bs-menu-top-color);
+	text-decoration: none;
+}
+
+.bs-toc__item--sub .bs-toc__link {
+	padding-left: 36px;
+	font-size: 14px;
+}
+
+.bs-toc__link:hover {
+	background: var(--bs-menu-sub-hover-bg-color);
+}
+
+.bs-toc__num {
+	flex: 0 0 24px;
+	color: var(--bs-breadcrumb-color);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.bs-toc__item.is-visited .bs-toc__num {
+	color: var(--bs-topbar-bg-color);
+}
+
+/* A section already read shows a check in place of its number. */
+.bs-toc__item.is-visited .bs-toc__num {
+	font-size: 0;
+}
+
+.bs-toc__item.is-visited .bs-toc__num::after {
+	content: "\2713";
+	font-size: 12px;
+}
+
+.bs-toc__item.is-active .bs-toc__link {
+	background: var(--bs-menu-sub-hover-bg-color);
+	font-weight: 700;
+}
+
+.bs-toc__item.is-active .bs-toc__num {
+	color: var(--bs-topbar-bg-color);
+}
+
+.bs-toc__progress {
+	height: 3px;
+	background: var(--bs-header-border-color);
+}
+
+.bs-toc__fill {
+	width: 0;
+	height: 100%;
+	background: var(--bs-topbar-bg-color);
+}
+
+/* In the editor the bar sits in the page so it can be selected. */
+.editor-styles-wrapper .bs-toc {
+	position: static;
+	transform: none;
+	visibility: visible;
+}
+
+@media (max-width: 600px) {
+	.bs-toc__active {
+		display: none;
+	}
+
+	.bs-toc__meta {
+		flex: 1 1 auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bs-toc,
+	.bs-toc__chevron {
+		transition: none;
+	}
+}

@@ -1,0 +1,85 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/slider",
+	"title": "BS Slider",
+	"category": "blazing-sun",
+	"icon": "slides",
+	"description": "Slides that scroll sideways, with previous and next buttons. Swipe works on touch screens.",
+	"keywords": [
+		"slider",
+		"carousel",
+		"gallery",
+		"slides"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"items": [
+				{
+					"title": "First slide",
+					"text": "Swipe or use the arrows."
+				},
+				{
+					"title": "Second slide",
+					"text": "More content here."
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "label",
+			"label": "Name (read to screen readers)",
+			"type": "text"
+		},
+		{
+			"key": "items",
+			"label": "Slides",
+			"type": "repeater",
+			"addLabel": "Add slide",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Image",
+					"type": "image"
+				},
+				{
+					"key": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "textarea"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "blazing-sun/library-view"
+}

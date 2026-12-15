@@ -1,0 +1,60 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/image-slider",
+	"title": "BS Image Slider",
+	"category": "blazing-sun",
+	"icon": "images-alt2",
+	"description": "Image slides with arrows, dots, optional autoplay and looping. Each image can link somewhere.",
+	"keywords": [ "slider", "carousel", "images", "gallery", "banner" ],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"label": { "type": "string", "default": "" },
+		"items": { "type": "array", "default": [], "items": { "type": "object" } },
+		"perView": { "type": "number", "default": 1 },
+		"gap": { "type": "number", "default": 16 },
+		"nav": { "type": "boolean", "default": true },
+		"pagination": { "type": "boolean", "default": true },
+		"loop": { "type": "boolean", "default": false },
+		"autoplay": { "type": "boolean", "default": false },
+		"delay": { "type": "number", "default": 3000 }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"items": [
+				{ "imageUrl": "/wp-content/themes/blazing-sun/screenshot.png", "alt": "First" },
+				{ "imageUrl": "/wp-content/themes/blazing-sun/screenshot.png", "alt": "Second" }
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "items",
+			"label": "Slides",
+			"type": "repeater",
+			"addLabel": "Add slide",
+			"fields": [
+				{ "key": "image", "label": "Image", "type": "image" },
+				{ "key": "alt", "label": "Description (read to screen readers)", "type": "text" },
+				{ "key": "url", "label": "Link address (optional)", "type": "url" }
+			]
+		},
+		{ "key": "label", "label": "Name (read to screen readers)", "type": "text" },
+		{ "key": "perView", "label": "Slides visible at once on desktop (1-6)", "type": "number" },
+		{ "key": "gap", "label": "Space between slides in pixels", "type": "number" },
+		{ "key": "nav", "label": "Show arrows", "type": "toggle" },
+		{ "key": "pagination", "label": "Show dots", "type": "toggle" },
+		{ "key": "loop", "label": "Loop back to the start", "type": "toggle" },
+		{ "key": "autoplay", "label": "Play automatically", "type": "toggle" },
+		{ "key": "delay", "label": "Autoplay delay in milliseconds", "type": "number" }
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "file:./view.js"
+}

@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/email-divider",
+	"title": "BS Email Divider",
+	"category": "blazing-sun",
+	"icon": "minus",
+	"description": "A thin line between two parts of an email.",
+	"keywords": [
+		"email"
+	],
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"editorScript": "bs-email-blocks",
+	"render": "file:./render.php"
+}

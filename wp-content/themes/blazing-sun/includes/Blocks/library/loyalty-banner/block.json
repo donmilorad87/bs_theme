@@ -1,0 +1,118 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/loyalty-banner",
+	"title": "BS Loyalty: Banner",
+	"category": "blazing-sun",
+	"icon": "megaphone",
+	"description": "The opening banner of a loyalty landing page: label, big title, text, a button and a row of short perks.",
+	"keywords": [
+		"loyalty",
+		"rewards",
+		"banner",
+		"hero"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonText": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Rewards",
+			"title": "Read. <mark>Earn points.</mark> Get rewarded.",
+			"text": "Join for free and collect points for what you already do here.",
+			"buttonText": "Join now",
+			"buttonUrl": "#",
+			"items": [
+				{
+					"text": "Free to join"
+				},
+				{
+					"text": "No deposit"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text",
+			"help": "Wrap words in <mark>…</mark> to colour them."
+		},
+		{
+			"key": "text",
+			"label": "Text",
+			"type": "textarea"
+		},
+		{
+			"key": "buttonText",
+			"label": "Button text",
+			"type": "text"
+		},
+		{
+			"key": "buttonUrl",
+			"label": "Button address",
+			"type": "url"
+		},
+		{
+			"key": "items",
+			"label": "Short perks under the button",
+			"type": "repeater",
+			"addLabel": "Add perk",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Icon",
+					"type": "image"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

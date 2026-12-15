@@ -1,0 +1,117 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/loyalty-earn",
+	"title": "BS Loyalty: Ways to Earn",
+	"category": "blazing-sun",
+	"icon": "star-filled",
+	"description": "A grid of the ways members earn points: icon, title, text and up to two badges.",
+	"keywords": [
+		"loyalty",
+		"rewards",
+		"earn",
+		"points",
+		"grid"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Earn as you go",
+			"title": "How to earn points",
+			"items": [
+				{
+					"title": "Sign up",
+					"text": "Create your free account",
+					"badge": "+50 points",
+					"badge2": "10 coins"
+				},
+				{
+					"title": "Daily visit",
+					"text": "Come back every day",
+					"badge": "+2 points"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "items",
+			"label": "Ways to earn",
+			"type": "repeater",
+			"addLabel": "Add way",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Icon",
+					"type": "image"
+				},
+				{
+					"key": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "text"
+				},
+				{
+					"key": "badge",
+					"label": "Badge, for example +50 points",
+					"type": "text"
+				},
+				{
+					"key": "badge2",
+					"label": "Second badge, for example 10 coins",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}
