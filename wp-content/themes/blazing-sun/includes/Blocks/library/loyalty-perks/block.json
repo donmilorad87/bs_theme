@@ -1,0 +1,100 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/loyalty-perks",
+	"title": "BS Loyalty: Member Perks",
+	"category": "blazing-sun",
+	"icon": "yes-alt",
+	"description": "A row of pills, each an icon and a short perk.",
+	"keywords": [
+		"loyalty",
+		"rewards",
+		"perks",
+		"members",
+		"pills"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "The perks",
+			"title": "Everything members unlock",
+			"items": [
+				{
+					"text": "Exclusive offers"
+				},
+				{
+					"text": "Honest reviews"
+				},
+				{
+					"text": "Verified deals"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "items",
+			"label": "Perks",
+			"type": "repeater",
+			"addLabel": "Add perk",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Icon",
+					"type": "image"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

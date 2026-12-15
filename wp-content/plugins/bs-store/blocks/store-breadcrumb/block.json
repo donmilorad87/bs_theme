@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs-store/store-breadcrumb",
+	"title": "BS Store Breadcrumb",
+	"category": "bs-store",
+	"icon": "arrow-right-alt2",
+	"description": "Breadcrumb of the store page (left out when the theme prints its own).",
+	"keywords": [
+		"breadcrumb"
+	],
+	"textdomain": "bs-store",
+	"attributes": {
+		"sample": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "bs-store-blocks-editor",
+	"style": "bs-store-public",
+	"render": "file:./render.php"
+}

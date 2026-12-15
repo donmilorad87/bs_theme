@@ -1,0 +1,98 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/info-card",
+	"title": "BS Info Card",
+	"category": "blazing-sun",
+	"icon": "info",
+	"description": "A card with an icon, small label, title and subtitle around your own text, with an optional note.",
+	"keywords": [
+		"info",
+		"card",
+		"box",
+		"facts"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"iconId": {
+			"type": "number",
+			"default": 0
+		},
+		"iconUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"subtitle": {
+			"type": "string",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"content": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Quick facts",
+			"title": "Card title",
+			"subtitle": "A short line under the title.",
+			"content": "<ul><li>First fact</li><li>Second fact</li></ul>",
+			"note": "Checked this month."
+		}
+	},
+	"bsFields": [
+		{
+			"key": "icon",
+			"label": "Icon",
+			"type": "image"
+		},
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "subtitle",
+			"label": "Subtitle",
+			"type": "text"
+		},
+		{
+			"key": "content",
+			"label": "Content",
+			"type": "textarea",
+			"help": "Basic HTML is allowed: lists, links, bold, tables."
+		},
+		{
+			"key": "note",
+			"label": "Note under the card (optional)",
+			"type": "text"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

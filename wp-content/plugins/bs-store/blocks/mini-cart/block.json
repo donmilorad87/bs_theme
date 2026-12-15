@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs-store/mini-cart",
+	"title": "BS Store Mini-cart",
+	"category": "bs-store",
+	"icon": "cart",
+	"description": "Link to the cart with the number of items.",
+	"keywords": [
+		"cart",
+		"header"
+	],
+	"textdomain": "bs-store",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "bs-store-blocks-editor",
+	"style": "bs-store-public",
+	"render": "file:./render.php"
+}

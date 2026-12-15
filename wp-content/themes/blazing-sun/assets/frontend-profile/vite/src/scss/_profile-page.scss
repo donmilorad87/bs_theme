@@ -1,0 +1,197 @@
+@use "variables" as *;
+
+// --- Profile page layout ---
+// Extracted from frontend/vite/src/scss/_auth-page.scss (profile page specific styles).
+
+.bs-pr {
+    min-height: 60vh;
+    padding: $space-xl $space-md;
+}
+
+.bs-pr-c {
+    width: 100%;
+    max-width: 540px;
+    background: var(--bs-header-bg-color);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    padding: $space-xl $space-lg;
+}
+
+// --- Responsive ---
+@media screen and (max-width: $breakpoint-md) {
+    .bs-pr-c {
+        max-width: calc(100% - 32px);
+        padding: $space-lg $space-md;
+    }
+}
+
+@media screen and (max-width: $breakpoint-sm) {
+    .bs-pr-c {
+        padding: $space-md;
+    }
+}
+
+// --- Account hub: the profile page when plugins add sections (orders, addresses, …) ---
+// Mobile first: the menu is a scrolling row above the panel; from $breakpoint-md it is a column beside it.
+
+.bs-pr-c--hub {
+    max-width: 1100px;
+}
+
+.bs-pr-t {
+    margin: 0 0 $space-lg;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--bs-h3-color);
+}
+
+.bs-pr-hub {
+    display: grid;
+    gap: $space-lg;
+}
+
+.bs-pr-nav {
+    min-width: 0;
+}
+
+.bs-pr-nav-l {
+    display: flex;
+    gap: $space-xs;
+    margin: 0;
+    padding: 0 0 $space-xs;
+    overflow-x: auto;
+    list-style: none;
+}
+
+.bs-pr-nav-a {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    min-height: 44px;
+    padding: $space-sm $space-md;
+    border: 1px solid var(--bs-form-input-border-color);
+    border-radius: 8px;
+    color: var(--bs-paragraph-color);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+        color: var(--bs-topbar-bg-color, #ff6b35);
+    }
+
+    &[aria-current="page"] {
+        border-color: var(--bs-topbar-bg-color, #ff6b35);
+        color: var(--bs-topbar-bg-color, #ff6b35);
+        font-weight: 600;
+    }
+}
+
+.bs-pr-nav-a:focus-visible,
+.bs-pr-tile:focus-visible {
+    outline: 2px solid var(--bs-topbar-bg-color, #ff6b35);
+    outline-offset: 2px;
+}
+
+.bs-pr-ic {
+    flex: none;
+    width: 20px;
+    height: 20px;
+}
+
+.bs-pr-main {
+    min-width: 0;
+}
+
+.bs-pr-pt {
+    margin: 0 0 $space-md;
+    font-size: 20px;
+    color: var(--bs-h3-color);
+
+    &:focus {
+        outline: none;
+    }
+}
+
+.bs-pr-hi {
+    margin: 0 0 $space-lg;
+}
+
+.bs-pr-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: $space-md;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bs-pr-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-sm;
+    height: 100%;
+    min-height: 120px;
+    padding: $space-md;
+    border: 1px solid var(--bs-form-input-border-color);
+    border-radius: 8px;
+    color: var(--bs-paragraph-color);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+
+    .bs-pr-ic {
+        width: 32px;
+        height: 32px;
+        color: var(--bs-topbar-bg-color, #ff6b35);
+    }
+
+    &:hover {
+        border-color: var(--bs-topbar-bg-color, #ff6b35);
+    }
+}
+
+// Inverted text colours, so the count stays readable whatever brand colour the Customizer sets.
+.bs-pr-badge {
+    position: absolute;
+    top: $space-sm;
+    right: $space-sm;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 12px;
+    background: var(--bs-paragraph-color, #333);
+    color: var(--bs-header-bg-color, #fff);
+    font-size: 13px;
+    line-height: 24px;
+}
+
+.bs-pr-more {
+    margin: $space-lg 0;
+}
+
+@media screen and (min-width: $breakpoint-md) {
+    .bs-pr-hub {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: $space-xl;
+    }
+
+    .bs-pr-nav-l {
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    .bs-pr-nav-a {
+        border-color: transparent;
+        white-space: normal;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bs-pr-tile {
+        transition: none;
+    }
+}

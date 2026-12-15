@@ -1,0 +1,89 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/cta-card",
+	"title": "BS CTA Card",
+	"category": "blazing-sun",
+	"icon": "megaphone",
+	"description": "A callout with a picture, a title, a text and one button. For a payment method, an app, a newsletter.",
+	"keywords": [
+		"cta",
+		"callout",
+		"promo",
+		"button",
+		"rollcard"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonText": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"title": "Pay the easy way",
+			"text": "Fast, secure and built for online use.",
+			"buttonText": "Sign up",
+			"buttonUrl": "#",
+			"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png"
+		}
+	},
+	"bsFields": [
+		{
+			"key": "image",
+			"label": "Picture or logo",
+			"type": "image"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Text",
+			"type": "textarea"
+		},
+		{
+			"key": "buttonText",
+			"label": "Button text",
+			"type": "text"
+		},
+		{
+			"key": "buttonUrl",
+			"label": "Button address",
+			"type": "url"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

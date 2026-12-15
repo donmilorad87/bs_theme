@@ -1,0 +1,14 @@
+{
+	"name": "blazing-sun/bs-store",
+	"description": "BS Store plugin: PDF library for invoices, delivery slips, credit slips and return forms.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=8.3",
+		"tecnickcom/tcpdf": "^6.11"
+	},
+	"config": {
+		"optimize-autoloader": true,
+		"platform-check": false
+	}
+}

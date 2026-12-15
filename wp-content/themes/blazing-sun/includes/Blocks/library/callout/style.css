@@ -1,0 +1,34 @@
+.bs-callout {
+	--bs-callout-color: #2e9e5b;
+
+	padding: 20px 24px;
+	border-left: 4px solid var(--bs-callout-color);
+	border-radius: 0 12px 12px 0;
+	background: var(--bs-menu-sub-hover-bg-color);
+}
+
+.bs-callout--note {
+	--bs-callout-color: #2f6fed;
+}
+
+.bs-callout--warning {
+	--bs-callout-color: #d98a00;
+}
+
+.bs-callout--highlight {
+	--bs-callout-color: var(--bs-topbar-bg-color);
+}
+
+.bs-callout__title {
+	margin: 0 0 8px;
+	color: var(--bs-callout-color);
+	font-weight: 700;
+}
+
+.bs-callout__text {
+	color: var(--bs-paragraph-color);
+}
+
+.bs-callout__text > * + * {
+	margin-top: 8px;
+}

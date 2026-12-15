@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/country",
+	"title": "BS Country",
+	"category": "blazing-sun",
+	"icon": "admin-site-alt3",
+	"description": "Prints the country of the page's language, for example \"Serbia\", so one text works in every language version.",
+	"keywords": [
+		"country",
+		"region",
+		"locale"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"fallback": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {}
+	},
+	"bsFields": [
+		{
+			"key": "fallback",
+			"label": "Text to show when the language has no country",
+			"type": "text"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

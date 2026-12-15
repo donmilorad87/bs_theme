@@ -1,0 +1,79 @@
+@use "variables" as *;
+
+// --- Page layout: content, then the left and right sidebars ---
+// One grid for both page frames: .bs-bt (block templates) and .bs-ly (PHP templates, header.php/footer.php).
+// The content comes first in the HTML, so it is read first; on phones the sidebars follow it (left, then right).
+// From tablets up each sidebar that is present takes its own column; widths come from the Customizer
+// (--bs-sidebar-*-width, printed by LayoutCssBuilder). A sidebar is only printed when it has content,
+// so there is never an empty column and nothing moves after the page has loaded.
+
+.bs-bt,
+.bs-ly {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-lg;
+}
+
+.bs-ly-c,
+.bs-sb {
+    min-width: 0;
+}
+
+.bs-sb {
+    overflow-wrap: break-word;
+}
+
+// Full-width page: the content uses the whole window width.
+.bs-layout-full .bs-bt {
+    max-width: none;
+}
+
+@media (max-width: #{$breakpoint-md}) {
+    .bs-sb {
+        border-top: 1px solid var(--bs-header-border-color, rgba(0, 0, 0, 0.1));
+        padding-top: $space-lg;
+    }
+}
+
+@media (min-width: #{$breakpoint-md + 1}) {
+    :is(.bs-bt, .bs-ly):has(> .bs-sb) > :is(.bs-bt-main, .bs-ly-c) {
+        grid-area: main;
+    }
+
+    .bs-sb {
+        align-self: start;
+    }
+
+    .bs-sb--left {
+        grid-area: left;
+    }
+
+    .bs-sb--right {
+        grid-area: right;
+    }
+
+    :is(.bs-bt, .bs-ly):has(> .bs-sb--left) {
+        grid-template-columns: var(--bs-sidebar-left-width, 280px) minmax(0, 1fr);
+        grid-template-areas: "left main";
+    }
+
+    :is(.bs-bt, .bs-ly):has(> .bs-sb--right) {
+        grid-template-columns: minmax(0, 1fr) var(--bs-sidebar-right-width, 280px);
+        grid-template-areas: "main right";
+    }
+
+    :is(.bs-bt, .bs-ly):has(> .bs-sb--left):has(> .bs-sb--right) {
+        grid-template-columns:
+            var(--bs-sidebar-left-width, 280px) minmax(0, 1fr)
+            var(--bs-sidebar-right-width, 280px);
+        grid-template-areas: "left main right";
+    }
+
+    // Customizer → Sidebars → "Keep sidebars in view while scrolling".
+    .bs-sb-sticky .bs-sb {
+        position: sticky;
+        top: $space-lg;
+        max-height: calc(100vh - #{2 * $space-lg});
+        overflow-y: auto;
+    }
+}

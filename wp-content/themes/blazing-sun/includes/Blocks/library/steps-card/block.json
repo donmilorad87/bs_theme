@@ -1,0 +1,115 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/steps-card",
+	"title": "BS Steps Card",
+	"category": "blazing-sun",
+	"icon": "editor-ol",
+	"description": "An info card holding numbered steps, each with a title and a short text.",
+	"keywords": [
+		"steps",
+		"process",
+		"how"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"iconId": {
+			"type": "number",
+			"default": 0
+		},
+		"iconUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"subtitle": {
+			"type": "string",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Quick facts",
+			"title": "How we test",
+			"subtitle": "A short line under the title.",
+			"items": [
+				{
+					"title": "Sign up",
+					"text": "We register as a normal customer."
+				},
+				{
+					"title": "Try it",
+					"text": "We use the product for a week."
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "icon",
+			"label": "Icon",
+			"type": "image"
+		},
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "subtitle",
+			"label": "Subtitle",
+			"type": "text"
+		},
+		{
+			"key": "items",
+			"label": "Steps",
+			"type": "repeater",
+			"addLabel": "Add step",
+			"fields": [
+				{
+					"key": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

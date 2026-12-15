@@ -1,0 +1,87 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/intro",
+	"title": "BS Intro",
+	"category": "blazing-sun",
+	"icon": "align-pull-right",
+	"description": "A page intro: the page heading, intro text and an optional picture beside them.",
+	"keywords": [
+		"intro",
+		"heading",
+		"about",
+		"lead"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"level": {
+			"type": "string",
+			"default": "h1"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"title": "About us",
+			"text": "We help readers decide with clear, independent guides.",
+			"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png"
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "image",
+			"label": "Picture",
+			"type": "image"
+		},
+		{
+			"key": "level",
+			"label": "Heading level",
+			"type": "select",
+			"options": [
+				{
+					"label": "H1 (page title)",
+					"value": "h1"
+				},
+				{
+					"label": "H2",
+					"value": "h2"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

@@ -1,0 +1,46 @@
+.bs-table {
+	margin: 0;
+}
+
+.bs-table__scroll {
+	overflow-x: auto;
+	border: 1px solid var(--bs-header-border-color);
+	border-radius: 12px;
+}
+
+.bs-table__scroll:focus-visible {
+	outline: 2px solid var(--bs-topbar-bg-color);
+}
+
+.bs-table__table {
+	width: 100%;
+	border-collapse: collapse;
+	color: var(--bs-paragraph-color);
+}
+
+.bs-table__table th,
+.bs-table__table td {
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--bs-header-border-color);
+	text-align: left;
+}
+
+.bs-table__table th {
+	background: var(--bs-topbar-bg-color);
+	color: var(--bs-topbar-text1-color);
+}
+
+.bs-table__table tr:last-child td {
+	border-bottom: 0;
+}
+
+.bs-table__table tr:nth-child(even) td {
+	background: var(--bs-menu-sub-hover-bg-color);
+}
+
+.bs-table__caption {
+	margin-top: 8px;
+	color: var(--bs-breadcrumb-color);
+	font-size: 14px;
+	text-align: center;
+}

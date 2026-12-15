@@ -5,7 +5,12 @@
 # Do not ignore this file
 !.gitignore
 
-# Allow tracking of custom plugins (add your plugins below)
-# Example:
-# !my-custom-plugin/
-# !my-custom-plugin/**
+# Track our own plugins (every bs-* plugin); their vendor/ and node_modules/ stay ignored by the root .gitignore.
+!bs-*/
+!bs-*/**
+!index.php
+
+# Installed dependencies are never committed (composer install / npm install).
+vendor/
+node_modules/
+.phpunit.cache/

@@ -1,0 +1,63 @@
+@use "variables" as *;
+
+/* ═══ General Sub-Tab Navigation (CSS-only radio buttons) ═══ */
+
+/* Radio inputs are direct children of .bs-general-section (hidden) */
+.bs-general-section > .bs-general-tabs__radio {
+    display: none !important;
+}
+
+.bs-general-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: $bs-admin-spacing;
+    border-bottom: 2px solid $bs-border;
+    flex-wrap: wrap;
+
+    &__label {
+        padding: $bs-admin-spacing-sm $bs-admin-spacing;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        color: $bs-gray;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition:
+            color $bs-admin-transition,
+            border-color $bs-admin-transition;
+
+        &:hover {
+            color: $bs-dark;
+        }
+    }
+}
+
+/* General / Optimization are now separate top-level admin pages, so each
+ * panel renders as a plain block. The old `display:none` + radio-driven
+ * visibility was removed when the Optimization sub-tab was promoted to a
+ * top-level page (routed via HashRouter). */
+.bs-general-panel {
+    display: block;
+}
+
+.bs-general-panel--config {
+    .bs-general-config {
+        border-bottom: 1px solid $bs-border-light;
+        padding-bottom: $bs-admin-spacing-sm;
+        margin-bottom: $bs-admin-spacing-sm;
+
+        &:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .bs-seo-field {
+            margin-bottom: $bs-admin-spacing-sm;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}

@@ -1,0 +1,80 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/faq",
+	"title": "BS FAQ",
+	"category": "blazing-sun",
+	"icon": "editor-help",
+	"description": "Questions and answers that open and close.",
+	"keywords": [
+		"faq",
+		"accordion",
+		"questions"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"title": "Questions",
+			"items": [
+				{
+					"question": "Is it free?",
+					"answer": "Yes, completely."
+				},
+				{
+					"question": "Can I cancel?",
+					"answer": "Any time."
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "items",
+			"label": "Questions",
+			"type": "repeater",
+			"addLabel": "Add question",
+			"fields": [
+				{
+					"key": "question",
+					"label": "Question",
+					"type": "text"
+				},
+				{
+					"key": "answer",
+					"label": "Answer",
+					"type": "textarea"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "blazing-sun/library-view"
+}

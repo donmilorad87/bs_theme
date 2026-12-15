@@ -1,0 +1,630 @@
+# Copyright (C) 2026 Blazing Sun
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: BS Booking 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bs-store-booking\n"
+"POT-Creation-Date: 2026-12-09T16:57:30+00:00\n"
+"PO-Revision-Date: 2026-12-09T13:33:49+00:00\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: nb_NO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: bs-store-booking\n"
+"X-Generator: WP-CLI 3.0.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: bs-store-booking.php:3 src/Controller/AddonController.php:57
+#: templates/admin/addon.php:16
+msgid "BS Booking"
+msgstr ""
+
+#. Description of the plugin
+#: bs-store-booking.php:4
+msgid ""
+"Booking for BS Store: products sold as times on a calendar, with opening "
+"hours, buffers before and after each booking, and the store's cart, prices "
+"and payment methods."
+msgstr ""
+
+#. Author of the plugin
+#: bs-store-booking.php:9
+msgid "Blazing Sun"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:45 src/Admin/Sections/Booking.php:32
+#: templates/admin/addon.php:30
+msgid "Booking"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:64
+msgid "Sold by booking"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:64
+msgid ""
+"Customers pick a date and a time on the product page instead of a quantity; "
+"the stock is not used. Set the type on the Information tab to Virtual when "
+"nothing is delivered. Cash on delivery and Pay at the store need a carrier, "
+"so keep the type Standard and add a free carrier (for example \"At our "
+"place\") if you want them. Products with combinations cannot be booked."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:65 src/Admin/Pages/BookingTab.php:135
+#: templates/public/booking-form.php:44
+msgid "Length"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:69 src/Admin/Pages/BookingTab.php:136
+msgid "Price"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:69
+msgid ""
+"The product price (Prices tab, with taxes, discounts and vouchers) is paid "
+"this many times. In the cart the quantity is the number of hours or steps."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:70
+msgid "Weekly opening hours"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:70
+msgid ""
+"Times customers can book, in the site's time zone. Several ranges are "
+"separated by commas, for example 09:00-12:00, 13:00-17:00. Leave a day empty "
+"when closed. Holidays and special days: Booking → Special dates. Times you "
+"want to keep free: Booking → Blocked times."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:109
+msgid "The booking settings could not be saved. Try again."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/Pages/BookingTab.php:140
+#, php-format
+msgid "%s is not valid."
+msgstr ""
+
+#. translators: %s: day of the week.
+#: src/Admin/Pages/BookingTab.php:147
+#, php-format
+msgid ""
+"The hours of %s cannot be read. Write them like 09:00-12:00, 13:00-17:00."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:188
+msgid "Length (minutes)"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:189
+msgid "Length of one booking, or the shortest a customer can choose."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:192
+msgid "Longest length (minutes)"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:193
+msgid ""
+"Only when customers choose the length: the longest they can choose, in time "
+"steps."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:196 src/Admin/Sections/Booking.php:150
+msgid "Time step (minutes)"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:197
+msgid ""
+"Bookings start every this many minutes from opening time, and a chosen "
+"length grows by this much."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:200 src/Admin/Sections/Booking.php:148
+msgid "Buffer before (minutes)"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:201
+msgid ""
+"Kept free before each booking and never sold. It may reach before opening "
+"time."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:204 src/Admin/Sections/Booking.php:149
+msgid "Buffer after (minutes)"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:205
+msgid ""
+"Kept free after each booking and never sold. It may reach after closing time."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:208
+msgid "Bookings at the same time"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:209
+msgid ""
+"How many customers can book the same time, for example 1 for a room or 8 for "
+"a class."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:212
+msgid "Book at least (minutes ahead)"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:213
+msgid ""
+"How long before the start a booking must be made. 0 means until it starts."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:216
+msgid "Book at most (days ahead)"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:217
+msgid "How far ahead customers can book. 0 means no limit."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:220 src/Admin/Sections/Booking.php:151
+msgid "Time kept in a cart (minutes)"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:221
+msgid ""
+"How long a time in a cart stays reserved. If the customer has not ordered by "
+"then, others can book it again."
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:233
+msgid "Always the same length"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:234
+msgid "The customer chooses the length"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:245
+msgid "Per booking"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:246
+msgid "Per hour (a started hour counts as a whole one)"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:247
+msgid "Per time step"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:258
+msgid "Monday"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:259
+msgid "Tuesday"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:260
+msgid "Wednesday"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:261
+msgid "Thursday"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:262
+msgid "Friday"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:263
+msgid "Saturday"
+msgstr ""
+
+#: src/Admin/Pages/BookingTab.php:264
+msgid "Sunday"
+msgstr ""
+
+#. translators: %s: time the hold runs out.
+#: src/Admin/Pages/CalendarPage.php:126
+#, php-format
+msgid "In a cart until %s"
+msgstr ""
+
+#: src/Admin/Pages/CalendarPage.php:138 src/Admin/Sections/Booking.php:63
+msgid "Every bookable product"
+msgstr ""
+
+#: src/Admin/Pages/CalendarPage.php:148 templates/admin/calendar.php:64
+msgid "Blocked"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:36
+msgid "Calendar"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:50
+msgid "Blocked times"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:53 src/Admin/Sections/Booking.php:66
+#: src/Admin/Sections/Booking.php:92 src/Admin/Sections/Booking.php:106
+msgid "From"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:54 src/Admin/Sections/Booking.php:71
+#: src/Admin/Sections/Booking.php:93 src/Admin/Sections/Booking.php:110
+msgid "To"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:55 src/Admin/Sections/Booking.php:60
+#: src/Admin/Sections/Booking.php:94 src/Admin/Sections/Booking.php:101
+#: templates/admin/calendar.php:50
+msgid "Product"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:56 src/Admin/Sections/Booking.php:75
+#: src/Admin/Sections/Booking.php:97 src/Admin/Sections/Booking.php:125
+msgid "Note"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:68
+msgid ""
+"Nobody can book this time, buffers included. Times are in the site's time "
+"zone."
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:77
+msgid "Shown on the calendar only, for example \"Maintenance\"."
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:89
+msgid "Special dates"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:95 src/Admin/Sections/Booking.php:115
+msgid "Closed"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:96 src/Admin/Sections/Booking.php:120
+msgid "Opening hours"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:112
+msgid "Leave empty for one day."
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:117
+msgid "Switch off to open with the hours below instead of the weekly hours."
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:122
+msgid ""
+"For example 10:00-14:00 or 09:00-12:00, 13:00-16:00. Needed when the date is "
+"not closed."
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:127
+msgid "For example \"Christmas\"."
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:146
+msgid "Booking settings"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:148
+msgid ""
+"Default for new bookable products: time kept free before each booking, for "
+"example to prepare a room."
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:149
+msgid ""
+"Default for new bookable products: time kept free after each booking, for "
+"example to clean."
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:150
+msgid ""
+"Default for new bookable products: bookings start every this many minutes "
+"from opening time."
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:151
+msgid ""
+"Default for new bookable products: how long a time in a cart stays reserved "
+"before others can book it again."
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:152
+msgid "Customers may cancel until (hours before)"
+msgstr ""
+
+#: src/Admin/Sections/Booking.php:152
+msgid ""
+"Customers can cancel an order of bookings from their account until this many "
+"hours before the first booking starts. 0 means customers cannot cancel; they "
+"contact you instead."
+msgstr ""
+
+#: src/Controller/AddonController.php:98
+msgid "You are not allowed to manage the store."
+msgstr ""
+
+#: src/Controller/BookingApiController.php:113
+#: src/Service/BookingService.php:148
+msgid "This product cannot be booked."
+msgstr ""
+
+#. translators: %d: largest number of days.
+#: src/Controller/BookingApiController.php:118
+#, php-format
+msgid "Choose dates in order, at most %d days apart."
+msgstr ""
+
+#: src/Controller/BookingApiController.php:152
+msgid "Please choose a date and a time."
+msgstr ""
+
+#: src/Controller/BookingApiController.php:156
+msgid "Your cart could not be saved. Please try again."
+msgstr ""
+
+#: src/Controller/StorefrontBookingController.php:64
+#: src/Controller/StorefrontBookingController.php:148
+msgid "My bookings"
+msgstr ""
+
+#: src/Controller/StorefrontBookingController.php:158
+msgid "Shop"
+msgstr ""
+
+#: src/Service/BookingService.php:131 src/Service/BookingService.php:172
+msgid "Your booking could not be saved. Please try again."
+msgstr ""
+
+#: src/Service/BookingService.php:152
+msgid "This time is no longer free. Please choose another one."
+msgstr ""
+
+#. translators: 1: date, 2: start time, 3: end time (with its date when the booking ends on another day).
+#: src/Service/BookingService.php:272
+#, php-format
+msgid "%1$s, %2$s–%3$s"
+msgstr ""
+
+#: templates/admin/addon.php:20
+msgid "Saved."
+msgstr ""
+
+#: templates/admin/addon.php:24
+msgid "Booking works inside the store. Switch the store on first:"
+msgstr ""
+
+#: templates/admin/addon.php:25
+msgid "BS Store"
+msgstr ""
+
+#: templates/admin/addon.php:35
+msgid "Enable booking"
+msgstr ""
+
+#: templates/admin/addon.php:37
+msgid ""
+"Adds a Booking menu to the store: products sold as times (rooms, lessons, "
+"appointments), their calendar and settings. A product becomes bookable on "
+"the Booking tab of the product editor. Switching it off hides booking; no "
+"data is deleted."
+msgstr ""
+
+#: templates/admin/addon.php:38
+msgid "Save"
+msgstr ""
+
+#: templates/admin/addon.php:41
+msgid "Open the booking calendar"
+msgstr ""
+
+#: templates/admin/calendar.php:16
+msgid "Month"
+msgstr ""
+
+#: templates/admin/calendar.php:17
+msgid "Week"
+msgstr ""
+
+#: templates/admin/calendar.php:18
+msgid "Day"
+msgstr ""
+
+#: templates/admin/calendar.php:24
+msgid "Booking calendar"
+msgstr ""
+
+#: templates/admin/calendar.php:27
+msgid "Block a time"
+msgstr ""
+
+#: templates/admin/calendar.php:35
+msgid "Calendar dates"
+msgstr ""
+
+#: templates/admin/calendar.php:36
+msgid "Previous"
+msgstr ""
+
+#: templates/admin/calendar.php:37
+msgid "Today"
+msgstr ""
+
+#: templates/admin/calendar.php:38
+msgid "Next"
+msgstr ""
+
+#: templates/admin/calendar.php:41
+msgid "Calendar view"
+msgstr ""
+
+#: templates/admin/calendar.php:52
+msgid "All bookable products"
+msgstr ""
+
+#: templates/admin/calendar.php:57
+msgid "Show"
+msgstr ""
+
+#: templates/admin/calendar.php:62 templates/public/booking-account.php:22
+msgid "Booked"
+msgstr ""
+
+#: templates/admin/calendar.php:63 templates/public/booking-account.php:25
+msgid "In a cart"
+msgstr ""
+
+#: templates/admin/calendar.php:65
+msgid "Buffer (not for sale)"
+msgstr ""
+
+#. translators: %s: time the buffer before a booking starts.
+#: templates/admin/calendar.php:103
+#, php-format
+msgid "Buffer from %s"
+msgstr ""
+
+#. translators: %s: time the buffer after a booking ends.
+#: templates/admin/calendar.php:121
+#, php-format
+msgid "Buffer until %s"
+msgstr ""
+
+#: templates/admin/calendar.php:127
+msgid "Nothing booked on this day."
+msgstr ""
+
+#: templates/public/booking-account.php:17
+msgid "Your order is cancelled and its times are free again."
+msgstr ""
+
+#: templates/public/booking-account.php:18
+msgid "This order can no longer be cancelled here. Please contact us."
+msgstr ""
+
+#: templates/public/booking-account.php:19
+msgid "The order could not be cancelled. Please try again or contact us."
+msgstr ""
+
+#: templates/public/booking-account.php:23
+msgid "Done"
+msgstr ""
+
+#: templates/public/booking-account.php:24
+msgid "Cancelled"
+msgstr ""
+
+#: templates/public/booking-account.php:28
+msgid "Upcoming"
+msgstr ""
+
+#: templates/public/booking-account.php:29
+msgid "Past"
+msgstr ""
+
+#: templates/public/booking-account.php:38
+msgid "Please sign in to see your bookings."
+msgstr ""
+
+#: templates/public/booking-account.php:38
+msgid "Sign in"
+msgstr ""
+
+#: templates/public/booking-account.php:40
+msgid "Back to my account"
+msgstr ""
+
+#: templates/public/booking-account.php:45
+msgid "No bookings."
+msgstr ""
+
+#. translators: %s: order reference.
+#: templates/public/booking-account.php:54
+#, php-format
+msgid "Order %s"
+msgstr ""
+
+#. translators: %s: order reference.
+#: templates/public/booking-account.php:61
+#, php-format
+msgid "Cancel order %s"
+msgstr ""
+
+#: templates/public/booking-form.php:16
+msgid "Loading free times…"
+msgstr ""
+
+#: templates/public/booking-form.php:17
+msgid "No free times in these days. Try later dates."
+msgstr ""
+
+#. translators: %d: number of free start times on a date.
+#: templates/public/booking-form.php:19
+#, php-format
+msgid "%d free"
+msgstr ""
+
+#. translators: %d: number of free dates found.
+#: templates/public/booking-form.php:21
+#, php-format
+msgid "Free times found on %d days."
+msgstr ""
+
+#: templates/public/booking-form.php:22
+msgid "The free times could not be loaded. Please try again."
+msgstr ""
+
+#: templates/public/booking-form.php:23
+msgid "Adding your booking to the cart…"
+msgstr ""
+
+#: templates/public/booking-form.php:24
+msgid "Your booking is in the cart."
+msgstr ""
+
+#. translators: %d: minutes.
+#: templates/public/booking-form.php:26
+#, php-format
+msgid "%d minutes"
+msgstr ""
+
+#. translators: 1: hours, 2: minutes.
+#: templates/public/booking-form.php:28
+#, php-format
+msgid "%1$d h %2$02d min"
+msgstr ""
+
+#: templates/public/booking-form.php:29
+msgid "Choose a date first"
+msgstr ""
+
+#: templates/public/booking-form.php:34
+msgid "Book a time"
+msgstr ""
+
+#: templates/public/booking-form.php:36
+msgid "Date"
+msgstr ""
+
+#: templates/public/booking-form.php:40
+msgid "Start time"
+msgstr ""
+
+#: templates/public/booking-form.php:50
+msgid "Add to cart"
+msgstr ""
+
+#: templates/public/booking-form.php:51
+msgid "Later dates"
+msgstr ""

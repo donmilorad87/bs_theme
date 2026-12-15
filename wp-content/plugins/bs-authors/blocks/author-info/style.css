@@ -1,0 +1,26 @@
+/* BS Author Info — one line: author · fact checker · updated. */
+.bs-author-info {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 0;
+	margin: 0.75rem 0;
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.bs-author-info__item + .bs-author-info__item::before {
+	content: "·";
+	margin: 0 0.5em;
+}
+
+.bs-author-info__link {
+	font-weight: 600;
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.bs-author-info__link:hover,
+.bs-author-info__link:focus-visible {
+	text-decoration-thickness: 2px;
+}

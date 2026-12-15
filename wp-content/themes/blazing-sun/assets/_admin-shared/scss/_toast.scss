@@ -1,0 +1,140 @@
+@use "variables" as *;
+
+/* ═══ Toast Container ═══ */
+
+.bs-toast-container {
+    position: fixed;
+    top: 32px; /* below WP admin bar */
+    right: 20px;
+    z-index: 100001;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+    max-width: 400px;
+    width: 100%;
+}
+
+/* ═══ Individual Toast ═══ */
+
+.bs-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    background: $bs-white;
+    border-radius: $bs-admin-radius;
+    box-shadow: $bs-shadow-lg;
+    border-left: 4px solid $bs-gray;
+    pointer-events: auto;
+    position: relative;
+    overflow: hidden;
+    transform: translateX(120%);
+    opacity: 0;
+    transition:
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &--visible {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    &--exiting {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+
+    /* Type variants */
+    &--success {
+        border-left-color: $bs-success;
+
+        .bs-toast__icon {
+            color: $bs-success;
+        }
+        .bs-toast__progress-bar {
+            background: $bs-success;
+        }
+    }
+
+    &--warning {
+        border-left-color: $bs-warning;
+
+        .bs-toast__icon {
+            color: $bs-warning;
+        }
+        .bs-toast__progress-bar {
+            background: $bs-warning;
+        }
+    }
+
+    &--error {
+        border-left-color: $bs-error;
+
+        .bs-toast__icon {
+            color: $bs-error;
+        }
+        .bs-toast__progress-bar {
+            background: $bs-error;
+        }
+    }
+}
+
+/* ═══ Toast Parts ═══ */
+
+.bs-toast__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    margin-top: 1px;
+}
+
+.bs-toast__message {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: $bs-dark;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.bs-toast__close {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: $bs-gray-light;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 0;
+    transition:
+        color $bs-admin-transition,
+        background $bs-admin-transition;
+
+    &:hover {
+        color: $bs-dark;
+        background: $bs-light-gray;
+    }
+}
+
+/* ═══ Progress Bar ═══ */
+
+.bs-toast__progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: $bs-border-light;
+}
+
+.bs-toast__progress-bar {
+    height: 100%;
+    width: 100%;
+    background: $bs-gray;
+    border-radius: 0 0 0 $bs-admin-radius;
+}

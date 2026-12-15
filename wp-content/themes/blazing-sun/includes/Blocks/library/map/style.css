@@ -1,0 +1,11 @@
+.bs-map {
+	overflow: hidden;
+	border: 1px solid var(--bs-header-border-color);
+	border-radius: 12px;
+}
+
+.bs-map__frame {
+	display: block;
+	width: 100%;
+	border: 0;
+}

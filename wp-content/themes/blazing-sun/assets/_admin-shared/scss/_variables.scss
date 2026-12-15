@@ -1,0 +1,40 @@
+$bs-primary: #ff6b35;
+$bs-primary-light: #fff4ee;
+$bs-primary-dark: #e85a25;
+$bs-dark: #1a1a2e;
+$bs-dark-soft: #2d2d44;
+$bs-white: #ffffff;
+$bs-off-white: #fafbfc;
+$bs-gray: #6b7280;
+$bs-gray-light: #9ca3af;
+$bs-light-gray: #f3f4f6;
+$bs-border: #e5e7eb;
+$bs-border-light: #f0f1f3;
+$bs-success: #059669;
+$bs-success-light: #ecfdf5;
+$bs-error: #dc2626;
+$bs-error-light: #fef2f2;
+$bs-warning: #d97706;
+$bs-warning-light: #fffbeb;
+$bs-info: #2563eb;
+$bs-info-light: #eff6ff;
+
+$bs-admin-radius: 8px;
+$bs-admin-radius-lg: 12px;
+$bs-admin-spacing: 20px;
+$bs-admin-spacing-sm: 12px;
+$bs-admin-spacing-lg: 28px;
+$bs-admin-transition: 0.2s ease;
+$bs-admin-transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+$bs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$bs-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+$bs-shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.08),
+    0 2px 4px -1px rgba(0, 0, 0, 0.04);
+$bs-shadow-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.08),
+    0 4px 6px -2px rgba(0, 0, 0, 0.03);
+$bs-shadow-primary: 0 4px 14px -3px rgba($bs-primary, 0.35);

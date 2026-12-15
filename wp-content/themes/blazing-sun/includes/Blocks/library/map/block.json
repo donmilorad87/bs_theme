@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/map",
+	"title": "BS Map",
+	"category": "blazing-sun",
+	"icon": "location-alt",
+	"description": "A Google map for an address or place name.",
+	"keywords": [
+		"map",
+		"google",
+		"location",
+		"address"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"address": {
+			"type": "string",
+			"default": ""
+		},
+		"height": {
+			"type": "number",
+			"default": 360
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"address": "Belgrade, Serbia",
+			"height": 240
+		}
+	},
+	"bsFields": [
+		{
+			"key": "address",
+			"label": "Address or place",
+			"type": "text"
+		},
+		{
+			"key": "height",
+			"label": "Height in pixels",
+			"type": "number"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

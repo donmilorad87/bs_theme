@@ -1,0 +1,3 @@
+-- Rows to insert right after the tables are created. Runs on every activation,
+-- so write statements that are safe to repeat (INSERT IGNORE ...).
+-- {prefix} is replaced with the WordPress table prefix. Nothing to seed yet.

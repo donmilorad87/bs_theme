@@ -1,0 +1,30 @@
+/**
+ * Widget Language Filter — Select box styling
+ *
+ * Applied only on wp-admin/widgets.php.
+ */
+
+.bs-widget-lang-filter-bar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	margin: 10px 0 16px;
+	padding: 0;
+}
+
+.bs-widget-lang-filter-bar__label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+	white-space: nowrap;
+}
+
+.bs-widget-lang-filter-bar__select {
+	max-width: 200px;
+}
+
+/* Hide filtered-out sidebars */
+.bs-widget-lang-filter-hidden {
+	display: none !important;
+}

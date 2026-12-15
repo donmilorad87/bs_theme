@@ -1,0 +1,32 @@
+-- Table of the SupplyOrderDetail model.
+-- {prefix} and {charset_collate} are filled in by Database\Migrator. dbDelta format: one column per line, two spaces after PRIMARY KEY.
+CREATE TABLE {prefix}bs_store_supply_order_detail (
+  id_supply_order_detail int(10) unsigned NOT NULL AUTO_INCREMENT,
+  id_supply_order int(10) unsigned NOT NULL DEFAULT 0,
+  id_currency int(10) unsigned NOT NULL DEFAULT 0,
+  id_product int(10) unsigned NOT NULL DEFAULT 0,
+  id_product_attribute int(10) unsigned NOT NULL DEFAULT 0,
+  reference varchar(32) NOT NULL DEFAULT '',
+  supplier_reference varchar(32) NOT NULL DEFAULT '',
+  name varchar(128) NOT NULL DEFAULT '',
+  ean13 varchar(13) NOT NULL DEFAULT '',
+  upc varchar(12) NOT NULL DEFAULT '',
+  exchange_rate decimal(20,6) NOT NULL DEFAULT 0.000000,
+  unit_price_te decimal(20,6) NOT NULL DEFAULT 0.000000,
+  quantity_expected int(11) NOT NULL DEFAULT 0,
+  quantity_received int(11) NOT NULL DEFAULT 0,
+  price_te decimal(20,6) NOT NULL DEFAULT 0.000000,
+  discount_rate decimal(20,6) NOT NULL DEFAULT 0.000000,
+  discount_value_te decimal(20,6) NOT NULL DEFAULT 0.000000,
+  price_with_discount_te decimal(20,6) NOT NULL DEFAULT 0.000000,
+  tax_rate decimal(20,6) NOT NULL DEFAULT 0.000000,
+  tax_value decimal(20,6) NOT NULL DEFAULT 0.000000,
+  price_ti decimal(20,6) NOT NULL DEFAULT 0.000000,
+  tax_value_with_order_discount decimal(20,6) NOT NULL DEFAULT 0.000000,
+  price_with_order_discount_te decimal(20,6) NOT NULL DEFAULT 0.000000,
+  PRIMARY KEY  (id_supply_order_detail),
+  KEY id_supply_order (id_supply_order),
+  KEY id_currency (id_currency),
+  KEY id_product (id_product),
+  KEY id_product_attribute (id_product_attribute)
+) {charset_collate};

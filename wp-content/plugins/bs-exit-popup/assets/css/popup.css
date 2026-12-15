@@ -1,0 +1,67 @@
+/* BS Exit Popup — a native <dialog>: the browser keeps focus inside it and closes it on Escape. */
+.bs-exit-popup {
+	--bs-exit-popup-bg: #fff;
+	--bs-exit-popup-text: #202124;
+
+	box-sizing: border-box;
+	width: min(640px, calc(100vw - 32px));
+	max-height: calc(100vh - 32px);
+	padding: 0;
+	overflow: auto;
+	border: 0;
+	border-radius: 12px;
+	background: var(--bs-exit-popup-bg);
+	color: var(--bs-exit-popup-text);
+	box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .bs-exit-popup {
+	--bs-exit-popup-bg: #202124;
+	--bs-exit-popup-text: #e8eaed;
+}
+
+.bs-exit-popup::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.bs-exit-popup__close-form {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	justify-content: flex-end;
+	height: 0;
+	margin: 0;
+}
+
+.bs-exit-popup__close {
+	width: 44px;
+	height: 44px;
+	margin: 4px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--bs-exit-popup-bg);
+	color: inherit;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.bs-exit-popup__close:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -4px;
+}
+
+.bs-exit-popup__content {
+	padding: 24px;
+}
+
+.bs-exit-popup__content > :first-child {
+	margin-top: 0;
+	/* Room for the close button. */
+	padding-right: 32px;
+}
+
+.bs-exit-popup__content > :last-child {
+	margin-bottom: 0;
+}

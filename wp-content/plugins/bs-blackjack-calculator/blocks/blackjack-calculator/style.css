@@ -1,0 +1,1137 @@
+/**
+ * Blackjack Odds Calculator - WordPress Plugin Styles
+ * Monte Carlo Noir Theme
+ */
+
+/* CSS Custom Properties - Scoped to calculator */
+.bs-bjc-calculator {
+	/* Casino Noir Palette */
+	--bs-bjc-felt-dark: #0a1f14;
+	--bs-bjc-felt-green: #0d3320;
+	--bs-bjc-felt-light: #145a38;
+	--bs-bjc-gold: #d4a857;
+	--bs-bjc-gold-light: #e8c878;
+	--bs-bjc-gold-dark: #9e7b3c;
+	--bs-bjc-burgundy: #8b2942;
+	--bs-bjc-burgundy-light: #a63d56;
+	--bs-bjc-cream: #f5f0e1;
+	--bs-bjc-cream-dark: #d9d0bc;
+	--bs-bjc-card-white: #fafafa;
+	--bs-bjc-card-shadow: rgba(0, 0, 0, 0.4);
+	--bs-bjc-text-primary: #f5f0e1;
+	--bs-bjc-text-secondary: #a8a090;
+	--bs-bjc-text-muted: #6b6560;
+	--bs-bjc-danger: #dc3545;
+	--bs-bjc-success: #28a745;
+	--bs-bjc-warning: #ffc107;
+
+	/* Spacing */
+	--bs-bjc-space-xs: 0.25rem;
+	--bs-bjc-space-sm: 0.5rem;
+	--bs-bjc-space-md: 1rem;
+	--bs-bjc-space-lg: 1.5rem;
+	--bs-bjc-space-xl: 2rem;
+	--bs-bjc-space-2xl: 3rem;
+
+	/* Card dimensions */
+	--bs-bjc-card-width: 65px;
+	--bs-bjc-card-height: 91px;
+	--bs-bjc-card-radius: 6px;
+
+	/* Container */
+	background: radial-gradient(
+			ellipse at 50% 0%,
+			var(--bs-bjc-felt-light) 0%,
+			transparent 50%
+		),
+		radial-gradient(
+			ellipse at 80% 80%,
+			rgba(139, 41, 66, 0.1) 0%,
+			transparent 40%
+		),
+		linear-gradient(
+			180deg,
+			var(--bs-bjc-felt-green) 0%,
+			var(--bs-bjc-felt-dark) 100%
+		);
+	color: var(--bs-bjc-text-primary);
+	padding: var(--bs-bjc-space-md);
+	border-radius: 20px;
+	position: relative;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	max-width: 1000px;
+	margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+	.bs-bjc-calculator {
+		--bs-bjc-card-width: 75px;
+		--bs-bjc-card-height: 105px;
+		--bs-bjc-card-radius: 8px;
+		padding: var(--bs-bjc-space-xl);
+	}
+}
+
+/* Noise texture overlay */
+.bs-bjc-calculator::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+	opacity: 0.03;
+	pointer-events: none;
+	z-index: 0;
+	border-radius: inherit;
+}
+
+.bs-bjc-calculator > * {
+	position: relative;
+	z-index: 1;
+}
+
+/* Reset some WordPress theme overrides */
+.bs-bjc-calculator *,
+.bs-bjc-calculator *::before,
+.bs-bjc-calculator *::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+.bs-bjc-calculator button {
+	font-family: inherit;
+	border: none;
+	background: none;
+	cursor: pointer;
+}
+
+/* Header */
+.bs-bjc-header {
+	text-align: center;
+	padding: var(--bs-bjc-space-lg) 0;
+	border-bottom: 2px solid rgba(212, 168, 87, 0.15);
+	margin-bottom: var(--bs-bjc-space-lg);
+}
+
+.bs-bjc-logo {
+	font-size: clamp(1.5rem, 4vw, 2rem);
+	font-weight: 700;
+	color: var(--bs-bjc-gold);
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+	margin: 0 0 var(--bs-bjc-space-xs);
+	letter-spacing: 0.02em;
+}
+
+.bs-bjc-logo::before {
+	content: '\2660 ';
+	color: var(--bs-bjc-cream);
+	margin-right: 8px;
+}
+
+.bs-bjc-logo::after {
+	content: ' \2663';
+	color: var(--bs-bjc-cream);
+}
+
+.bs-bjc-tagline {
+	font-size: 0.8rem;
+	color: var(--bs-bjc-text-secondary);
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	margin: 0;
+}
+
+/* Settings Bar */
+.bs-bjc-settings-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bs-bjc-space-md);
+	justify-content: center;
+	align-items: center;
+	padding: var(--bs-bjc-space-lg);
+	background: radial-gradient(
+			ellipse at center,
+			rgba(20, 90, 56, 0.3) 0%,
+			transparent 70%
+		),
+		rgba(0, 0, 0, 0.15);
+	border-radius: 16px;
+	margin-bottom: var(--bs-bjc-space-lg);
+	border: 2px solid rgba(212, 168, 87, 0.15);
+	box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.2),
+		0 10px 40px rgba(0, 0, 0, 0.3),
+		0 0 14px -4px rgba(212, 168, 87, 0.25);
+}
+
+.bs-bjc-setting-group {
+	display: flex;
+	align-items: center;
+	gap: var(--bs-bjc-space-sm);
+}
+
+.bs-bjc-setting-label {
+	font-size: 0.75rem;
+	color: var(--bs-bjc-text-secondary);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+/* Custom Select */
+.bs-bjc-select-wrapper {
+	position: relative;
+}
+
+/*
+ * Scoped under `.bs-bjc-calculator` so the block editor's base form styles
+ * (`.editor-styles-wrapper select`, 0,1,1) don't override the calculator's
+ * select (a bare `.bs-bjc-select` is only 0,1,0). The select always lives inside
+ * `.bs-bjc-calculator`, so this is a no-op on the front end.
+ */
+.bs-bjc-calculator .bs-bjc-select {
+	appearance: none;
+	background: var(--bs-bjc-felt-dark);
+	border: 1px solid var(--bs-bjc-gold-dark);
+	color: var(--bs-bjc-gold);
+	padding: 6px 32px 6px 12px;
+	border-radius: 6px;
+	font-family: inherit;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.bs-bjc-calculator .bs-bjc-select:hover,
+.bs-bjc-calculator .bs-bjc-select:focus {
+	border-color: var(--bs-bjc-gold);
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(212, 168, 87, 0.2);
+}
+
+.bs-bjc-select-wrapper::after {
+	content: '\25BC';
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 0.5rem;
+	color: var(--bs-bjc-gold);
+	pointer-events: none;
+}
+
+/* Toggle Switch */
+.bs-bjc-toggle {
+	position: relative;
+	width: 44px;
+	height: 24px;
+	cursor: pointer;
+	display: inline-block;
+}
+
+.bs-bjc-toggle input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	position: absolute;
+}
+
+.bs-bjc-toggle-slider {
+	position: absolute;
+	inset: 0;
+	background: var(--bs-bjc-felt-dark);
+	border: 1px solid var(--bs-bjc-text-muted);
+	border-radius: 12px;
+	transition: all 0.3s ease;
+}
+
+.bs-bjc-toggle-slider::before {
+	content: '';
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	left: 2px;
+	bottom: 2px;
+	background: var(--bs-bjc-text-secondary);
+	border-radius: 50%;
+	transition: all 0.3s ease;
+}
+
+.bs-bjc-toggle input:checked + .bs-bjc-toggle-slider {
+	background: var(--bs-bjc-gold-dark);
+	border-color: var(--bs-bjc-gold);
+}
+
+.bs-bjc-toggle input:checked + .bs-bjc-toggle-slider::before {
+	transform: translateX(20px);
+	background: var(--bs-bjc-gold);
+}
+
+.bs-bjc-toggle input:focus + .bs-bjc-toggle-slider {
+	box-shadow: 0 0 0 2px rgba(212, 168, 87, 0.3);
+}
+
+/* Main Layout */
+.bs-bjc-main-layout {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--bs-bjc-space-lg);
+}
+
+@media (min-width: 768px) {
+	.bs-bjc-main-layout {
+		grid-template-columns: 1fr 280px;
+	}
+}
+
+/* Table Area */
+.bs-bjc-table-area {
+	background: radial-gradient(
+			ellipse at center,
+			rgba(20, 90, 56, 0.3) 0%,
+			transparent 70%
+		),
+		rgba(0, 0, 0, 0.15);
+	border-radius: 16px;
+	padding: var(--bs-bjc-space-lg);
+	border: 2px solid rgba(212, 168, 87, 0.15);
+	box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.2),
+		0 10px 40px rgba(0, 0, 0, 0.3),
+		0 0 14px -4px rgba(212, 168, 87, 0.25);
+}
+
+.bs-bjc-section-title {
+	font-size: 0.95rem;
+	font-weight: 400;
+	color: var(--bs-bjc-gold);
+	text-align: center;
+	margin: 0 0 var(--bs-bjc-space-md);
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+}
+
+/* Card Display Areas */
+.bs-bjc-cards-section {
+	margin-bottom: var(--bs-bjc-space-xl);
+}
+
+.bs-bjc-cards-row {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: var(--bs-bjc-space-sm);
+	min-height: calc(var(--bs-bjc-card-height) + 10px);
+	flex-wrap: wrap;
+}
+
+/* Playing Cards */
+.bs-bjc-card {
+	width: var(--bs-bjc-card-width);
+	height: var(--bs-bjc-card-height);
+	border-radius: var(--bs-bjc-card-radius);
+	position: relative;
+	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	flex-shrink: 0;
+}
+
+.bs-bjc-card:hover {
+	transform: translateY(-4px);
+}
+
+.bs-bjc-card-inner {
+	width: 100%;
+	height: 100%;
+	position: relative;
+}
+
+/* Card Front */
+.bs-bjc-card-front {
+	width: 100%;
+	height: 100%;
+	background: var(--bs-bjc-card-white);
+	border: 1px solid #ddd;
+	border-radius: var(--bs-bjc-card-radius);
+	position: relative;
+	box-shadow: 0 3px 6px var(--bs-bjc-card-shadow), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.bs-bjc-card-corner-top {
+	position: absolute;
+	top: 4px;
+	left: 5px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	line-height: 1;
+}
+
+.bs-bjc-card-corner-bottom {
+	position: absolute;
+	bottom: 4px;
+	right: 5px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	line-height: 1;
+	transform: rotate(180deg);
+}
+
+.bs-bjc-card-rank {
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.bs-bjc-card-suit-small {
+	font-size: 0.75rem;
+	line-height: 1;
+	margin-top: 1px;
+}
+
+.bs-bjc-card-center-suit {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	font-size: 1.8rem;
+	line-height: 1;
+}
+
+.bs-bjc-card.bs-bjc-red .bs-bjc-card-rank,
+.bs-bjc-card.bs-bjc-red .bs-bjc-card-suit-small,
+.bs-bjc-card.bs-bjc-red .bs-bjc-card-center-suit {
+	color: var(--bs-bjc-danger);
+}
+
+.bs-bjc-card.bs-bjc-black .bs-bjc-card-rank,
+.bs-bjc-card.bs-bjc-black .bs-bjc-card-suit-small,
+.bs-bjc-card.bs-bjc-black .bs-bjc-card-center-suit {
+	color: #1a1a1a;
+}
+
+/* Card Back (face-down) */
+.bs-bjc-card-back {
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(
+		135deg,
+		var(--bs-bjc-burgundy) 0%,
+		var(--bs-bjc-burgundy-light) 100%
+	);
+	border: 3px solid var(--bs-bjc-gold);
+	border-radius: var(--bs-bjc-card-radius);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	box-shadow: 0 3px 6px var(--bs-bjc-card-shadow), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.bs-bjc-card-back::before {
+	content: '\2660';
+	font-size: 1.5rem;
+	color: var(--bs-bjc-gold);
+	opacity: 0.5;
+}
+
+.bs-bjc-card-back::after {
+	content: '';
+	position: absolute;
+	inset: 5px;
+	border: 1px solid rgba(212, 168, 87, 0.3);
+	border-radius: 3px;
+}
+
+/* Remove card button */
+.bs-bjc-card-remove {
+	position: absolute;
+	top: -6px;
+	right: -6px;
+	width: 20px;
+	height: 20px;
+	background: var(--bs-bjc-burgundy);
+	border: 2px solid var(--bs-bjc-card-white);
+	border-radius: 50%;
+	color: white;
+	font-size: 12px;
+	font-weight: bold;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	z-index: 10;
+	line-height: 1;
+}
+
+.bs-bjc-card:hover .bs-bjc-card-remove {
+	opacity: 1;
+}
+
+.bs-bjc-card-remove:hover {
+	background: #a62d45;
+}
+
+/* Empty Card Slot */
+.bs-bjc-card-slot {
+	width: var(--bs-bjc-card-width);
+	height: var(--bs-bjc-card-height);
+	border: 2px dashed rgba(212, 168, 87, 0.4);
+	border-radius: var(--bs-bjc-card-radius);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	background: rgba(0, 0, 0, 0.1);
+	flex-shrink: 0;
+}
+
+.bs-bjc-card-slot:hover {
+	border-color: var(--bs-bjc-gold);
+	background: rgba(212, 168, 87, 0.1);
+}
+
+.bs-bjc-card-slot.bs-bjc-active {
+	border-color: var(--bs-bjc-gold);
+	box-shadow: 0 0 15px rgba(212, 168, 87, 0.3);
+	animation: bs-bjc-pulse 1.5s ease infinite;
+}
+
+@keyframes bs-bjc-pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 15px rgba(212, 168, 87, 0.3);
+	}
+	50% {
+		box-shadow: 0 0 25px rgba(212, 168, 87, 0.5);
+	}
+}
+
+.bs-bjc-card-slot-icon {
+	font-size: 1.25rem;
+	color: var(--bs-bjc-gold);
+	opacity: 0.6;
+}
+
+/* Hand Value Display */
+.bs-bjc-hand-value {
+	text-align: center;
+	margin-top: var(--bs-bjc-space-sm);
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: var(--bs-bjc-cream);
+	min-height: 1.5em;
+}
+
+.bs-bjc-hand-value.bs-bjc-bust {
+	color: var(--bs-bjc-danger);
+}
+
+.bs-bjc-hand-value.bs-bjc-blackjack {
+	color: var(--bs-bjc-gold);
+	text-shadow: 0 0 10px rgba(212, 168, 87, 0.5);
+}
+
+/* Odds Display (Compact - in sidebar) */
+.bs-bjc-odds-section {
+	margin-top: var(--bs-bjc-space-lg);
+	padding-top: var(--bs-bjc-space-lg);
+	border-top: 1px solid rgba(212, 168, 87, 0.15);
+}
+
+.bs-bjc-odds-title {
+	font-size: 0.7rem;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--bs-bjc-text-secondary);
+	margin-bottom: var(--bs-bjc-space-sm);
+	text-align: center;
+}
+
+.bs-bjc-odds-row {
+	display: flex;
+	align-items: center;
+	gap: var(--bs-bjc-space-sm);
+	margin-bottom: var(--bs-bjc-space-xs);
+}
+
+.bs-bjc-odds-row:last-child {
+	margin-bottom: 0;
+}
+
+.bs-bjc-odds-label {
+	font-size: 0.75rem;
+	color: var(--bs-bjc-text-secondary);
+	width: 45px;
+	flex-shrink: 0;
+}
+
+.bs-bjc-odds-bar-container {
+	flex: 1;
+}
+
+.bs-bjc-odds-bar {
+	height: 8px;
+	background: rgba(0, 0, 0, 0.3);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.bs-bjc-odds-fill {
+	height: 100%;
+	border-radius: 4px;
+	transition: width 0.5s ease;
+}
+
+.bs-bjc-odds-fill.bs-bjc-player {
+	background: linear-gradient(90deg, var(--bs-bjc-gold-dark), var(--bs-bjc-gold));
+}
+
+.bs-bjc-odds-fill.bs-bjc-dealer {
+	background: linear-gradient(
+		90deg,
+		var(--bs-bjc-burgundy),
+		var(--bs-bjc-burgundy-light)
+	);
+}
+
+.bs-bjc-odds-fill.bs-bjc-push {
+	background: linear-gradient(
+		90deg,
+		var(--bs-bjc-text-muted),
+		var(--bs-bjc-text-secondary)
+	);
+}
+
+.bs-bjc-odds-value {
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--bs-bjc-gold);
+	width: 42px;
+	text-align: right;
+	flex-shrink: 0;
+}
+
+/* Recommendation Display (Compact) */
+.bs-bjc-recommendation-section {
+	margin-top: var(--bs-bjc-space-md);
+	text-align: center;
+}
+
+.bs-bjc-recommendation-box {
+	background: linear-gradient(
+		135deg,
+		rgba(212, 168, 87, 0.15) 0%,
+		rgba(212, 168, 87, 0.05) 100%
+	);
+	border: 1px solid var(--bs-bjc-gold);
+	border-radius: 10px;
+	padding: var(--bs-bjc-space-sm) var(--bs-bjc-space-md);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--bs-bjc-space-md);
+	flex-wrap: wrap;
+}
+
+.bs-bjc-recommendation-label {
+	font-size: 0.65rem;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--bs-bjc-text-secondary);
+}
+
+.bs-bjc-recommendation-action {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--bs-bjc-gold);
+	text-shadow: 0 1px 5px rgba(212, 168, 87, 0.3);
+}
+
+.bs-bjc-recommendation-detail {
+	font-size: 0.75rem;
+	color: var(--bs-bjc-text-secondary);
+}
+
+.bs-bjc-recommendation-action.bs-bjc-hit {
+	color: var(--bs-bjc-success);
+}
+.bs-bjc-recommendation-action.bs-bjc-stand {
+	color: var(--bs-bjc-gold);
+}
+.bs-bjc-recommendation-action.bs-bjc-double-down {
+	color: var(--bs-bjc-gold-light);
+}
+.bs-bjc-recommendation-action.bs-bjc-split {
+	color: #17a2b8;
+}
+.bs-bjc-recommendation-action.bs-bjc-surrender {
+	color: var(--bs-bjc-burgundy-light);
+}
+
+/* Calculating Indicator */
+.bs-bjc-calculating-indicator {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--bs-bjc-space-sm);
+	padding: var(--bs-bjc-space-md);
+	color: var(--bs-bjc-text-secondary);
+	font-size: 0.85rem;
+}
+
+.bs-bjc-spinner {
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--bs-bjc-gold-dark);
+	border-top-color: var(--bs-bjc-gold);
+	border-radius: 50%;
+	animation: bs-bjc-spin 0.8s linear infinite;
+}
+
+@keyframes bs-bjc-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Action Buttons */
+.bs-bjc-action-buttons {
+	display: flex !important;
+	gap: var(--bs-bjc-space-sm);
+	justify-content: center;
+	margin-top: var(--bs-bjc-space-lg);
+	flex-wrap: wrap;
+}
+
+.bs-bjc-action-buttons .bs-bjc-btn {
+	display: inline-block !important;
+	visibility: visible !important;
+	opacity: 1;
+}
+
+.bs-bjc-btn {
+	font-size: 0.85rem;
+	font-weight: 600;
+	padding: 8px 20px;
+	border-radius: 6px;
+	border: none;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	display: inline-block !important;
+}
+
+.bs-bjc-btn-primary,
+.bs-bjc-btn-primary:enabled,
+.bs-bjc-btn-primary:not(:disabled),
+.bs-bjc-hit-btn {
+	display: inline-block !important;
+	visibility: visible !important;
+	background: linear-gradient(
+		135deg,
+		var(--bs-bjc-gold) 0%,
+		var(--bs-bjc-gold-dark) 100%
+	) !important;
+	color: var(--bs-bjc-felt-dark) !important;
+	opacity: 1 !important;
+}
+
+.bs-bjc-btn-primary:disabled,
+.bs-bjc-hit-btn:disabled {
+	background: linear-gradient(
+		135deg,
+		var(--bs-bjc-gold) 0%,
+		var(--bs-bjc-gold-dark) 100%
+	) !important;
+	opacity: 0.5 !important;
+	display: inline-block !important;
+	visibility: visible !important;
+}
+
+.bs-bjc-btn-primary:hover:not(:disabled) {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 15px rgba(212, 168, 87, 0.4);
+}
+
+.bs-bjc-btn-secondary {
+	background: transparent;
+	color: var(--bs-bjc-gold);
+	border: 1px solid var(--bs-bjc-gold);
+}
+
+.bs-bjc-btn-secondary:hover:not(:disabled) {
+	background: rgba(212, 168, 87, 0.1);
+}
+
+
+.bs-bjc-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	transform: none !important;
+}
+
+/* Card Picker Sidebar */
+.bs-bjc-card-picker {
+	background: radial-gradient(
+			ellipse at center,
+			rgba(20, 90, 56, 0.3) 0%,
+			transparent 70%
+		),
+		rgba(0, 0, 0, 0.15);
+	border-radius: 16px;
+	padding: var(--bs-bjc-space-lg);
+	border: 2px solid rgba(212, 168, 87, 0.15);
+	box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.2),
+		0 10px 40px rgba(0, 0, 0, 0.3),
+		0 0 14px -4px rgba(212, 168, 87, 0.25);
+	height: fit-content;
+	position: sticky;
+	top: var(--bs-bjc-space-md);
+}
+
+.bs-bjc-picker-title {
+	font-size: 0.9rem;
+	font-weight: 400;
+	color: var(--bs-bjc-gold);
+	text-align: center;
+	margin: 0 0 var(--bs-bjc-space-md);
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+}
+
+.bs-bjc-picker-section {
+	margin-bottom: var(--bs-bjc-space-md);
+}
+
+.bs-bjc-picker-label {
+	font-size: 0.7rem;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--bs-bjc-text-secondary);
+	margin-bottom: var(--bs-bjc-space-sm);
+}
+
+.bs-bjc-rank-grid {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 5px;
+}
+
+.bs-bjc-rank-btn {
+	aspect-ratio: 1;
+	background: var(--bs-bjc-felt-dark);
+	border: 1px solid var(--bs-bjc-text-muted);
+	border-radius: 5px;
+	color: var(--bs-bjc-cream);
+	font-size: 0.9rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.bs-bjc-rank-btn:hover:not(:disabled) {
+	border-color: var(--bs-bjc-gold);
+	background: rgba(212, 168, 87, 0.1);
+}
+
+.bs-bjc-rank-btn.bs-bjc-selected {
+	background: var(--bs-bjc-gold);
+	color: var(--bs-bjc-felt-dark);
+	border-color: var(--bs-bjc-gold);
+}
+
+.bs-bjc-rank-btn:disabled {
+	opacity: 0.3;
+	cursor: not-allowed;
+}
+
+.bs-bjc-suit-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 6px;
+}
+
+.bs-bjc-suit-btn {
+	aspect-ratio: 1;
+	background: var(--bs-bjc-felt-dark);
+	border: 1px solid var(--bs-bjc-text-muted);
+	border-radius: 6px;
+	font-size: 1.3rem;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.bs-bjc-suit-btn.bs-bjc-red {
+	color: var(--bs-bjc-danger);
+}
+.bs-bjc-suit-btn.bs-bjc-black {
+	color: var(--bs-bjc-cream);
+}
+
+.bs-bjc-suit-btn:hover:not(:disabled) {
+	border-color: var(--bs-bjc-gold);
+	transform: scale(1.05);
+}
+
+.bs-bjc-suit-btn.bs-bjc-selected {
+	border-color: var(--bs-bjc-gold);
+	box-shadow: 0 0 12px rgba(212, 168, 87, 0.3);
+}
+
+.bs-bjc-suit-btn:disabled {
+	opacity: 0.3;
+	cursor: not-allowed;
+	transform: none !important;
+}
+
+/* Mobile Card Picker Modal */
+.bs-bjc-mobile-picker-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.8);
+	z-index: 9999;
+	align-items: flex-end;
+	justify-content: center;
+}
+
+.bs-bjc-mobile-picker-overlay.bs-bjc-active {
+	display: flex;
+}
+
+.bs-bjc-mobile-picker {
+	background: var(--bs-bjc-felt-dark);
+	border-radius: 16px 16px 0 0;
+	padding: var(--bs-bjc-space-lg);
+	width: 100%;
+	max-width: 400px;
+	max-height: 80vh;
+	overflow-y: auto;
+	border: 1px solid rgba(212, 168, 87, 0.2);
+	border-bottom: none;
+}
+
+.bs-bjc-mobile-picker-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: var(--bs-bjc-space-md);
+}
+
+.bs-bjc-mobile-picker-close {
+	background: none;
+	border: none;
+	color: var(--bs-bjc-text-secondary);
+	font-size: 1.5rem;
+	cursor: pointer;
+	padding: 0;
+	line-height: 1;
+}
+
+.bs-bjc-mobile-odds {
+	border-top: 1px solid rgba(212, 168, 87, 0.15);
+	padding-top: var(--bs-bjc-space-md);
+	margin-top: var(--bs-bjc-space-md);
+}
+
+@media (max-width: 767px) {
+	.bs-bjc-card-picker {
+		display: none;
+	}
+}
+
+@media (min-width: 768px) {
+	.bs-bjc-inline-odds {
+		display: none !important;
+	}
+}
+
+.bs-bjc-inline-odds {
+	border-bottom: 2px solid rgba(212, 168, 87, 0.15);
+	padding-bottom: var(--bs-bjc-space-md);
+	margin-bottom: var(--bs-bjc-space-md);
+}
+
+/* Footer */
+.bs-bjc-footer {
+	text-align: center;
+	padding: var(--bs-bjc-space-lg) 0 0;
+	color: var(--bs-bjc-text-muted);
+	font-size: 0.75rem;
+}
+
+.bs-bjc-footer p {
+	margin: 0;
+}
+
+@media (max-width: 767px) {
+	.bs-bjc-footer {
+		margin-bottom: 0.5rem;
+	}
+}
+
+/* Animations */
+@keyframes bs-bjc-cardDeal {
+	from {
+		opacity: 0;
+		transform: translateY(-20px) rotate(-3deg);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) rotate(0);
+	}
+}
+
+.bs-bjc-card.bs-bjc-dealing {
+	animation: bs-bjc-cardDeal 0.25s ease forwards;
+}
+
+/* Accessibility */
+.bs-bjc-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.bs-bjc-calculator *:focus-visible {
+	outline: 2px solid var(--bs-bjc-gold);
+	outline-offset: 2px;
+}
+
+/* Card-already-dealt Dialog */
+.bs-bjc-dialog {
+	position: fixed;
+	inset: 0;
+	margin: auto;
+	width: min(90vw, 420px);
+	padding: var(--bs-bjc-space-xl);
+	color: var(--bs-bjc-text-primary);
+	background: radial-gradient(
+			ellipse at center,
+			rgba(20, 90, 56, 0.3) 0%,
+			transparent 70%
+		),
+		var(--bs-bjc-felt-dark);
+	border: 2px solid rgba(212, 168, 87, 0.3);
+	border-radius: 16px;
+	box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.2),
+		0 20px 60px rgba(0, 0, 0, 0.5),
+		0 0 14px -4px rgba(212, 168, 87, 0.4);
+	text-align: center;
+}
+
+.bs-bjc-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.55);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+.bs-bjc-dialog[open] {
+	animation: bs-bjc-dialogIn 0.18s ease-out;
+}
+
+@keyframes bs-bjc-dialogIn {
+	from {
+		opacity: 0;
+		transform: translateY(-8px) scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.bs-bjc-dialog-title {
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--bs-bjc-gold);
+	margin: 0 0 var(--bs-bjc-space-sm);
+	letter-spacing: 0.03em;
+}
+
+.bs-bjc-dialog-message {
+	font-size: 0.9rem;
+	color: var(--bs-bjc-text-primary);
+	margin: 0;
+	line-height: 1.5;
+}
+
+.bs-bjc-calculator .bs-bjc-dialog-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	cursor: pointer;
+	background: var(--bs-bjc-gold);
+	color: #000;
+	font-size: 1.25rem;
+	font-weight: 900;
+	line-height: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.45),
+		inset 0 -1px 2px rgba(0, 0, 0, 0.25),
+		0 3px 8px rgba(0, 0, 0, 0.45),
+		0 0 12px -2px rgba(212, 168, 87, 0.55);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bs-bjc-calculator .bs-bjc-dialog-close:hover {
+	transform: translateY(-1px);
+	background: var(--bs-bjc-gold);
+	box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.45),
+		inset 0 -1px 2px rgba(0, 0, 0, 0.25),
+		0 5px 12px rgba(0, 0, 0, 0.5),
+		0 0 16px -2px rgba(212, 168, 87, 0.7);
+}
+
+.bs-bjc-calculator .bs-bjc-dialog-close:active {
+	transform: translateY(0);
+	background: var(--bs-bjc-gold);
+	box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.55),
+		0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Print Styles */
+@media print {
+	.bs-bjc-card-picker,
+	.bs-bjc-action-buttons,
+	.bs-bjc-settings-bar {
+		display: none;
+	}
+}
+
+/* Interactivity API toggles the hidden attribute; component display rules must not override it. */
+.bs-bjc-calculator [hidden] {
+	display: none !important;
+}
+
+/* The empty slot is a <button> (keyboard reachable); drop the browser button chrome. */
+.bs-bjc-card-slot {
+	padding: 0;
+	font: inherit;
+	color: inherit;
+}

@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/email-heading",
+	"title": "BS Email Heading",
+	"category": "blazing-sun",
+	"icon": "heading",
+	"description": "A heading in an email template.",
+	"keywords": [
+		"email"
+	],
+	"attributes": {
+		"content": {
+			"type": "string",
+			"default": ""
+		},
+		"level": {
+			"type": "number",
+			"default": 2
+		},
+		"align": {
+			"type": "string",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			],
+			"default": "left"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"editorScript": "bs-email-blocks",
+	"render": "file:./render.php"
+}

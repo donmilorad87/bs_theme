@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/protected-page",
+	"title": "BS Protected Page",
+	"category": "blazing-sun",
+	"icon": "lock",
+	"description": "Marks this page as members-only. Guests will be redirected to login.",
+	"example": {},
+	"keywords": [ "access", "protected", "login", "members" ],
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"multiple": false,
+		"inserter": true
+	},
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

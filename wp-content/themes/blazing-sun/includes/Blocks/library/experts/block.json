@@ -1,0 +1,119 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/experts",
+	"title": "BS Meet Our Experts",
+	"category": "blazing-sun",
+	"icon": "groups",
+	"description": "An experts section: title, description, people (photo, name linking to a profile, short description) and a button to all authors.",
+	"keywords": [
+		"experts",
+		"authors",
+		"team",
+		"people"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"buttonText": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"items": [
+				{
+					"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png",
+					"name": "Ana P.",
+					"text": "Editor, ten years of experience."
+				},
+				{
+					"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png",
+					"name": "Marko J.",
+					"text": "Fact-checker."
+				}
+			],
+			"buttonText": "View all authors",
+			"buttonUrl": "#"
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Title (default: Meet our experts)",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Description",
+			"type": "textarea"
+		},
+		{
+			"key": "items",
+			"label": "Experts",
+			"type": "repeater",
+			"addLabel": "Add expert",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Photo",
+					"type": "image"
+				},
+				{
+					"key": "name",
+					"label": "Name",
+					"type": "text"
+				},
+				{
+					"key": "url",
+					"label": "Profile address",
+					"type": "url"
+				},
+				{
+					"key": "text",
+					"label": "Short description",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"key": "buttonText",
+			"label": "Button text",
+			"type": "text"
+		},
+		{
+			"key": "buttonUrl",
+			"label": "Button address",
+			"type": "url"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

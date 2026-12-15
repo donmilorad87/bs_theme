@@ -1,0 +1,17 @@
+.bs-blog-block-editor {
+    padding: 16px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+}
+
+.bs-blog-block-editor__warning {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.bs-blog-block-editor__loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+}

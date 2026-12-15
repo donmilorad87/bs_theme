@@ -24,5 +24,14 @@ node_modules/
 # Composer vendor (installed inside container)
 vendor/
 
+# PHP CodeSniffer cache
+.phpcs.cache
+
 # Playwright MCP
 .playwright-mcp/
+
+# Release bundle (scripts/build-release.sh)
+release/
+
+# PHPUnit result cache
+.phpunit.cache/

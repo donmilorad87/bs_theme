@@ -1,0 +1,96 @@
+/* Blazing Sun admin look for plugin pages. Same tokens and class names as the theme's
+   assets/_admin-shared/scss (_variables, _base, _forms), so theme and plugin screens match.
+   The same file ships in every bs-* plugin under the style handle "bs-plugin-admin";
+   change it in all of them together. */
+.bs-admin-page {
+	--bs-primary: #ff6b35;
+	--bs-primary-light: #fff4ee;
+	--bs-primary-dark: #e85a25;
+	--bs-primary-text: #b93c0c; /* the primary colour dark enough for small text on white */
+	--bs-dark: #1a1a2e;
+	--bs-dark-soft: #2d2d44;
+	--bs-off-white: #fafbfc;
+	--bs-gray: #6b7280;
+	--bs-light-gray: #f3f4f6;
+	--bs-border: #e5e7eb;
+	--bs-border-light: #f0f1f3;
+	--bs-success: #059669;
+	--bs-success-light: #ecfdf5;
+	--bs-error: #dc2626;
+	--bs-error-light: #fef2f2;
+	padding: 28px 0;
+	color: var(--bs-dark);
+}
+
+.bs-admin-page .bs-admin-header {
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+	margin-bottom: 28px; padding-bottom: 20px;
+	border-bottom: 2px solid var(--bs-primary);
+}
+.bs-admin-page .bs-admin-header h1 { margin: 0; padding: 0; color: var(--bs-dark); font-size: 26px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.2; }
+.bs-admin-page .bs-admin-header h1::before {
+	content: ""; display: inline-block; position: relative; top: -1px;
+	width: 4px; height: 22px; margin-right: 12px;
+	background: var(--bs-primary); border-radius: 2px; vertical-align: middle;
+}
+.bs-admin-page .bs-admin-header__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.bs-admin-page .bs-admin-section { margin-bottom: 20px; padding: 28px; background: #fff; border: 1px solid var(--bs-border); border-radius: 12px; }
+.bs-admin-page .bs-admin-section h2 { margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--bs-border-light); color: var(--bs-dark); font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
+.bs-admin-page .bs-admin-section h3 { margin: 20px 0 12px; color: var(--bs-dark-soft); font-size: 14px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+.bs-admin-page .bs-admin-section h3:first-child { margin-top: 0; }
+.bs-admin-page .description { margin: 0 0 20px; color: var(--bs-gray); font-size: 13px; font-style: normal; line-height: 1.6; }
+
+.bs-admin-page .bs-admin-notice { margin-bottom: 20px; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+.bs-admin-page .bs-admin-notice--success { background: var(--bs-success-light); color: var(--bs-success); }
+.bs-admin-page .bs-admin-notice--error { background: var(--bs-error-light); color: var(--bs-error); }
+
+/* Buttons */
+.bs-admin-page .button { padding: 6px 16px; border-color: var(--bs-border); border-radius: 6px; background: #fff; color: var(--bs-dark-soft); font-size: 13px; font-weight: 600; line-height: 1.5; min-height: 0; transition: all 0.2s ease; }
+.bs-admin-page .button:hover { border-color: var(--bs-primary); background: var(--bs-primary-light); color: var(--bs-primary-text); }
+.bs-admin-page .button:focus { border-color: var(--bs-primary); box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.25); color: var(--bs-dark); outline: none; }
+.bs-admin-page .button.button-small { padding: 3px 10px; font-size: 12px; }
+.bs-admin-page .button.button-primary { background: var(--bs-primary); border-color: var(--bs-primary-dark); color: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+.bs-admin-page .button.button-primary:hover { background: var(--bs-primary-dark); color: #fff; box-shadow: 0 4px 14px -3px rgba(255, 107, 53, 0.35); }
+.bs-admin-page .button.button-link-delete { border-color: var(--bs-border); color: var(--bs-error); }
+.bs-admin-page .button.button-link-delete:hover { border-color: var(--bs-error); background: var(--bs-error-light); color: var(--bs-error); }
+.bs-admin-page .button:disabled,
+.bs-admin-page .button[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* Fields */
+.bs-admin-page input[type="text"],
+.bs-admin-page input[type="password"],
+.bs-admin-page input[type="number"],
+.bs-admin-page textarea,
+.bs-admin-page select {
+	min-height: 0; padding: 9px 12px;
+	border: 1px solid var(--bs-border); border-radius: 6px;
+	background-color: #fff; color: var(--bs-dark); font-size: 13px; line-height: 1.5;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.bs-admin-page select { padding-right: 32px; }
+.bs-admin-page input[type="text"]:focus,
+.bs-admin-page input[type="password"]:focus,
+.bs-admin-page input[type="number"]:focus,
+.bs-admin-page textarea:focus,
+.bs-admin-page select:focus { border-color: var(--bs-primary); box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1); outline: none; }
+.bs-admin-page label { color: var(--bs-dark-soft); font-size: 13px; font-weight: 600; }
+.bs-admin-page code { padding: 3px 7px; border-radius: 4px; background: var(--bs-light-gray); color: var(--bs-dark-soft); font-size: 12px; }
+
+/* Tables */
+.bs-admin-page .bs-admin-table-wrap { position: relative; overflow-x: auto; contain: inline-size; } /* a wide table scrolls here instead of stretching the page */
+.bs-admin-page .bs-admin-table { width: 100%; border-collapse: collapse; }
+.bs-admin-page .bs-admin-table th,
+.bs-admin-page .bs-admin-table td { padding: 12px; border-bottom: 1px solid var(--bs-border-light); text-align: left; vertical-align: middle; font-size: 13px; }
+.bs-admin-page .bs-admin-table thead th { background: var(--bs-off-white); color: var(--bs-dark-soft); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; white-space: nowrap; }
+.bs-admin-page .bs-admin-table tbody th { font-weight: 600; }
+.bs-admin-page .bs-admin-table a { color: var(--bs-dark); font-weight: 600; text-decoration: none; }
+.bs-admin-page .bs-admin-table a:hover,
+.bs-admin-page .bs-admin-table a:focus { color: var(--bs-primary-text); text-decoration: underline; }
+.bs-admin-page .bs-admin-table .bs-admin-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Small pieces */
+.bs-admin-page .bs-admin-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--bs-light-gray); color: var(--bs-dark-soft); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.bs-admin-page .bs-admin-pill--success { background: var(--bs-success-light); color: var(--bs-success); }
+.bs-admin-page .bs-admin-pill--primary { background: var(--bs-primary-light); color: var(--bs-primary-text); }
+.bs-admin-page .bs-admin-sub { display: block; margin-top: 2px; color: var(--bs-gray); font-size: 12px; font-weight: 400; }

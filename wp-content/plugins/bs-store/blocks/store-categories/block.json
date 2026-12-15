@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs-store/store-categories",
+	"title": "BS Store Categories",
+	"category": "bs-store",
+	"icon": "category",
+	"description": "Category tiles: subcategories of the page's category (the top categories on the store page) or of a chosen category.",
+	"keywords": [
+		"categories",
+		"tiles"
+	],
+	"textdomain": "bs-store",
+	"attributes": {
+		"source": {
+			"type": "string",
+			"default": "current"
+		},
+		"category": {
+			"type": "number",
+			"default": 0
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"sample": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "bs-store-blocks-editor",
+	"style": "bs-store-public",
+	"render": "file:./render.php"
+}

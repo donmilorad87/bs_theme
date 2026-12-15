@@ -1,0 +1,55 @@
+@use "variables" as *;
+
+.bs-admin-notice {
+    padding: $bs-admin-spacing-sm $bs-admin-spacing;
+    margin: $bs-admin-spacing 0;
+    border-radius: $bs-admin-radius;
+    background: $bs-white;
+    box-shadow: $bs-shadow-md;
+    font-size: 13px;
+    font-weight: 500;
+    animation: bs-notice-in 0.3s $bs-admin-transition-slow;
+    border-left: 4px solid $bs-info;
+    color: $bs-dark;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    &::before {
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    &--success {
+        border-left-color: $bs-success;
+        background: $bs-success-light;
+
+        &::before {
+            content: "\2713";
+            color: $bs-success;
+            font-weight: 700;
+        }
+    }
+
+    &--error {
+        border-left-color: $bs-error;
+        background: $bs-error-light;
+
+        &::before {
+            content: "\2717";
+            color: $bs-error;
+            font-weight: 700;
+        }
+    }
+}
+
+@keyframes bs-notice-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

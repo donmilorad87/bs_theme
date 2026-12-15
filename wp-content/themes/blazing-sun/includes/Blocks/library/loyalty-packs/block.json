@@ -1,0 +1,114 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/loyalty-packs",
+	"title": "BS Loyalty: Reward Packs",
+	"category": "blazing-sun",
+	"icon": "archive",
+	"description": "Reward pack cards: picture, price badge, name and what is inside.",
+	"keywords": [
+		"loyalty",
+		"rewards",
+		"packs",
+		"prizes",
+		"why join"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"title": "Why join today",
+			"text": "Spend your coins on rewards that are worth it.",
+			"items": [
+				{
+					"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png",
+					"badge": "400 coins",
+					"title": "Starter pack",
+					"list": "Cap\nSocks\nSticker set"
+				},
+				{
+					"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png",
+					"badge": "1,200 coins",
+					"title": "Hunter pack",
+					"list": "Hoodie\nBag"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "items",
+			"label": "Packs",
+			"type": "repeater",
+			"addLabel": "Add pack",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Picture",
+					"type": "image"
+				},
+				{
+					"key": "badge",
+					"label": "Price badge, for example 1,200 coins",
+					"type": "text"
+				},
+				{
+					"key": "title",
+					"label": "Name",
+					"type": "text"
+				},
+				{
+					"key": "list",
+					"label": "What is inside",
+					"type": "textarea",
+					"help": "One thing per line."
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

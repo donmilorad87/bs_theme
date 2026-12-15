@@ -1,0 +1,16 @@
+{
+	"show": { "dealer": true, "player1": true, "player2": true, "hit": false },
+	"active": { "dealer": true, "player1": false, "player2": false, "hit": false },
+	"hitDisabled": true,
+	"dealerText": "",
+	"playerText": "",
+	"playerBust": false,
+	"playerBlackjack": false,
+	"showResult": false,
+	"playerPct": "0.0%",
+	"dealerPct": "0.0%",
+	"pushPct": "0.0%",
+	"outcomeLabel": "",
+	"outcomeClass": "bs-bjc-recommendation-action",
+	"reasonText": ""
+}

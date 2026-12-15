@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blazing-sun/blog-filter",
+  "title": "BS Blog",
+  "category": "blazing-sun",
+  "icon": "admin-post",
+  "description": "Blog listing with category/tag filters and pagination.",
+  "example": {},
+  "keywords": ["blog", "posts", "filter"],
+  "attributes": {
+    "itemsPerPage": {
+      "type": "number",
+      "default": 16
+    }
+  },
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "editorScript": "file:./editor.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./style.css",
+  "viewScriptModule": "blazing-sun/blog-view",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs/author-section",
+	"version": "1.0.0",
+	"title": "BS Author Section",
+	"category": "widgets",
+	"icon": "businessperson",
+	"description": "Cards about the author and the fact checker of the page: photo, name, job title, short biography and profile links.",
+	"keywords": [ "author", "fact checker", "biography" ],
+	"textdomain": "bs-authors",
+	"usesContext": [ "postId" ],
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

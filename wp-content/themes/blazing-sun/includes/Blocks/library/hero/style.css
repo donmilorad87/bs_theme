@@ -1,0 +1,70 @@
+.bs-herob {
+	position: relative;
+	overflow: hidden;
+	padding: 72px 24px;
+	border-radius: 16px;
+	background: linear-gradient(135deg, var(--bs-topbar-bg-color), var(--bs-form-submit-hover-color));
+	color: var(--bs-topbar-text1-color);
+	text-align: center;
+}
+
+.bs-herob--left {
+	text-align: left;
+}
+
+.bs-herob__bg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0.35;
+}
+
+.bs-herob__inner {
+	position: relative;
+	max-width: 760px;
+	margin: 0 auto;
+}
+
+.bs-herob--left .bs-herob__inner {
+	margin: 0;
+}
+
+.bs-herob__inner > * + * {
+	margin-top: 16px;
+}
+
+.bs-herob__eyebrow {
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+/* Above the theme's own heading and paragraph colours. */
+.bs-herob .bs-herob__eyebrow,
+.bs-herob .bs-herob__title,
+.bs-herob .bs-herob__text p {
+	color: var(--bs-topbar-text1-color);
+}
+
+.bs-herob__title {
+	font-size: clamp(28px, 5vw, 44px);
+	line-height: 1.15;
+}
+
+.bs-herob__btn {
+	display: inline-block;
+	padding: 14px 28px;
+	border-radius: 999px;
+	background: var(--bs-topbar-text1-color);
+	color: var(--bs-topbar-bg-color);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.bs-herob__btn:hover,
+.bs-herob__btn:focus-visible {
+	box-shadow: 0 6px 18px rgb(0 0 0 / 25%);
+}

@@ -1,0 +1,135 @@
+/* Shared by every loyalty block. */
+.bs-loy {
+	padding: 40px 0;
+}
+
+.bs-loy__head {
+	max-width: 720px;
+	margin: 0 auto 28px;
+	text-align: center;
+}
+
+.bs-loy__eyebrow {
+	margin: 0 0 8px;
+	color: var(--bs-topbar-bg-color);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.bs-loy__title {
+	margin: 0;
+	font-size: clamp(28px, 3.4vw, 40px);
+}
+
+.bs-loy__desc {
+	margin-top: 10px;
+	color: var(--bs-breadcrumb-color);
+}
+
+.bs-loy__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 12px;
+}
+
+.bs-loy__badge {
+	padding: 5px 10px;
+	border-radius: 8px;
+	background: var(--bs-topbar-bg-color);
+	color: var(--bs-topbar-text1-color);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.bs-loy__badge--alt {
+	border: 1px solid var(--bs-header-border-color);
+	background: var(--bs-body-bg-color);
+	color: var(--bs-menu-top-color);
+}
+
+.bs-loy__card {
+	border: 1px solid var(--bs-header-border-color);
+	border-radius: 16px;
+	background: var(--bs-menu-sub-hover-bg-color);
+}
+
+.bs-loy__card-title {
+	margin: 0;
+	font-size: 16px;
+	text-transform: none;
+}
+
+.bs-loy__card-text {
+	margin: 4px 0 0;
+	color: var(--bs-breadcrumb-color);
+	font-size: 14px;
+}
+
+.bs-loy__icon {
+	display: block;
+	width: 48px;
+	height: 48px;
+	padding: 10px;
+	border-radius: 12px;
+	background: var(--bs-body-bg-color);
+	object-fit: contain;
+}
+
+.bs-loy-journey__track {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: 1fr;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-loy-journey__step {
+	position: relative;
+	text-align: center;
+}
+
+.bs-loy-journey__num {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin: 0 auto 12px;
+	border-radius: 50%;
+	background: var(--bs-topbar-bg-color);
+	color: var(--bs-topbar-text1-color);
+	font-weight: 800;
+}
+
+.bs-loy-journey__points {
+	display: block;
+	margin-top: 4px;
+	color: var(--bs-topbar-bg-color);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+@media (min-width: 769px) {
+	.bs-loy-journey__track {
+		grid-auto-columns: 1fr;
+		grid-auto-flow: column;
+		grid-template-columns: none;
+	}
+
+	/* The line that joins a step to the next one. */
+	.bs-loy-journey__step + .bs-loy-journey__step::before {
+		content: "";
+		position: absolute;
+		top: 23px;
+		right: 50%;
+		width: 100%;
+		height: 3px;
+		background: var(--bs-header-border-color);
+	}
+}

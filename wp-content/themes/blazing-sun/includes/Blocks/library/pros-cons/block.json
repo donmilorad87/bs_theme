@@ -1,0 +1,114 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/pros-cons",
+	"title": "BS Pros and Cons",
+	"category": "blazing-sun",
+	"icon": "thumbs-up",
+	"description": "Two lists side by side: what is good and what is not.",
+	"keywords": [
+		"pros",
+		"cons",
+		"advantages",
+		"list"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"prosTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"consTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"pros": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"cons": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"pros": [
+				{
+					"text": "Fast"
+				},
+				{
+					"text": "Simple"
+				}
+			],
+			"cons": [
+				{
+					"text": "New"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "prosTitle",
+			"label": "Pros heading (default: Pros)",
+			"type": "text"
+		},
+		{
+			"key": "consTitle",
+			"label": "Cons heading (default: Cons)",
+			"type": "text"
+		},
+		{
+			"key": "pros",
+			"label": "Pros",
+			"type": "repeater",
+			"addLabel": "Add pro",
+			"fields": [
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"key": "cons",
+			"label": "Cons",
+			"type": "repeater",
+			"addLabel": "Add con",
+			"fields": [
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

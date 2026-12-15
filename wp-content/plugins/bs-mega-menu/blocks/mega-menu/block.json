@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs/mega-menu",
+	"version": "1.0.0",
+	"title": "BS Mega Menu",
+	"category": "widgets",
+	"icon": "menu-alt",
+	"description": "The main navigation built under BS Mega Menu in wp-admin.",
+	"keywords": [ "menu", "navigation", "mega" ],
+	"textdomain": "bs-mega-menu",
+	"supports": {
+		"interactivity": true,
+		"html": false,
+		"multiple": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"viewScriptModule": "bs-mega-menu/view",
+	"render": "file:./render.php"
+}

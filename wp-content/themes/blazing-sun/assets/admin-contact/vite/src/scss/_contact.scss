@@ -1,0 +1,463 @@
+@use "variables" as *;
+
+/* ── Contact admin sub-tabs ── */
+.bs-contact-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: $bs-admin-spacing;
+    border-bottom: 2px solid $bs-border-light;
+}
+
+.bs-contact-tabs__btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: $bs-admin-spacing-sm $bs-admin-spacing;
+    font-size: 14px;
+    font-weight: 600;
+    color: $bs-gray;
+    cursor: pointer;
+    margin-bottom: -2px;
+    transition:
+        color $bs-admin-transition,
+        border-color $bs-admin-transition;
+
+    &:hover {
+        color: $bs-dark;
+    }
+
+    &--active {
+        color: $bs-primary;
+        border-bottom-color: $bs-primary;
+    }
+}
+
+/* ── Filters ── */
+.bs-contact-filters {
+    display: flex;
+    gap: $bs-admin-spacing-sm;
+    margin-bottom: $bs-admin-spacing;
+    flex-wrap: wrap;
+}
+
+.bs-admin-input--select {
+    padding: 6px 12px;
+    border: 1px solid $bs-border;
+    border-radius: 6px;
+    font-size: 13px;
+    background: $bs-white;
+    min-width: 140px;
+}
+
+/* ── Message cards ── */
+.bs-contact-messages {
+    display: flex;
+    flex-direction: column;
+    gap: $bs-admin-spacing-sm;
+}
+
+.bs-contact-card {
+    background: $bs-white;
+    border: 1px solid $bs-border;
+    border-radius: $bs-admin-radius;
+    padding: $bs-admin-spacing;
+    transition: border-color $bs-admin-transition;
+
+    &--unread {
+        border-left: 4px solid $bs-primary;
+        background: $bs-primary-light;
+    }
+
+    &--read {
+        border-left: 4px solid $bs-border-light;
+    }
+}
+
+.bs-contact-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $bs-admin-spacing-sm;
+    align-items: center;
+    margin-bottom: $bs-admin-spacing-sm;
+    font-size: 13px;
+
+    strong {
+        font-size: 14px;
+        color: $bs-dark;
+    }
+}
+
+.bs-contact-card__email,
+.bs-contact-card__phone {
+    color: $bs-gray;
+}
+
+.bs-contact-card__date {
+    color: $bs-gray;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+.bs-contact-card__pointer {
+    background: $bs-off-white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: $bs-dark-soft;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.bs-contact-card__body {
+    margin-bottom: $bs-admin-spacing-sm;
+
+    p {
+        margin: 0;
+        font-size: 14px;
+        color: $bs-dark-soft;
+        line-height: 1.6;
+        white-space: pre-wrap;
+    }
+}
+
+.bs-contact-card__replies {
+    border-top: 1px solid $bs-border-light;
+    padding-top: $bs-admin-spacing-sm;
+    margin-bottom: $bs-admin-spacing-sm;
+}
+
+.bs-contact-card__reply {
+    background: $bs-off-white;
+    padding: $bs-admin-spacing-sm;
+    border-radius: 6px;
+    margin-bottom: $bs-admin-spacing-sm;
+    font-size: 13px;
+
+    strong {
+        color: $bs-primary;
+    }
+
+    p {
+        margin: 4px 0 0;
+        white-space: pre-wrap;
+    }
+}
+
+.bs-contact-card__reply-date {
+    color: $bs-gray;
+    font-size: 12px;
+    margin-left: $bs-admin-spacing-sm;
+}
+
+.bs-contact-card__actions {
+    display: flex;
+    gap: $bs-admin-spacing-sm;
+    flex-wrap: wrap;
+}
+
+.bs-contact-card__reply-form {
+    margin-top: $bs-admin-spacing-sm;
+    display: flex;
+    flex-direction: column;
+    gap: $bs-admin-spacing-sm;
+
+    textarea {
+        width: 100%;
+        border: 1px solid $bs-border;
+        border-radius: 6px;
+        padding: $bs-admin-spacing-sm;
+        font-size: 13px;
+        resize: vertical;
+        box-sizing: border-box;
+    }
+}
+
+/* ── Pagination ── */
+.bs-contact-pagination {
+    display: flex;
+    gap: 4px;
+    margin-top: $bs-admin-spacing;
+    flex-wrap: wrap;
+}
+
+.bs-contact-pagination__btn {
+    min-width: 36px;
+    text-align: center;
+
+    &--active {
+        background: $bs-primary;
+        border-color: $bs-primary;
+        color: $bs-white;
+    }
+}
+
+/* ── Badge ── */
+.bs-admin-badge {
+    display: inline-block;
+    background: $bs-primary;
+    color: $bs-white;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    border-radius: 10px;
+    padding: 0 6px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* ── Pointer form ── */
+.bs-pointer-form {
+    background: $bs-white;
+    border: 1px solid $bs-border;
+    border-radius: $bs-admin-radius;
+    padding: $bs-admin-spacing-lg $bs-admin-spacing;
+    margin: $bs-admin-spacing 0;
+}
+
+.bs-pointer-form__heading {
+    margin: 0 0 $bs-admin-spacing 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: $bs-dark;
+}
+
+/* ── Form builder ── */
+.bs-admin-form-builder {
+    display: flex;
+    gap: $bs-admin-spacing-lg;
+    align-items: flex-start;
+    margin-top: $bs-admin-spacing;
+}
+
+.bs-admin-form-builder__list {
+    width: 260px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.bs-admin-form-list {
+    list-style: none;
+    margin: $bs-admin-spacing-sm 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $bs-admin-spacing-sm;
+}
+
+.bs-admin-form-item {
+    border: 1px solid $bs-border-light;
+    border-radius: 8px;
+    padding: $bs-admin-spacing-sm;
+    background: $bs-white;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &.is-active {
+        border-color: $bs-primary;
+        box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.15);
+    }
+}
+
+.bs-admin-form-item__title {
+    font-weight: 600;
+    font-size: 13px;
+    color: $bs-dark;
+}
+
+.bs-admin-form-item__meta {
+    font-family: monospace;
+    font-size: 11px;
+    color: $bs-gray;
+}
+
+.bs-admin-form-builder__editor {
+    flex: 1;
+    min-width: 0;
+}
+
+.bs-admin-form-builder__editor.is-hidden {
+    display: none;
+}
+
+.bs-admin-field--disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.bs-admin-form-builder__fields {
+    display: flex;
+    flex-direction: column;
+    gap: $bs-admin-spacing-sm;
+}
+
+.bs-form-field {
+    border: 1px solid $bs-border-light;
+    border-radius: 8px;
+    padding: $bs-admin-spacing-sm;
+    background: $bs-white;
+    display: flex;
+    flex-direction: column;
+    gap: $bs-admin-spacing-sm;
+}
+
+.bs-form-field__row {
+    display: flex;
+    gap: $bs-admin-spacing-sm;
+    flex-wrap: wrap;
+    align-items: center;
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+        flex: 1 1 180px;
+    }
+}
+
+.bs-form-field__conditions {
+    border-top: 1px dashed $bs-border-light;
+    padding-top: $bs-admin-spacing-sm;
+    display: flex;
+    flex-direction: column;
+    gap: $bs-admin-spacing-sm;
+}
+
+.bs-field-condition {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $bs-admin-spacing-sm;
+    align-items: center;
+}
+
+.bs-form-field__actions {
+    display: flex;
+    gap: $bs-admin-spacing-sm;
+    justify-content: flex-end;
+}
+
+.bs-contact-card__attachments {
+    margin-bottom: $bs-admin-spacing-sm;
+    font-size: 12px;
+
+    .bs-contact-card__attachments-list {
+        list-style: none;
+        margin: 6px 0 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: $bs-admin-spacing-sm;
+    }
+
+    .bs-contact-card__attachment {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-width: 220px;
+    }
+
+    .bs-contact-card__attachment-img {
+        width: 100%;
+        max-width: 220px;
+        max-height: 140px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid $bs-border-light;
+        background: $bs-off-white;
+    }
+
+    .bs-contact-card__attachment-name {
+        font-size: 12px;
+        color: $bs-gray;
+        word-break: break-word;
+    }
+
+    .bs-contact-card__attachment-link {
+        color: $bs-primary;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.bs-pointer-form__error {
+    display: none;
+    font-size: 12px;
+    color: $bs-error;
+    margin-top: 4px;
+}
+
+.bs-pointer-form .bs-admin-field {
+    flex-wrap: wrap;
+
+    .bs-pointer-form__error {
+        width: 100%;
+        padding-left: 154px;
+    }
+}
+
+.bs-pointer-form .bs-admin-field.bs-field--invalid {
+    input {
+        border-color: $bs-error;
+    }
+
+    .bs-pointer-form__error {
+        display: block;
+    }
+}
+
+/* ── Pointer list ── */
+.bs-admin-pointer-list {
+    list-style: none;
+    padding: 0;
+    margin: $bs-admin-spacing 0 0;
+}
+
+.bs-admin-pointer-item {
+    display: flex;
+    align-items: center;
+    gap: $bs-admin-spacing-sm;
+    padding: $bs-admin-spacing-sm;
+    border: 1px solid $bs-border-light;
+    border-radius: 6px;
+    margin-bottom: $bs-admin-spacing-sm;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+.bs-admin-pointer-num {
+    font-weight: 700;
+    color: $bs-gray;
+    min-width: 24px;
+}
+
+.bs-admin-pointer-slug {
+    font-family: monospace;
+    background: $bs-off-white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.bs-admin-pointer-label {
+    font-weight: 600;
+    color: $bs-dark;
+}
+
+.bs-admin-pointer-emails {
+    color: $bs-gray;
+    font-size: 12px;
+    flex: 1;
+    min-width: 100px;
+}
+
+.bs-admin-pointer-actions {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+}

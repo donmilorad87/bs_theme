@@ -1,0 +1,135 @@
+/* Notifications screens of BS Store (Channels, Message templates, Message log) and BS Abandoned Carts.
+   Builds on store-admin.css (cards, badges, key figures); only what those screens need on top. */
+
+.bs-store-notify .form-table th {
+	width: 220px;
+}
+
+.bs-store-notify__saved {
+	margin-left: 8px;
+	color: #15803d;
+	font-weight: 600;
+}
+
+.bs-store-notify__key {
+	display: inline-block;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+.bs-store-notify__test,
+.bs-store-notify__inline,
+.bs-store-notify__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 8px 0;
+}
+
+.bs-store-notify__test {
+	padding-top: 12px;
+	border-top: 1px solid #e5e7eb;
+}
+
+.bs-store-notify__filters label {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 12px;
+}
+
+.bs-store-notify__scroll {
+	overflow-x: auto;
+}
+
+.bs-store-notify__editor {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1100px) {
+	.bs-store-notify__editor {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		align-items: start;
+	}
+}
+
+.bs-store-notify__placeholders {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 0 0 12px;
+}
+
+.bs-store-notify__mail {
+	width: 100%;
+	min-height: 420px;
+	border: 1px solid #e5e7eb;
+	background: #f4f4f4;
+}
+
+.bs-store-notify__bubble {
+	max-width: 320px;
+	padding: 10px 14px;
+	border-radius: 16px 16px 16px 4px;
+	background: #e5e7eb;
+	color: #111;
+	overflow-wrap: anywhere;
+}
+
+.bs-store-notify__push {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	max-width: 360px;
+	padding: 12px 14px;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.bs-store-notify__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.bs-store-notify__timeline {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-left: 2px solid #e5e7eb;
+}
+
+.bs-store-notify__timeline li {
+	position: relative;
+	margin: 0 0 12px;
+	padding-left: 16px;
+}
+
+.bs-store-notify__timeline li::before {
+	position: absolute;
+	top: 6px;
+	left: -6px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #2271b1;
+	content: "";
+}
+
+.bs-store-notify__timeline time {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+}
+
+.bs-store-notify__code {
+	max-width: 100%;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}

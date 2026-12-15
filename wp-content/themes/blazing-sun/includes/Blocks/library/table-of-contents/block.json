@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/table-of-contents",
+	"title": "BS Table of Contents",
+	"category": "blazing-sun",
+	"icon": "list-view",
+	"description": "A sticky contents bar that follows the reader: current section, percent read, and a numbered list of the page's headings.",
+	"keywords": [
+		"toc",
+		"contents",
+		"sticky",
+		"headings",
+		"progress"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"includeSubheadings": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"label": "Contents"
+		}
+	},
+	"bsFields": [
+		{
+			"key": "label",
+			"label": "Label (default: Contents)",
+			"type": "text"
+		},
+		{
+			"key": "includeSubheadings",
+			"label": "Include H3 subheadings",
+			"type": "toggle"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "file:./view.js"
+}

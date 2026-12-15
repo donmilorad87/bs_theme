@@ -1,0 +1,177 @@
+@use "variables" as *;
+
+/* ═══ SEO Dashboard ═══ */
+
+.bs-seo-dashboard {
+    &__cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: $bs-admin-spacing;
+        margin-bottom: $bs-admin-spacing-lg;
+    }
+
+    &__card {
+        background: $bs-white;
+        border: 1px solid $bs-border;
+        border-radius: $bs-admin-radius;
+        padding: $bs-admin-spacing;
+        text-align: center;
+        transition: box-shadow $bs-admin-transition;
+
+        &:hover {
+            box-shadow: $bs-shadow-md;
+        }
+    }
+
+    &__card-value {
+        display: block;
+        font-size: 28px;
+        font-weight: 700;
+        color: $bs-primary;
+        line-height: 1.2;
+        margin-bottom: 4px;
+    }
+
+    &__card-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: $bs-gray;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    &__filters {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        margin-bottom: $bs-admin-spacing;
+        flex-wrap: wrap;
+    }
+
+    &__loading,
+    &__empty {
+        color: $bs-gray;
+        font-size: 13px;
+        padding: $bs-admin-spacing;
+    }
+
+    /* Data table */
+    &__data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+
+        th,
+        td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid $bs-border-light;
+        }
+
+        th {
+            font-weight: 600;
+            color: $bs-dark-soft;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: $bs-off-white;
+        }
+
+        tbody tr {
+            transition: background $bs-admin-transition;
+
+            &:hover {
+                background: $bs-light-gray;
+            }
+        }
+
+        a {
+            color: $bs-primary;
+            text-decoration: none;
+            font-weight: 500;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    /* Pagination */
+    &__pagination {
+        display: flex;
+        gap: 4px;
+        margin-top: $bs-admin-spacing;
+        flex-wrap: wrap;
+    }
+
+    &__page-btn {
+        display: inline-block;
+        min-width: 32px;
+        height: 32px;
+        line-height: 32px;
+        text-align: center;
+        padding: 0 8px;
+        border: 1px solid $bs-border;
+        border-radius: 6px;
+        background: $bs-white;
+        font-size: 13px;
+        font-weight: 600;
+        color: $bs-dark-soft;
+        cursor: pointer;
+        transition: all $bs-admin-transition;
+
+        &:hover {
+            background: $bs-light-gray;
+            border-color: $bs-primary;
+            color: $bs-primary;
+        }
+
+        &--active {
+            background: $bs-primary;
+            border-color: $bs-primary;
+            color: $bs-white;
+
+            &:hover {
+                background: $bs-primary-dark;
+                color: $bs-white;
+            }
+        }
+    }
+
+    /* Actions row */
+    &__actions {
+        display: flex;
+        gap: $bs-admin-spacing-sm;
+        margin-top: $bs-admin-spacing;
+        padding-top: $bs-admin-spacing;
+        border-top: 1px solid $bs-border-light;
+
+        .button {
+            border-radius: 6px;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all $bs-admin-transition;
+            line-height: 1.5;
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+
+        .button-primary {
+            background: $bs-primary;
+            border-color: $bs-primary-dark;
+            color: $bs-white;
+            box-shadow: $bs-shadow-sm;
+
+            &:hover:not(:disabled) {
+                background: $bs-primary-dark;
+                box-shadow: $bs-shadow-primary;
+            }
+        }
+    }
+}

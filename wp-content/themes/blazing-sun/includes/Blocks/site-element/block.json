@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/site-element",
+	"title": "BS Site Element",
+	"category": "blazing-sun",
+	"icon": "admin-site",
+	"description": "One of the theme's own header and footer pieces (logo, menus, search, language switcher, sign-in links, dark mode switch, breadcrumbs, copyright, back to top) for use in block template parts.",
+	"example": {},
+	"keywords": [ "header", "footer", "menu", "logo", "search", "breadcrumbs" ],
+	"attributes": {
+		"element": {
+			"type": "string",
+			"enum": [
+				"logo",
+				"topbar-contact",
+				"main-menu",
+				"top-bar-menu",
+				"footer-menu",
+				"auth-links",
+				"language-switcher",
+				"search",
+				"theme-toggle",
+				"breadcrumbs",
+				"copyright",
+				"back-to-top",
+				"author-profile",
+				"contact-section"
+			],
+			"default": "logo"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

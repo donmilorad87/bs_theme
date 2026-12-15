@@ -1,0 +1,34 @@
+@use "variables" as *;
+
+/* CSS-only tabs: radio inputs + labels + panels (the per-page radio/panel
+ * pairing lives in that page's own SCSS). */
+
+.bs-seo-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: $bs-admin-spacing;
+    border-bottom: 2px solid $bs-border;
+    flex-wrap: wrap;
+
+    &__label {
+        padding: $bs-admin-spacing-sm $bs-admin-spacing;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        color: $bs-gray;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition:
+            color $bs-admin-transition,
+            border-color $bs-admin-transition;
+
+        &:hover {
+            color: $bs-dark;
+        }
+    }
+}
+
+/* Panels: hidden by default, shown via sibling radio state */
+.bs-seo-panel {
+    display: none;
+}

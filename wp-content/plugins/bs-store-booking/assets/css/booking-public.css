@@ -1,0 +1,97 @@
+/* Booking form on a bookable product's page and "My bookings". Colours come from BS Store's public tokens
+   (--bs-store-*, which read the theme's Customizer properties). Mobile first: fields stack, from 560px they share a row. */
+.bs-store-booking {
+	margin: 16px 0;
+}
+
+.bs-store-booking__fields {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.bs-store-booking__legend {
+	margin-bottom: 8px;
+	padding: 0;
+	font-weight: 700;
+}
+
+.bs-store-booking__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	min-width: 0;
+}
+
+.bs-store-booking__field select {
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 10px;
+	border: 1px solid var(--bs-store-line, #d9dce3);
+	border-radius: 4px;
+	background: var(--bs-store-bg, #fff);
+	color: var(--bs-store-fg, #172b4d);
+	font: inherit;
+}
+
+.bs-store-booking__field select:focus-visible {
+	outline: 2px solid var(--bs-store-accent, #ff6b35);
+	outline-offset: 2px;
+}
+
+.bs-store-booking__status {
+	min-height: 1.5em;
+	margin: 12px 0;
+	color: var(--bs-store-muted, #5e6c84);
+}
+
+.bs-store-booking__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+
+.bs-store-booking[aria-busy="true"] select {
+	opacity: 0.6;
+}
+
+@media (min-width: 560px) {
+	.bs-store-booking__fields {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.bs-store-booking__legend {
+		grid-column: 1 / -1;
+	}
+}
+
+.bs-store-booking-account__list {
+	display: grid;
+	gap: 12px;
+	margin: 0 0 24px;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-store-booking-account__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 16px;
+	padding: 12px;
+	border: 1px solid var(--bs-store-line, #d9dce3);
+	border-radius: 6px;
+}
+
+.bs-store-booking-account__item form {
+	margin: 0;
+}
+
+.bs-store-booking-account__status {
+	color: var(--bs-store-muted, #5e6c84);
+}

@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/email-image",
+	"title": "BS Email Image",
+	"category": "blazing-sun",
+	"icon": "format-image",
+	"description": "A picture in an email template.",
+	"keywords": [
+		"email"
+	],
+	"attributes": {
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"alt": {
+			"type": "string",
+			"default": ""
+		},
+		"width": {
+			"type": "number",
+			"default": 536
+		},
+		"href": {
+			"type": "string",
+			"default": ""
+		},
+		"align": {
+			"type": "string",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			],
+			"default": "center"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"editorScript": "bs-email-blocks",
+	"render": "file:./render.php"
+}

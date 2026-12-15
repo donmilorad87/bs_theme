@@ -1,0 +1,93 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/steps",
+	"title": "BS Steps",
+	"category": "blazing-sun",
+	"icon": "editor-ol",
+	"description": "Numbered steps, each with a title, text and an optional image. For how-to guides.",
+	"keywords": [
+		"steps",
+		"how to",
+		"guide",
+		"instructions"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"title": "How to start",
+			"items": [
+				{
+					"title": "Sign up",
+					"text": "Fill in the form."
+				},
+				{
+					"title": "Confirm",
+					"text": "Click the link."
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "items",
+			"label": "Steps",
+			"type": "repeater",
+			"addLabel": "Add step",
+			"fields": [
+				{
+					"key": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "textarea"
+				},
+				{
+					"key": "image",
+					"label": "Image",
+					"type": "image"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

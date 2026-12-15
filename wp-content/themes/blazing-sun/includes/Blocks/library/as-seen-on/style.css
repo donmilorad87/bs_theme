@@ -1,0 +1,97 @@
+.bs-seen {
+	padding: 24px;
+	border-top: 1px solid var(--bs-header-border-color);
+	border-bottom: 1px solid var(--bs-header-border-color);
+	background: var(--bs-menu-sub-hover-bg-color);
+	color: var(--bs-breadcrumb-color);
+}
+
+.bs-seen__inner,
+.bs-seen__list {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 48px;
+	min-width: 0;
+}
+
+.bs-seen__inner {
+	max-width: 1024px;
+	margin: 0 auto;
+}
+
+.bs-seen__list {
+	flex: 0 1 auto;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Two classes so the label beats the theme's own h2 size and colour. */
+.bs-seen .bs-seen__label {
+	flex: none;
+	margin: 0;
+	color: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+/* Logos may shrink so a wide wordmark still fits the row. */
+.bs-seen__logo {
+	display: flex;
+	flex: 0 1 auto;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	max-width: 160px;
+	height: 44px;
+}
+
+.bs-seen__img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+@media (max-width: 991px) {
+	.bs-seen__inner,
+	.bs-seen__list {
+		gap: 32px;
+	}
+}
+
+/* Mobile: three cells per row, the label is the first cell. */
+@media (max-width: 767px) {
+	.bs-seen {
+		padding: 24px 16px;
+	}
+
+	.bs-seen__inner {
+		flex-wrap: wrap;
+		gap: 24px;
+	}
+
+	.bs-seen__list {
+		display: contents;
+	}
+
+	.bs-seen .bs-seen__label,
+	.bs-seen__logo {
+		width: calc((100% - 48px) / 3);
+	}
+
+	.bs-seen .bs-seen__label {
+		font-size: 11px;
+		letter-spacing: 0.14em;
+		text-align: center;
+	}
+
+	.bs-seen__logo {
+		height: 36px;
+	}
+}

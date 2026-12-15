@@ -1,0 +1,47 @@
+#bs_rd_general:checked ~ .bs-admin-layout .bs-admin-nav__item[for=bs_rd_general] {
+    color: #ff6b35;
+    background: #fff;
+    border-left-color: #ff6b35;
+    font-weight: 700;
+}
+
+#bs_rd_general:checked ~ .bs-admin-layout .bs-admin-panel--general {
+    display: block;
+}
+
+#bs_seo_tab_social_icons:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_social_icons"],
+#bs_seo_tab_contact_point:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_contact_point"],
+#bs_seo_tab_robots_txt:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_seo_tab_robots_txt"] {
+    color: #ff6b35;
+    border-bottom-color: #ff6b35;
+}
+
+#bs_seo_tab_social_icons:checked ~ .bs-seo-panel--bs-si {
+    display: block;
+}
+
+#bs_seo_tab_contact_point:checked ~ .bs-seo-panel--contact-point {
+    display: block;
+}
+
+#bs_seo_tab_robots_txt:checked ~ .bs-seo-panel--robots-txt {
+    display: block;
+}
+
+.bs-general-theme-mode {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+.bs-general-theme-mode__option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bs-general-theme-mode--disabled {
+    opacity: 0.6;
+    pointer-events: none;
+}

@@ -1,0 +1,245 @@
+@use "variables" as *;
+
+/* ═══ Optimization-specific styles ═══ */
+
+.bs-optimize-sub-toggle {
+    padding-left: 28px;
+    border-left: 2px solid $bs-border-light;
+    margin-left: 4px;
+}
+
+.bs-optimize-textarea {
+    font-family: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", "Courier New", monospace;
+    font-size: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.bs-optimization-section {
+    .bs-seo-form__actions {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        flex-wrap: wrap;
+    }
+}
+
+#bs_optimization_prewarm {
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+/* ═══ Cache backend (APCu / Redis / Hybrid) ═══ */
+
+.bs-cache-backend {
+    margin-bottom: $bs-admin-spacing-lg;
+
+    /* Long sentence-style options: undo the uppercase field-label look. */
+    .bs-cache-backend__choice {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: 0;
+        color: $bs-dark;
+        cursor: pointer;
+
+        input {
+            margin: 0;
+        }
+
+        em {
+            font-weight: 400;
+            color: $bs-gray;
+        }
+
+        &--unavailable {
+            color: $bs-gray;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.bs-cache-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: $bs-admin-spacing-sm;
+    margin-top: $bs-admin-spacing;
+
+    &-panel {
+        padding: $bs-admin-spacing-sm $bs-admin-spacing;
+        background: $bs-white;
+        border: 1px solid $bs-border;
+        border-radius: $bs-admin-radius;
+
+        h4 {
+            margin: 0 0 $bs-admin-spacing-sm;
+            padding-bottom: 8px;
+            border-bottom: 1px solid $bs-border-light;
+            font-size: 13px;
+            font-weight: 700;
+            color: $bs-dark;
+        }
+
+        em {
+            font-size: 13px;
+            color: $bs-gray;
+        }
+
+        .button {
+            margin-top: $bs-admin-spacing-sm;
+        }
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px $bs-admin-spacing-sm;
+        margin: 0;
+        font-size: 13px;
+
+        dt {
+            color: $bs-gray;
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 600;
+            color: $bs-dark;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+/* ═══ Tabs (generic look comes from _admin-shared/_tabs.scss) ═══ */
+
+/* Hidden visually but still focusable, so the tabs work from the keyboard. */
+.bs-optimization-section > .bs-seo-tabs__radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@each $tab,
+    $panel
+        in (object_cache: object-cache, page_cache: page-cache, assets: assets, images: images, cdn: cdn, debug: debug)
+{
+    #bs_opt_tab_#{$tab}:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_opt_tab_#{$tab}"] {
+        color: $bs-primary;
+        border-bottom-color: $bs-primary;
+    }
+
+    #bs_opt_tab_#{$tab}:focus-visible ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_opt_tab_#{$tab}"] {
+        outline: 2px solid $bs-primary;
+        outline-offset: -2px;
+    }
+
+    #bs_opt_tab_#{$tab}:checked ~ .bs-seo-panel--#{$panel} {
+        display: block;
+    }
+}
+
+.bs-optimization-section {
+    > .bs-seo-form__actions {
+        margin-top: $bs-admin-spacing;
+    }
+
+    .bs-seo-field__hint--warning {
+        color: #b45309;
+    }
+
+    .bs-seo-field__hint--error {
+        color: #dc2626;
+    }
+}
+
+/* ═══ CDN tab ═══ */
+
+.bs-cdn {
+    &__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: $bs-admin-spacing;
+    }
+
+    /* The radio stays focusable; the pill next to it is what people see. */
+    &__tab {
+        cursor: pointer;
+
+        input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        span {
+            display: block;
+            padding: 8px 14px;
+            border: 1px solid $bs-border;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: $bs-dark;
+            background: $bs-white;
+        }
+
+        input:checked + span {
+            border-color: $bs-primary;
+            background: $bs-primary;
+            color: $bs-white;
+        }
+
+        input:focus-visible + span {
+            outline: 2px solid $bs-primary;
+            outline-offset: 2px;
+        }
+    }
+
+    &__status {
+        min-height: 20px;
+        margin: $bs-admin-spacing-sm 0 0;
+        font-size: 13px;
+        color: $bs-gray;
+    }
+}
+
+/* ═══ Static cache: how pages are being served ═══ */
+
+.bs-static-status {
+    margin: 0 0 $bs-admin-spacing;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+
+    li {
+        margin: 0 0 6px;
+        padding-left: 22px;
+        position: relative;
+        color: $bs-dark;
+
+        &::before {
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+    }
+
+    .is-on::before {
+        content: "✓";
+        color: #15803d;
+    }
+
+    .is-off {
+        color: $bs-gray;
+
+        &::before {
+            content: "–";
+        }
+    }
+}

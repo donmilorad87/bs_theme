@@ -1,0 +1,95 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/timeline",
+	"title": "BS Timeline",
+	"category": "blazing-sun",
+	"icon": "backup",
+	"description": "Dated milestones on a vertical line, for About us and history pages.",
+	"keywords": [
+		"timeline",
+		"history",
+		"milestones",
+		"about"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"title": "Our story",
+			"items": [
+				{
+					"date": "2019",
+					"title": "Founded",
+					"text": "Two people and a laptop."
+				},
+				{
+					"date": "2026",
+					"title": "Today",
+					"text": "A growing team."
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "items",
+			"label": "Milestones",
+			"type": "repeater",
+			"addLabel": "Add milestone",
+			"fields": [
+				{
+					"key": "date",
+					"label": "Date",
+					"type": "text"
+				},
+				{
+					"key": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "textarea"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

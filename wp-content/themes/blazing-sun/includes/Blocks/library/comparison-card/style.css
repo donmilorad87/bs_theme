@@ -1,0 +1,131 @@
+/* The card shell shared by the info, fact, link, steps and comparison cards. */
+.bs-icard {
+	padding: 24px;
+	border: 1px solid var(--bs-header-border-color);
+	border-radius: 16px;
+	background: var(--bs-menu-sub-hover-bg-color);
+}
+
+.bs-icard__head {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 20px;
+}
+
+.bs-icard__icon {
+	flex: 0 0 48px;
+	width: 48px;
+	height: 48px;
+	padding: 10px;
+	border-radius: 12px;
+	background: var(--bs-body-bg-color);
+	object-fit: contain;
+}
+
+.bs-icard__eyebrow {
+	margin: 0 0 2px;
+	color: var(--bs-topbar-bg-color);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.bs-icard__title {
+	margin: 0;
+	font-size: 22px;
+	text-transform: none;
+}
+
+.bs-icard__subtitle {
+	margin: 4px 0 0;
+	color: var(--bs-breadcrumb-color);
+	font-size: 14px;
+}
+
+.bs-icard__body {
+	color: var(--bs-paragraph-color);
+}
+
+.bs-icard__note {
+	margin: 16px 0 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--bs-header-border-color);
+	color: var(--bs-breadcrumb-color);
+	font-size: 13px;
+}
+
+.bs-icard__cell {
+	padding: 16px;
+	border: 1px solid var(--bs-header-border-color);
+	border-radius: 12px;
+	background: var(--bs-body-bg-color);
+}
+
+.bs-icard__cell-title {
+	margin: 0;
+	color: var(--bs-menu-top-color);
+	font-size: 16px;
+	font-weight: 700;
+	text-transform: none;
+}
+
+.bs-icard__cell-text {
+	margin: 4px 0 0;
+	font-size: 14px;
+}
+
+.bs-icard__label {
+	margin: 0 0 4px;
+	color: var(--bs-breadcrumb-color);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.bs-icard__grid {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.bs-comparison-card__rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-comparison-card__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 24px;
+	padding: 14px 0;
+	border-top: 1px solid var(--bs-header-border-color);
+}
+
+.bs-comparison-card__name {
+	flex: 1 1 160px;
+	color: var(--bs-menu-top-color);
+	font-weight: 700;
+}
+
+.bs-comparison-card__cell {
+	flex: 0 1 120px;
+}
+
+.bs-comparison-card__value {
+	color: var(--bs-menu-top-color);
+	font-weight: 600;
+}
+
+.bs-comparison-card__stars {
+	color: #e0a100;
+	letter-spacing: 2px;
+}
+
+.bs-comparison-card__stars-off {
+	color: var(--bs-header-border-color);
+}

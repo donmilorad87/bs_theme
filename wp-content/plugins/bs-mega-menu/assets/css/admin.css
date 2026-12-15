@@ -1,0 +1,28 @@
+/* BS Mega Menu — the builder itself. Page chrome, buttons and fields come from bs-admin.css (the shared Blazing Sun admin look). */
+.bs-mega-menu-builder__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.bs-mega-menu-builder__status { color: var(--bs-gray); font-size: 13px; }
+.bs-mega-menu-builder__status--error { color: var(--bs-error); font-weight: 600; }
+.bs-mega-menu-builder__empty { margin: 0; color: var(--bs-gray); }
+.bs-mega-menu-builder__tree,
+.bs-mega-menu-builder__children { margin: 0; padding: 0; list-style: none; }
+.bs-mega-menu-builder__children { margin-left: 28px; }
+.bs-mega-menu-builder__item { margin: 8px 0; }
+.bs-mega-menu-builder__row {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+	padding: 10px 12px;
+	background: var(--bs-off-white); border: 1px solid var(--bs-border); border-left: 4px solid var(--bs-border); border-radius: 8px;
+}
+.bs-mega-menu-builder__item--category > .bs-mega-menu-builder__row { border-left-color: var(--bs-primary); background: #fff; }
+.bs-mega-menu-builder__item--group > .bs-mega-menu-builder__row { border-left-color: var(--bs-dark-soft); }
+.bs-mega-menu-builder__row.is-drop-target { outline: 2px dashed var(--bs-primary); outline-offset: 1px; }
+.bs-mega-menu-builder__handle { cursor: grab; color: var(--bs-gray); }
+.bs-mega-menu-builder__type { min-width: 66px; color: var(--bs-dark-soft); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+.bs-admin-page .bs-mega-menu-builder__field { flex: 1 1 140px; min-width: 0; max-width: 100%; }
+.bs-admin-page .bs-mega-menu-builder__field--url { flex-basis: 220px; }
+.bs-admin-page .bs-mega-menu-builder__field--badge,
+.bs-admin-page .bs-mega-menu-builder__field--icon { flex: 0 1 120px; }
+.bs-mega-menu-builder__actions { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+@media (max-width: 782px) {
+	.bs-mega-menu-builder__children { margin-left: 12px; }
+	.bs-admin-page .bs-mega-menu-builder__field { flex-basis: 100%; }
+}

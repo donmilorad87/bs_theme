@@ -1,0 +1,97 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/feature-cards",
+	"title": "BS Feature Cards",
+	"category": "blazing-sun",
+	"icon": "screenoptions",
+	"description": "An optional heading and intro, then cards with an icon, a title and a short text.",
+	"keywords": [
+		"features",
+		"cards",
+		"trust",
+		"benefits"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"title": "Why readers trust us",
+			"items": [
+				{
+					"title": "Independent",
+					"text": "Nobody pays for a place."
+				},
+				{
+					"title": "Checked",
+					"text": "A second person reads every page."
+				},
+				{
+					"title": "Up to date",
+					"text": "Reviewed on a schedule."
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "items",
+			"label": "Cards",
+			"type": "repeater",
+			"addLabel": "Add card",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Icon",
+					"type": "image"
+				},
+				{
+					"key": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

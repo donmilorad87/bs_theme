@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/countdown",
+	"title": "BS Countdown",
+	"category": "blazing-sun",
+	"icon": "clock",
+	"description": "Counts down the days, hours, minutes and seconds to a date.",
+	"keywords": [
+		"countdown",
+		"timer",
+		"date",
+		"launch"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"date": {
+			"type": "string",
+			"default": ""
+		},
+		"doneText": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"title": "Launch in",
+			"date": "2099-12-31 00:00"
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "date",
+			"label": "Date and time",
+			"type": "text",
+			"help": "For example 2027-01-31 18:00, in the site's time zone."
+		},
+		{
+			"key": "doneText",
+			"label": "Text shown when the time is up",
+			"type": "text"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "blazing-sun/library-view"
+}

@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/table",
+	"title": "BS Table",
+	"category": "blazing-sun",
+	"icon": "editor-table",
+	"description": "A simple responsive table. One row per line, cells separated by a vertical bar.",
+	"keywords": [
+		"table",
+		"data",
+		"comparison"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"rows": {
+			"type": "string",
+			"default": ""
+		},
+		"headerRow": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"rows": "Plan | Price\nBasic | 5\nPro | 15"
+		}
+	},
+	"bsFields": [
+		{
+			"key": "caption",
+			"label": "Caption",
+			"type": "text"
+		},
+		{
+			"key": "rows",
+			"label": "Rows",
+			"type": "textarea",
+			"help": "One row per line. Separate cells with | for example: Name | Price | Notes"
+		},
+		{
+			"key": "headerRow",
+			"label": "First row is the header",
+			"type": "toggle"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

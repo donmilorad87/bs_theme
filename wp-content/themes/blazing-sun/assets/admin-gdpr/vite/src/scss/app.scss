@@ -1,0 +1,162 @@
+@use "base";
+@use "variables" as *;
+
+/* GDPR page: CSS-only tabs (same pattern as the Optimization page). */
+.bs-gdpr .bs-seo-tabs__radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@each $tab in (categories, banner, compliance, log, requests) {
+    #bs_gdpr_tab_#{$tab}:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_gdpr_tab_#{$tab}"] {
+        color: $bs-primary;
+        border-bottom-color: $bs-primary;
+    }
+
+    #bs_gdpr_tab_#{$tab}:focus-visible ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_gdpr_tab_#{$tab}"] {
+        outline: 2px solid $bs-primary;
+        outline-offset: 2px;
+    }
+
+    #bs_gdpr_tab_#{$tab}:checked ~ .bs-seo-panel--#{$tab} {
+        display: block;
+    }
+}
+
+.bs-gdpr {
+    .bs-seo-field__hint {
+        margin-bottom: 0;
+    }
+
+    .button {
+        border-radius: 6px;
+    }
+
+    .bs-seo-form__input--small {
+        max-width: 120px;
+    }
+}
+
+/* One category with its sub-options. */
+.bs-gdpr-cat {
+    margin-bottom: $bs-admin-spacing;
+    padding: $bs-admin-spacing;
+    border: 1px solid $bs-border;
+    border-left: 4px solid $bs-primary;
+    border-radius: $bs-admin-radius;
+    background: $bs-off-white;
+
+    &__head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $bs-admin-spacing-sm;
+        align-items: flex-end;
+        margin-bottom: $bs-admin-spacing;
+
+        .bs-seo-field {
+            flex: 1 1 240px;
+            margin-bottom: 0;
+        }
+    }
+
+    &__note {
+        font-size: 12px;
+        font-weight: 600;
+        color: $bs-success;
+    }
+}
+
+.bs-gdpr-builtin {
+    margin: 0 0 $bs-admin-spacing-sm;
+    padding: 0;
+    list-style: none;
+
+    li {
+        margin: 0 0 6px;
+        padding: 8px 14px;
+        border: 1px dashed $bs-border;
+        border-radius: 6px;
+        font-size: 13px;
+        color: $bs-gray;
+    }
+
+    strong {
+        color: $bs-dark;
+    }
+}
+
+/* One sub-option: closed it is a single line, open it shows its fields. */
+.bs-gdpr-svc {
+    margin-bottom: 8px;
+    border: 1px solid $bs-border;
+    border-radius: 6px;
+    background: $bs-white;
+
+    summary {
+        padding: 10px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: $bs-dark;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid $bs-primary;
+            outline-offset: 2px;
+        }
+    }
+
+    &__body {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $bs-admin-spacing-sm $bs-admin-spacing;
+        padding: 4px 14px 14px;
+
+        @media (min-width: 783px) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .bs-seo-field {
+            margin-bottom: 0;
+        }
+    }
+
+    &__wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.bs-gdpr-choice {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: $bs-admin-spacing-sm;
+    font-size: 13px;
+    color: $bs-dark;
+
+    input {
+        margin-top: 3px;
+    }
+
+    small {
+        display: block;
+        color: $bs-gray;
+    }
+}
+
+.bs-gdpr-log {
+    overflow-x: auto;
+
+    table {
+        border-radius: 6px;
+    }
+}
+
+.bs-gdpr-list {
+    margin: 0 0 $bs-admin-spacing;
+    padding-left: 18px;
+    list-style: disc;
+    font-size: 13px;
+    line-height: 1.7;
+    color: $bs-dark-soft;
+}

@@ -1,4 +1,4 @@
-FROM mysql:9.5
+FROM mysql:latest
 
 RUN mkdir -p /var/log/mysql && chown mysql:mysql /var/log/mysql
 

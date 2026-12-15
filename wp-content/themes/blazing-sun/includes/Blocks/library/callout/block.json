@@ -1,0 +1,83 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/callout",
+	"title": "BS Callout",
+	"category": "blazing-sun",
+	"icon": "megaphone",
+	"description": "A highlighted box for a tip, a note, a warning or a key point.",
+	"keywords": [
+		"tip",
+		"note",
+		"warning",
+		"highlight",
+		"box"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "tip"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"variant": "tip",
+			"title": "Tip",
+			"text": "A short piece of advice."
+		}
+	},
+	"bsFields": [
+		{
+			"key": "variant",
+			"label": "Kind",
+			"type": "select",
+			"options": [
+				{
+					"label": "Tip",
+					"value": "tip"
+				},
+				{
+					"label": "Note",
+					"value": "note"
+				},
+				{
+					"label": "Warning",
+					"value": "warning"
+				},
+				{
+					"label": "Highlight",
+					"value": "highlight"
+				}
+			]
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Text",
+			"type": "textarea"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

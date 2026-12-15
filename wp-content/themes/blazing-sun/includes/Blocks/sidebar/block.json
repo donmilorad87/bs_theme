@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/sidebar",
+	"title": "BS Sidebar",
+	"category": "blazing-sun",
+	"icon": "align-pull-left",
+	"description": "The left or right sidebar of the page layout, for block templates. It shows the page's own sidebar content or the global sidebar (Appearance → Sidebars); the blocks inside it are shown when neither has content.",
+	"keywords": [ "sidebar", "aside", "layout" ],
+	"attributes": {
+		"position": {
+			"type": "string",
+			"enum": [ "left", "right" ],
+			"default": "left"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"inserter": false
+	},
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

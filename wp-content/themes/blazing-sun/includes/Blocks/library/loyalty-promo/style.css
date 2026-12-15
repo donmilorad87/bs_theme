@@ -1,0 +1,131 @@
+/* Shared by every loyalty block. */
+.bs-loy {
+	padding: 40px 0;
+}
+
+.bs-loy__head {
+	max-width: 720px;
+	margin: 0 auto 28px;
+	text-align: center;
+}
+
+.bs-loy__eyebrow {
+	margin: 0 0 8px;
+	color: var(--bs-topbar-bg-color);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.bs-loy__title {
+	margin: 0;
+	font-size: clamp(28px, 3.4vw, 40px);
+}
+
+.bs-loy__desc {
+	margin-top: 10px;
+	color: var(--bs-breadcrumb-color);
+}
+
+.bs-loy__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 12px;
+}
+
+.bs-loy__badge {
+	padding: 5px 10px;
+	border-radius: 8px;
+	background: var(--bs-topbar-bg-color);
+	color: var(--bs-topbar-text1-color);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.bs-loy__badge--alt {
+	border: 1px solid var(--bs-header-border-color);
+	background: var(--bs-body-bg-color);
+	color: var(--bs-menu-top-color);
+}
+
+.bs-loy__card {
+	border: 1px solid var(--bs-header-border-color);
+	border-radius: 16px;
+	background: var(--bs-menu-sub-hover-bg-color);
+}
+
+.bs-loy__card-title {
+	margin: 0;
+	font-size: 16px;
+	text-transform: none;
+}
+
+.bs-loy__card-text {
+	margin: 4px 0 0;
+	color: var(--bs-breadcrumb-color);
+	font-size: 14px;
+}
+
+.bs-loy__icon {
+	display: block;
+	width: 48px;
+	height: 48px;
+	padding: 10px;
+	border-radius: 12px;
+	background: var(--bs-body-bg-color);
+	object-fit: contain;
+}
+
+.bs-loy-promo__card {
+	position: relative;
+	overflow: hidden;
+	min-height: 210px;
+	border-radius: 18px;
+	background: linear-gradient(135deg, var(--bs-topbar-bg-color), var(--bs-form-submit-hover-color));
+}
+
+/* The picture sits on the right and fades into the card colour. */
+.bs-loy-promo__img {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 60%;
+	height: 100%;
+	object-fit: cover;
+	mask-image: linear-gradient(90deg, transparent, #000 60%);
+}
+
+.bs-loy-promo__content {
+	position: relative;
+	max-width: 560px;
+	padding: 44px 32px;
+}
+
+.bs-loy-promo__label {
+	display: inline-block;
+	padding: 6px 14px;
+	border-radius: 8px;
+	background: var(--bs-topbar-text1-color);
+	color: var(--bs-topbar-bg-color);
+	font-size: 12.5px;
+	font-weight: 700;
+}
+
+/* Above the theme's own heading and paragraph colours. */
+.bs-loy-promo .bs-loy-promo__title,
+.bs-loy-promo .bs-loy-promo__text {
+	color: var(--bs-topbar-text1-color);
+}
+
+.bs-loy-promo__title {
+	margin: 16px 0 0;
+	font-size: clamp(30px, 4.4vw, 50px);
+	line-height: 1.1;
+}
+
+.bs-loy-promo__text {
+	max-width: 320px;
+	margin: 12px 0 0;
+}

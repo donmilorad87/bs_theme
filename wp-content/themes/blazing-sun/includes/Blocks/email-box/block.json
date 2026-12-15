@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/email-box",
+	"title": "BS Email Box",
+	"category": "blazing-sun",
+	"icon": "editor-code",
+	"description": "A highlighted box: a large code (such as an activation code) or a quoted message.",
+	"keywords": [
+		"email"
+	],
+	"attributes": {
+		"content": {
+			"type": "string",
+			"default": ""
+		},
+		"variant": {
+			"type": "string",
+			"enum": [
+				"code",
+				"quote"
+			],
+			"default": "code"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"editorScript": "bs-email-blocks",
+	"render": "file:./render.php"
+}

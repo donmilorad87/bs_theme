@@ -1,0 +1,207 @@
+@use "variables" as *;
+
+/* Form + field primitives used by every settings page (General, Blog,
+ * Optimization, SEO, ...). The `bs-seo-` prefix is historical. */
+
+/* ═══ SEO Form ═══ */
+
+.bs-seo-form {
+    background: $bs-white;
+    border: 1px solid $bs-border;
+    border-radius: $bs-admin-radius;
+    padding: $bs-admin-spacing-lg $bs-admin-spacing;
+
+    &__input {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid $bs-border;
+        border-radius: 6px;
+        font-size: 13px;
+        line-height: 1.5;
+        background: $bs-white;
+        color: $bs-dark;
+        transition:
+            border-color $bs-admin-transition,
+            box-shadow $bs-admin-transition;
+        box-sizing: border-box;
+
+        &:focus {
+            outline: none;
+            border-color: $bs-primary;
+            box-shadow: 0 0 0 3px rgba($bs-primary, 0.1);
+        }
+
+        &::placeholder {
+            color: $bs-gray-light;
+        }
+
+        &--small {
+            max-width: 200px;
+        }
+
+        &--search {
+            max-width: 260px;
+        }
+    }
+
+    &__textarea {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid $bs-border;
+        border-radius: 6px;
+        font-size: 13px;
+        line-height: 1.6;
+        background: $bs-white;
+        color: $bs-dark;
+        resize: vertical;
+        font-family: inherit;
+        box-sizing: border-box;
+        transition:
+            border-color $bs-admin-transition,
+            box-shadow $bs-admin-transition;
+
+        &:focus {
+            outline: none;
+            border-color: $bs-primary;
+            box-shadow: 0 0 0 3px rgba($bs-primary, 0.1);
+        }
+
+        &::placeholder {
+            color: $bs-gray-light;
+        }
+    }
+
+    &__select {
+        min-width: 150px;
+        padding: 8px 32px 8px 12px;
+        border: 1px solid $bs-border;
+        border-radius: 6px;
+        font-size: 13px;
+        background: $bs-white;
+        color: $bs-dark;
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+
+        &:focus {
+            outline: none;
+            border-color: $bs-primary;
+            box-shadow: 0 0 0 3px rgba($bs-primary, 0.1);
+        }
+    }
+
+    &__preview {
+        width: 100%;
+        max-height: 300px;
+        padding: 12px;
+        border: 1px solid $bs-border;
+        border-radius: 6px;
+        background: $bs-off-white;
+        font-size: 12px;
+        font-family: monospace;
+        color: $bs-dark-soft;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+        box-sizing: border-box;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        margin-top: $bs-admin-spacing;
+        padding-top: $bs-admin-spacing;
+        border-top: 1px solid $bs-border-light;
+
+        .button {
+            border-radius: 6px;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all $bs-admin-transition;
+            line-height: 1.5;
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+
+        .button-primary {
+            background: $bs-primary;
+            border-color: $bs-primary-dark;
+            color: $bs-white;
+            box-shadow: $bs-shadow-sm;
+
+            &:hover:not(:disabled) {
+                background: $bs-primary-dark;
+                box-shadow: $bs-shadow-primary;
+            }
+
+            &:focus {
+                box-shadow: 0 0 0 3px rgba($bs-primary, 0.25);
+            }
+        }
+    }
+
+    &__status {
+        margin-left: $bs-admin-spacing-sm;
+        font-size: 13px;
+        color: $bs-gray;
+    }
+}
+
+/* ═══ SEO Field ═══ */
+
+.bs-seo-field {
+    margin-bottom: $bs-admin-spacing;
+
+    label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: $bs-dark-soft;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    &__placeholders {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+    }
+
+    &__hint {
+        font-size: 12px;
+        color: $bs-gray;
+        margin-top: 4px;
+    }
+
+    &__readonly-url {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+
+        input[readonly] {
+            background: $bs-off-white;
+            color: $bs-gray;
+            cursor: default;
+        }
+    }
+
+    &--toggle {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing;
+
+        > label {
+            margin-bottom: 0;
+        }
+    }
+}

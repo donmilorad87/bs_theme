@@ -51,8 +51,9 @@ configure_wp() {
     echo "[entrypoint] Setting WP constants in wp-config.php..."
     wp config set WP_HOME "${LOCALE_URL}" --allow-root --path="${WP_PATH}"
     wp config set WP_SITEURL "${LOCALE_URL}" --allow-root --path="${WP_PATH}"
-    wp config set WP_DEBUG true --raw --allow-root --path="${WP_PATH}"
-    wp config set WP_DEBUG_LOG true --raw --allow-root --path="${WP_PATH}"
+    # Debug mode is opt-in (WP_DEBUG=true in .env); never on by default.
+    wp config set WP_DEBUG "${WP_DEBUG:-false}" --raw --allow-root --path="${WP_PATH}"
+    wp config set WP_DEBUG_LOG "${WP_DEBUG:-false}" --raw --allow-root --path="${WP_PATH}"
     wp config set WP_CACHE true --raw --allow-root --path="${WP_PATH}"
     wp config set WP_CACHE_KEY_SALT "bs_$(hostname)_" --allow-root --path="${WP_PATH}"
 }
@@ -61,7 +62,9 @@ install_object_cache() {
     local src="/usr/src/wordpress/wp-content/object-cache.php"
     local dest="${WP_PATH}/wp-content/object-cache.php"
 
-    if [ -f "$src" ] && [ ! -f "$dest" ]; then
+    # Also replaces an outdated copy: wp-content lives in a volume, so a
+    # drop-in installed by an older image would otherwise stay forever.
+    if [ -f "$src" ] && ! cmp -s "$src" "$dest"; then
         echo "[entrypoint] Installing object-cache.php drop-in..."
         cp "$src" "$dest"
         chown www-data:www-data "$dest"
@@ -90,13 +93,13 @@ install_wp_core() {
 }
 
 install_theme() {
-    if wp theme is-installed ct-custom --allow-root --path="${WP_PATH}" 2>/dev/null; then
-        echo "[entrypoint] CT Custom theme found, activating..."
-        wp theme activate ct-custom --allow-root --path="${WP_PATH}"
+    if wp theme is-installed blazing-sun --allow-root --path="${WP_PATH}" 2>/dev/null; then
+        echo "[entrypoint] Blazing Sun theme found, activating..."
+        wp theme activate blazing-sun --allow-root --path="${WP_PATH}"
         return 0
     fi
 
-    echo "[entrypoint] CT Custom theme not found, falling back to twentytwentyfive..."
+    echo "[entrypoint] Blazing Sun theme not found, falling back to twentytwentyfive..."
     if wp theme is-installed twentytwentyfive --allow-root --path="${WP_PATH}" 2>/dev/null; then
         echo "[entrypoint] Theme twentytwentyfive already installed, activating..."
         wp theme activate twentytwentyfive --allow-root --path="${WP_PATH}"
@@ -119,20 +122,22 @@ fix_permissions() {
     mkdir -p "${WP_PATH}/wp-content/plugins"
     mkdir -p "${WP_PATH}/wp-content/themes"
     mkdir -p "${WP_PATH}/wp-content/upgrade"
-    mkdir -p "${WP_PATH}/wp-content/themes/ct-custom/assets/fonts"
-    mkdir -p "${WP_PATH}/wp-content/themes/ct-custom/translations"
+    mkdir -p "${WP_PATH}/wp-content/themes/blazing-sun/assets/fonts"
+    mkdir -p "${WP_PATH}/wp-content/themes/blazing-sun/translations"
 
     # With HOST_UID matching www-data, chown is mainly to align any
     # stale volume files from older builds.
     chown -R www-data:www-data "${WP_PATH}/wp-content"
-    find "${WP_PATH}/wp-content" -type d -exec chmod 775 {} \;
-    find "${WP_PATH}/wp-content" -type f -exec chmod 664 {} \;
+    # vendor/ and node_modules/ are skipped: chmod 664 strips the execute bit
+    # from their bin scripts (vite, phpunit, ...) on the host bind mount.
+    find "${WP_PATH}/wp-content" \( -name node_modules -o -name vendor \) -prune -o -type d -exec chmod 775 {} +
+    find "${WP_PATH}/wp-content" \( -name node_modules -o -name vendor \) -prune -o -type f -exec chmod 664 {} +
 
     # Writable directories: PHP-FPM (www-data) must write here.
     # SGID ensures new files inherit the group.
     local writable_dirs="
-        ${WP_PATH}/wp-content/themes/ct-custom/translations
-        ${WP_PATH}/wp-content/themes/ct-custom/assets/fonts
+        ${WP_PATH}/wp-content/themes/blazing-sun/translations
+        ${WP_PATH}/wp-content/themes/blazing-sun/assets/fonts
         ${WP_PATH}/wp-content/uploads
     "
     for dir in $writable_dirs; do
@@ -147,7 +152,7 @@ fix_permissions() {
 }
 
 install_composer_deps() {
-    local theme_dir="${WP_PATH}/wp-content/themes/ct-custom"
+    local theme_dir="${WP_PATH}/wp-content/themes/blazing-sun"
 
     if [ ! -f "${theme_dir}/composer.json" ]; then
         echo "[entrypoint] No composer.json in theme, skipping Composer install."
@@ -155,8 +160,25 @@ install_composer_deps() {
     fi
 
     echo "[entrypoint] Installing Composer dependencies in theme..."
-    composer install --no-dev --no-interaction --working-dir="${theme_dir}" 2>&1
+    # Dev packages stay installed: the theme folder is a bind mount shared with
+    # the host, and --no-dev would delete PHPUnit from it on every start.
+    composer install --no-interaction --working-dir="${theme_dir}" 2>&1
     echo "[entrypoint] Composer dependencies installed."
+}
+
+write_stack_versions_log() {
+    local log="/var/log/bs-stack-versions.log"
+    {
+        echo "─── Blazing Sun stack — $(date -u +'%Y-%m-%dT%H:%M:%SZ') ───"
+        echo "PHP:      $(php -v | head -1)"
+        echo "WP-CLI:   $(wp --version --allow-root --path="${WP_PATH}" 2>/dev/null | head -1)"
+        echo "WP core:  $(wp core version --allow-root --path="${WP_PATH}" 2>/dev/null || echo 'unknown')"
+        echo "APCu:     $(php -r 'echo phpversion("apcu") ?: "missing";')"
+        echo "Redis:    $(php -r 'echo phpversion("redis") ?: "missing";')"
+        echo "Cache:    ${WORDPRESS_CACHE_BACKEND:-apcu}"
+        echo ""
+    } >> "$log" 2>/dev/null || true
+    echo "[entrypoint] Stack version banner written to $log"
 }
 
 setup_wordpress() {
@@ -171,6 +193,7 @@ setup_wordpress() {
     install_composer_deps
     install_plugins
     fix_permissions
+    write_stack_versions_log
     echo "[entrypoint] WordPress setup complete!"
 }
 

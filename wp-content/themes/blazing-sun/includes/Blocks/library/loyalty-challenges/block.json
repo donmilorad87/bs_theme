@@ -1,0 +1,126 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/loyalty-challenges",
+	"title": "BS Loyalty: Challenges",
+	"category": "blazing-sun",
+	"icon": "flag",
+	"description": "A sideways-scrolling row of challenge cards: icon, name, text and badges. Can mark them all as completed.",
+	"keywords": [
+		"loyalty",
+		"rewards",
+		"challenges",
+		"tasks",
+		"carousel"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"completed": {
+			"type": "boolean",
+			"default": false
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"title": "Pending challenges",
+			"items": [
+				{
+					"title": "Write a review",
+					"text": "Rate something you tried",
+					"badge": "+6 points"
+				},
+				{
+					"title": "Comment",
+					"text": "Reply on a post",
+					"badge": "+3 points"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "eyebrow",
+			"label": "Small label above the title",
+			"type": "text"
+		},
+		{
+			"key": "title",
+			"label": "Title",
+			"type": "text"
+		},
+		{
+			"key": "text",
+			"label": "Intro text",
+			"type": "textarea"
+		},
+		{
+			"key": "completed",
+			"label": "Show as completed (adds a check mark)",
+			"type": "toggle"
+		},
+		{
+			"key": "items",
+			"label": "Challenges",
+			"type": "repeater",
+			"addLabel": "Add challenge",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Icon",
+					"type": "image"
+				},
+				{
+					"key": "title",
+					"label": "Name",
+					"type": "text"
+				},
+				{
+					"key": "text",
+					"label": "Text",
+					"type": "text"
+				},
+				{
+					"key": "badge",
+					"label": "Badge, for example +20 points",
+					"type": "text"
+				},
+				{
+					"key": "badge2",
+					"label": "Second badge, for example 5 coins",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "blazing-sun/library-view"
+}

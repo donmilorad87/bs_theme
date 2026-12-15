@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/popup",
+	"title": "BS Popup",
+	"category": "blazing-sun",
+	"icon": "welcome-widgets-menus",
+	"description": "A button that opens a popup holding any blocks. Centred popups blur the page and block scrolling; corner popups leave the page usable.",
+	"example": { "attributes": {"title": "Newsletter", "buttonText": "Open popup"} },
+	"keywords": [ "popup", "modal", "dialog", "overlay" ],
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "Open"
+		},
+		"position": {
+			"type": "string",
+			"enum": [ "center", "top-left", "top-right", "bottom-left", "bottom-right" ],
+			"default": "center"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

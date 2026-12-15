@@ -1,0 +1,274 @@
+/* Seller dashboard ("My shop") and shop pages of BS Marketplace. Colours come from BS Store's public tokens
+   (--bs-store-*, which read the theme's Customizer properties). Mobile first: one column, from 560px fields share rows. */
+.bs-mp-form__group {
+	min-width: 0;
+	margin: 0 0 24px;
+	padding: 16px;
+	border: 1px solid var(--bs-store-line, #d9dce3);
+	border-radius: 6px;
+}
+
+.bs-mp-form__group legend {
+	padding: 0 6px;
+	font-weight: 700;
+}
+
+.bs-mp-form__row,
+.bs-mp-form__files {
+	display: grid;
+	gap: 12px;
+}
+
+.bs-mp-status {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border-left: 4px solid var(--bs-store-warn, #b26a00);
+	background: var(--bs-store-bg, #fff);
+}
+
+.bs-mp-status--rejected,
+.bs-mp-status--suspended {
+	border-left-color: var(--bs-store-bad, #b3261e);
+}
+
+.bs-mp-tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin: 16px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-mp-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px;
+	border: 1px solid var(--bs-store-line, #d9dce3);
+	border-radius: 6px;
+}
+
+.bs-mp-tile__label {
+	color: var(--bs-store-muted, #5e6c84);
+	font-size: 0.875em;
+}
+
+.bs-mp-tile__value {
+	font-size: 1.25em;
+	overflow-wrap: anywhere;
+}
+
+.bs-mp-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-mp-list li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--bs-store-line, #d9dce3);
+}
+
+/* Wide tables scroll inside their box instead of widening the page (the layout's grid column may shrink). */
+.bs-mp .bs-store-account__content {
+	min-width: 0;
+}
+
+.bs-mp-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.bs-mp-table td {
+	vertical-align: middle;
+}
+
+.bs-mp-thumb {
+	margin-right: 8px;
+	vertical-align: middle;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.bs-mp-qty {
+	width: 6em;
+}
+
+.bs-mp-images {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-mp-images li {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.bs-mp-images img {
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.bs-mp-facts {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 4px 16px;
+	margin: 16px 0;
+}
+
+.bs-mp-facts dd {
+	margin: 0;
+}
+
+.bs-mp-address address {
+	font-style: normal;
+}
+
+.bs-mp-delete {
+	margin-top: 24px;
+}
+
+.bs-mp-shop__banner img {
+	display: block;
+	width: 100%;
+	max-height: 280px;
+	object-fit: cover;
+	border-radius: 6px;
+}
+
+.bs-mp-sold-by {
+	margin: 0 0 12px;
+	color: var(--bs-store-muted, #5e6c84);
+}
+
+@media (min-width: 560px) {
+	.bs-mp-form__row,
+	.bs-mp-form__files {
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	}
+
+	.bs-mp-tiles {
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	}
+}
+
+/* BS Exchange: the two items, list tabs, choices of the offer and checkout forms. */
+.bs-mp-swap {
+	display: grid;
+	gap: 12px;
+	margin: 16px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-mp-swap__item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	padding: 12px;
+	border: 1px solid var(--bs-store-line, #d9dce3);
+	border-radius: 6px;
+	overflow-wrap: anywhere;
+}
+
+.bs-mp-offer-target {
+	margin: 0 0 16px;
+}
+
+.bs-mp-swap__image {
+	width: 96px;
+	height: 96px;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.bs-mp-tabs ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 16px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-mp-tabs a {
+	display: inline-block;
+	padding: 8px 12px;
+	border: 1px solid var(--bs-store-line, #d9dce3);
+	border-radius: 999px;
+	text-decoration: none;
+}
+
+.bs-mp-tabs a[aria-current="page"] {
+	border-color: currentcolor;
+	font-weight: 700;
+}
+
+.bs-mp-radios {
+	display: grid;
+	gap: 8px;
+	min-width: 0;
+	margin: 0 0 16px;
+	padding: 0;
+	border: 0;
+}
+
+.bs-mp-form__group.bs-mp-radios {
+	padding: 16px;
+	border: 1px solid var(--bs-store-line, #d9dce3);
+}
+
+.bs-mp-radios legend {
+	font-weight: 700;
+}
+
+.bs-mp-choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 8px 0;
+}
+
+.bs-mp-choice input {
+	margin-top: 4px;
+}
+
+.bs-mp-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.bs-mp-two {
+	display: grid;
+	gap: 16px;
+	margin: 16px 0;
+}
+
+.bs-mp-history q {
+	flex-basis: 100%;
+}
+
+.bs-mp-exchange-offer {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 12px 0;
+}
+
+@media (min-width: 560px) {
+	.bs-mp-swap,
+	.bs-mp-two {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

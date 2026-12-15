@@ -1,0 +1,10 @@
+/**
+ * Auth App Styles — Entry point for auth page styles.
+ *
+ * Standalone SCSS bundle loaded only on the login.php, register.php and forgot-password.php templates.
+ *
+ * @package BlazingSun
+ */
+
+@use "auth-form";
+@use "auth-page";

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blazing-sun/blog-category",
+  "title": "BS Blog (Category)",
+  "category": "blazing-sun",
+  "icon": "category",
+  "description": "Blog listing filtered to a single category with tag filters.",
+  "example": {},
+  "keywords": ["blog", "posts", "category", "filter"],
+  "attributes": {
+    "itemsPerPage": {
+      "type": "number",
+      "default": 16
+    },
+    "fixedCategoryId": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "editorScript": "file:./editor.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./style.css",
+  "viewScriptModule": "blazing-sun/blog-view",
+  "render": "file:./render.php"
+}

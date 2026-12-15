@@ -1,0 +1,88 @@
+@use "sass:color";
+@use "variables" as *;
+
+/* ═══ Sidebar Navigation (CSS-only radio buttons) ═══ */
+
+.bs-admin-nav__radio {
+    display: none !important;
+}
+
+.bs-admin-layout {
+    display: flex;
+    gap: 0;
+    min-height: 500px;
+    border: 1px solid $bs-border;
+    border-radius: $bs-admin-radius-lg;
+    overflow: hidden;
+    background: $bs-white;
+}
+
+.bs-admin-nav {
+    width: 200px;
+    min-width: 200px;
+    background: $bs-off-white;
+    border-right: 1px solid $bs-border;
+    padding: $bs-admin-spacing-sm 0;
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: $bs-admin-spacing-sm;
+        padding: 13px $bs-admin-spacing;
+        font-size: 13px;
+        font-weight: 600;
+        color: $bs-gray;
+        cursor: pointer;
+        transition:
+            background $bs-admin-transition,
+            color $bs-admin-transition;
+        user-select: none;
+        border-left: 3px solid transparent;
+
+        &:hover {
+            background: $bs-light-gray;
+            color: $bs-dark;
+        }
+    }
+}
+
+.bs-admin-panels {
+    flex: 1;
+    min-width: 0;
+}
+
+.bs-admin-panel {
+    display: none;
+    padding: $bs-admin-spacing-lg;
+}
+
+/* Active nav highlighting */
+#bs_rd_general:checked ~ .bs-admin-layout .bs-admin-nav__item[for="bs_rd_general"],
+#bs_rd_optimization:checked ~ .bs-admin-layout .bs-admin-nav__item[for="bs_rd_optimization"],
+#bs_rd_export_import:checked ~ .bs-admin-layout .bs-admin-nav__item[for="bs_rd_export_import"],
+#bs_rd_blog:checked ~ .bs-admin-layout .bs-admin-nav__item[for="bs_rd_blog"],
+#bs_rd_contact:checked ~ .bs-admin-layout .bs-admin-nav__item[for="bs_rd_contact"],
+#bs_rd_languages:checked ~ .bs-admin-layout .bs-admin-nav__item[for="bs_rd_languages"],
+#bs_rd_email:checked ~ .bs-admin-layout .bs-admin-nav__item[for="bs_rd_email"],
+#bs_rd_jwt:checked ~ .bs-admin-layout .bs-admin-nav__item[for="bs_rd_jwt"],
+#bs_rd_search:checked ~ .bs-admin-layout .bs-admin-nav__item[for="bs_rd_search"],
+#bs_rd_seo:checked ~ .bs-admin-layout .bs-admin-nav__item[for="bs_rd_seo"] {
+    color: $bs-primary;
+    background: $bs-white;
+    border-left-color: $bs-primary;
+    font-weight: 700;
+}
+
+/* Panel switching */
+#bs_rd_general:checked ~ .bs-admin-layout .bs-admin-panel--general,
+#bs_rd_optimization:checked ~ .bs-admin-layout .bs-admin-panel--optimization,
+#bs_rd_export_import:checked ~ .bs-admin-layout .bs-admin-panel--export-import,
+#bs_rd_blog:checked ~ .bs-admin-layout .bs-admin-panel--blog,
+#bs_rd_contact:checked ~ .bs-admin-layout .bs-admin-panel--contact,
+#bs_rd_languages:checked ~ .bs-admin-layout .bs-admin-panel--languages,
+#bs_rd_email:checked ~ .bs-admin-layout .bs-admin-panel--email,
+#bs_rd_jwt:checked ~ .bs-admin-layout .bs-admin-panel--jwt,
+#bs_rd_search:checked ~ .bs-admin-layout .bs-admin-panel--search,
+#bs_rd_seo:checked ~ .bs-admin-layout .bs-admin-panel--seo {
+    display: block;
+}

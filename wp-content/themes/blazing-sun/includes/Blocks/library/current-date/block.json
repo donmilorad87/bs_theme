@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/current-date",
+	"title": "BS Current Date",
+	"category": "blazing-sun",
+	"icon": "calendar-alt",
+	"description": "Prints the current year, month or date, so texts like \"Best of 2027\" stay up to date.",
+	"keywords": [
+		"date",
+		"year",
+		"month",
+		"today"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"format": {
+			"type": "string",
+			"default": "year"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"format": "month-year"
+		}
+	},
+	"bsFields": [
+		{
+			"key": "format",
+			"label": "Show",
+			"type": "select",
+			"options": [
+				{
+					"label": "Year",
+					"value": "year"
+				},
+				{
+					"label": "Month",
+					"value": "month"
+				},
+				{
+					"label": "Month and year",
+					"value": "month-year"
+				},
+				{
+					"label": "Full date",
+					"value": "date"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

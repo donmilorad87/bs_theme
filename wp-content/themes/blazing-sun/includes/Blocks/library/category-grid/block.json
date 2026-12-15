@@ -1,0 +1,86 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/category-grid",
+	"title": "BS Category Grid",
+	"category": "blazing-sun",
+	"icon": "category",
+	"description": "Quick-link cards, each a picture and a title that link to a section of the site.",
+	"keywords": [
+		"categories",
+		"quick links",
+		"grid",
+		"tiles"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"items": [
+				{
+					"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png",
+					"title": "Guides",
+					"url": "#"
+				},
+				{
+					"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png",
+					"title": "Reviews",
+					"url": "#"
+				},
+				{
+					"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png",
+					"title": "News",
+					"url": "#"
+				},
+				{
+					"imageUrl": "/wp-content/themes/blazing-sun/screenshot.png",
+					"title": "About",
+					"url": "#"
+				}
+			]
+		}
+	},
+	"bsFields": [
+		{
+			"key": "items",
+			"label": "Categories",
+			"type": "repeater",
+			"addLabel": "Add category",
+			"fields": [
+				{
+					"key": "image",
+					"label": "Picture",
+					"type": "image"
+				},
+				{
+					"key": "title",
+					"label": "Title",
+					"type": "text"
+				},
+				{
+					"key": "url",
+					"label": "Link address",
+					"type": "url"
+				}
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

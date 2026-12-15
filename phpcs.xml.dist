@@ -1,0 +1,428 @@
+<?xml version="1.0"?>
+<ruleset name="Blazing Sun Project — WordPress VIP Coding Standards">
+	<description>
+		Project-wide WordPress coding standards. Lints all PHP under wp-content
+		(themes, plugins, mu-plugins) and any root-level scripts. Combines
+		WordPress-Core / WordPress-Extra (formatting, naming, docs — auto-fixable)
+		with WordPress-VIP-Go (security / quality — mostly fixed by hand)
+		plus PHP 8.2 compatibility.
+	</description>
+
+	<arg value="ps"/>
+	<arg name="basepath" value="./"/>
+	<arg name="parallel" value="8"/>
+	<arg name="extensions" value="php"/>
+	<arg name="cache" value=".phpcs.cache"/>
+
+	<!-- Lint everything below the project root. -->
+	<file>.</file>
+
+	<!-- Exclude generated / vendor / build / runtime directories. -->
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/assets/**/dist/*</exclude-pattern>
+	<exclude-pattern>*/assets/**/vite/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/.phpunit.cache/*</exclude-pattern>
+	<exclude-pattern>*/languages/*</exclude-pattern>
+	<exclude-pattern>*/translations/*</exclude-pattern>
+	<exclude-pattern>*/tests/bootstrap-wp-stubs.php</exclude-pattern>
+
+	<!-- Skip WP core, default themes, and bundled plugins — we only lint our code. -->
+	<exclude-pattern>*/wp-admin/*</exclude-pattern>
+	<exclude-pattern>*/wp-includes/*</exclude-pattern>
+	<exclude-pattern>*/wp-content/themes/twenty*/*</exclude-pattern>
+	<exclude-pattern>*/wp-content/themes/ipsum/*</exclude-pattern>
+	<exclude-pattern>*/wp-content/plugins/akismet/*</exclude-pattern>
+	<exclude-pattern>*/wp-content/plugins/hello.php</exclude-pattern>
+	<exclude-pattern>*/wp-content/upgrade/*</exclude-pattern>
+	<exclude-pattern>*/wp-content/uploads/*</exclude-pattern>
+
+	<!-- Third-party tool config — phpmyadmin's $cfg global cannot be renamed. -->
+	<exclude-pattern>*/docker/phpmyadmin/*</exclude-pattern>
+
+	<!-- Formatting / whitespace / indentation rules (auto-fixable). -->
+	<rule ref="WordPress-Core"/>
+
+	<!-- Higher-quality WordPress sniffs (docs, naming, etc.). -->
+	<rule ref="WordPress-Extra"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="blazing-sun"/>
+				<!-- Plugins ship their own translations, so each has its own text domain. -->
+				<element value="bs-blackjack-calculator"/>
+				<element value="bs-read-page"/>
+				<element value="bs-mega-menu"/>
+				<element value="bs-abcx-test"/>
+				<element value="bs-ai-summary"/>
+				<element value="bs-authors"/>
+				<element value="bs-related-pages"/>
+				<element value="bs-media-cleanup"/>
+				<element value="bs-exit-popup"/>
+				<element value="bs-store"/>
+				<element value="bs-store-booking"/>
+				<element value="bs-store-marketplace"/>
+				<element value="bs-store-recovery"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="bs_"/>
+				<element value="blazing_sun"/>
+				<element value="BlazingSun"/>
+				<!-- Plugin prefixes ("bs_" alone is too short for the sniff to accept). -->
+				<element value="bs_read_page"/>
+				<element value="bs_mega_menu"/>
+				<element value="bs_abcx"/>
+				<element value="bs_bjc"/>
+				<element value="bs_ai_summary"/>
+				<element value="bs_authors"/>
+				<element value="bs_related_pages"/>
+				<element value="bs_media_cleanup"/>
+				<element value="bs_exit_popup"/>
+				<element value="bs_store"/>
+			</property>
+		</properties>
+		<!--
+			"bs_" is the established theme-wide prefix (used in 2,800+ places,
+			plus DB option / postmeta / theme_mod keys, custom tables, CSS
+			classes, JS objects). It is not shipped to wordpress.org so
+			collision with other plugins is not a risk. Silence the
+			short-prefix complaint without losing the rest of the sniff
+			(unprefixed globals still error).
+		-->
+		<exclude name="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed"/>
+		<!--
+			NonPrefixedVariableFound fires on every local variable used at
+			file scope inside a template part (e.g. `$post`, `$args`,
+			`$query`). Templates *are* file-scope by design, but those
+			variables aren't true globals and don't carry collision risk
+			because the template is `include`d into the rendering function's
+			scope. Suppress in template directories only.
+		-->
+		<exclude-pattern>*/template-parts/*</exclude-pattern>
+		<exclude-pattern>*/template-admin/*</exclude-pattern>
+		<exclude-pattern>*/includes/Patterns/*</exclude-pattern>
+		<exclude-pattern>*/includes/Blocks/**/render.php</exclude-pattern>
+		<exclude-pattern>*/wp-content/plugins/bs-*/blocks/*</exclude-pattern>
+		<exclude-pattern>*/wp-content/plugins/bs-*/templates/*</exclude-pattern>
+		<!-- Theme-root template files (header.php, footer.php, single.php, …)
+			 are entry points called by WordPress; their variables are
+			 template-scope, populated via extract() from view-data helpers. -->
+		<exclude-pattern>*/wp-content/themes/blazing-sun/*.php</exclude-pattern>
+	</rule>
+
+	<rule ref="WordPress.Files.FileName">
+		<properties>
+			<property name="is_theme" value="true"/>
+			<property name="strict_class_file_names" value="false"/>
+		</properties>
+		<!-- PSR-4 autoloaded class files. The class-name-to-file mapping
+			 requires ClassName.php; the WP filename sniff cannot enforce
+			 hyphenated lowercase here without breaking autoload. -->
+		<!-- Migration files are named YYYY_MM_DD_HHMMSS_name.php (theme README, Migrations). -->
+		<exclude-pattern>*/migrations/*</exclude-pattern>
+		<exclude-pattern>*/includes/*</exclude-pattern>
+		<exclude-pattern>*/wp-content/plugins/bs-*/src/*</exclude-pattern>
+		<!-- Block folders hold WordPress-mandated names such as editor.asset.php. -->
+		<exclude-pattern>*/wp-content/plugins/bs-*/blocks/*</exclude-pattern>
+	</rule>
+
+	<!--
+		Test files are not user-facing code; relax sniffs that produce noise
+		without security/quality value in test code:
+		- I18n MissingTranslatorsComment: tests don't ship translations
+		- ValidVariableName: PHPUnit fixture naming is camelCase by convention
+		- ValidFunctionName.MethodNameInvalid: PHPUnit test methods MUST be camelCase
+		  (e.g. testFooReturnsBar) per PHPUnit conventions
+		- Squiz.Commenting.FunctionComment.Missing: test methods are self-documenting
+		- DirectDatabaseQuery: tests use stubbed $wpdb
+	-->
+	<rule ref="WordPress.WP.I18n.MissingTranslatorsComment">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.ValidVariableName">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.ValidFunctionName">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.DirectDatabaseQuery">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.YodaConditions">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<!-- Tests run via vendor/autoload.php with no WordPress loaded; wp_json_encode() does not exist there. -->
+	<rule ref="WordPress.WP.AlternativeFunctions.json_encode_json_encode">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<!-- Tests use raw filesystem ops on temp dirs; WP_Filesystem isn't loaded
+		 in PHPUnit context. -->
+	<rule ref="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+		<!-- Migrator reads the plugin's own data/*.sql files; nothing remote. -->
+		<exclude-pattern>*/wp-content/plugins/bs-*/src/Database/Migrator.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.unlink_unlink">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.file_system_operations_mkdir">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.file_system_operations_rmdir">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.file_system_operations_unlink">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<!-- Section banner comments containing CLDR rule snippets trigger false positives. -->
+	<rule ref="Squiz.PHP.CommentedOutCode">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<!-- Test fixtures often supply closures with required signatures whose body returns a constant. -->
+	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<!-- RedisBackend implements the cache serialiser; serialize/unserialize are
+		 the file's actual purpose and set_error_handler is scoped + restored
+		 in finally{}. -->
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize">
+		<exclude-pattern>*/includes/Cache/Backend/RedisBackend.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize">
+		<exclude-pattern>*/includes/Cache/Backend/RedisBackend.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler">
+		<exclude-pattern>*/includes/Cache/Backend/RedisBackend.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/RedirectManager.php</exclude-pattern>
+	</rule>
+	<!-- Admin language-filter dropdowns read $_GET params; values are sanitized
+		 + whitelist-validated at the call site. No state mutation, no nonce
+		 needed. Limited to the three filter classes that own this pattern. -->
+	<rule ref="WordPress.Security.NonceVerification.Recommended">
+		<exclude-pattern>*/includes/Admin/AbstractLanguageFilter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Admin/MenuLanguageFilter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Admin/PostLanguageFilter.php</exclude-pattern>
+	</rule>
+	<!-- NonceVerification.Recommended for theme bootstrap (functions.php). -->
+	<rule ref="WordPress.Security.NonceVerification.Recommended">
+		<exclude-pattern>*/functions.php</exclude-pattern>
+	</rule>
+
+	<!-- ===== Slow-DB-query / DirectDatabaseQuery file-scoped excludes =====
+		 These files own legitimate filtered queries (per-language taxonomy,
+		 per-meta-flag exclusion lists). Each one was previously suppressing
+		 the sniff via a per-file phpcs:disable; consolidating here removes
+		 the ignores from the source while keeping the constraint scoped to
+		 the files that actually own the pattern. -->
+	<rule ref="WordPress.DB.SlowDBQuery.slow_db_query_meta_query">
+		<exclude-pattern>*/includes/Multilang/LanguagePageManager.php</exclude-pattern>
+		<exclude-pattern>*/includes/Theme/ThemeSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/RestApi/Endpoints/ContactUserMessages.php</exclude-pattern>
+		<exclude-pattern>*/includes/RestApi/Endpoints/ContactMessages.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SeoSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SitemapPages.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SitemapIndex.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/LlmsTxt.php</exclude-pattern>
+		<exclude-pattern>*/includes/Template/functions-template-tags.php</exclude-pattern>
+		<exclude-pattern>*/includes/Template/functions-auth-forms.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.SlowDBQuery.slow_db_query_meta_value">
+		<exclude-pattern>*/functions.php</exclude-pattern>
+		<exclude-pattern>*/includes/Multilang/LanguagePageManager.php</exclude-pattern>
+		<exclude-pattern>*/includes/Multilang/HreflangService.php</exclude-pattern>
+		<exclude-pattern>*/includes/Theme/ThemeSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SitemapPages.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SitemapIndex.php</exclude-pattern>
+		<exclude-pattern>*/includes/Template/functions-auth-forms.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.SlowDBQuery.slow_db_query_tax_query">
+		<exclude-pattern>*/functions.php</exclude-pattern>
+		<exclude-pattern>*/includes/Admin/PostLanguageFilter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Theme/ThemeSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SeoSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SitemapPages.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SitemapIndex.php</exclude-pattern>
+		<exclude-pattern>*/includes/Template/Blog.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.DirectDatabaseQuery.DirectQuery">
+		<!-- Plugin models are the one place that talks to the plugin's own tables. -->
+		<exclude-pattern>*/wp-content/plugins/bs-*/src/Model/*</exclude-pattern>
+		<exclude-pattern>*/functions.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SeoSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SitemapPages.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchIndexer.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchEngine.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Admin/MenuLanguageFilter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Admin/PageLanguageFilter.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.DirectDatabaseQuery.NoCaching">
+		<exclude-pattern>*/functions.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SeoSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SitemapPages.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchIndexer.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchEngine.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Admin/MenuLanguageFilter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Admin/PageLanguageFilter.php</exclude-pattern>
+	</rule>
+
+	<!-- File-system / file_get_contents file-scoped excludes for legitimate
+		 self-hosted patterns. The theme reads/writes its own files in
+		 wp_get_upload_dir() and the theme directory. -->
+	<rule ref="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents">
+		<exclude-pattern>*/includes/Multilang/LanguageManager.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.file_system_operations_fopen">
+		<exclude-pattern>*/includes/Optimization/ImageAutoConverter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Multilang/LanguageManager.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.file_system_operations_fread">
+		<exclude-pattern>*/includes/Optimization/ImageAutoConverter.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.file_system_operations_fclose">
+		<exclude-pattern>*/includes/Optimization/ImageAutoConverter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Multilang/LanguageManager.php</exclude-pattern>
+	</rule>
+	<!-- LanguageManager uses fopen+flock+ftruncate+fwrite for atomic JSON
+		 writes. WP_Filesystem does not expose flock(), so the entire block
+		 must remain on raw fs primitives. Limited to this single file. -->
+	<rule ref="WordPress.WP.AlternativeFunctions.file_system_operations_fwrite">
+		<exclude-pattern>*/includes/Multilang/LanguageManager.php</exclude-pattern>
+	</rule>
+
+	<!-- ===== Admin AJAX + bootstrap file-scoped excludes =====
+		 Admin AJAX handlers verify nonces via a single `verify()` / `verify_ajax_request()`
+		 call at function entry — the sniff can't follow the chain. Same for the
+		 sanitized-input sniff: POST `input` is JSON, validated downstream. -->
+	<rule ref="WordPress.Security.NonceVerification.Missing">
+		<exclude-pattern>*/includes/Theme/ThemeSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Cache/Admin/CacheAjaxController.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SeoSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Admin/MenuLanguageFilter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Traits/VerifiesAjax.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Security.ValidatedSanitizedInput.InputNotSanitized">
+		<exclude-pattern>*/functions.php</exclude-pattern>
+		<exclude-pattern>*/includes/Theme/ThemeSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SeoSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Optimization/AssetOptimizer.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/RedirectManager.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Traits/VerifiesAjax.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.PostsPerPage.posts_per_page_posts_per_page">
+		<exclude-pattern>*/includes/Theme/ThemeSettings.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.I18n.MissingTranslatorsComment">
+		<exclude-pattern>*/includes/Theme/ThemeSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SeoSettings.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.NoSilencedErrors.Discouraged">
+		<exclude-pattern>*/includes/Optimization/ImageAutoConverter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Theme/ThemeSettings.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.PHP.CommentedOutCode.Found">
+		<exclude-pattern>*/functions.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SeoSettings.php</exclude-pattern>
+	</rule>
+	<!-- Custom search tables are interpolated only at the table-name slot;
+		 data values bound via %s/%d. The sniff cannot recognise prefix
+		 concatenation as safe. -->
+	<rule ref="WordPress.DB.PreparedSQL.InterpolatedNotPrepared">
+		<exclude-pattern>*/includes/Search/SearchEngine.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchIndexer.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber">
+		<exclude-pattern>*/includes/Search/SearchEngine.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare">
+		<exclude-pattern>*/includes/Search/SearchIndexer.php</exclude-pattern>
+	</rule>
+	<!-- $wpdb->prepare() chains where the prepared SQL is captured into a
+		 variable, then handed to $wpdb->query() / get_var() / get_results() /
+		 get_col(). The sniff cannot follow a variable across an assignment. -->
+	<rule ref="WordPress.DB.PreparedSQL.NotPrepared">
+		<exclude-pattern>*/functions.php</exclude-pattern>
+		<exclude-pattern>*/includes/Admin/PageLanguageFilter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Admin/MenuLanguageFilter.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SitemapPages.php</exclude-pattern>
+		<exclude-pattern>*/includes/Seo/SeoSettings.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchIndexer.php</exclude-pattern>
+		<exclude-pattern>*/includes/Search/SearchEngine.php</exclude-pattern>
+	</rule>
+
+	<!-- ===== Final per-file consolidations ===== -->
+	<rule ref="WordPress.WP.I18n.NonSingularStringLiteralText">
+		<exclude-pattern>*/includes/Customizer/ThemeCustomizer.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.json_encode_json_encode">
+		<exclude-pattern>*/includes/Multilang/LanguageManager.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.parse_url_parse_url">
+		<exclude-pattern>*/functions.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.curl_curl_setopt">
+		<exclude-pattern>*/includes/Optimization/StaticCacheGenerator.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
+		<exclude-pattern>*/includes/Cache/wp-cache-shims.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize">
+		<exclude-pattern>*/includes/Cache/Backend/RedisBackend.php</exclude-pattern>
+		<exclude-pattern>*/includes/RestApi/CacheMiddleware.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.IniSet.Risky">
+		<exclude-pattern>*/includes/Optimization/AssetOptimizer.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase">
+		<exclude-pattern>*/includes/Services/MailService.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Security.SafeRedirect.wp_redirect_wp_redirect">
+		<exclude-pattern>*/includes/Seo/RedirectManager.php</exclude-pattern>
+	</rule>
+	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter">
+		<exclude-pattern>*/functions.php</exclude-pattern>
+	</rule>
+	<rule ref="Universal.Files.SeparateFunctionsFromOO">
+		<exclude-pattern>*/functions.php</exclude-pattern>
+	</rule>
+	<!-- Tests fixture: weakly-random temp dir suffix. -->
+	<rule ref="WordPress.WP.AlternativeFunctions.rand_mt_rand">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<!-- EscapeOutput is for HTML. The bs_emit_xml/_inline_code/_json_ld helpers
+		 in functions-template.php emit XML / CSS / JS / JSON — content types
+		 where wp_kses() would corrupt the payload. The block render templates
+		 echo get_block_wrapper_attributes() which is pre-escaped by WP core. -->
+	<rule ref="WordPress.Security.EscapeOutput.OutputNotEscaped">
+		<exclude-pattern>*/includes/Template/functions-template.php</exclude-pattern>
+		<exclude-pattern>*/includes/Blocks/*/render.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.DevelopmentFunctions.error_log_error_log">
+		<exclude-pattern>*/includes/Template/functions-template.php</exclude-pattern>
+	</rule>
+
+	<config name="minimum_supported_wp_version" value="7.2"/>
+	<config name="testVersion" value="8.6-"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<!-- Each plugin's offline test bootstrap ships its own stand-in for $wpdb; they never load together. -->
+	<rule ref="Generic.Classes.DuplicateClassName.Found">
+		<exclude-pattern>*/tests/php/bootstrap.php</exclude-pattern>
+	</rule>
+</ruleset>

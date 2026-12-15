@@ -1,0 +1,18 @@
+{
+	"name": "blazing-sun-assets-shared",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Shared dev tooling host for the 5 Vite builds — TypeScript + ESLint + Prettier + Stylelint configs live at this level so per-build configs can `import` from them.",
+	"type": "module",
+	"devDependencies": {
+		"@eslint/js": "^9.0.0",
+		"eslint": "^9.0.0",
+		"eslint-plugin-import": "^2.31.0",
+		"eslint-plugin-unicorn": "^56.0.0",
+		"prettier": "^3.3.0",
+		"stylelint": "^16.0.0",
+		"stylelint-config-standard-scss": "^13.0.0",
+		"typescript": "^5.6.0",
+		"typescript-eslint": "^8.0.0"
+	}
+}

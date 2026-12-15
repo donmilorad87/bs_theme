@@ -1,0 +1,32 @@
+-- Table of the Cart model: one shopping cart (a visitor's or a customer's), its addresses, carrier and gift options.
+-- {prefix} and {charset_collate} are filled in by Database\Migrator. dbDelta format: one column per line, two spaces after PRIMARY KEY.
+CREATE TABLE {prefix}bs_store_cart (
+  id_cart int(10) unsigned NOT NULL AUTO_INCREMENT,
+  id_shop_group int(10) unsigned NOT NULL DEFAULT 1,
+  id_shop int(10) unsigned NOT NULL DEFAULT 1,
+  id_carrier int(10) unsigned NOT NULL DEFAULT 0,
+  delivery_option text,
+  id_address_delivery int(10) unsigned NOT NULL DEFAULT 0,
+  id_address_invoice int(10) unsigned NOT NULL DEFAULT 0,
+  id_currency int(10) unsigned NOT NULL DEFAULT 0,
+  id_customer int(10) unsigned NOT NULL DEFAULT 0,
+  id_guest int(10) unsigned NOT NULL DEFAULT 0,
+  secure_key varchar(32) NOT NULL DEFAULT '-1',
+  recyclable tinyint(1) NOT NULL DEFAULT 1,
+  gift tinyint(1) NOT NULL DEFAULT 0,
+  gift_message text,
+  mobile_theme tinyint(1) NOT NULL DEFAULT 0,
+  allow_seperated_package tinyint(1) NOT NULL DEFAULT 0,
+  use_store_credit tinyint(1) NOT NULL DEFAULT 0,
+  date_add datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  date_upd datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY  (id_cart),
+  KEY id_shop_group (id_shop_group),
+  KEY id_shop (id_shop),
+  KEY id_carrier (id_carrier),
+  KEY id_address_delivery (id_address_delivery),
+  KEY id_address_invoice (id_address_invoice),
+  KEY id_currency (id_currency),
+  KEY id_customer (id_customer),
+  KEY id_guest (id_guest)
+) {charset_collate};

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs/author-info",
+	"version": "1.0.0",
+	"title": "BS Author Info",
+	"category": "widgets",
+	"icon": "id",
+	"description": "One line with the author and the fact checker of the page, and when it was last updated.",
+	"keywords": [ "author", "fact checker", "byline" ],
+	"textdomain": "bs-authors",
+	"usesContext": [ "postId" ],
+	"attributes": {
+		"showUpdated": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

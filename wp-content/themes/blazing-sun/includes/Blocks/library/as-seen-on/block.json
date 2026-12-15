@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/as-seen-on",
+	"title": "BS As Seen On",
+	"category": "blazing-sun",
+	"icon": "awards",
+	"description": "A slim band with an \"As seen on\" label and up to five press logos in one row.",
+	"keywords": [ "press", "media", "logos", "as seen on" ],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"label": { "type": "string", "default": "" },
+		"items": { "type": "array", "default": [], "items": { "type": "object" } }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"items": [
+				{ "imageUrl": "/wp-content/themes/blazing-sun/screenshot.png", "name": "One" },
+				{ "imageUrl": "/wp-content/themes/blazing-sun/screenshot.png", "name": "Two" },
+				{ "imageUrl": "/wp-content/themes/blazing-sun/screenshot.png", "name": "Three" }
+			]
+		}
+	},
+	"bsFields": [
+		{ "key": "label", "label": "Label (default: As seen on)", "type": "text" },
+		{
+			"key": "items",
+			"label": "Logos (the first five are shown)",
+			"type": "repeater",
+			"addLabel": "Add logo",
+			"fields": [
+				{ "key": "image", "label": "Logo", "type": "image" },
+				{ "key": "name", "label": "Name (read to screen readers)", "type": "text" }
+			]
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

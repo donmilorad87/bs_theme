@@ -1,0 +1,86 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/code-card",
+	"title": "BS Code Card",
+	"category": "blazing-sun",
+	"icon": "tickets-alt",
+	"description": "A hand-edited card: a name (optional link), a label, a code in large type with a copy button, and a short description. Put several in a Columns block.",
+	"keywords": [
+		"code",
+		"coupon",
+		"promo",
+		"voucher",
+		"bonus code"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"titleUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"code": {
+			"type": "string",
+			"default": ""
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {
+			"title": "Shop name",
+			"label": "Promo code",
+			"code": "SUN2027",
+			"description": "10% off your first order."
+		}
+	},
+	"bsFields": [
+		{
+			"key": "title",
+			"label": "Name",
+			"type": "text"
+		},
+		{
+			"key": "titleUrl",
+			"label": "Name link (optional)",
+			"type": "url"
+		},
+		{
+			"key": "label",
+			"label": "Label above the code",
+			"type": "text"
+		},
+		{
+			"key": "code",
+			"label": "Code",
+			"type": "text"
+		},
+		{
+			"key": "description",
+			"label": "Description",
+			"type": "textarea"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "blazing-sun/library-view"
+}

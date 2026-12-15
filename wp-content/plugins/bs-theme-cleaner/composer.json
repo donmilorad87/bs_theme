@@ -1,0 +1,16 @@
+{
+	"name": "blazing-sun/theme-cleaner",
+	"description": "WordPress admin tool that removes Blazing Sun theme database artifacts (options, theme mods, custom tables, CPT data, imported media).",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {},
+	"autoload": {
+		"psr-4": {
+			"BlazingSun\\Cleaner\\": "src/"
+		}
+	},
+	"config": {
+		"optimize-autoloader": true,
+		"sort-packages": true
+	}
+}

@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blazing-sun/social-share",
+	"title": "BS Share Buttons",
+	"category": "blazing-sun",
+	"icon": "share",
+	"description": "Links that share the current page, plus a copy-link button.",
+	"keywords": [
+		"share",
+		"social",
+		"facebook",
+		"whatsapp",
+		"copy link"
+	],
+	"textdomain": "blazing-sun",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true
+	},
+	"example": {
+		"attributes": {}
+	},
+	"bsFields": [
+		{
+			"key": "label",
+			"label": "Label (default: Share)",
+			"type": "text"
+		}
+	],
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScriptModule": "blazing-sun/library-view"
+}

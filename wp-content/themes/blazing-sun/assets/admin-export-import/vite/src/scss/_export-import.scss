@@ -1,0 +1,111 @@
+@use "variables" as *;
+
+.bs-admin-page {
+    #bs_export_settings_form,
+    #bs_import_settings_form {
+        background: $bs-off-white;
+        border: 1px solid $bs-border;
+        border-radius: $bs-admin-radius;
+        padding: $bs-admin-spacing;
+        margin-bottom: $bs-admin-spacing;
+
+        .button {
+            border-radius: 6px;
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all $bs-admin-transition;
+            line-height: 1.5;
+        }
+
+        .button-primary {
+            background: $bs-primary;
+            border-color: $bs-primary-dark;
+            color: $bs-white;
+            box-shadow: $bs-shadow-sm;
+
+            &:hover {
+                background: $bs-primary-dark;
+                box-shadow: $bs-shadow-primary;
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                box-shadow: none;
+            }
+        }
+    }
+
+    .bs-admin-field-row {
+        margin-bottom: $bs-admin-spacing-sm;
+    }
+
+    .bs-admin-file-input {
+        display: block;
+        width: 100%;
+        padding: $bs-admin-spacing;
+        border: 2px dashed $bs-border;
+        border-radius: $bs-admin-radius;
+        background: $bs-white;
+        font-size: 13px;
+        color: $bs-gray;
+        cursor: pointer;
+        transition:
+            border-color $bs-admin-transition,
+            background $bs-admin-transition;
+        box-sizing: border-box;
+
+        &:hover {
+            border-color: $bs-primary;
+            background: $bs-primary-light;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: $bs-primary;
+        }
+
+        &::file-selector-button {
+            background: $bs-primary;
+            color: $bs-white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 14px;
+            transition:
+                background $bs-admin-transition,
+                box-shadow $bs-admin-transition;
+            box-shadow: $bs-shadow-sm;
+            line-height: 1.5;
+
+            &:hover {
+                background: $bs-primary-dark;
+                box-shadow: $bs-shadow-primary;
+            }
+
+            &:active {
+                transform: scale(0.97);
+            }
+        }
+    }
+
+    .bs-admin-file-info {
+        padding: $bs-admin-spacing-sm $bs-admin-spacing;
+        margin-bottom: $bs-admin-spacing-sm;
+        background: $bs-info-light;
+        border: 1px solid rgba($bs-info, 0.15);
+        border-radius: 6px;
+        font-size: 13px;
+        color: $bs-info;
+        font-weight: 500;
+
+        #bs_import_file_name {
+            font-weight: 700;
+        }
+    }
+}

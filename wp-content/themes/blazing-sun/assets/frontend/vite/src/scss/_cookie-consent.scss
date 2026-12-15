@@ -1,0 +1,295 @@
+@use "variables" as *;
+
+// --- GDPR cookie consent: banner, options dialog, re-open button ---
+
+.bs-ck {
+    --bs-ck-bg: var(--bs-form-input-bg-color, #fff);
+    --bs-ck-fg: var(--bs-paragraph-color, #172b4d);
+    --bs-ck-line: var(--bs-form-input-border-color, #d9dce3);
+    --bs-ck-accent: var(--bs-topbar-bg-color, #ff6b35);
+}
+
+.bs-ck [hidden] {
+    display: none !important;
+}
+
+.bs-ck-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    padding: $space-md $container-padding;
+    background: var(--bs-ck-bg);
+    color: var(--bs-ck-fg);
+    border-top: 1px solid var(--bs-ck-line);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.bs-ck-bar-t {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.bs-ck-bar-a,
+.bs-ck-f {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+    justify-content: flex-end;
+}
+
+.bs-ck-btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--bs-ck-accent);
+    border-radius: 4px;
+    background: var(--bs-ck-accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bs-ck-btn-o {
+    background: transparent;
+    color: var(--bs-ck-fg);
+    border-color: var(--bs-ck-line);
+}
+
+.bs-ck-btn:focus-visible,
+.bs-ck-q:focus-visible,
+.bs-ck-x:focus-visible,
+.bs-ck-fab:focus-visible,
+.bs-ck-sw:focus-visible {
+    outline: 2px solid var(--bs-ck-accent);
+    outline-offset: 2px;
+}
+
+.bs-ck-fab {
+    position: fixed;
+    left: 20px;
+    bottom: 84px;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--bs-ck-line);
+    border-radius: 50%;
+    background: var(--bs-ck-bg);
+    color: var(--bs-ck-fg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+
+.bs-ck-dlg {
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    // The theme reset zeroes margins; a modal dialog is centred by its auto margin.
+    margin: auto;
+    padding: $space-lg;
+    border: none;
+    border-radius: 12px;
+    background: var(--bs-ck-bg);
+    color: var(--bs-ck-fg);
+    overflow-y: auto;
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+    }
+}
+
+.bs-ck-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-md;
+}
+
+.bs-ck-ttl {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    outline: none;
+}
+
+.bs-ck-x,
+.bs-ck-q {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.bs-ck-x {
+    font-size: 26px;
+    line-height: 1;
+}
+
+.bs-ck-p {
+    margin: $space-sm 0 $space-md;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.bs-ck-list {
+    margin: 0 0 $space-lg;
+    padding: 0;
+    list-style: none;
+}
+
+.bs-ck-row {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    min-height: 52px;
+    border-bottom: 1px solid var(--bs-ck-line);
+}
+
+.bs-ck-row-e {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.bs-ck-lbl {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bs-ck-d {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+// Switch drawn on the native checkbox, so it stays keyboard and screen-reader friendly.
+.bs-ck-sw {
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 24px;
+    margin: 0;
+    border-radius: 12px;
+    background: #8a8f98;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform 0.2s;
+    }
+
+    &:checked {
+        background: var(--bs-ck-accent);
+    }
+
+    &:checked::after {
+        transform: translateX(20px);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+.bs-ck-note {
+    margin: $space-sm 0;
+    opacity: 0.85;
+}
+
+@media (min-width: $breakpoint-md) {
+    .bs-ck-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .bs-ck-bar-a {
+        flex: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bs-ck-sw,
+    .bs-ck-sw::after {
+        transition: none;
+    }
+}
+
+// --- Popup positions other than the bottom bar ---
+
+.bs-ck--center .bs-ck-bar,
+.bs-ck--corner .bs-ck-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: $space-md;
+    border: 1px solid var(--bs-ck-line);
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.bs-ck--center .bs-ck-bar {
+    inset: 50% auto auto 50%;
+    width: min(92vw, 520px);
+    transform: translate(-50%, -50%);
+}
+
+.bs-ck--corner .bs-ck-bar {
+    inset: auto auto 16px 16px;
+    width: min(calc(100vw - 32px), 380px);
+}
+
+// --- Embed held back until consent (button printed in place of the iframe) ---
+
+.bs-ck-embed {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 16px;
+    border: 1px dashed var(--bs-form-input-border-color, #d9dce3);
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.bs-ck-embed:focus-visible {
+    outline: 2px solid var(--bs-topbar-bg-color, #ff6b35);
+    outline-offset: 2px;
+}
+
+// --- Cookie declaration ([bs_cookie_declaration]) ---
+
+.bs-ck-decl-w {
+    overflow-x: auto;
+}
+
+.bs-ck-decl table {
+    width: 100%;
+    font-size: 14px;
+    text-align: left;
+}

@@ -1,0 +1,30 @@
+-- Table of the SupplyOrder model.
+-- {prefix} and {charset_collate} are filled in by Database\Migrator. dbDelta format: one column per line, two spaces after PRIMARY KEY.
+CREATE TABLE {prefix}bs_store_supply_order (
+  id_supply_order int(10) unsigned NOT NULL AUTO_INCREMENT,
+  id_supplier int(10) unsigned NOT NULL DEFAULT 0,
+  supplier_name varchar(64) NOT NULL DEFAULT '',
+  id_lang int(10) unsigned NOT NULL DEFAULT 0,
+  id_warehouse int(10) unsigned NOT NULL DEFAULT 0,
+  id_supply_order_state int(10) unsigned NOT NULL DEFAULT 0,
+  id_currency int(10) unsigned NOT NULL DEFAULT 0,
+  id_ref_currency int(10) unsigned NOT NULL DEFAULT 0,
+  reference varchar(64) NOT NULL DEFAULT '',
+  date_add datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  date_upd datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  date_delivery_expected datetime DEFAULT NULL,
+  total_te decimal(20,6) NOT NULL DEFAULT 0.000000,
+  total_with_discount_te decimal(20,6) NOT NULL DEFAULT 0.000000,
+  total_tax decimal(20,6) NOT NULL DEFAULT 0.000000,
+  total_ti decimal(20,6) NOT NULL DEFAULT 0.000000,
+  discount_rate decimal(20,6) NOT NULL DEFAULT 0.000000,
+  discount_value_te decimal(20,6) NOT NULL DEFAULT 0.000000,
+  is_template tinyint(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY  (id_supply_order),
+  KEY id_supplier (id_supplier),
+  KEY id_lang (id_lang),
+  KEY id_warehouse (id_warehouse),
+  KEY id_supply_order_state (id_supply_order_state),
+  KEY id_currency (id_currency),
+  KEY id_ref_currency (id_ref_currency)
+) {charset_collate};
