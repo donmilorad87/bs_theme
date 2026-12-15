@@ -130,9 +130,16 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 'lts/*'
+          node-version: '22' # same as local development; Node 26's built-in localStorage breaks the jsdom tests
           cache: 'npm'
-          cache-dependency-path: wp-content/themes/blazing-sun/assets/${{ matrix.build }}/vite/package-lock.json
+          cache-dependency-path: |
+            wp-content/themes/blazing-sun/assets/package-lock.json
+            wp-content/themes/blazing-sun/assets/${{ matrix.build }}/vite/package-lock.json
+
+      # Shared lint / typecheck tooling (ESLint, TypeScript, Prettier configs) that every build's config imports.
+      - name: Install shared tooling
+        run: npm ci
+        working-directory: wp-content/themes/blazing-sun/assets
 
       - name: Install
         run: npm ci
