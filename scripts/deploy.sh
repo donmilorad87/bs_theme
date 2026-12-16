@@ -35,7 +35,7 @@ summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
 	|| { echo "DEPLOY_PATH must be relative to the SSH home and contain no '..' (got: $DEPLOY_PATH)" >&2; exit 1; }
 
 ssh_opts=(-p "$SSH_PORT" -i "$SSH_KEY_FILE" -o BatchMode=yes -o IdentitiesOnly=yes
-	-o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -o ConnectTimeout=30)
+	-o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -o ConnectTimeout=30 -o ConnectionAttempts=4)
 # remote <script>: runs a bash script in DEPLOY_PATH on the server. The script travels over stdin,
 # so secrets inside it never appear on a command line on this machine.
 remote() {
@@ -148,7 +148,7 @@ target="$SSH_USER@$SSH_HOST:$DEPLOY_PATH/wp-content"
 # Translations are edited on the live site: add new files, never overwrite or delete.
 rsync -rlz --ignore-existing --no-perms --chmod=D755,F644 --itemize-changes -e "ssh ${ssh_opts[*]}" \
 	"$RELEASE_DIR/themes/$theme/translations/" "$target/themes/$theme/translations/" >> rsync.log
-grep -E '^(<f|\*deleting)' rsync.log | head -n 300 || true # only shows the list; rsync's own status is checked above
+grep -m 300 -E '^(<f|\*deleting)' rsync.log || true # only shows the list; rsync's own status is checked above
 transferred=$(grep -c '^<f' rsync.log || true)
 deleted=$(grep -c '^\*deleting' rsync.log || true)
 echo "  $transferred files sent, $deleted deleted in $((SECONDS - started))s"
