@@ -4,7 +4,7 @@
         "native_name": "English",
         "enabled": true,
         "iso3": "",
-        "flag": "https:\/\/blazingsun.local\/wp-content\/uploads\/2026\/02\/Flag_of_the_United_Kingdom_3-5.svg",
+        "flag": "",
         "locales": [],
         "is_default": false
     },
@@ -14,7 +14,7 @@
         "enabled": true,
         "is_default": true,
         "iso3": "",
-        "flag": "https:\/\/blazingsun.local\/wp-content\/uploads\/2026\/02\/Flag_of_Serbia.svg",
+        "flag": "",
         "locales": []
     }
 ]
