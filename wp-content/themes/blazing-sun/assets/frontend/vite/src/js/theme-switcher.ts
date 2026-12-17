@@ -3,6 +3,8 @@
  *
  * Handles toggle button clicks, cookie persistence,
  * aria-checked state sync, and system preference detection.
+ * The bs_theme cookie is a GDPR "preferences" service: it is written only with consent
+ * (window.bsConsent, cookie-consent.ts); without it the switch lasts for this page only.
  */
 
 const COOKIE_NAME = 'bs_theme';
@@ -17,6 +19,18 @@ export default class ThemeSwitcher {
     constructor() {
         this.bindToggleButtons();
         this.listenForSystemPreferenceChange();
+        // Consent given → remember the current theme; withdrawn → forget it.
+        document.addEventListener('bs:consent', () => {
+            this.remember(this.getCurrentTheme());
+        });
+    }
+
+    private remember(theme: Theme): void {
+        const consent = (window as Window & { bsConsent?: { has: (key: string) => boolean } }).bsConsent;
+        document.cookie =
+            consent?.has('bs_theme') === true
+                ? `${COOKIE_NAME}=${theme};path=/;max-age=${String(MAX_AGE)};SameSite=Lax`
+                : `${COOKIE_NAME}=;path=/;max-age=0;SameSite=Lax`;
     }
 
     private getCurrentTheme(): Theme {
@@ -42,7 +56,7 @@ export default class ThemeSwitcher {
 
     private setTheme(theme: Theme): void {
         document.documentElement.setAttribute('data-theme', theme);
-        document.cookie = `${COOKIE_NAME}=${theme};path=/;max-age=${String(MAX_AGE)};SameSite=Lax`;
+        this.remember(theme);
         this.syncToggleAria();
     }
 

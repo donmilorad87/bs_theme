@@ -338,8 +338,11 @@ export default class AuthPage {
 
         const form = panel.querySelector<HTMLElement>('.bs-af');
 
-        const agreeCheckbox = panel.querySelector<HTMLInputElement>('[data-bs-validate-agree]');
-        if (agreeCheckbox !== null && !agreeCheckbox.checked) {
+        // Every required box: terms, plus terms/privacy and minimum age in GDPR mode.
+        const unchecked = Array.from(panel.querySelectorAll<HTMLInputElement>('[data-bs-validate-agree]')).some(
+            (box) => !box.checked
+        );
+        if (unchecked) {
             if (form !== null) {
                 this.binder.getValidator().validateAll(form);
             }
@@ -370,6 +373,14 @@ export default class AuthPage {
             const input = fieldInputs[key];
             if (input !== null) {
                 values[key] = input.value.trim();
+            }
+        }
+
+        // GDPR mode: the server checks these again and stores the acceptances.
+        for (const name of ['accept_terms', 'confirm_age', 'marketing_opt_in']) {
+            const box = panel.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+            if (box !== null) {
+                values[name] = box.checked ? 'true' : 'false';
             }
         }
 

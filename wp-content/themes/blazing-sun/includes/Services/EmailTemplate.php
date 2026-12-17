@@ -139,6 +139,30 @@ class EmailTemplate {
 	}
 
 	/**
+	 * A GDPR email (spec §9): the site's own template for the event when
+	 * there is one, else the given plain-text paragraphs.
+	 *
+	 * @param string            $event      Event id (EmailTemplates::events()).
+	 * @param string            $title      Heading of the built-in email.
+	 * @param array<int,string> $paragraphs Plain-text paragraphs of the built-in email; escaped here.
+	 * @param array             $values     Placeholder name => value.
+	 * @return string Wrapped HTML email.
+	 */
+	public function gdpr( $event, $title, array $paragraphs, array $values = array() ) {
+		$custom = $this->custom( $event, $values );
+		if ( null !== $custom ) {
+			return $custom;
+		}
+
+		$content = '';
+		foreach ( array_slice( $paragraphs, 0, 50 ) as $paragraph ) {
+			$content .= '<p style="margin:0 0 16px;">' . nl2br( esc_html( (string) $paragraph ) ) . '</p>';
+		}
+
+		return $this->wrap_in_base_template( $title, $content );
+	}
+
+	/**
 	 * Generate forgot-password code email content.
 	 *
 	 * @param string $code The 6-digit verification code.

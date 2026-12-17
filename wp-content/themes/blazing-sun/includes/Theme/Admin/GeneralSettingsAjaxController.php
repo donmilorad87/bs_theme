@@ -5,7 +5,7 @@
  *   - `default_comment_status` / `default_ping_status` (via BlogCommentsSync)
  *   - `bs_jwt_auth.enabled` (via AuthPagesManager)
  *   - the login, register, forgot-password + profile page set per language
- *   - the GDPR consent log table, created the first time GDPR is switched on
+ *   - the GDPR tables, created the first time GDPR is switched on
  *
  * @package BlazingSun\Theme\Admin
  */
@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace BlazingSun\Theme\Admin;
 
-use BlazingSun\Gdpr\ConsentLog;
+use BlazingSun\Gdpr\GdprSchema;
 use BlazingSun\Gdpr\GdprSettings;
 use BlazingSun\Seo\Admin\AjaxRequestParser;
 
@@ -30,7 +30,6 @@ final class GeneralSettingsAjaxController {
 		private readonly AjaxRequestParser $parser,
 		private readonly AuthPagesManager $auth_pages,
 		private readonly BlogCommentsSync $blog_comments,
-		private readonly ConsentLog $consents,
 	) {}
 
 	public function save(): void {
@@ -72,7 +71,7 @@ final class GeneralSettingsAjaxController {
 		update_option( 'bs_email_enabled', $email_enabled ? 'on' : 'off' );
 		update_option( 'bs_search_enabled', $search_enabled ? '1' : '0' );
 		if ( $gdpr_enabled && ! GdprSettings::enabled() ) {
-			$this->consents->create_table();
+			GdprSchema::install();
 		}
 		update_option( GdprSettings::OPTION_ENABLED, $gdpr_enabled ? '1' : '0' );
 		update_option( 'bs_contact_throttle_limit', $throttle_limit );

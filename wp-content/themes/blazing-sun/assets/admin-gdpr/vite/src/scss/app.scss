@@ -8,7 +8,7 @@
     pointer-events: none;
 }
 
-@each $tab in (categories, banner, compliance, log, requests) {
+@each $tab in (categories, banner, compliance, contacts, retention) {
     #bs_gdpr_tab_#{$tab}:checked ~ .bs-seo-tabs .bs-seo-tabs__label[for="bs_gdpr_tab_#{$tab}"] {
         color: $bs-primary;
         border-bottom-color: $bs-primary;
@@ -159,4 +159,117 @@
     font-size: 13px;
     line-height: 1.7;
     color: $bs-dark-soft;
+}
+
+/* View links above the page: the shared tab look, the current view underlined. */
+.bs-gdpr-nav .bs-seo-tabs__label {
+    text-decoration: none;
+
+    &[aria-current="page"] {
+        color: $bs-primary;
+        border-bottom-color: $bs-primary;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $bs-primary;
+        outline-offset: 2px;
+    }
+}
+
+.bs-gdpr-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: $bs-admin-spacing-sm;
+    margin: 0 0 $bs-admin-spacing;
+    padding: 0;
+    list-style: none;
+}
+
+.bs-gdpr-kpi a {
+    display: block;
+    padding: $bs-admin-spacing-sm $bs-admin-spacing;
+    border: 1px solid $bs-border;
+    border-left: 4px solid $bs-primary;
+    border-radius: $bs-admin-radius;
+    background: $bs-off-white;
+    color: $bs-dark;
+    text-decoration: none;
+
+    strong {
+        display: block;
+        font-size: 24px;
+        line-height: 1.2;
+    }
+
+    span {
+        font-size: 13px;
+        color: $bs-gray;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $bs-primary;
+        outline-offset: 2px;
+    }
+}
+
+.bs-gdpr-kpi--alert a {
+    border-left-color: $bs-error;
+    background: $bs-error-light;
+}
+
+.bs-gdpr-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $bs-admin-spacing-sm $bs-admin-spacing;
+    align-items: flex-end;
+    margin-bottom: $bs-admin-spacing;
+
+    .bs-seo-field {
+        margin-bottom: 0;
+    }
+}
+
+.bs-gdpr-props th {
+    width: 30%;
+}
+
+.bs-gdpr-overdue td {
+    background: $bs-warning-light;
+}
+
+.bs-gdpr-timeline {
+    margin: 0 0 $bs-admin-spacing;
+    padding-left: 18px;
+    font-size: 13px;
+
+    li {
+        margin-bottom: 8px;
+    }
+
+    time {
+        color: $bs-gray;
+        margin-right: 6px;
+    }
+
+    p {
+        margin: 4px 0 0;
+    }
+}
+
+.bs-gdpr-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $bs-admin-spacing;
+
+    @media (min-width: 783px) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.bs-gdpr-action {
+    margin: 0 0 $bs-admin-spacing-sm;
+    padding: $bs-admin-spacing-sm $bs-admin-spacing;
+    border: 1px solid $bs-border;
+    border-radius: $bs-admin-radius;
+    background: $bs-off-white;
 }

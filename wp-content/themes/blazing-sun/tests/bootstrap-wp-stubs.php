@@ -85,6 +85,7 @@ if ( ! class_exists( 'WP_REST_Request' ) ) {
         private $headers = array();
         private $files   = array();
         private $method  = 'GET';
+        private $body    = null;
 
         public function __construct( $method = 'GET', $route = '' ) {
             $this->method = $method;
@@ -122,6 +123,14 @@ if ( ! class_exists( 'WP_REST_Request' ) ) {
         public function get_method() {
             return $this->method;
         }
+
+        public function set_body( $body ) {
+            $this->body = $body;
+        }
+
+        public function get_body() {
+            return $this->body ?? json_encode( $this->params );
+        }
     }
 }
 
@@ -143,6 +152,16 @@ if ( ! class_exists( 'WP_REST_Response' ) ) {
 
         public function get_status() {
             return $this->status;
+        }
+
+        private $headers = array();
+
+        public function header( $name, $value ) {
+            $this->headers[ $name ] = $value;
+        }
+
+        public function get_headers() {
+            return $this->headers;
         }
     }
 }
@@ -1364,4 +1383,115 @@ if ( ! function_exists( 'current_time' ) ) {
     function current_time( $type ) {
         return 'mysql' === $type ? gmdate( 'Y-m-d H:i:s' ) : time();
     }
+}
+
+/* GDPR module. */
+if ( ! function_exists( 'wp_salt' ) ) {
+    function wp_salt( $scheme = 'auth' ) {
+        /* WordPress passes the salt through the "salt" filter too. */
+        return apply_filters( 'salt', 'test-salt-' . $scheme );
+    }
+}
+
+if ( ! function_exists( 'wp_generate_uuid4' ) ) {
+    function wp_generate_uuid4() {
+        $hex = bin2hex( random_bytes( 16 ) );
+        return sprintf( '%s-%s-4%s-a%s-%s', substr( $hex, 0, 8 ), substr( $hex, 8, 4 ), substr( $hex, 13, 3 ), substr( $hex, 17, 3 ), substr( $hex, 20, 12 ) );
+    }
+}
+
+if ( ! function_exists( 'absint' ) ) {
+    function absint( $value ) {
+        return abs( (int) $value );
+    }
+}
+
+if ( ! function_exists( 'do_action' ) ) {
+    function do_action( $tag, ...$args ) {
+        $GLOBALS['bs_test_actions'][] = $tag;
+    }
+}
+
+if ( ! function_exists( 'wp_schedule_event' ) ) {
+    function wp_schedule_event( $timestamp, $recurrence, $hook ) {
+        $GLOBALS['bs_test_cron'][ $hook ] = $timestamp;
+        return true;
+    }
+}
+
+if ( ! function_exists( 'get_privacy_policy_url' ) ) {
+    function get_privacy_policy_url() {
+        return $GLOBALS['bs_test_options']['_privacy_policy_url'] ?? '';
+    }
+}
+
+if ( ! function_exists( 'determine_locale' ) ) {
+    function determine_locale() {
+        return 'en_US';
+    }
+}
+
+if ( ! defined( 'DAY_IN_SECONDS' ) ) {
+    define( 'DAY_IN_SECONDS', 86400 );
+}
+if ( ! defined( 'MONTH_IN_SECONDS' ) ) {
+    define( 'MONTH_IN_SECONDS', 30 * 86400 );
+}
+if ( ! defined( 'ARRAY_A' ) ) {
+    define( 'ARRAY_A', 'ARRAY_A' );
+}
+
+if ( ! function_exists( 'admin_url' ) ) {
+    function admin_url( $path = '' ) {
+        return 'http://example.test/wp-admin/' . ltrim( (string) $path, '/' );
+    }
+}
+
+if ( ! function_exists( 'add_query_arg' ) ) {
+    function add_query_arg( $key, $value, $url ) {
+        return $url . ( str_contains( $url, '?' ) ? '&' : '?' ) . rawurlencode( (string) $key ) . '=' . rawurlencode( (string) $value );
+    }
+}
+
+if ( ! function_exists( 'wp_login_url' ) ) {
+    function wp_login_url() {
+        return 'http://example.test/login/';
+    }
+}
+
+if ( ! function_exists( 'rest_sanitize_boolean' ) ) {
+    function rest_sanitize_boolean( $value ) {
+        return is_string( $value ) ? ! in_array( strtolower( $value ), array( '', '0', 'false' ), true ) : (bool) $value;
+    }
+}
+
+if ( ! function_exists( 'rest_url' ) ) {
+    function rest_url( $path = '' ) {
+        return 'http://example.test/wp-json/' . ltrim( (string) $path, '/' );
+    }
+}
+
+/* GDPR admin. */
+if ( ! function_exists( 'wp_die' ) ) {
+    function wp_die( $message = '', $title = '', $args = array() ) {
+        throw new \RuntimeException( 'wp_die:' . ( is_int( $title ) ? $title : '' ) . ':' . $message );
+    }
+}
+
+if ( ! function_exists( 'check_admin_referer' ) ) {
+    function check_admin_referer( $action = -1 ) {
+        if ( ( $_REQUEST['_wpnonce'] ?? '' ) !== 'nonce-' . $action ) {
+            wp_die( 'The link you followed has expired.', 403 );
+        }
+        return 1;
+    }
+}
+
+if ( ! function_exists( 'esc_html__' ) ) {
+    function esc_html__( $text, $domain = 'default' ) {
+        return htmlspecialchars( (string) $text, ENT_QUOTES );
+    }
+}
+if ( ! defined( 'MINUTE_IN_SECONDS' ) ) {
+    define( 'MINUTE_IN_SECONDS', 60 );
 }

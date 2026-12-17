@@ -63,17 +63,18 @@ export default class AuthFormBinder {
     }
 
     private bindAgreeCheckbox(form: HTMLElement, submitBtn: HTMLButtonElement): void {
-        const agreeCheckbox = form.querySelector('[data-bs-validate-agree]');
-        if (agreeCheckbox === null) {
-            return;
+        // GDPR mode has several required boxes (terms and privacy, minimum age).
+        for (const agreeCheckbox of Array.from(form.querySelectorAll('[data-bs-validate-agree]')).slice(
+            0,
+            MAX_TOGGLES
+        )) {
+            agreeCheckbox.addEventListener('change', () => {
+                this.validator.validateAll(form);
+                const allValid = this.validator.isFormValid(form);
+                submitBtn.disabled = !allValid;
+                submitBtn.classList.toggle('bs-af-sub-d', !allValid);
+            });
         }
-
-        agreeCheckbox.addEventListener('change', () => {
-            this.validator.validateAll(form);
-            const allValid = this.validator.isFormValid(form);
-            submitBtn.disabled = !allValid;
-            submitBtn.classList.toggle('bs-af-sub-d', !allValid);
-        });
     }
 
     private bindPasswordToggles(form: HTMLElement): void {

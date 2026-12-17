@@ -3,7 +3,8 @@
  * REST Profile Delete Endpoint
  *
  * Lets the signed-in user delete their own account and everything stored
- * about them (GDPR right to erasure). Needs the current password.
+ * about them (GDPR right to erasure). Needs the current password and the
+ * confirmation checkbox; sends a confirmation email afterwards.
  * POST /wp-json/blazing-sun-auth/v1/profile/delete
  *
  * @package BlazingSun\RestApi\Endpoints
@@ -11,6 +12,7 @@
 
 namespace BlazingSun\RestApi\Endpoints;
 
+use BlazingSun\Gdpr\GdprMailer;
 use BlazingSun\Gdpr\PersonalData;
 use BlazingSun\RestApi\RateLimiter;
 use BlazingSun\RestApi\RestLogger;
@@ -25,7 +27,11 @@ class ProfileDelete {
 	const MAX_ATTEMPTS   = 5;
 	const WINDOW_SEC     = 900;
 
-	public function __construct( private PersonalData $personal_data ) {}
+	private GdprMailer $mailer;
+
+	public function __construct( private PersonalData $personal_data, ?GdprMailer $mailer = null ) {
+		$this->mailer = $mailer ?? new GdprMailer();
+	}
 
 	/**
 	 * Register the route.
@@ -61,6 +67,9 @@ class ProfileDelete {
 		if ( ! $user ) {
 			return $this->respond( false, __( 'User not found.', 'blazing-sun' ), 404 );
 		}
+		if ( true !== rest_sanitize_boolean( $request->get_param( 'confirm' ) ) ) {
+			return $this->respond( false, __( 'Please confirm that your account and data will be permanently deleted.', 'blazing-sun' ), 400 );
+		}
 		if ( $this->is_rate_limited_by_key( 'bs_delete_attempts_', (string) $user_id, self::MAX_ATTEMPTS ) ) {
 			return $this->respond( false, __( 'Too many attempts. Please try again later.', 'blazing-sun' ), 429 );
 		}
@@ -86,6 +95,8 @@ class ProfileDelete {
 			$this->log( 'Server error: wp_delete_user failed, user_id=' . $user_id );
 			return $this->respond( false, __( 'Your account could not be deleted. Please contact us.', 'blazing-sun' ), 500 );
 		}
+
+		$this->mailer->account_deleted( (string) $user->user_email );
 
 		return $this->respond( true, __( 'Your account and data have been deleted.', 'blazing-sun' ), 200 );
 	}

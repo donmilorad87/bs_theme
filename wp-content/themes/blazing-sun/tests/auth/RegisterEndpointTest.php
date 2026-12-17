@@ -11,17 +11,22 @@
 namespace BlazingSun\Tests\Auth;
 
 use BlazingSun\RestApi\Endpoints\RegisterEndpoint;
+use BlazingSun\Tests\Foundation\Gdpr\FakePolicies;
+
+require_once dirname( __DIR__ ) . '/foundation/Gdpr/GdprFakes.php';
 
 class RegisterEndpointTest extends AuthTestCase {
 
 	private RegisterEndpoint $endpoint;
+	private FakePolicies $policies;
 
 	/** @var array Default valid registration parameters. */
 	private array $valid_params;
 
 	protected function setUp(): void {
 		parent::setUp();
-		$this->endpoint = new RegisterEndpoint();
+		$this->policies = new FakePolicies();
+		$this->endpoint = new RegisterEndpoint( $this->policies );
 
 		$this->valid_params = array(
 			'username'         => 'newuser',
@@ -30,7 +35,50 @@ class RegisterEndpointTest extends AuthTestCase {
 			'password_confirm' => 'Strong1234!',
 			'first_name'       => 'New',
 			'last_name'        => 'User',
+			'accept_terms'     => true,
+			'confirm_age'      => true,
 		);
+	}
+
+	/* ── GDPR acceptances (spec §8) ──────────────────────────────── */
+
+	public function test_terms_and_age_are_required_server_side_in_gdpr_mode(): void {
+		foreach ( array( 'accept_terms', 'confirm_age' ) as $field ) {
+			$params           = $this->valid_params;
+			$params[ $field ] = 'false';
+			$response         = $this->endpoint->handle( $this->makeRequest( $params ) );
+
+			$this->assertSame( 400, $response->get_status(), $field );
+		}
+		$this->assertSame( array(), $this->policies->accepted );
+	}
+
+	public function test_acceptances_and_marketing_choice_are_stored(): void {
+		$this->policies->versions = array(
+			'terms'   => 4,
+			'privacy' => 2,
+		);
+		$response                 = $this->endpoint->handle( $this->makeRequest( $this->valid_params + array( 'marketing_opt_in' => true ) ) );
+		$user                     = \get_user_by( 'email', 'newuser@example.com' );
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame(
+			array(
+				'terms'   => '4',
+				'privacy' => '2',
+			),
+			array_column( $this->policies->accepted, 'version', 'document' )
+		);
+		$this->assertTrue( \BlazingSun\Gdpr\ProfileDetails::get( $user->ID )['marketing_opt_in'] );
+	}
+
+	public function test_without_gdpr_mode_the_checkboxes_are_not_required(): void {
+		\update_option( \BlazingSun\Gdpr\GdprSettings::OPTION_ENABLED, '0' );
+		$params = $this->valid_params;
+		unset( $params['accept_terms'], $params['confirm_age'] );
+
+		$this->assertSame( 200, $this->endpoint->handle( $this->makeRequest( $params ) )->get_status() );
+		$this->assertSame( array(), $this->policies->accepted );
 	}
 
 	/* ── Successful registration ─────────────────────────────────── */

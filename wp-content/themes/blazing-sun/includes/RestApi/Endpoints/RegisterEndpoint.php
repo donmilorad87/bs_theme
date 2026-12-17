@@ -6,12 +6,18 @@
  * Creates a subscriber account with bs_account_active = 0,
  * generates a 6-digit activation code, and sends it via email.
  * Rate limited: 3 registrations per IP per hour.
+ * In GDPR mode the terms / privacy acceptance and the minimum-age
+ * confirmation are required and stored as acceptances (spec §8); the
+ * optional marketing opt-in is stored with its time.
  *
  * @package BlazingSun\RestApi\Endpoints
  */
 
 namespace BlazingSun\RestApi\Endpoints;
 
+use BlazingSun\Gdpr\GdprSettings;
+use BlazingSun\Gdpr\Policies;
+use BlazingSun\Gdpr\ProfileDetails;
 use BlazingSun\RestApi\RateLimiter;
 use BlazingSun\RestApi\RestLogger;
 use BlazingSun\RestApi\CodeGenerator;
@@ -34,6 +40,12 @@ class RegisterEndpoint {
 	const MAX_USERNAME_SPECIAL = 2;
 	const ACTIVATION_PREFIX    = 'bs_activation_code_';
 	const ACTIVATION_TTL       = 1800; /* 30 minutes */
+
+	private Policies $policies;
+
+	public function __construct( ?Policies $policies = null ) {
+		$this->policies = $policies ?? new Policies();
+	}
 
 	/**
 	 * Register the REST route for user registration.
@@ -129,6 +141,9 @@ class RegisterEndpoint {
 		$last_name        = $request->get_param( 'last_name' );
 
 		$validation = $this->validate( $username, $email, $password, $password_confirm, $first_name, $last_name );
+		if ( ! is_wp_error( $validation ) && GdprSettings::enabled() ) {
+			$validation = $this->validate_gdpr( $request );
+		}
 
 		if ( is_wp_error( $validation ) ) {
 			if ( in_array( $validation->get_error_code(), array( 'username_taken', 'email_taken' ), true ) ) {
@@ -167,6 +182,13 @@ class RegisterEndpoint {
 		}
 
 		$this->increment_rate_limit( 'bs_register_attempts_', $ip, self::WINDOW_SEC );
+
+		if ( GdprSettings::enabled() ) {
+			// phpcs:ignore WordPressVIPMinimum.Variables.RestrictedVariables.cache_constraints___SERVER__HTTP_USER_AGENT__ -- stored as proof of acceptance; REST answers are not cached.
+			$agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+			$this->policies->accept_current( (int) $user_id, $ip, $agent );
+			ProfileDetails::set_marketing( (int) $user_id, (bool) rest_sanitize_boolean( $request->get_param( 'marketing_opt_in' ) ) );
+		}
 
 		$email_enabled = true;
 		if ( function_exists( 'bs_email_enabled' ) ) {
@@ -223,6 +245,24 @@ class RegisterEndpoint {
 	 * @param string $last_name        Last name.
 	 * @return true|\WP_Error
 	 */
+	/**
+	 * GDPR mode: terms and privacy accepted, minimum age confirmed (server-side, not only in the form).
+	 *
+	 * @param \WP_REST_Request $request The request object.
+	 * @return true|\WP_Error
+	 */
+	private function validate_gdpr( \WP_REST_Request $request ) {
+		if ( true !== rest_sanitize_boolean( $request->get_param( 'accept_terms' ) ) ) {
+			return new \WP_Error( 'terms_required', __( 'You must accept the Terms and Conditions and the Privacy Policy.', 'blazing-sun' ) );
+		}
+		if ( true !== rest_sanitize_boolean( $request->get_param( 'confirm_age' ) ) ) {
+			/* translators: %d: minimum age in years */
+			return new \WP_Error( 'age_required', sprintf( __( 'You must confirm that you are at least %d years old.', 'blazing-sun' ), GdprSettings::get()['minimum_age'] ) );
+		}
+
+		return true;
+	}
+
 	private function validate( $username, $email, $password, $password_confirm, $first_name, $last_name ) {
 		assert( is_string( $username ), 'Username must be a string' );
 		assert( is_string( $email ), 'Email must be a string' );

@@ -79,8 +79,72 @@
     }
 }
 
+.bs-pv-form {
+    margin: $space-md 0;
+}
+
+.bs-pv-ta {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.bs-pv-sh {
+    margin: $space-lg 0 $space-sm;
+    font-weight: 600;
+}
+
+.bs-pv-note {
+    display: block;
+    opacity: 0.8;
+}
+
+.bs-pv-list {
+    margin-bottom: $space-md;
+    overflow-x: auto;
+}
+
+.bs-pv-t {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: 8px 10px;
+        border: 1px solid var(--bs-form-input-border-color);
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+    }
+
+    th {
+        font-weight: 600;
+    }
+}
+
 @media (max-width: $breakpoint-sm) {
     .bs-pv-i {
         grid-template-columns: 1fr;
+    }
+
+    // Stacked rows on phones: each cell shows its column name.
+    .bs-pv-t {
+        thead {
+            display: none;
+        }
+
+        tr,
+        td {
+            display: block;
+        }
+
+        tr {
+            margin-bottom: $space-sm;
+        }
+
+        td::before {
+            content: attr(data-label);
+            display: block;
+            font-weight: 600;
+        }
     }
 }

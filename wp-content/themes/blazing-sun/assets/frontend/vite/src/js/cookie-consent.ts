@@ -9,53 +9,90 @@
  *   <template data-bs-consent="key">…</template>
  *   <script type="text/plain" data-bs-consent="key">…</script>
  *
- *   <iframe data-bs-consent="key" data-bs-src="…">   (set by ScriptBlocker.php)
+ *   <iframe|img|link|video|audio|embed|source data-bs-consent="key" data-bs-src="…">
+ *   <img|source data-bs-srcset="…">, <object data-bs-data="…">   (set by ScriptBlocker.php)
  *
  * where key is a category id (statistics, marketing, …) or a service id.
+ * A category counts as allowed only when every service in it is allowed;
+ * a script tagged with a service id needs only that service.
  * Under an opt-out law (data-bs-ck-mode="optout") everything counts as
- * allowed until the visitor chooses, unless their browser sends the
- * Global Privacy Control signal.
- * Other code can ask `window.bsConsent.has(key)` or listen for the
- * `bs:consent` event on document.
+ * allowed until the visitor chooses; the Global Privacy Control signal is
+ * a refusal there, recorded as "gpc".
+ * Other code can ask `window.bsConsent.has(key)` / `.services()`, call
+ * `.open()`, or listen for the `bs:consent` event on document
+ * (detail: { keys, services, categories }).
  *
- * Cookie format (also read by GdprSettings::granted() in PHP):
- *   <version>~<consent id>~<unix time>~<key>.<key>…
+ * Each choice is sent to the consent endpoint, which records it as proof
+ * and answers with the consent id, its time and signature; only then is the
+ * cookie written (also read by GdprSettings::granted() in PHP):
+ *   <version>~<consent id>~<issued at, unix>~<key>.<key>…~<signature>
+ * No proof, no grant (Art. 7(1)): when the endpoint fails, a refusal or
+ * withdrawal still applies to this page, a grant does not (the banner or
+ * dialog stays open with an error).
  */
 
 export const COOKIE_NAME = 'bs_consent';
 const MAX_KEYS = 100;
 const MAX_NODES = 200;
 const SWITCHES = '[data-bs-ck-cat], [data-bs-ck-svc]';
+const HELD_SOURCES =
+    '[data-bs-consent][data-bs-src], [data-bs-consent][data-bs-srcset], [data-bs-consent][data-bs-data]';
+/** srcset before src, so an <img> does not fetch the fallback first. */
+const HELD_ATTRIBUTES = ['srcset', 'src', 'data'] as const;
+const OPENERS = '[data-bs-consent-open], [data-gdpr-consent-open]';
+const MAX_DOMAIN_PARTS = 10;
 
 export interface Consent {
     id: string;
+    /** Unix time the server issued the consent at (signed with it). */
+    issuedAt: number;
     keys: string[];
+    signature: string;
 }
 
-/** Null when the cookie is missing, malformed or from another consent version. */
+type ConsentAction = 'accept_all' | 'reject_all' | 'save' | 'withdraw' | 'gpc';
+
+interface ConsentAnswer {
+    success?: boolean;
+    consent_id?: string;
+    issued_at?: number;
+    signature?: string;
+    consent_version?: number;
+    keys?: string[];
+}
+
+/** Null when the cookie is missing, malformed, unsigned or from another consent version. */
 export function parseConsent(cookies: string, version: number): Consent | null {
     const match = /(?:^|;\s*)bs_consent=([^;]*)/.exec(cookies);
     const parts = match?.[1]?.split('~') ?? [];
-    if (parts.length !== 4 || Number(parts[0]) !== version) {
+    if (parts.length !== 5 || Number(parts[0]) !== version || !/^[0-9a-f]{32}$/.test(parts[4] ?? '')) {
         return null;
     }
     const keys = (parts[3] ?? '').split('.').filter((key) => /^[a-z0-9_-]+$/.test(key));
-    return { id: parts[1] ?? '', keys: keys.slice(0, MAX_KEYS) };
+    return {
+        id: parts[1] ?? '',
+        issuedAt: Number(parts[2] ?? '0'),
+        keys: keys.slice(0, MAX_KEYS),
+        signature: parts[4] ?? '',
+    };
 }
 
-export function serializeConsent(version: number, consent: Consent, nowMs: number): string {
-    return [String(version), consent.id, String(Math.floor(nowMs / 1000)), consent.keys.join('.')].join('~');
+export function serializeConsent(version: number, consent: Consent): string {
+    return [String(version), consent.id, String(consent.issuedAt), consent.keys.join('.'), consent.signature].join('~');
 }
 
-/** crypto.randomUUID() only exists on https pages; this covers plain http too. */
-function newConsentId(): string {
-    if (typeof crypto.randomUUID === 'function') {
-        return crypto.randomUUID();
+/**
+ * The cookie domain attributes to try when deleting a cookie: none, the
+ * host, and every parent domain. Browsers ignore the ones they may not
+ * set (public suffixes such as co.uk), so trying them all is safe.
+ */
+export function cookieDomains(hostname: string): string[] {
+    const parts = hostname.split('.').slice(-MAX_DOMAIN_PARTS);
+    const domains = ['', `;domain=${hostname}`];
+    for (let index = 1; index < parts.length - 1; index++) {
+        domains.push(`;domain=.${parts.slice(index).join('.')}`);
     }
-    const hex = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
-        byte.toString(16).padStart(2, '0')
-    ).join('');
-    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    return domains;
 }
 
 function keyOf(input: HTMLInputElement): string {
@@ -69,6 +106,8 @@ export default class CookieConsent {
     private consent: Consent | null = null;
     /** Opt-out law and no choice yet: everything is allowed. */
     private implied = false;
+    /** Where focus goes back to when the dialog closes. */
+    private returnFocus: HTMLElement | null = null;
 
     constructor() {
         this.root = document.getElementById('bs-ck');
@@ -81,16 +120,23 @@ export default class CookieConsent {
         const gpc =
             this.root.dataset.bsCkGpc === '1' &&
             (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
-        this.implied = this.consent === null && this.root.dataset.bsCkMode === 'optout' && !gpc;
+        const optout = this.root.dataset.bsCkMode === 'optout';
+        this.implied = this.consent === null && optout && !gpc;
 
         window.bsConsent = {
             has: (key: string) => this.has(key),
             open: () => {
                 this.open();
             },
+            services: () => this.split(this.allowedKeys()).services,
         };
         this.bind();
         this.syncSwitches();
+        if (this.consent === null && optout && gpc) {
+            // The browser already said no: record it, no banner needed.
+            void this.store([], 'gpc');
+            return;
+        }
         this.setBanner(this.consent === null);
         this.activate();
     }
@@ -111,14 +157,17 @@ export default class CookieConsent {
         // On document: "Cookie settings" buttons also live outside the popup (profile page, footer links).
         document.addEventListener('click', (event) => {
             const target = event.target instanceof Element ? event.target : null;
-            if (target?.closest('[data-bs-consent-open]')) {
+            if (this.root?.isConnected !== true) {
+                return;
+            }
+            if (target?.closest(OPENERS)) {
                 event.preventDefault();
                 this.open();
                 return;
             }
             const grant = target?.closest<HTMLElement>('[data-bs-ck-grant]');
             if (grant) {
-                this.store([...new Set([...this.allowedKeys(), grant.dataset.bsCkGrant ?? ''])]);
+                void this.store([...new Set([...this.allowedKeys(), grant.dataset.bsCkGrant ?? ''])], 'save');
                 return;
             }
             const info = target?.closest<HTMLElement>('[data-bs-ck-open]');
@@ -136,26 +185,37 @@ export default class CookieConsent {
                 this.onSwitch(event.target);
             }
         });
+        // Escape closes the dialog (also where <dialog> does not do it itself) and focus goes back.
+        this.dialog?.addEventListener('cancel', (event) => {
+            event.preventDefault();
+            this.close();
+        });
+        this.dialog?.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                this.close();
+            }
+        });
     }
 
     private onAction(action: string): void {
         switch (action) {
             case 'accept':
                 this.setAll(true);
-                this.save();
+                this.save('accept_all');
                 break;
             case 'reject':
                 this.setAll(false);
-                this.save();
+                this.save('reject_all');
                 break;
             case 'save':
-                this.save();
+                this.save('save');
                 break;
             case 'back':
                 this.showPanel('');
                 break;
             case 'close':
-                this.dialog?.close();
+                this.close();
                 break;
         }
     }
@@ -164,8 +224,17 @@ export default class CookieConsent {
         this.syncSwitches();
         this.showPanel('');
         if (this.dialog !== null && !this.dialog.open) {
+            this.returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             this.dialog.showModal();
         }
+    }
+
+    private close(): void {
+        if (this.dialog?.open === true) {
+            this.dialog.close();
+        }
+        this.returnFocus?.focus();
+        this.returnFocus = null;
     }
 
     /** Shows one category's sub-options, or the main list for ''. */
@@ -197,15 +266,23 @@ export default class CookieConsent {
             for (const child of this.switches(`[data-bs-ck-parent="${category}"]`)) {
                 child.checked = input.checked;
             }
+            input.indeterminate = false;
             return;
         }
-        const parent = input.dataset.bsCkParent;
-        const parentSwitch = this.switches(`[data-bs-ck-cat="${parent ?? ''}"]`)[0];
-        if (parentSwitch) {
-            parentSwitch.checked = this.switches(`[data-bs-ck-parent="${parent ?? ''}"]`).some(
-                (child) => child.checked
-            );
+        this.syncCategory(input.dataset.bsCkParent ?? '');
+    }
+
+    /** A category is on only when all its services are; "mixed" when some are. */
+    private syncCategory(category: string): void {
+        const parentSwitch = this.switches(`[data-bs-ck-cat="${category}"]`)[0];
+        const children = this.switches(`[data-bs-ck-parent="${category}"]`);
+        if (parentSwitch === undefined || children.length === 0) {
+            return;
         }
+        const on = children.filter((child) => child.checked).length;
+        parentSwitch.checked = on === children.length;
+        parentSwitch.indeterminate = on > 0 && on < children.length;
+        parentSwitch.setAttribute('aria-checked', parentSwitch.indeterminate ? 'mixed' : String(parentSwitch.checked));
     }
 
     private setAll(checked: boolean): void {
@@ -215,34 +292,57 @@ export default class CookieConsent {
     }
 
     private syncSwitches(): void {
-        for (const input of this.switches(SWITCHES)) {
+        for (const input of this.switches('[data-bs-ck-svc]')) {
             input.checked = this.has(keyOf(input));
+        }
+        for (const input of this.switches('[data-bs-ck-cat]')) {
+            input.checked = this.has(keyOf(input));
+            this.syncCategory(keyOf(input));
         }
     }
 
-    private save(): void {
-        this.store(
+    /** Checked services, and the categories that are on (on only when whole). */
+    private save(action: ConsentAction): void {
+        void this.store(
             this.switches(SWITCHES)
                 .filter((input) => input.checked)
-                .map(keyOf)
+                .map(keyOf),
+            action
         );
     }
 
-    /** Writes the choice, records it, and applies it to the page. */
-    private store(keys: string[]): void {
+    /** Which keys are services and which are categories. */
+    private split(keys: string[]): { services: string[]; categories: string[] } {
+        const categories = new Set(this.switches('[data-bs-ck-cat]').map(keyOf));
+        return {
+            services: keys.filter((key) => !categories.has(key)),
+            categories: keys.filter((key) => categories.has(key)),
+        };
+    }
+
+    /**
+     * Records the choice on the server, writes the signed cookie from the
+     * answer, then applies it. Revoking something reloads the page once the
+     * new cookie is in place.
+     */
+    private async store(chosen: string[], action: ConsentAction): Promise<void> {
         const before = this.allowedKeys();
-        this.consent = { id: this.consent?.id ?? newConsentId(), keys };
+        const revoked = before.filter((key) => !chosen.includes(key));
+        const keys = [...this.split(chosen).categories, ...this.split(chosen).services];
+        const recorded = await this.record(revoked.length > 0 && action !== 'gpc' ? 'withdraw' : action, keys);
+        if (!recorded) {
+            if (!keys.every((key) => before.includes(key))) {
+                // No proof, no grant (Art. 7(1)): keep the choice open and say so.
+                this.showError(true);
+                return;
+            }
+            // A refusal still applies to this page; without a signed cookie it is asked again on the next one.
+            this.consent = { id: '', issuedAt: 0, keys, signature: '' };
+        }
+        this.showError(false);
         this.implied = false;
-
-        const days = Number(this.root?.dataset.bsCkDays ?? '180');
-        const secure = location.protocol === 'https:' ? ';Secure' : '';
-        document.cookie = `${COOKIE_NAME}=${serializeConsent(this.version, this.consent, Date.now())};path=/;max-age=${String(days * 86400)};SameSite=Lax${secure}`;
-
-        this.log();
-        this.dialog?.close();
+        this.close();
         this.setBanner(false);
-
-        const revoked = before.filter((key) => !keys.includes(key));
         if (revoked.length > 0) {
             // A script that already ran cannot be unloaded: drop its cookies and start clean.
             this.removeCookies(revoked);
@@ -252,26 +352,72 @@ export default class CookieConsent {
         this.activate();
     }
 
-    /** Proof of consent for the site owner; the choice itself already took effect. */
-    private log(): void {
+    /** Sends the choice as proof of consent and writes the cookie the server signed. False when it was not recorded. */
+    private async record(action: ConsentAction, keys: string[]): Promise<boolean> {
         const url = this.root?.dataset.bsCkRest ?? '';
-        const nonce = this.root?.dataset.bsCkNonce;
-        if (url === '' || this.consent === null) {
-            return;
+        if (url === '') {
+            return false;
         }
         const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+        const nonce = this.root?.dataset.bsCkNonce;
         if (nonce !== undefined) {
             headers['X-WP-Nonce'] = nonce;
         }
-        fetch(url, {
-            method: 'POST',
-            headers,
-            credentials: 'same-origin',
-            keepalive: true,
-            body: JSON.stringify({ consent_id: this.consent.id, keys: this.consent.keys }),
-        }).catch((error: unknown) => {
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers,
+                credentials: 'same-origin',
+                keepalive: true,
+                body: JSON.stringify({
+                    action,
+                    services: keys,
+                    consent_version: this.version,
+                    banner_hash: this.root?.dataset.bsCkHash ?? '',
+                    page: location.pathname,
+                    locale: document.documentElement.lang,
+                }),
+            });
+            const answer = (await response.json()) as ConsentAnswer;
+            if (
+                !response.ok ||
+                answer.consent_id === undefined ||
+                answer.signature === undefined ||
+                answer.issued_at === undefined
+            ) {
+                throw new Error(`consent endpoint answered ${String(response.status)}`);
+            }
+            this.writeCookie(answer.consent_version ?? this.version, {
+                id: answer.consent_id,
+                issuedAt: answer.issued_at,
+                keys: (answer.keys ?? []).slice(0, MAX_KEYS),
+                signature: answer.signature,
+            });
+            return true;
+        } catch (error) {
             console.warn('Cookie consent could not be recorded on the server.', error);
-        });
+            return false;
+        }
+    }
+
+    private writeCookie(version: number, consent: Consent): void {
+        this.consent = consent;
+        const days = Number(this.root?.dataset.bsCkDays ?? '180');
+        const secure = location.protocol === 'https:' ? ';Secure' : '';
+        document.cookie = `${COOKIE_NAME}=${serializeConsent(version, consent)};path=/;max-age=${String(days * 86400)};SameSite=Lax${secure}`;
+    }
+
+    /** Shows or hides the "could not save" message in the banner and the dialog. */
+    private showError(visible: boolean): void {
+        const messages = this.root?.querySelectorAll<HTMLElement>('[data-bs-ck-error]') ?? [];
+        for (const message of Array.from(messages).slice(0, MAX_NODES)) {
+            message.hidden = !visible;
+        }
+        // A grant from an embed button has neither banner nor dialog on screen: open the dialog to show the error.
+        const bar = this.root?.querySelector<HTMLElement>('.bs-ck-bar');
+        if (visible && this.dialog?.open !== true && bar?.hidden !== false) {
+            this.open();
+        }
     }
 
     private setBanner(visible: boolean): void {
@@ -305,21 +451,31 @@ export default class CookieConsent {
                 node.replaceWith(CookieConsent.runnable(node as HTMLScriptElement));
             }
         }
-        this.activateFrames();
-        document.dispatchEvent(new CustomEvent('bs:consent', { detail: { keys: this.allowedKeys() } }));
+        this.activateSources();
+        const keys = this.allowedKeys();
+        document.dispatchEvent(new CustomEvent('bs:consent', { detail: { keys, ...this.split(keys) } }));
     }
 
-    /** Loads the embeds that are allowed; the others get a button that allows them. */
-    private activateFrames(): void {
-        const frames = document.querySelectorAll<HTMLIFrameElement>('iframe[data-bs-src]');
-        for (const frame of Array.from(frames).slice(0, MAX_NODES)) {
-            const key = frame.dataset.bsConsent ?? '';
+    /**
+     * Gives held-back embeds, pixels and style sheets their address back when
+     * allowed; a blocked embed gets a button that allows it.
+     */
+    private activateSources(): void {
+        const held = document.querySelectorAll<HTMLElement>(HELD_SOURCES);
+        for (const node of Array.from(held).slice(0, MAX_NODES)) {
+            const key = node.dataset.bsConsent ?? '';
+            if (!(node instanceof HTMLIFrameElement)) {
+                if (this.has(key)) {
+                    CookieConsent.restore(node);
+                }
+                continue;
+            }
+            const frame = node;
             const placeholder = frame.previousElementSibling?.matches('.bs-ck-embed')
                 ? frame.previousElementSibling
                 : null;
             if (this.has(key)) {
-                frame.src = frame.dataset.bsSrc ?? '';
-                frame.removeAttribute('data-bs-src');
+                CookieConsent.restore(frame);
                 frame.hidden = false;
                 placeholder?.remove();
             } else if (placeholder === null) {
@@ -331,6 +487,20 @@ export default class CookieConsent {
                 frame.hidden = true;
                 frame.before(button);
             }
+        }
+    }
+
+    /** Puts the held-back addresses back: href on a link, srcset / src / data elsewhere. */
+    private static restore(node: HTMLElement): void {
+        for (const name of HELD_ATTRIBUTES) {
+            const value = node.getAttribute(`data-bs-${name}`);
+            if (value !== null) {
+                node.setAttribute(name === 'src' && node instanceof HTMLLinkElement ? 'href' : name, value);
+                node.removeAttribute(`data-bs-${name}`);
+            }
+        }
+        if (node instanceof HTMLSourceElement && node.parentElement instanceof HTMLMediaElement) {
+            node.parentElement.load(); // a player picks its source only when (re)loaded
         }
     }
 
@@ -353,11 +523,7 @@ export default class CookieConsent {
     /** Expires the cookies listed for the revoked services (`name` or `prefix*`). */
     private removeCookies(revoked: string[]): void {
         const present = document.cookie.split(';').map((pair) => pair.split('=')[0]?.trim() ?? '');
-        const domains = [
-            '',
-            `;domain=${location.hostname}`,
-            `;domain=.${location.hostname.split('.').slice(-2).join('.')}`,
-        ];
+        const domains = cookieDomains(location.hostname);
 
         for (const input of this.switches('[data-bs-ck-svc]')) {
             if (!revoked.includes(input.dataset.bsCkSvc ?? '')) {

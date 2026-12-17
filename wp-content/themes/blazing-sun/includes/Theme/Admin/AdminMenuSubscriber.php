@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace BlazingSun\Theme\Admin;
 
 use BlazingSun\Gdpr\Admin\GdprAdminController;
+use BlazingSun\Gdpr\Admin\GdprRecordsController;
 use BlazingSun\Gdpr\GdprSettings;
 use BlazingSun\Hooks\HookSubscriberInterface;
 use BlazingSun\Search\SearchSettings;
@@ -409,6 +410,16 @@ final class AdminMenuSubscriber implements HookSubscriberInterface {
 		add_action( 'admin_post_' . MigrationsAdminController::ACTION, array( new MigrationsAdminController(), 'handle' ) );
 		add_action( 'admin_post_' . GdprAdminController::ACTION, array( new GdprAdminController(), 'handle' ) );
 		add_action( 'admin_post_' . GdprAdminController::EXPORT_ACTION, array( new GdprAdminController(), 'export' ) );
+		add_action( 'admin_post_' . GdprAdminController::RETENTION_ACTION, array( new GdprAdminController(), 'run_retention' ) );
+		foreach ( GdprRecordsController::ACTIONS as $action => $method ) {
+			// Built on demand: the controller resolves its services from the container.
+			add_action(
+				'admin_post_' . $action,
+				static function () use ( $method ): void {
+					call_user_func( array( new GdprRecordsController(), $method ) );
+				}
+			);
+		}
 		add_action( 'admin_post_' . SecurityAdminController::ACTION, array( new SecurityAdminController(), 'handle' ) );
 	}
 }

@@ -32,6 +32,7 @@ $bs_ck_icon      = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
 	data-bs-ck-days="<?php echo esc_attr( (string) $bs_ck_settings['cookie_days'] ); ?>"
 	data-bs-ck-mode="<?php echo esc_attr( $bs_ck_settings['mode'] ); ?>"
 	data-bs-ck-gpc="<?php echo $bs_ck_settings['respect_gpc'] ? '1' : '0'; ?>"
+	data-bs-ck-hash="<?php echo esc_attr( GdprSettings::banner_hash() ); ?>"
 	data-bs-ck-embed="<?php esc_attr_e( 'Show this content. It comes from another site, which may set cookies.', 'blazing-sun' ); ?>"
 	data-bs-ck-rest="<?php echo esc_url( rest_url( 'blazing-sun/v1/gdpr/consent' ) ); ?>"
 	<?php if ( is_user_logged_in() ) : ?>
@@ -49,6 +50,7 @@ $bs_ck_icon      = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
 				<a href="<?php echo esc_url( $bs_ck_policy_url ); ?>"><?php esc_html_e( 'Privacy policy', 'blazing-sun' ); ?></a>
 			<?php endif; ?>
 		</p>
+		<p class="bs-ck-err" role="alert" data-bs-ck-error hidden><?php esc_html_e( 'Your choice could not be saved. Please try again.', 'blazing-sun' ); ?></p>
 		<div class="bs-ck-bar-a">
 			<button type="button" class="bs-ck-btn bs-ck-btn-o" data-bs-consent-open><?php esc_html_e( 'Options', 'blazing-sun' ); ?></button>
 			<button type="button" class="bs-ck-btn bs-ck-btn-o" data-bs-ck-action="reject"><?php echo esc_html( $bs_ck_reject ); ?></button>
@@ -80,10 +82,11 @@ $bs_ck_icon      = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
 				<?php endforeach; ?>
 			</ul>
 
+			<p class="bs-ck-err" role="alert" data-bs-ck-error hidden><?php esc_html_e( 'Your choice could not be saved. Please try again.', 'blazing-sun' ); ?></p>
 			<footer class="bs-ck-f">
 				<button type="button" class="bs-ck-btn bs-ck-btn-o" data-bs-ck-action="reject"><?php echo esc_html( $bs_ck_reject ); ?></button>
 				<button type="button" class="bs-ck-btn bs-ck-btn-o" data-bs-ck-action="accept"><?php esc_html_e( 'Accept all', 'blazing-sun' ); ?></button>
-				<button type="button" class="bs-ck-btn" data-bs-ck-action="save"><?php esc_html_e( 'Save', 'blazing-sun' ); ?></button>
+				<button type="button" class="bs-ck-btn" data-bs-ck-action="save"><?php esc_html_e( 'Save choices', 'blazing-sun' ); ?></button>
 			</footer>
 		</div>
 

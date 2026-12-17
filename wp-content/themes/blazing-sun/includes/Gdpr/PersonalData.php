@@ -32,7 +32,11 @@ final class PersonalData {
 		'_bs_msg_ip'           => 'IP address',
 	);
 
-	public function __construct( private readonly ConsentLog $consents ) {}
+	public function __construct(
+		private readonly ConsentLog $consents,
+		private readonly Policies $policies,
+		private readonly RequestStore $requests,
+	) {}
 
 	/**
 	 * @param array<string,array<string,mixed>> $exporters Registered exporters.
@@ -88,7 +92,8 @@ final class PersonalData {
 
 	/**
 	 * WordPress eraser callback: deletes contact messages, the uploaded
-	 * avatar and the consent records.
+	 * avatar and the profile details; consent records and policy
+	 * acceptances are kept as proof but no longer point to the person.
 	 *
 	 * @return array{items_removed:bool,items_retained:bool,messages:array<int,string>,done:bool}
 	 */
@@ -114,13 +119,20 @@ final class PersonalData {
 				delete_user_meta( $user_id, 'bs_avatar_id' );
 				$removed = true;
 			}
-			$removed = $this->consents->delete_for_user( $user_id ) > 0 || $removed;
+			$removed = ProfileDetails::erase( $user_id ) || $removed;
+			$removed = $this->consents->anonymise_for_user( $user_id ) > 0 || $removed;
+			$removed = $this->policies->anonymise_for_user( $user_id ) > 0 || $removed;
+		}
+
+		$messages = $retained ? array( __( 'Some contact messages could not be deleted.', 'blazing-sun' ) ) : array();
+		if ( 1 === $page && $user_id > 0 ) {
+			$messages[] = __( 'Cookie consent records and policy acceptances were anonymised and kept as proof of consent.', 'blazing-sun' );
 		}
 
 		return array(
 			'items_removed'  => $removed,
 			'items_retained' => $retained,
-			'messages'       => $retained ? array( __( 'Some contact messages could not be deleted.', 'blazing-sun' ) ) : array(),
+			'messages'       => $messages,
 			// Stop when a full page could not be deleted, or the same page would be retried forever.
 			'done'           => $retained || count( $messages ) < self::PER_PAGE,
 		);
@@ -130,7 +142,7 @@ final class PersonalData {
 	 * Runs every registered exporter (WordPress core, plugins, this theme)
 	 * and groups the result for display.
 	 *
-	 * @return array<int,array{label:string,items:array<int,array<int,array{name:string,value:string}>>}>
+	 * @return array<int,array{key:string,label:string,items:array<int,array<int,array{name:string,value:string}>>}>
 	 */
 	public function export_all( string $email ): array {
 		$groups = array();
@@ -143,6 +155,7 @@ final class PersonalData {
 				}
 				foreach ( (array) ( $result['data'] ?? array() ) as $item ) {
 					$group_id                       = (string) ( $item['group_id'] ?? 'other' );
+					$groups[ $group_id ]['key']     = $group_id;
 					$groups[ $group_id ]['label']   = (string) ( $item['group_label'] ?? $group_id );
 					$groups[ $group_id ]['items'][] = $this->plain_fields( (array) ( $item['data'] ?? array() ) );
 				}
@@ -310,29 +323,90 @@ final class PersonalData {
 			),
 		);
 
+		$details = ProfileDetails::get( $user_id );
+		$fields  = array();
+		foreach ( ProfileDetails::labels() as $field => $label ) {
+			$value = $details[ $field ];
+			if ( is_bool( $value ) ) {
+				$value = $value ? __( 'Yes', 'blazing-sun' ) : __( 'No', 'blazing-sun' );
+			}
+			if ( '' !== $value ) {
+				$fields[] = self::field( $label, $value );
+			}
+		}
+		if ( array() !== $fields ) {
+			$items[] = self::item( 'bs-profile-details', __( 'Profile details', 'blazing-sun' ), 'bs-details-' . $user_id, $fields );
+		}
+
 		foreach ( $this->consents->for_user( $user_id ) as $row ) {
-			$items[] = array(
-				'group_id'    => 'bs-consents',
-				'group_label' => __( 'Cookie consent records', 'blazing-sun' ),
-				'item_id'     => 'bs-consent-' . $row['id'],
-				'data'        => array(
-					array(
-						'name'  => __( 'Date (UTC)', 'blazing-sun' ),
-						'value' => $row['created_at'],
-					),
-					array(
-						'name'  => __( 'Allowed', 'blazing-sun' ),
-						'value' => '' === $row['choices'] ? __( 'Necessary only', 'blazing-sun' ) : $row['choices'],
-					),
-					array(
-						'name'  => __( 'IP address (shortened)', 'blazing-sun' ),
-						'value' => $row['ip'],
-					),
-				),
+			$items[] = self::item(
+				'bs-consents',
+				__( 'Cookie consent records', 'blazing-sun' ),
+				'bs-consent-' . $row['id'],
+				array(
+					self::field( __( 'Date (UTC)', 'blazing-sun' ), $row['created_at'] ),
+					self::field( __( 'Consent ID', 'blazing-sun' ), $row['consent_id'] ?? '' ),
+					self::field( __( 'Action', 'blazing-sun' ), $row['action'] ?? '' ),
+					self::field( __( 'Allowed', 'blazing-sun' ), '' === trim( ( $row['categories'] ?? '' ) . ( $row['choices'] ?? '' ) ) ? __( 'Necessary only', 'blazing-sun' ) : trim( ( $row['categories'] ?? '' ) . ',' . ( $row['choices'] ?? '' ), ',' ) ),
+					self::field( __( 'Page', 'blazing-sun' ), $row['page'] ?? '' ),
+					self::field( __( 'IP address (shortened)', 'blazing-sun' ), $row['ip'] ?? '' ),
+					self::field( __( 'Browser', 'blazing-sun' ), $row['user_agent'] ?? '' ),
+				)
+			);
+		}
+
+		foreach ( $this->policies->acceptances( $user_id ) as $row ) {
+			$items[] = self::item(
+				'bs-acceptances',
+				__( 'Accepted policies', 'blazing-sun' ),
+				'bs-acceptance-' . ( $row['id'] ?? $row['document'] . $row['version'] ),
+				array(
+					self::field( __( 'Document', 'blazing-sun' ), $row['document'] ),
+					self::field( __( 'Version', 'blazing-sun' ), $row['version'] ),
+					self::field( __( 'Date (UTC)', 'blazing-sun' ), $row['accepted_at'] ),
+				)
+			);
+		}
+
+		foreach ( $this->requests->list( array( 'user_id' => $user_id ) ) as $row ) {
+			$items[] = self::item(
+				'bs-requests',
+				__( 'Privacy requests', 'blazing-sun' ),
+				'bs-request-' . $row['id'],
+				array(
+					self::field( __( 'Reference', 'blazing-sun' ), $row['uuid'] ),
+					self::field( __( 'Type', 'blazing-sun' ), GdprMailer::type_label( (string) $row['type'] ) ),
+					self::field( __( 'Status', 'blazing-sun' ), $row['status'] ),
+					self::field( __( 'Details', 'blazing-sun' ), $row['details'] ?? '' ),
+					self::field( __( 'Date (UTC)', 'blazing-sun' ), $row['created_at'] ),
+				)
 			);
 		}
 
 		return $items;
+	}
+
+	/**
+	 * @return array{name:string,value:string}
+	 */
+	private static function field( string $name, mixed $value ): array {
+		return array(
+			'name'  => $name,
+			'value' => null === $value ? '' : (string) $value,
+		);
+	}
+
+	/**
+	 * @param array<int,array{name:string,value:string}> $data Fields.
+	 * @return array<string,mixed> One exporter item.
+	 */
+	private static function item( string $group_id, string $group_label, string $item_id, array $data ): array {
+		return array(
+			'group_id'    => $group_id,
+			'group_label' => $group_label,
+			'item_id'     => $item_id,
+			'data'        => $data,
+		);
 	}
 
 	/**

@@ -209,6 +209,16 @@
         transform: translateX(20px);
     }
 
+    // Some services of the category are on: knob in the middle, not only a colour.
+    &:indeterminate {
+        background: var(--bs-ck-accent);
+        opacity: 0.7;
+    }
+
+    &:indeterminate::after {
+        transform: translateX(10px);
+    }
+
     &:disabled {
         opacity: 0.6;
         cursor: not-allowed;
@@ -218,6 +228,13 @@
 .bs-ck-note {
     margin: $space-sm 0;
     opacity: 0.85;
+}
+
+.bs-ck-err {
+    margin: $space-sm 0;
+    padding-inline-start: $space-sm;
+    border-inline-start: 3px solid #d93025;
+    font-weight: 600;
 }
 
 @media (min-width: $breakpoint-md) {
@@ -292,4 +309,73 @@
     width: 100%;
     font-size: 14px;
     text-align: left;
+}
+
+// --- Privacy request form ([bs_privacy_request]) and policy re-acceptance notice ---
+
+.bs-gr {
+    display: grid;
+    gap: $space-md;
+    max-width: 640px;
+}
+
+.bs-gr-f {
+    display: grid;
+    gap: 6px;
+
+    label {
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid var(--bs-form-input-border-color, #d9dce3);
+        border-radius: 4px;
+        background: var(--bs-form-input-bg-color, #fff);
+        color: var(--bs-paragraph-color, #172b4d);
+        font: inherit;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 2px solid var(--bs-topbar-bg-color, #ff6b35);
+        outline-offset: 2px;
+    }
+}
+
+.bs-gr-msg {
+    margin: 0;
+    padding: $space-sm $space-md;
+    border-left: 4px solid var(--bs-topbar-bg-color, #ff6b35);
+    background: var(--bs-form-input-bg-color, #fff);
+    font-size: 14px;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.bs-gr-ok {
+    display: flex;
+    gap: $space-sm;
+    align-items: flex-start;
+    font-size: 14px;
+
+    input {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        flex: none;
+    }
+}
+
+.bs-gr-docs {
+    margin: 0 0 $space-md;
+    padding-left: 1.2em;
+    font-size: 14px;
 }

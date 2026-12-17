@@ -30,14 +30,22 @@ use BlazingSun\RestApi\Endpoints\ContactDelete;
 use BlazingSun\RestApi\Endpoints\ContactReply;
 use BlazingSun\RestApi\Endpoints\ContactUserMessages;
 use BlazingSun\RestApi\Endpoints\GdprConsent;
+use BlazingSun\RestApi\Endpoints\GdprRequest;
+use BlazingSun\RestApi\Endpoints\GdprRequestVerify;
+use BlazingSun\RestApi\Endpoints\ProfileAccept;
 use BlazingSun\RestApi\Endpoints\ProfileData;
 use BlazingSun\RestApi\Endpoints\ProfileDelete;
+use BlazingSun\RestApi\Endpoints\ProfileDetailsUpdate;
+use BlazingSun\RestApi\Endpoints\ProfileExport;
+use BlazingSun\RestApi\Endpoints\ProfilePrivacy;
+use BlazingSun\RestApi\Endpoints\ProfileRequest;
 use BlazingSun\Gdpr\GdprSettings;
 use BlazingSun\Gdpr\PersonalData;
+use BlazingSun\Gdpr\RequestService;
 
 class AuthRestController {
 
-	const MAX_ENDPOINTS = 24;
+	const MAX_ENDPOINTS = 40;
 
 	/**
 	 * Boot the controller: hook into rest_api_init.
@@ -97,11 +105,20 @@ class AuthRestController {
 		$endpoints = array_merge( $endpoints, $contact_endpoints );
 
 		if ( GdprSettings::enabled() ) {
+			$container   = bs_container();
+			$requests    = $container->get( RequestService::class );
 			$endpoints[] = new GdprConsent();
+			$endpoints[] = new GdprRequest( $requests );
+			$endpoints[] = new GdprRequestVerify( $requests );
 			if ( $auth_enabled ) {
-				$personal_data = bs_container()->get( PersonalData::class );
+				$personal_data = $container->get( PersonalData::class );
 				$endpoints[]   = new ProfileData( $personal_data );
 				$endpoints[]   = new ProfileDelete( $personal_data );
+				$endpoints[]   = $container->get( ProfilePrivacy::class );
+				$endpoints[]   = new ProfileDetailsUpdate();
+				$endpoints[]   = new ProfileRequest( $requests );
+				$endpoints[]   = new ProfileExport( $personal_data );
+				$endpoints[]   = $container->get( ProfileAccept::class );
 			}
 		}
 

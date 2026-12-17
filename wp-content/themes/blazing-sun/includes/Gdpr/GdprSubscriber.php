@@ -1,9 +1,11 @@
 <?php
 /**
  * GdprSubscriber — hooks for the GDPR feature: the cookie popup in the
- * footer, holding scripts and embeds back until consent, Google Consent
- * Mode, the [bs_cookie_declaration] shortcode, the personal data exporter /
- * eraser for WordPress' privacy tools, and the suggested privacy policy text.
+ * footer, holding scripts, embeds, pixels and listed fonts back until
+ * consent (on the final HTML), Google Consent Mode, the
+ * [bs_cookie_declaration] and [bs_privacy_request] shortcodes, the policy
+ * re-acceptance notice, the personal data exporter / eraser for WordPress'
+ * privacy tools, the daily retention task and the suggested privacy policy text.
  *
  * @package BlazingSun\Gdpr
  */
@@ -26,39 +28,80 @@ final class GdprSubscriber implements HookSubscriberInterface {
 		'personalization_storage' => 'preferences',
 	);
 
+	/** Daily WP-Cron event of the retention task (spec §7). */
+	public const CRON_HOOK = 'bs_gdpr_daily';
+
 	public function __construct(
 		private readonly PersonalData $personal_data,
 		private readonly ScriptBlocker $blocker,
+		private readonly Retention $retention,
+		private readonly Policies $policies,
 	) {}
 
 	public function get_subscribed_hooks(): array {
 		return array(
-			'wp_footer'                          => array( 'render_cookie_consent', 5 ),
+			'wp_footer'                          => array( 'render_footer', 5 ),
 			// Before any tag manager snippet: Google reads the default consent state first.
 			'wp_head'                            => array( 'print_consent_mode', 1 ),
-			'init'                               => array( 'register_shortcode' ),
-			'script_loader_tag'                  => array( 'block_script', 10, 3 ),
-			'the_content'                        => array( 'block_iframes', 20 ),
-			'widget_block_content'               => array( 'block_iframes', 20 ),
-			'admin_init'                         => array( 'add_privacy_policy_content' ),
+			'init'                               => array( 'init' ),
+			// After the static cache starts its buffer (9999), so the cached copy is the held-back one.
+			'template_redirect'                  => array( 'start_blocking', 10000 ),
+			'admin_init'                         => array( 'admin_init' ),
+			self::CRON_HOOK                      => array( 'run_retention' ),
+			'wp_login'                           => array( 'record_login', 10, 2 ),
 			// Registered even while the popup is off: an erasure request still has to reach theme data.
 			'wp_privacy_personal_data_exporters' => array( 'register_exporter' ),
 			'wp_privacy_personal_data_erasers'   => array( 'register_eraser' ),
 		);
 	}
 
-	public function render_cookie_consent(): void {
-		if ( GdprSettings::enabled() ) {
-			get_template_part( 'template-parts/gdpr/cookie-consent' );
+	/** Cookie popup for everyone; the policy re-acceptance notice for signed-in users who have not accepted the current versions. */
+	public function render_footer(): void {
+		if ( ! GdprSettings::enabled() ) {
+			return;
+		}
+		get_template_part( 'template-parts/gdpr/cookie-consent' );
+		if ( is_user_logged_in() ) {
+			$missing = $this->policies->missing( get_current_user_id() );
+			if ( array() !== $missing ) {
+				get_template_part( 'template-parts/gdpr/reconsent', null, array( 'missing' => $missing ) );
+			}
 		}
 	}
 
-	public function block_script( mixed $tag, mixed $handle = '', mixed $src = '' ): mixed {
-		return $this->blocker->script_tag( $tag, $handle, $src );
+	/** Holds third-party content back in the page about to be printed. */
+	public function start_blocking(): void {
+		if ( GdprSettings::enabled() && ! is_admin() && ! is_feed() && ! wp_is_json_request() ) {
+			ob_start( array( $this->blocker, 'buffer' ) );
+		}
 	}
 
-	public function block_iframes( mixed $html ): mixed {
-		return $this->blocker->iframes( $html );
+	public function init(): void {
+		add_shortcode( 'bs_cookie_declaration', array( $this, 'cookie_declaration' ) );
+		add_shortcode( 'bs_privacy_request', array( $this, 'privacy_request' ) );
+		if ( GdprSettings::enabled() && ! wp_next_scheduled( self::CRON_HOOK ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CRON_HOOK );
+		}
+	}
+
+	public function admin_init(): void {
+		$this->add_privacy_policy_content();
+		GdprSchema::ensure();
+		// Without WP-Cron the task runs when an admin opens wp-admin, at most once a day.
+		if ( GdprSettings::enabled() && defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON && Retention::due() && current_user_can( 'manage_options' ) ) {
+			$this->run_retention();
+		}
+	}
+
+	public function run_retention(): void {
+		$this->retention->run();
+	}
+
+	/** Last sign-in, for the inactive-account rule. */
+	public function record_login( mixed $login, mixed $user = null ): void {
+		if ( is_object( $user ) && isset( $user->ID ) ) {
+			update_user_meta( (int) $user->ID, Retention::LAST_LOGIN_META, (string) time() );
+		}
 	}
 
 	/**
@@ -79,18 +122,15 @@ final class GdprSubscriber implements HookSubscriberInterface {
 				'map'     => self::CONSENT_MODE_MAP,
 			)
 		);
+		// Categories only: a category key is in the cookie when all its services are allowed.
 		$script = '(function(){var c=' . $config . ';window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};'
 			. "function st(k,all){var o={security_storage:'granted'};for(var s in c.map){o[s]=(all||k.indexOf(c.map[s])>-1)?'granted':'denied';}return o;}"
-			. "var m=/(?:^|;\s*)bs_consent=([^;]*)/.exec(document.cookie),p=m?m[1].split('~'):[],ok=p.length===4&&Number(p[0])===c.version;"
+			. "var m=/(?:^|;\s*)bs_consent=([^;]*)/.exec(document.cookie),p=m?m[1].split('~'):[],ok=p.length===5&&Number(p[0])===c.version;"
 			. 'var all=!ok&&c.optout&&!(c.gpc&&navigator.globalPrivacyControl===true);'
 			. "var d=st(ok?p[3].split('.'):[],all);d.wait_for_update=500;gtag('consent','default',d);"
-			. "document.addEventListener('bs:consent',function(e){gtag('consent','update',st(e.detail.keys,false));});})();";
+			. "document.addEventListener('bs:consent',function(e){gtag('consent','update',st(e.detail.categories,false));});})();";
 
 		wp_print_inline_script_tag( $script, array( 'id' => 'bs-consent-mode' ) );
-	}
-
-	public function register_shortcode(): void {
-		add_shortcode( 'bs_cookie_declaration', array( $this, 'cookie_declaration' ) );
 	}
 
 	/** [bs_cookie_declaration]: the list of cookies per category, for the cookie policy page. */
@@ -100,6 +140,17 @@ final class GdprSubscriber implements HookSubscriberInterface {
 		}
 		ob_start();
 		get_template_part( 'template-parts/gdpr/cookie-declaration' );
+
+		return (string) ob_get_clean();
+	}
+
+	/** [bs_privacy_request]: the public form for data-subject requests (spec §5). */
+	public function privacy_request(): string {
+		if ( ! GdprSettings::enabled() ) {
+			return '';
+		}
+		ob_start();
+		get_template_part( 'template-parts/gdpr/privacy-request' );
 
 		return (string) ob_get_clean();
 	}
@@ -119,13 +170,15 @@ final class GdprSubscriber implements HookSubscriberInterface {
 	}
 
 	/** Text offered in Settings → Privacy → policy guide. */
-	public function add_privacy_policy_content(): void {
+	private function add_privacy_policy_content(): void {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
 		}
 
 		$content  = '<h2>' . esc_html__( 'Cookies', 'blazing-sun' ) . '</h2>';
-		$content .= '<p>' . esc_html__( 'This site stores your cookie choices in the bs_consent cookie and keeps a record of them (date, choices, shortened IP address) as proof of consent. If you allow preference cookies, bs_theme and bs_lang remember your theme and language for 1 year. Signing in sets the WordPress session cookies.', 'blazing-sun' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'This site stores your cookie choices in the bs_consent cookie and keeps a record of each choice as proof of consent: a consent id, the date, what you allowed, the page, your language, your browser and your shortened IP address. If you allow preference cookies, bs_theme and bs_lang remember your theme and language for 1 year. Signing in sets the WordPress session cookies.', 'blazing-sun' ) . '</p>';
+		$content .= '<h2>' . esc_html__( 'Your rights', 'blazing-sun' ) . '</h2>';
+		$content .= '<p>' . esc_html__( 'You can see, download, correct and delete your data on your profile page, and send any other privacy request through our privacy request page. We answer within one month.', 'blazing-sun' ) . '</p>';
 		$content .= '<h2>' . esc_html__( 'Accounts and contact forms', 'blazing-sun' ) . '</h2>';
 		$content .= '<p>' . esc_html__( 'When you register we store your username, email address, name and optional profile photo. Contact form messages are stored with your name, email address, phone number, message, uploaded files and IP address. On your profile page you can see and download this data, and delete your account together with it.', 'blazing-sun' ) . '</p>';
 

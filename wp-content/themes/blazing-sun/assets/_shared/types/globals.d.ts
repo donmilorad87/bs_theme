@@ -92,7 +92,7 @@ declare global {
 		/** Exposed by translator.ts for legacy JS consumers. */
 		bs_translate?: BsTranslate;
 		/** Cookie consent state, set by cookie-consent.ts when GDPR mode is on. */
-		bsConsent?: { has: (key: string) => boolean; open: () => void };
+		bsConsent?: { has: (key: string) => boolean; open: () => void; services: () => string[] };
 	}
 
 	/** WordPress injects `wp` as a global on admin pages that enqueue wp-media. */

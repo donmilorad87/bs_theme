@@ -29,6 +29,26 @@ trait RateLimiter {
 	}
 
 	/**
+	 * Rate-limit key for a client IP: an IPv6 subscriber usually holds a
+	 * whole /64, so the /64 counts as one client. IPv4 and IPv4-mapped
+	 * addresses are returned unchanged.
+	 *
+	 * @param string $ip Client IP.
+	 * @return string The IP, or "<prefix>::/64".
+	 */
+	private function ip_limit_key( string $ip ): string {
+		$packed = false === filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ? false : inet_pton( $ip );
+		if ( false === $packed || str_starts_with( $packed, str_repeat( "\0", 10 ) . "\xff\xff" ) ) {
+			return $ip;
+		}
+		assert( 16 === strlen( $packed ), 'An IPv6 address packs to 16 bytes' );
+		$key = (string) inet_ntop( substr( $packed, 0, 8 ) . str_repeat( "\0", 8 ) ) . '/64';
+		assert( '' !== $key, 'Key must not be empty' );
+
+		return $key;
+	}
+
+	/**
 	 * Read a counter. The value holds its own end time because transients
 	 * live in the object cache when one is active, so the
 	 * `_transient_timeout_` option cannot be relied on.

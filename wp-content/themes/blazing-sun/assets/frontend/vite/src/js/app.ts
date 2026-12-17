@@ -4,7 +4,9 @@ import ContactForm from './contact-form.ts';
 import CookieConsent from './cookie-consent.ts';
 import LanguageSwitcher from './language-switcher.ts';
 import Navigation from './navigation.ts';
+import PolicyNotice from './policy-notice.ts';
 import Popup from './popup.ts';
+import PrivacyRequest from './privacy-request.ts';
 import Search from './search.ts';
 import ThemeSwitcher from './theme-switcher.ts';
 import './translator.ts';
@@ -21,6 +23,8 @@ function bootstrap(): void {
     new LanguageSwitcher();
     new Search();
     new CookieConsent();
+    new PrivacyRequest();
+    new PolicyNotice();
     new Popup();
     // Scripts outside this bundle (blocks, inline code) open and close popups through this.
     (window as Window & { bsPopup?: typeof Popup }).bsPopup = Popup;

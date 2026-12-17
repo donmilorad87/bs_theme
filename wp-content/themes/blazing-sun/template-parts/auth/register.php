@@ -7,6 +7,8 @@
 
 assert( function_exists( 'esc_html__' ), 'esc_html__ must exist' );
 assert( function_exists( 'esc_attr__' ), 'esc_attr__ must exist' );
+
+$bs_reg_gdpr = \BlazingSun\Gdpr\GdprSettings::enabled();
 ?>
 <div class="bs-af bs-af-reg" role="form" aria-label="<?php esc_attr_e( 'Registration form', 'blazing-sun' ); ?>">
 	<div class="bs-af-h bs-df bs-jcsb bs-aic">
@@ -97,26 +99,78 @@ assert( function_exists( 'esc_attr__' ), 'esc_attr__ must exist' );
 		</div>
 	</div>
 
-	<div class="bs-af-ag">
-		<label class="bs-af-ag-l bs-df bs-aic bs-fs14">
-			<input type="checkbox" class="bs-af-ag-c"
-					data-bs-validate-required="true"
-					data-bs-validate-agree="true">
-			<span>
-			<?php
+	<?php if ( $bs_reg_gdpr ) : ?>
+		<?php
+		$bs_reg_policies = new \BlazingSun\Gdpr\Policies();
+		$bs_reg_terms_v  = $bs_reg_policies->current_version( 'terms' );
+		$bs_reg_priv_v   = $bs_reg_policies->current_version( 'privacy' );
+		$bs_reg_age      = (int) \BlazingSun\Gdpr\GdprSettings::get()['minimum_age'];
+		$bs_reg_priv_url = get_privacy_policy_url();
+		?>
+		<div class="bs-af-ag">
+			<label class="bs-af-ag-l bs-df bs-aic bs-fs14">
+				<input type="checkbox" class="bs-af-ag-c" name="accept_terms" required
+						data-bs-validate-required="true"
+						data-bs-validate-agree="true">
+				<span>
+				<?php
 				printf(
-					/* translators: %s: opening and closing <a> tag for terms link */
-					esc_html__( 'I agree to the %1$sTerms and Conditions%2$s', 'blazing-sun' ),
+					/* translators: 1: opening <a> tag for the terms link, 2: closing </a>, 3: terms version such as " (v2)" or empty, 4: opening <a> tag for the privacy policy link, 5: privacy policy version such as " (v3)" or empty */
+					esc_html__( 'I accept the %1$sTerms and Conditions%2$s%3$s and the %4$sPrivacy Policy%2$s%5$s', 'blazing-sun' ),
 					'<a href="' . esc_url( bs_get_page_url_by_slug( 'terms-and-conditions' ) ) . '" target="_blank" class="bs-af-lk">',
-					'</a>'
+					'</a>',
+					esc_html( $bs_reg_terms_v > 0 ? ' (v' . $bs_reg_terms_v . ')' : '' ),
+					'<a href="' . esc_url( $bs_reg_priv_url ? $bs_reg_priv_url : '#' ) . '" target="_blank" class="bs-af-lk">',
+					esc_html( $bs_reg_priv_v > 0 ? ' (v' . $bs_reg_priv_v . ')' : '' )
 				);
 				?>
-			</span>
-		</label>
-		<div class="bs-af-val bs-af-val-h" aria-live="polite">
-			<div class="bs-af-r bs-df bs-aic" data-rule="agree-required"><?php esc_html_e( 'You must agree to the Terms and Conditions', 'blazing-sun' ); ?></div>
+				</span>
+			</label>
+			<div class="bs-af-val bs-af-val-h" aria-live="polite">
+				<div class="bs-af-r bs-df bs-aic" data-rule="agree-required"><?php esc_html_e( 'You must accept the Terms and Conditions and the Privacy Policy', 'blazing-sun' ); ?></div>
+			</div>
 		</div>
-	</div>
+		<div class="bs-af-ag">
+			<label class="bs-af-ag-l bs-df bs-aic bs-fs14">
+				<input type="checkbox" class="bs-af-ag-c" name="confirm_age" required
+						data-bs-validate-required="true"
+						data-bs-validate-agree="true">
+				<?php /* translators: %d: minimum age in years */ ?>
+				<span><?php echo esc_html( sprintf( __( 'I am at least %d years old', 'blazing-sun' ), $bs_reg_age ) ); ?></span>
+			</label>
+			<div class="bs-af-val bs-af-val-h" aria-live="polite">
+				<?php /* translators: %d: minimum age in years */ ?>
+				<div class="bs-af-r bs-df bs-aic" data-rule="agree-required"><?php echo esc_html( sprintf( __( 'You must be at least %d years old to register', 'blazing-sun' ), $bs_reg_age ) ); ?></div>
+			</div>
+		</div>
+		<div class="bs-af-ag">
+			<label class="bs-af-ag-l bs-df bs-aic bs-fs14">
+				<input type="checkbox" class="bs-af-ag-c" name="marketing_opt_in">
+				<span><?php esc_html_e( 'Send me news and offers by email (optional)', 'blazing-sun' ); ?></span>
+			</label>
+		</div>
+	<?php else : ?>
+		<div class="bs-af-ag">
+			<label class="bs-af-ag-l bs-df bs-aic bs-fs14">
+				<input type="checkbox" class="bs-af-ag-c"
+						data-bs-validate-required="true"
+						data-bs-validate-agree="true">
+				<span>
+				<?php
+					printf(
+						/* translators: %s: opening and closing <a> tag for terms link */
+						esc_html__( 'I agree to the %1$sTerms and Conditions%2$s', 'blazing-sun' ),
+						'<a href="' . esc_url( bs_get_page_url_by_slug( 'terms-and-conditions' ) ) . '" target="_blank" class="bs-af-lk">',
+						'</a>'
+					);
+				?>
+				</span>
+			</label>
+			<div class="bs-af-val bs-af-val-h" aria-live="polite">
+				<div class="bs-af-r bs-df bs-aic" data-rule="agree-required"><?php esc_html_e( 'You must agree to the Terms and Conditions', 'blazing-sun' ); ?></div>
+			</div>
+		</div>
+	<?php endif; ?>
 
 	<?php get_template_part( 'template-parts/gdpr/privacy-notice' ); ?>
 

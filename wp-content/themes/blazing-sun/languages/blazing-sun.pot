@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T16:32:22+00:00\n"
+"POT-Creation-Date: 2026-12-16T16:05:39+00:00\n"
 "Project-Id-Version: Blazing Sun 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/blazing-sun\n"
 "X-Domain: blazing-sun\n"
@@ -312,12 +312,16 @@ msgid "Play video: %s"
 msgstr ""
 
 #: includes/Blocks/popup/render.php:14
+#: includes/Gdpr/PersonalData.php:380
+#: template-admin/partials/gdpr/requests.php:57
+#: template-parts/gdpr/privacy-request.php:48
 msgid "Details"
 msgstr ""
 
 #: includes/Blocks/popup/render.php:19
 #: template-admin/partials/addons.php:19
 #: template-admin/partials/addons.php:26
+#: template-admin/partials/gdpr/breaches.php:27
 msgid "Open"
 msgstr ""
 
@@ -501,7 +505,7 @@ msgstr ""
 #: includes/Customizer/ControlFactory.php:236
 #: includes/Customizer/Section/BreadcrumbSection.php:45
 #: includes/Customizer/Section/MenuSubSection.php:52
-#: includes/Gdpr/PersonalData.php:307
+#: includes/Gdpr/PersonalData.php:320
 #: template-admin/partials/email-settings.php:59
 #: includes/Blocks/shared/seo-sidebar-panel.js:734
 #: includes/Blocks/team-members/editor.js:37
@@ -583,7 +587,7 @@ msgid "Custom Icon"
 msgstr ""
 
 #: includes/Customizer/Section/BackToTopSection.php:94
-#: template-admin/partials/gdpr-settings.php:172
+#: template-admin/partials/gdpr/settings.php:184
 #: includes/Blocks/popup/editor.js:60
 #: includes/Blocks/sidebar-content/editor.js:82
 #: includes/Blocks/team-members/editor.js:154
@@ -821,6 +825,7 @@ msgstr ""
 #: includes/Patterns/error-404.php:40
 #: includes/Template/functions-header.php:55
 #: patterns/cta-search.php:21
+#: template-admin/partials/gdpr/log.php:88
 #: template-admin/template-admin-main.php:56
 #: includes/Blocks/site-element/editor.js:30
 msgid "Search"
@@ -1291,7 +1296,7 @@ msgid "Account activation code"
 msgstr ""
 
 #: includes/Email/EmailTemplates.php:42
-#: includes/Gdpr/PersonalData.php:302
+#: includes/Gdpr/PersonalData.php:315
 msgid "Account activated"
 msgstr ""
 
@@ -1317,6 +1322,47 @@ msgstr ""
 
 #: includes/Email/EmailTemplates.php:48
 msgid "Contact form: reply to the sender"
+msgstr ""
+
+#: includes/Email/EmailTemplates.php:49
+msgid "Privacy request: confirm the email address"
+msgstr ""
+
+#: includes/Email/EmailTemplates.php:50
+msgid "Privacy request: receipt for the person"
+msgstr ""
+
+#: includes/Email/EmailTemplates.php:51
+msgid "Privacy request: new request for the site team"
+msgstr ""
+
+#: includes/Email/EmailTemplates.php:52
+msgid "Privacy request: deadline extended"
+msgstr ""
+
+#: includes/Email/EmailTemplates.php:53
+msgid "Privacy request: completed"
+msgstr ""
+
+#: includes/Email/EmailTemplates.php:54
+msgid "Privacy request: refused"
+msgstr ""
+
+#: includes/Email/EmailTemplates.php:55
+msgid "GDPR: overdue requests and breach deadlines (site team)"
+msgstr ""
+
+#: includes/Email/EmailTemplates.php:56
+#: includes/Gdpr/GdprMailer.php:156
+msgid "Account deleted"
+msgstr ""
+
+#: includes/Email/EmailTemplates.php:57
+msgid "Inactive account will be deleted"
+msgstr ""
+
+#: includes/Email/EmailTemplates.php:58
+msgid "Personal data breach: notice to the people affected"
 msgstr ""
 
 #: includes/Email/EmailTemplateSubscriber.php:55
@@ -1355,7 +1401,8 @@ msgid "— not in use —"
 msgstr ""
 
 #: includes/Email/EmailTemplateSubscriber.php:136
-#: includes/Gdpr/PersonalData.php:268
+#: includes/Gdpr/PersonalData.php:281
+#: template-admin/partials/gdpr/breaches.php:121
 msgid "Subject"
 msgstr ""
 
@@ -1401,10 +1448,14 @@ msgid "Configuration"
 msgstr ""
 
 #: includes/Email/EmailTemplateSubscriber.php:268
+#: template-admin/partials/gdpr/requests.php:54
+#: template-admin/partials/gdpr/requests.php:180
+#: template-admin/partials/gdpr/settings.php:257
+#: template-admin/partials/gdpr/settings.php:263
 #: template-admin/partials/seo-settings.php:435
 #: template-admin/template-admin-main.php:52
-#: template-parts/auth/profile.php:67
-#: template-parts/auth/register.php:32
+#: template-parts/auth/profile.php:68
+#: template-parts/auth/register.php:34
 msgid "Email"
 msgstr ""
 
@@ -1420,163 +1471,668 @@ msgstr ""
 msgid "Adds a draft copy of the standard email for every email that has no template yet. Edit it, then publish it to start using it."
 msgstr ""
 
-#: includes/Gdpr/Admin/GdprAdminController.php:23
-msgid "You are not allowed to change GDPR settings."
+#: includes/Gdpr/Admin/GdprAdminController.php:30
+msgid "You are not allowed to manage GDPR."
 msgstr ""
 
-#: includes/Gdpr/Admin/GdprAdminController.php:42
-msgid "You are not allowed to export the consent log."
+#: includes/Gdpr/Admin/GdprRecordsController.php:111
+#: includes/Gdpr/RequestService.php:202
+msgid "Request not found."
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:226
+#: includes/Gdpr/Admin/GdprRecordsController.php:141
+msgid "Tick the box to confirm the erasure."
+msgstr ""
+
+#: includes/Gdpr/Admin/GdprRecordsController.php:144
+msgid "This address belongs to a staff account; remove its data by hand."
+msgstr ""
+
+#: includes/Gdpr/Admin/GdprRecordsController.php:147
+msgid "Some data had to be kept."
+msgstr ""
+
+#: includes/Gdpr/Admin/GdprRecordsController.php:162
+msgid "The version could not be published."
+msgstr ""
+
+#: includes/Gdpr/Admin/GdprRecordsController.php:178
+msgid "The record could not be saved."
+msgstr ""
+
+#: includes/Gdpr/Admin/GdprRecordsController.php:209
+msgid "The breach could not be saved."
+msgstr ""
+
+#: includes/Gdpr/Admin/GdprRecordsController.php:223
+msgid "Enter a subject, a message and at least one valid user id or email address."
+msgstr ""
+
+#: includes/Gdpr/BreachLog.php:53
+msgid "Give the breach a title."
+msgstr ""
+
+#: includes/Gdpr/BreachLog.php:56
+msgid "Enter when the breach was detected."
+msgstr ""
+
+#: includes/Gdpr/BreachLog.php:59
+msgid "The authority was notified after 72 hours: give the reason for the delay (Art. 33(1))."
+msgstr ""
+
+#: includes/Gdpr/BreachLog.php:62
+msgid "A high-risk breach cannot be closed before the people affected were notified (Art. 34)."
+msgstr ""
+
+#. translators: %s: site name
+#: includes/Gdpr/ExportArchive.php:55
+#, php-format
+msgid "Your data at %s"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:49
+msgid "Access to my data"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:50
+msgid "Copy of my data (portability)"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:51
+msgid "Correction of my data"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:52
+msgid "Deletion of my data"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:53
+#: template-parts/auth/profile.php:265
+msgid "Restriction of processing"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:54
+#: template-parts/auth/profile.php:266
+msgid "Objection to processing"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:55
+#: template-admin/partials/seo-settings.php:298
+#: template-parts/auth/profile.php:267
+msgid "Other"
+msgstr ""
+
+#. translators: %s: request type
+#: includes/Gdpr/GdprMailer.php:71
+#, php-format
+msgid "We received a privacy request (%s) for this email address. Open this link within 48 hours to confirm it:"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:73
+msgid "Confirm your privacy request"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:73
+msgid "If you did not send this request, ignore this email."
+msgstr ""
+
+#. translators: 1: request reference, 2: date
+#: includes/Gdpr/GdprMailer.php:86
+#, php-format
+msgid "Reference: %1$s. We will answer by %2$s."
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:88
+msgid "Your privacy request was received"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:88
+msgid "Privacy request received"
+msgstr ""
+
+#. translators: 1: request type, 2: email address, 3: date
+#: includes/Gdpr/GdprMailer.php:103
+#, php-format
+msgid "%1$s from %2$s. Answer by %3$s."
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:105
+msgid "New privacy request"
+msgstr ""
+
+#. translators: 1: request reference, 2: date
+#: includes/Gdpr/GdprMailer.php:119
+#, php-format
+msgid "We need more time to answer your request %1$s. New date: %2$s."
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:121
+msgid "Your privacy request: more time needed"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:121
+msgid "More time needed"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:134
+msgid "Privacy request completed"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:134
+msgid "Privacy request refused"
+msgstr ""
+
+#. translators: 1: supervisory authority name, 2: its website
+#: includes/Gdpr/GdprMailer.php:139
+#, php-format
+msgid "You may lodge a complaint with a supervisory authority: %1$s %2$s"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:151
+msgid "GDPR deadlines need attention"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:151
+msgid "GDPR deadlines"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:156
+msgid "Your account was deleted"
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:156
+msgid "Your account and the personal data linked to it have been deleted."
+msgstr ""
+
+#. translators: %s: date
+#: includes/Gdpr/GdprMailer.php:165
+#, php-format
+msgid "You have not signed in for a long time. Your account and its data will be deleted on %s. To keep it, sign in before then."
+msgstr ""
+
+#: includes/Gdpr/GdprMailer.php:167
+msgid "Your account will be deleted"
+msgstr ""
+
+#: includes/Gdpr/GdprSchema.php:70
+msgid "Privacy request"
+msgstr ""
+
+#: includes/Gdpr/GdprSettings.php:287
 msgid "Necessary"
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:226
+#: includes/Gdpr/GdprSettings.php:287
 msgid "Needed for the site to work: signing in, security and remembering your cookie choices. They cannot be switched off."
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:227
+#: includes/Gdpr/GdprSettings.php:288
 msgid "Preferences"
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:227
+#: includes/Gdpr/GdprSettings.php:288
 msgid "Remember choices such as your language or the light / dark theme between visits."
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:228
+#: includes/Gdpr/GdprSettings.php:289
 msgid "Statistics"
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:228
+#: includes/Gdpr/GdprSettings.php:289
 msgid "Help us understand how the site is used, so we can improve it."
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:229
+#: includes/Gdpr/GdprSettings.php:290
 msgid "Marketing"
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:229
+#: includes/Gdpr/GdprSettings.php:290
 msgid "Used to show you relevant advertising and to measure advertising campaigns."
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:230
+#: includes/Gdpr/GdprSettings.php:291
 msgid "Third-party scripts"
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:230
+#: includes/Gdpr/GdprSettings.php:291
 msgid "Content and tools loaded from other companies, which may set their own cookies."
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/Gdpr/GdprSettings.php:279
+#: includes/Gdpr/GdprSettings.php:340
 #, php-format
 msgid "Stores your cookie choices for %d days."
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:281
+#: includes/Gdpr/GdprSettings.php:342
 msgid "Cookie consent"
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:282
+#: includes/Gdpr/GdprSettings.php:343
 msgid "Sign-in session"
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:282
+#: includes/Gdpr/GdprSettings.php:343
 msgid "Keeps you signed in. Set only when you log in."
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:283
+#: includes/Gdpr/GdprSettings.php:344
 msgid "Light / dark theme"
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:283
+#: includes/Gdpr/GdprSettings.php:344
 msgid "Remembers the theme for 1 year."
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:284
+#: includes/Gdpr/GdprSettings.php:345
 #: includes/Sidebar/SidebarSubscriber.php:86
 #: includes/Sidebar/SidebarSubscriber.php:174
+#: template-admin/partials/gdpr/log.php:37
 msgid "Language"
 msgstr ""
 
-#: includes/Gdpr/GdprSettings.php:284
+#: includes/Gdpr/GdprSettings.php:345
 msgid "Remembers your language for 1 year."
 msgstr ""
 
-#: includes/Gdpr/GdprSubscriber.php:127
+#: includes/Gdpr/GdprSubscriber.php:178
 #: patterns/eeat-privacy-content.php:32
-#: template-parts/auth/profile.php:191
 #: template-parts/gdpr/cookie-declaration.php:32
 msgid "Cookies"
 msgstr ""
 
-#: includes/Gdpr/GdprSubscriber.php:128
-msgid "This site stores your cookie choices in the bs_consent cookie and keeps a record of them (date, choices, shortened IP address) as proof of consent. If you allow preference cookies, bs_theme and bs_lang remember your theme and language for 1 year. Signing in sets the WordPress session cookies."
+#: includes/Gdpr/GdprSubscriber.php:179
+msgid "This site stores your cookie choices in the bs_consent cookie and keeps a record of each choice as proof of consent: a consent id, the date, what you allowed, the page, your language, your browser and your shortened IP address. If you allow preference cookies, bs_theme and bs_lang remember your theme and language for 1 year. Signing in sets the WordPress session cookies."
 msgstr ""
 
-#: includes/Gdpr/GdprSubscriber.php:129
+#: includes/Gdpr/GdprSubscriber.php:180
+#: patterns/eeat-privacy-content.php:50
+msgid "Your rights"
+msgstr ""
+
+#: includes/Gdpr/GdprSubscriber.php:181
+msgid "You can see, download, correct and delete your data on your profile page, and send any other privacy request through our privacy request page. We answer within one month."
+msgstr ""
+
+#: includes/Gdpr/GdprSubscriber.php:182
 msgid "Accounts and contact forms"
 msgstr ""
 
-#: includes/Gdpr/GdprSubscriber.php:130
+#: includes/Gdpr/GdprSubscriber.php:183
 msgid "When you register we store your username, email address, name and optional profile photo. Contact form messages are stored with your name, email address, phone number, message, uploaded files and IP address. On your profile page you can see and download this data, and delete your account together with it."
 msgstr ""
 
-#: includes/Gdpr/GdprSubscriber.php:132
-#: includes/Gdpr/PersonalData.php:44
-#: includes/Gdpr/PersonalData.php:58
-#: includes/Theme/Admin/AdminMenuSubscriber.php:151
+#: includes/Gdpr/GdprSubscriber.php:185
+#: includes/Gdpr/PersonalData.php:48
+#: includes/Gdpr/PersonalData.php:62
 #: includes/Theme/Admin/AdminMenuSubscriber.php:152
+#: includes/Theme/Admin/AdminMenuSubscriber.php:153
 msgid "Blazing Sun Theme"
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:123
+#: includes/Gdpr/PersonalData.php:127
 msgid "Some contact messages could not be deleted."
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:284
+#: includes/Gdpr/PersonalData.php:129
+msgid "Cookie consent records and policy acceptances were anonymised and kept as proof of consent."
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:297
 msgid "Contact messages"
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:298
+#: includes/Gdpr/PersonalData.php:311
+#: template-admin/partials/gdpr/requests.php:56
 #: template-parts/auth/page.php:49
 msgid "Account"
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:303
+#: includes/Gdpr/PersonalData.php:316
+#: includes/Gdpr/PersonalData.php:331
+#: template-admin/partials/gdpr/policies.php:58
 msgid "Yes"
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:303
+#: includes/Gdpr/PersonalData.php:316
+#: includes/Gdpr/PersonalData.php:331
+#: template-admin/partials/gdpr/policies.php:58
 msgid "No"
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:306
+#: includes/Gdpr/PersonalData.php:319
 msgid "Profile photo"
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:316
+#: includes/Gdpr/PersonalData.php:338
+#: template-parts/auth/profile.php:191
+msgid "Profile details"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:344
 msgid "Cookie consent records"
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:320
-#: template-admin/partials/gdpr-settings.php:249
+#: includes/Gdpr/PersonalData.php:347
+#: includes/Gdpr/PersonalData.php:366
+#: includes/Gdpr/PersonalData.php:381
+#: template-admin/partials/gdpr/log.php:28
+#: template-admin/partials/gdpr/log.php:95
+#: template-parts/auth/profile.php:251
+#: template-parts/auth/profile.php:255
 msgid "Date (UTC)"
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:324
-#: template-admin/partials/gdpr-settings.php:252
+#: includes/Gdpr/PersonalData.php:348
+#: template-admin/partials/gdpr/log.php:29
+#: template-admin/partials/gdpr/log.php:73
+#: template-admin/partials/gdpr/log.php:96
+#: template-parts/auth/profile.php:251
+msgid "Consent ID"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:349
+#: template-admin/partials/gdpr/log.php:31
+#: template-admin/partials/gdpr/log.php:98
+#: template-admin/partials/migrations.php:54
+#: template-parts/auth/profile.php:251
+msgid "Action"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:350
+#: template-admin/partials/gdpr/log.php:99
+#: template-parts/auth/profile.php:251
 msgid "Allowed"
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:325
-#: template-admin/partials/gdpr-settings.php:266
+#: includes/Gdpr/PersonalData.php:350
+#: template-admin/partials/gdpr/log.php:114
 msgid "Necessary only"
 msgstr ""
 
-#: includes/Gdpr/PersonalData.php:328
+#: includes/Gdpr/PersonalData.php:351
+#: template-admin/partials/gdpr/log.php:38
+msgid "Page"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:352
 msgid "IP address (shortened)"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:353
+#: template-admin/partials/gdpr/log.php:40
+msgid "Browser"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:361
+#: template-parts/auth/profile.php:252
+msgid "Accepted policies"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:364
+#: template-admin/partials/gdpr/policies.php:32
+#: template-admin/partials/gdpr/policies.php:70
+#: template-parts/auth/profile.php:255
+msgid "Document"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:365
+#: template-admin/partials/gdpr/log.php:100
+#: template-admin/partials/gdpr/policies.php:33
+#: template-admin/partials/optimization-settings.php:149
+#: template-admin/partials/optimization-settings.php:164
+#: template-parts/auth/profile.php:255
+msgid "Version"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:374
+msgid "Privacy requests"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:377
+#: template-admin/partials/gdpr/requests.php:51
+#: template-admin/partials/gdpr/requests.php:178
+#: template-parts/auth/profile.php:296
+msgid "Reference"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:378
+#: template-admin/partials/gdpr/requests.php:52
+#: template-admin/partials/gdpr/requests.php:162
+#: template-admin/partials/gdpr/requests.php:179
+#: template-admin/partials/migrations.php:50
+#: template-admin/partials/seo-settings.php:97
+#: template-admin/partials/seo-settings.php:631
+#: template-admin/partials/seo-settings.php:648
+#: template-parts/auth/profile.php:296
+msgid "Type"
+msgstr ""
+
+#: includes/Gdpr/PersonalData.php:379
+#: template-admin/partials/gdpr/breaches.php:99
+#: template-admin/partials/gdpr/breaches.php:161
+#: template-admin/partials/gdpr/requests.php:53
+#: template-admin/partials/gdpr/requests.php:153
+#: template-admin/partials/gdpr/requests.php:181
+#: template-admin/partials/migrations.php:51
+#: template-admin/partials/security-settings.php:51
+#: template-parts/auth/profile.php:296
+msgid "Status"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:38
+msgid "Give the activity a name."
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:41
+msgid "Describe the legitimate interest."
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:68
+msgid "User accounts"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:69
+msgid "Registration, sign-in and the profile page."
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:71
+msgid "Registered users"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:72
+msgid "Username, email address, name, password hash, profile photo, profile details"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:73
+msgid "Until the account is deleted"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:74
+msgid "Hashed passwords, HTTPS, rate-limited sign-in, access limited to administrators"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:77
+msgid "Site content and comments"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:78
+msgid "Publishing posts and pages written by the site team."
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:80
+msgid "Running the website"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:81
+#: includes/Seo/Admin/SitemapAjaxController.php:131
+msgid "Authors"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:82
+msgid "Name, content"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:83
+msgid "While the content is published"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:86
+#: template-parts/contact-form.php:56
+msgid "Contact form"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:87
+msgid "Answering messages sent through the contact form."
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:89
+msgid "Answering enquiries"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:90
+msgid "People who send a message"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:91
+msgid "Name, email address, phone number, message, attachments, IP address"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:92
+msgid "Until deleted by the site team or on request"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:95
+msgid "Cookie consent log"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:96
+msgid "Proof of consent (Art. 7(1))."
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:98
+#: includes/Gdpr/ProcessingRegister.php:108
+msgid "Visitors"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:99
+msgid "Consent id, choices, shortened IP address, browser, page, date"
+msgstr ""
+
+#. translators: %d: number of months
+#: includes/Gdpr/ProcessingRegister.php:101
+#, php-format
+msgid "%d months"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:104
+msgid "Server logs"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:105
+msgid "Security and troubleshooting."
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:107
+msgid "Keeping the site secure"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:109
+msgid "IP address, browser, pages requested, date"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:110
+msgid "Hosting provider"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:111
+msgid "As set by the hosting provider"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:114
+msgid "Emails"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:115
+msgid "Account, request and service emails."
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:117
+msgid "Users and people who contact the site"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:118
+msgid "Email address, name, message content"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:119
+msgid "Email (SMTP) provider"
+msgstr ""
+
+#: includes/Gdpr/ProcessingRegister.php:120
+msgid "As set by the email provider"
+msgstr ""
+
+#: includes/Gdpr/ProfileDetails.php:90
+#: template-parts/auth/profile.php:195
+msgid "Full name"
+msgstr ""
+
+#: includes/Gdpr/ProfileDetails.php:91
+#: template-admin/partials/gdpr/settings.php:258
+#: template-admin/partials/gdpr/settings.php:264
+#: template-parts/auth/profile.php:199
+msgid "Phone"
+msgstr ""
+
+#: includes/Gdpr/ProfileDetails.php:92
+#: template-admin/partials/gdpr/settings.php:256
+#: template-parts/auth/profile.php:203
+msgid "Address"
+msgstr ""
+
+#: includes/Gdpr/ProfileDetails.php:93
+msgid "Additional information"
+msgstr ""
+
+#: includes/Gdpr/ProfileDetails.php:94
+msgid "News and offers by email"
+msgstr ""
+
+#: includes/Gdpr/ProfileDetails.php:95
+msgid "Marketing choice made (UTC)"
+msgstr ""
+
+#: includes/Gdpr/RequestService.php:205
+msgid "This request is not open."
+msgstr ""
+
+#: includes/Gdpr/RequestService.php:208
+msgid "Please enter a text."
+msgstr ""
+
+#: includes/Gdpr/RequestService.php:223
+msgid "An extension can be given once, by 1 to 60 days, and must end within 90 days of receipt."
+msgstr ""
+
+#: includes/Gdpr/RequestService.php:223
+msgid "Unknown action."
+msgstr ""
+
+#: includes/Gdpr/RequestService.php:230
+msgid "The request could not be saved."
+msgstr ""
+
+#. translators: 1: request reference, 2: request type, 3: date
+#: includes/Gdpr/Retention.php:146
+#, php-format
+msgid "Overdue request %1$s (%2$s), due %3$s"
+msgstr ""
+
+#. translators: 1: breach title, 2: deadline
+#: includes/Gdpr/Retention.php:153
+#, php-format
+msgid "Breach \"%1$s\": notify the supervisory authority by %2$s UTC"
 msgstr ""
 
 #: includes/Patterns/contact-point.php:39
@@ -1711,7 +2267,7 @@ msgid "Please fill in all required fields."
 msgstr ""
 
 #: includes/RestApi/Endpoints/ContactSubmit.php:378
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:258
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:298
 msgid "Please enter a valid email address."
 msgstr ""
 
@@ -1819,6 +2375,30 @@ msgstr ""
 msgid "Password Reset Code"
 msgstr ""
 
+#: includes/RestApi/Endpoints/GdprRequest.php:59
+msgid "Your message is too long."
+msgstr ""
+
+#: includes/RestApi/Endpoints/GdprRequest.php:62
+msgid "Choose a request type and enter a valid email address."
+msgstr ""
+
+#: includes/RestApi/Endpoints/GdprRequest.php:66
+msgid "Too many requests. Please try again later."
+msgstr ""
+
+#: includes/RestApi/Endpoints/GdprRequest.php:73
+#: includes/RestApi/Endpoints/ProfileRequest.php:63
+#: template-parts/auth/profile.php:311
+#: template-parts/gdpr/privacy-request.php:23
+#: template-parts/gdpr/reconsent.php:38
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/RestApi/Endpoints/GdprRequest.php:76
+msgid "Thank you. We have sent you an email: open the link in it within 48 hours to confirm your request."
+msgstr ""
+
 #: includes/RestApi/Endpoints/GetTranslations.php:68
 msgid "iso2 parameter is required."
 msgstr ""
@@ -1839,7 +2419,7 @@ msgid "Invalid credentials."
 msgstr ""
 
 #: includes/RestApi/Endpoints/Login.php:204
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:201
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:223
 #: includes/RestApi/Endpoints/ResendActivation.php:107
 msgid "Activate Your Account"
 msgstr ""
@@ -1848,9 +2428,14 @@ msgstr ""
 msgid "Please activate your account. A new activation code has been sent to your email."
 msgstr ""
 
+#: includes/RestApi/Endpoints/ProfileAccept.php:48
+msgid "Please tick the box to accept."
+msgstr ""
+
 #: includes/RestApi/Endpoints/ProfileChangePassword.php:81
 #: includes/RestApi/Endpoints/ProfileData.php:52
-#: includes/RestApi/Endpoints/ProfileDelete.php:62
+#: includes/RestApi/Endpoints/ProfileDelete.php:68
+#: includes/RestApi/Endpoints/ProfileRequest.php:50
 #: includes/RestApi/Endpoints/ResetPassword.php:151
 #: includes/RestApi/Endpoints/VerifyActivation.php:120
 #: includes/Services/JwtAuth.php:102
@@ -1866,7 +2451,7 @@ msgid "New password must be different from your current password."
 msgstr ""
 
 #: includes/RestApi/Endpoints/ProfileChangePassword.php:129
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:268
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:308
 #: includes/RestApi/Endpoints/ResetPassword.php:137
 msgid "Passwords do not match."
 msgstr ""
@@ -1879,24 +2464,43 @@ msgstr ""
 msgid "Password changed successfully."
 msgstr ""
 
-#: includes/RestApi/Endpoints/ProfileDelete.php:65
-msgid "Too many attempts. Please try again later."
-msgstr ""
-
-#: includes/RestApi/Endpoints/ProfileDelete.php:70
-msgid "Password is incorrect."
+#: includes/RestApi/Endpoints/ProfileDelete.php:71
+msgid "Please confirm that your account and data will be permanently deleted."
 msgstr ""
 
 #: includes/RestApi/Endpoints/ProfileDelete.php:74
+#: includes/RestApi/Endpoints/ProfileRequest.php:56
+msgid "Too many attempts. Please try again later."
+msgstr ""
+
+#: includes/RestApi/Endpoints/ProfileDelete.php:79
+msgid "Password is incorrect."
+msgstr ""
+
+#: includes/RestApi/Endpoints/ProfileDelete.php:83
 msgid "This account manages site content. Please ask an administrator to remove it."
 msgstr ""
 
-#: includes/RestApi/Endpoints/ProfileDelete.php:87
+#: includes/RestApi/Endpoints/ProfileDelete.php:96
 msgid "Your account could not be deleted. Please contact us."
 msgstr ""
 
-#: includes/RestApi/Endpoints/ProfileDelete.php:90
+#: includes/RestApi/Endpoints/ProfileDelete.php:101
 msgid "Your account and data have been deleted."
+msgstr ""
+
+#: includes/RestApi/Endpoints/ProfileDetailsUpdate.php:50
+msgid "Your details have been saved."
+msgstr ""
+
+#: includes/RestApi/Endpoints/ProfileRequest.php:53
+msgid "Choose a request type and describe your request."
+msgstr ""
+
+#. translators: %s: request reference
+#: includes/RestApi/Endpoints/ProfileRequest.php:67
+#, php-format
+msgid "Your request was received. Reference: %s"
 msgstr ""
 
 #: includes/RestApi/Endpoints/ProfileUpdate.php:72
@@ -1926,48 +2530,58 @@ msgid "Avatar uploaded successfully."
 msgstr ""
 
 #. translators: %s: wait time
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:116
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:128
 #, php-format
 msgid "Too many registration attempts. Please try again in %s."
 msgstr ""
 
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:163
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:178
 msgid "Registration failed. Please try again."
 msgstr ""
 
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:182
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:204
 msgid "Account created! You can now log in."
 msgstr ""
 
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:206
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:228
 msgid "Account created! Please check your email for the activation code."
 msgstr ""
 
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:232
-msgid "First name is required."
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:256
+msgid "You must accept the Terms and Conditions and the Privacy Policy."
 msgstr ""
 
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:237
-msgid "Last name is required."
-msgstr ""
-
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:242
-msgid "Username must be at least 4 characters."
-msgstr ""
-
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:247
-msgid "Username may only contain letters, numbers, hyphens, underscores, and dots."
-msgstr ""
-
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:253
-msgid "Username may contain at most 2 special characters (-, _, .)."
+#. translators: %d: minimum age in years
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:260
+#, php-format
+msgid "You must confirm that you are at least %d years old."
 msgstr ""
 
 #: includes/RestApi/Endpoints/RegisterEndpoint.php:272
+msgid "First name is required."
+msgstr ""
+
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:277
+msgid "Last name is required."
+msgstr ""
+
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:282
+msgid "Username must be at least 4 characters."
+msgstr ""
+
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:287
+msgid "Username may only contain letters, numbers, hyphens, underscores, and dots."
+msgstr ""
+
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:293
+msgid "Username may contain at most 2 special characters (-, _, .)."
+msgstr ""
+
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:312
 msgid "That username is already taken."
 msgstr ""
 
-#: includes/RestApi/Endpoints/RegisterEndpoint.php:276
+#: includes/RestApi/Endpoints/RegisterEndpoint.php:316
 msgid "That email is already registered."
 msgstr ""
 
@@ -2247,10 +2861,6 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: includes/Seo/Admin/SitemapAjaxController.php:131
-msgid "Authors"
-msgstr ""
-
 #: includes/Seo/Admin/SitemapAjaxController.php:190
 msgid "Type is required."
 msgstr ""
@@ -2273,6 +2883,8 @@ msgstr ""
 
 #: includes/Seo/Admin/SitemapAjaxController.php:402
 #: template-admin/partials/contact-messaging.php:58
+#: template-admin/partials/gdpr/requests.php:155
+#: template-admin/partials/gdpr/requests.php:164
 msgid "All"
 msgstr ""
 
@@ -2454,7 +3066,7 @@ msgstr ""
 #. Template Name of the theme
 #: includes/Template/functions-auth-forms.php:66
 #: profile.php:3
-#: template-parts/auth/profile.php:36
+#: template-parts/auth/profile.php:37
 msgid "Profile"
 msgstr ""
 
@@ -2485,7 +3097,7 @@ msgid "Search results"
 msgstr ""
 
 #: includes/Template/Popup.php:63
-#: template-parts/gdpr/cookie-consent.php:63
+#: template-parts/gdpr/cookie-consent.php:64
 msgid "Close"
 msgstr ""
 
@@ -2598,7 +3210,7 @@ msgstr ""
 msgid "JWT auth settings saved."
 msgstr ""
 
-#: includes/Theme/Admin/GeneralSettingsAjaxController.php:91
+#: includes/Theme/Admin/GeneralSettingsAjaxController.php:90
 msgid "General settings saved."
 msgstr ""
 
@@ -3447,10 +4059,6 @@ msgstr ""
 
 #: patterns/eeat-privacy-content.php:47
 msgid "Give the retention period for each kind of data."
-msgstr ""
-
-#: patterns/eeat-privacy-content.php:50
-msgid "Your rights"
 msgstr ""
 
 #: patterns/eeat-privacy-content.php:53
@@ -4514,7 +5122,7 @@ msgid "Save Blog Settings"
 msgstr ""
 
 #: template-admin/partials/contact-messaging.php:33
-#: template-parts/auth/profile.php:39
+#: template-parts/auth/profile.php:40
 msgid "Messages"
 msgstr ""
 
@@ -4531,7 +5139,7 @@ msgid "Read"
 msgstr ""
 
 #: template-admin/partials/contact-messaging.php:65
-#: template-parts/auth/profile.php:176
+#: template-parts/auth/profile.php:177
 msgid "Loading messages..."
 msgstr ""
 
@@ -4681,287 +5289,1031 @@ msgstr ""
 msgid "Upload a previously exported JSON file to restore settings. This will overwrite current values."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:27
-#: template-admin/partials/gdpr-settings.php:146
+#: template-admin/partials/gdpr-settings.php:18
+#: template-admin/partials/seo-settings.php:55
+msgid "Dashboard"
+msgstr ""
+
+#: template-admin/partials/gdpr-settings.php:19
+#: template-admin/partials/gdpr/requests.php:146
+#: template-parts/auth/profile.php:258
+msgid "Requests"
+msgstr ""
+
+#: template-admin/partials/gdpr-settings.php:20
+#: template-admin/partials/gdpr/log.php:44
+#: template-admin/partials/gdpr/log.php:63
+msgid "Consent log"
+msgstr ""
+
+#: template-admin/partials/gdpr-settings.php:21
+#: template-admin/partials/gdpr/policies.php:26
+msgid "Policies"
+msgstr ""
+
+#: template-admin/partials/gdpr-settings.php:22
+#: template-admin/partials/gdpr/register.php:46
+#: template-admin/partials/gdpr/register.php:102
+msgid "Processing register"
+msgstr ""
+
+#: template-admin/partials/gdpr-settings.php:23
+#: template-admin/partials/gdpr/breaches.php:76
+#: template-admin/partials/gdpr/breaches.php:151
+msgid "Breaches"
+msgstr ""
+
+#: template-admin/partials/gdpr-settings.php:24
+msgid "Settings"
+msgstr ""
+
+#: template-admin/partials/gdpr-settings.php:57
+msgid "GDPR sections"
+msgstr ""
+
+#: template-admin/partials/gdpr-settings.php:64
+msgid "Saved."
+msgstr ""
+
+#: template-admin/partials/gdpr-settings.php:68
+msgid "Nothing was saved."
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:21
+msgid "No risk"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:22
+msgid "Low"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:23
+#: template-admin/partials/gdpr/breaches.php:160
+msgid "Risk"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:24
+msgid "High risk"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:28
+msgid "Contained"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:29
+msgid "Closed"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:36
+msgid "Not required"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:36
+#: template-admin/partials/gdpr/breaches.php:95
+msgid "Authority notified"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:41
+#, php-format
+msgid "Late by %s hours"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:43
+#: template-admin/partials/gdpr/dashboard.php:69
+#, php-format
+msgid "%s hours left"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:77
+msgid "Breach"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:77
+msgid "Record a breach"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:79
+msgid "Notify the supervisory authority:"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:81
+msgid "Times are in the site time zone. The authority must be notified within 72 hours of detection unless the breach is unlikely to result in a risk (Art. 33); people affected by a high-risk breach must be told without undue delay (Art. 34)."
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:85
+#: template-admin/partials/gdpr/breaches.php:158
+#: template-admin/partials/gdpr/policies.php:34
+#: template-admin/partials/gdpr/policies.php:78
+msgid "Title"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:86
+#: template-admin/partials/gdpr/breaches.php:159
+msgid "Detected"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:87
+msgid "Happened (if known)"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:88
+msgid "What happened"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:89
+msgid "Kinds of data affected"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:90
+msgid "People affected (approx.)"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:91
+msgid "Records affected (approx.)"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:92
+msgid "Likely consequences"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:93
+msgid "Measures taken or proposed"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:94
+msgid "Risk to people"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:96
+msgid "Authority reference"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:97
+msgid "Reason for a notice after 72 hours"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:98
+msgid "People affected notified"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:102
+#: template-admin/partials/gdpr/register.php:84
+#: template-admin/partials/search-settings.php:71
+#: template-admin/partials/security-settings.php:81
+#: template-admin/partials/seo-settings.php:589
+#: template-admin/partials/seo-settings.php:609
+#: template-admin/partials/seo-settings.php:715
+msgid "Save"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:109
+msgid "Notify the people affected"
+msgstr ""
+
+#. translators: %d: number of emails
+#: template-admin/partials/gdpr/breaches.php:114
+#, php-format
+msgid "%d email sent."
+msgid_plural "%d emails sent."
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-admin/partials/gdpr/breaches.php:122
+msgid "Important notice about your personal data"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:125
+msgid "Message"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:127
+msgid "Describe in clear language what happened, the likely consequences, what you did about it, what people can do, and who to contact (Art. 34(2))."
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:130
+msgid "Send to (user ids or email addresses, one per line; at most 500)"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:134
+msgid "Send notice"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:141
+msgid "Delete this breach record (only for one entered by mistake)"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:142
+#: template-admin/partials/gdpr/register.php:93
+msgid "Delete"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:152
+msgid "Record every personal data breach, even one you do not have to report (Art. 33(5))."
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:153
+msgid "+ Record a breach"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:162
+msgid "Authority (72 hours)"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:163
+msgid "People notified"
+msgstr ""
+
+#: template-admin/partials/gdpr/breaches.php:169
+msgid "No breaches recorded."
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:29
+msgid "No privacy policy page is set (Settings → Privacy)."
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:30
+msgid "The controller's name and email are missing (Settings → Contacts)."
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:31
+msgid "No data protection officer contact is set (Settings → Contacts). Needed when your organisation must appoint one."
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:32
+msgid "The cookie banner is in opt-out mode, which is not valid for visitors from the EU."
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:33
+msgid "The public \"Privacy request\" page is missing. Put the [bs_privacy_request] shortcode on a page."
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:34
+msgid "No policy version is published yet (Policies), so acceptances cannot name a version."
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:38
+msgid "Open requests"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:39
+msgid "Overdue"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:40
+msgid "Due within 7 days"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:41
+msgid "Breaches in the 72-hour window"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:45
+#: template-parts/auth/profile-hub.php:25
+msgid "Overview"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:58
+msgid "Notify the supervisory authority"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:67
+#, php-format
+msgid "late by %s hours"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:77
+msgid "Needs attention"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:79
+msgid "Nothing right now."
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:88
+msgid "Retention task"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:94
+#, php-format
+msgid "Last run: %s"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:95
+#: template-admin/partials/gdpr/settings.php:302
+msgid "Not run yet."
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:98
+msgid "Retention settings"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:101
+msgid "Good to know"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:103
+msgid "Registered users see, correct, download and delete their own data on the profile page (Privacy tab)."
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:105
+msgid "People without an account send requests through the privacy request page:"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:109
+msgid "Put this shortcode on your cookie policy page to list every category with its cookies, provider, purpose and duration:"
+msgstr ""
+
+#: template-admin/partials/gdpr/dashboard.php:113
+msgid "A script in your own templates can be held back the same way:"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:30
+#: template-admin/partials/gdpr/log.php:97
+msgid "User"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:32
+msgid "Categories allowed as a whole"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:33
+msgid "Services allowed"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:34
+msgid "Consent version"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:35
+msgid "Privacy policy version"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:36
+msgid "Banner text hash (SHA-256)"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:39
+msgid "IP (shortened)"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:45
+#: template-admin/partials/gdpr/settings.php:235
+msgid "Proof of consent"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:53
+msgid "An empty user and IP mean the person asked for their data to be erased; the record is kept anonymised as proof."
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:65
+msgid "Every choice a visitor saves is recorded as proof of consent. The latest 100 matches are shown; the CSV holds up to 5000."
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:66
+#: template-admin/partials/gdpr/register.php:105
+msgid "Download as CSV"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:77
+msgid "User id or email"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:81
+#: template-admin/partials/seo-settings.php:646
+msgid "From"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:85
+#: template-admin/partials/seo-settings.php:647
+msgid "To"
+msgstr ""
+
+#: template-admin/partials/gdpr/log.php:105
+msgid "No consent recorded yet."
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:18
+#: template-parts/gdpr/cookie-consent.php:50
+#: template-parts/gdpr/privacy-notice.php:20
+msgid "Privacy policy"
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:19
+msgid "Terms and conditions"
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:20
+msgid "Cookie policy"
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:27
+msgid "Each published version is kept, so every acceptance and consent record names the version the person saw."
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:35
+#: template-admin/partials/gdpr/policies.php:86
+msgid "What changed"
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:36
+msgid "Published"
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:37
+msgid "Asked everyone again"
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:43
+msgid "No version published yet."
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:67
+msgid "Publish a new version"
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:82
+msgid "Address of the page"
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:92
+msgid "Ask everyone again"
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:93
+msgid "Visitors see the cookie banner again and signed-in users must accept the new terms and privacy policy before they continue."
+msgstr ""
+
+#: template-admin/partials/gdpr/policies.php:97
+msgid "Publish version"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:19
+msgid "Consent"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:20
+msgid "Contract"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:21
+msgid "Legal obligation"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:22
+msgid "Vital interests"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:23
+msgid "Public task"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:24
+msgid "Legitimate interests"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:27
+#: template-admin/partials/gdpr/register.php:112
+#: template-admin/partials/gdpr/requests.php:55
+#: template-admin/partials/gdpr/settings.php:255
+#: template-admin/partials/gdpr/settings.php:262
+#: template-admin/partials/gdpr/settings.php:268
+#: template-admin/partials/languages.php:98
+#: template-admin/partials/seo-settings.php:386
+#: template-parts/gdpr/cookie-declaration.php:29
+msgid "Name"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:28
+#: template-admin/partials/gdpr/register.php:113
+#: template-parts/gdpr/cookie-declaration.php:31
+msgid "Purpose"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:29
+msgid "Legitimate interest (when that is the basis)"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:30
+msgid "People concerned"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:31
+msgid "Kinds of data"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:32
+msgid "Special categories: which and why"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:33
+msgid "Recipients"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:34
+msgid "Transfers outside the EU/EEA"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:35
+msgid "Safeguards for those transfers"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:36
+msgid "How long it is kept"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:37
+msgid "Security measures"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:47
+msgid "Edit processing activity"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:47
+msgid "New processing activity"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:61
+msgid "Legal basis (Art. 6)"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:72
+msgid "Includes special categories (health, religion, ethnicity, biometrics…, Art. 9)"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:77
+msgid "This site acts as"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:79
+msgid "Controller"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:80
+msgid "Processor"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:92
+msgid "Delete this activity from the register"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:104
+msgid "Records of processing activities (Art. 30): what personal data the site processes, why, on which legal basis and for how long."
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:107
+msgid "+ Add activity"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:114
+msgid "Legal basis"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:115
+msgid "Kept"
+msgstr ""
+
+#: template-admin/partials/gdpr/register.php:121
+msgid "The register is empty."
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:20
+msgid "Email not confirmed"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:21
+#: template-admin/partials/gdpr/requests.php:58
+#: template-admin/partials/gdpr/requests.php:182
+#: template-parts/auth/profile.php:285
+msgid "Received"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:22
+#: template-parts/auth/profile.php:286
+msgid "In progress"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:23
+#: template-parts/auth/profile.php:287
+msgid "Extended"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:24
+#: template-parts/auth/profile.php:288
+msgid "Completed"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:25
+#: template-parts/auth/profile.php:289
+msgid "Refused"
+msgstr ""
+
+#. translators: %s: request status
+#: template-admin/partials/gdpr/requests.php:43
+#, php-format
+msgid "%s — overdue"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:59
+#: template-admin/partials/gdpr/requests.php:183
+msgid "Answer due"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:60
+msgid "Reason for extension"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:61
+msgid "Response"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:65
+msgid "All requests"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:66
+msgid "Request"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:75
+msgid "Timeline"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:92
+#: template-admin/partials/languages.php:102
+#: template-admin/partials/seo-settings.php:650
+msgid "Actions"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:103
+msgid "Extra days (1–60, at most 90 days after receipt)"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:109
+msgid "Start working on it"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:112
+msgid "Extend the deadline"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:112
+msgid "Reason (sent to the person)"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:114
+msgid "Complete"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:114
+msgid "Response (sent to the person)"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:115
+msgid "Refuse"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:115
+msgid "Reason for refusing (sent to the person)"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:117
+msgid "Add note"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:117
+msgid "Internal note"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:122
+msgid "Runs every exporter for this email address and downloads a ZIP (JSON + HTML)."
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:123
+msgid "Export data for this person"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:130
+msgid "Delete everything the site stores about this email address. Consent proof is kept anonymised. This cannot be undone."
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:132
+msgid "Run erasure"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:147
+msgid "Answer within one month of receipt; once, you may extend by up to two more months when the request is complex (Art. 12(3)). Dates are in the site time zone."
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:170
+msgid "Overdue only"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:171
+msgid "Filter"
+msgstr ""
+
+#: template-admin/partials/gdpr/requests.php:188
+msgid "No requests."
+msgstr ""
+
+#: template-admin/partials/gdpr/settings.php:27
+#: template-admin/partials/gdpr/settings.php:158
 msgid "Categories & cookies"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:28
-#: template-admin/partials/gdpr-settings.php:165
+#: template-admin/partials/gdpr/settings.php:28
+#: template-admin/partials/gdpr/settings.php:177
 #: includes/Blocks/popup/editor.js:46
 msgid "Popup"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:29
-#: template-admin/partials/gdpr-settings.php:196
+#: template-admin/partials/gdpr/settings.php:29
+#: template-admin/partials/gdpr/settings.php:208
 msgid "Law & blocking"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:30
-#: template-admin/partials/gdpr-settings.php:240
-msgid "Consent log"
+#: template-admin/partials/gdpr/settings.php:30
+#: template-admin/partials/gdpr/settings.php:251
+msgid "Contacts"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:31
-#: template-admin/partials/gdpr-settings.php:277
-msgid "Data requests"
+#: template-admin/partials/gdpr/settings.php:31
+#: template-admin/partials/gdpr/settings.php:276
+msgid "Retention"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:46
+#: template-admin/partials/gdpr/settings.php:46
 msgid "New cookie or script"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:50
+#: template-admin/partials/gdpr/settings.php:50
 msgid "Name (shown to visitors)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:50
+#: template-admin/partials/gdpr/settings.php:50
 msgid "e.g. Google Analytics"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:51
+#: template-admin/partials/gdpr/settings.php:51
 #: template-parts/gdpr/cookie-declaration.php:30
 msgid "Provider"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:51
+#: template-admin/partials/gdpr/settings.php:51
 msgid "e.g. Google Ireland Ltd"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:52
+#: template-admin/partials/gdpr/settings.php:52
 msgid "Purpose (shown to visitors)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:53
+#: template-admin/partials/gdpr/settings.php:53
 #: template-parts/gdpr/cookie-declaration.php:33
 msgid "Kept for"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:53
+#: template-admin/partials/gdpr/settings.php:53
 msgid "e.g. 2 years"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:54
+#: template-admin/partials/gdpr/settings.php:54
 msgid "Cookie names (removed when consent is withdrawn)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:55
+#: template-admin/partials/gdpr/settings.php:55
 msgid "Hold back scripts and iframes whose address contains"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:58
+#: template-admin/partials/gdpr/settings.php:58
 msgid "Script to load after the visitor allows it (HTML)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:61
+#: template-admin/partials/gdpr/settings.php:61
 msgid "Remove this cookie or script"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:75
+#: template-admin/partials/gdpr/settings.php:75
 msgid "Category name"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:79
+#: template-admin/partials/gdpr/settings.php:79
 msgid "Always on — visitors cannot switch it off"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:81
+#: template-admin/partials/gdpr/settings.php:81
 msgid "Remove category"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:85
+#: template-admin/partials/gdpr/settings.php:85
 msgid "Description (shown when the visitor clicks the question mark)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:89
+#: template-admin/partials/gdpr/settings.php:89
 msgid "Sub-options: cookies and scripts in this category"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:93
+#: template-admin/partials/gdpr/settings.php:93
 msgid "(set by the theme, listed automatically)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:106
+#: template-admin/partials/gdpr/settings.php:106
 msgid "+ Add cookie or script"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:127
-msgid "GDPR settings saved."
-msgstr ""
-
-#: template-admin/partials/gdpr-settings.php:148
+#: template-admin/partials/gdpr/settings.php:160
 msgid "Each category is one switch in the visitor's cookie popup. Its sub-options are the cookies and scripts that belong to it: they appear when the visitor clicks the question mark, each with its own switch. Clear a name to remove it."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:150
+#: template-admin/partials/gdpr/settings.php:162
 msgid "Your account may not save scripts (unfiltered HTML); existing scripts are kept unchanged."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:161
+#: template-admin/partials/gdpr/settings.php:173
 msgid "+ Add category"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:167
+#: template-admin/partials/gdpr/settings.php:179
 msgid "Banner text"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:169
+#: template-admin/partials/gdpr/settings.php:181
 msgid "Leave empty to use the default text, which follows the site language."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:174
+#: template-admin/partials/gdpr/settings.php:186
 msgid "Bar at the bottom"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:175
+#: template-admin/partials/gdpr/settings.php:187
 msgid "Box in the middle"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:176
+#: template-admin/partials/gdpr/settings.php:188
 msgid "Box in the bottom-left corner"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:180
+#: template-admin/partials/gdpr/settings.php:192
 msgid "Ask again after (days)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:182
+#: template-admin/partials/gdpr/settings.php:194
 msgid "How long a visitor's choice is remembered. 180 days is a safe value in every EU country."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:185
+#: template-admin/partials/gdpr/settings.php:197
 msgid "Privacy policy link"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:187
+#: template-admin/partials/gdpr/settings.php:199
 msgid "The popup and the forms link to your privacy policy page."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:189
+#: template-admin/partials/gdpr/settings.php:201
 msgid "No privacy policy page is set, so the popup cannot link to it."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:191
+#: template-admin/partials/gdpr/settings.php:203
 msgid "Choose the page"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:198
+#: template-admin/partials/gdpr/settings.php:210
 msgid "Which rule applies to your visitors"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:202
+#: template-admin/partials/gdpr/settings.php:214
 msgid "Ask first (opt-in)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:203
+#: template-admin/partials/gdpr/settings.php:215
 msgid "Nothing except the Necessary category runs until the visitor accepts. Required by GDPR (EU), UK GDPR, Swiss FADP, Brazil LGPD. The strictest choice, valid everywhere."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:209
+#: template-admin/partials/gdpr/settings.php:221
 msgid "Allow until refused (opt-out)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:210
+#: template-admin/partials/gdpr/settings.php:222
 msgid "Everything runs until the visitor clicks \"Do not sell or share my personal information\". Only for sites whose visitors are covered by US state laws (CCPA / CPRA and similar). Not valid in the EU."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:215
+#: template-admin/partials/gdpr/settings.php:227
 msgid "Honour Global Privacy Control"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:215
+#: template-admin/partials/gdpr/settings.php:227
 msgid "A browser that sends the \"do not sell or share\" signal is treated as a refusal in opt-out mode. Required in California."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:216
+#: template-admin/partials/gdpr/settings.php:228
 msgid "Hold back everything from other domains"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:216
+#: template-admin/partials/gdpr/settings.php:228
 msgid "Every script and iframe that does not come from this site waits for the visitor's consent, even when it is not listed as a sub-option. To let a trusted address through (for example your CDN), add it as a sub-option of the Necessary category."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:217
+#: template-admin/partials/gdpr/settings.php:229
 msgid "Google Consent Mode v2"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:217
+#: template-admin/partials/gdpr/settings.php:229
 msgid "Tells Google tags (Analytics, Ads, Tag Manager) what the visitor allowed: Marketing controls the advertising signals, Statistics the analytics signal, Preferences the functionality signals."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:220
-msgid "Proof of consent"
+#: template-admin/partials/gdpr/settings.php:232
+msgid "Registration"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:222
-msgid "Keep consent records (months)"
+#: template-admin/partials/gdpr/settings.php:233
+msgid "Minimum age to register"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:228
+#: template-admin/partials/gdpr/settings.php:233
+msgid "Visitors confirm this age when they register (Art. 8). 16 unless your country set a lower age (13 to 15)."
+msgstr ""
+
+#: template-admin/partials/gdpr/settings.php:239
 msgid "Ask every visitor again"
 msgstr ""
 
 #. translators: %d: consent version number
-#: template-admin/partials/gdpr-settings.php:232
+#: template-admin/partials/gdpr/settings.php:243
 #, php-format
 msgid "Tick this and save after you add a category, cookie or script: earlier choices no longer cover it. Current consent version: %d."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:242
-msgid "Every choice a visitor saves is recorded here as proof of consent. The latest 50 are shown."
+#: template-admin/partials/gdpr/settings.php:252
+msgid "Shown in privacy notices and emails, and used to tell people where to complain."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:243
-msgid "Download as CSV"
+#: template-admin/partials/gdpr/settings.php:253
+msgid "Controller (who runs this site)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:250
-msgid "Consent ID"
+#: template-admin/partials/gdpr/settings.php:260
+msgid "Data protection officer (Art. 37–39)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:251
-msgid "User"
+#: template-admin/partials/gdpr/settings.php:266
+msgid "Supervisory authority"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:253
-#: template-admin/partials/optimization-settings.php:149
-#: template-admin/partials/optimization-settings.php:164
-msgid "Version"
+#: template-admin/partials/gdpr/settings.php:269
+msgid "Website"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:254
-msgid "IP (shortened)"
+#: template-admin/partials/gdpr/settings.php:271
+msgid "Notifications"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:259
-msgid "No consent recorded yet."
+#: template-admin/partials/gdpr/settings.php:272
+msgid "Send new requests, overdue reminders and breach deadlines to"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:279
-msgid "Registered users see, download and delete their own data on the profile page (Privacy tab)."
+#: template-admin/partials/gdpr/settings.php:272
+msgid "Email addresses, separated by commas. Empty: the DPO, else the site admin address."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:281
-msgid "For people without an account, use the tools that are part of WordPress itself. This theme adds its own data (contact messages, profile photo, consent records) to them:"
+#: template-admin/partials/gdpr/settings.php:277
+msgid "A daily task deletes what is no longer needed (storage limitation, Art. 5(1)(e))."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:282
-msgid "Export Personal Data"
+#: template-admin/partials/gdpr/settings.php:279
+msgid "Keep consent records (months)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:283
-msgid "Erase Personal Data"
+#: template-admin/partials/gdpr/settings.php:280
+msgid "Keep completed and refused requests (months)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:286
-msgid "Put this shortcode on your cookie policy page to list every category with its cookies, provider, purpose and duration:"
+#: template-admin/partials/gdpr/settings.php:281
+msgid "Delete accounts not used for (months)"
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:290
-msgid "A script in your own templates can be held back the same way:"
+#: template-admin/partials/gdpr/settings.php:281
+msgid "0 switches this off. Staff accounts are never deleted."
 msgstr ""
 
-#: template-admin/partials/gdpr-settings.php:297
+#: template-admin/partials/gdpr/settings.php:282
+msgid "Warn by email this many days before"
+msgstr ""
+
+#: template-admin/partials/gdpr/settings.php:284
+msgid "Last run"
+msgstr ""
+
+#. translators: 1: date and time (UTC), 2: consent records deleted, 3: requests deleted, 4: accounts warned, 5: accounts deleted
+#: template-admin/partials/gdpr/settings.php:291
+#, php-format
+msgid "%1$s UTC: %2$d consent records and %3$d requests deleted, %4$d accounts warned, %5$d accounts deleted."
+msgstr ""
+
+#: template-admin/partials/gdpr/settings.php:304
+msgid "Run now"
+msgstr ""
+
+#: template-admin/partials/gdpr/settings.php:308
 msgid "Save GDPR settings"
 msgstr ""
 
@@ -5124,12 +6476,6 @@ msgstr ""
 msgid "Code"
 msgstr ""
 
-#: template-admin/partials/languages.php:98
-#: template-admin/partials/seo-settings.php:386
-#: template-parts/gdpr/cookie-declaration.php:29
-msgid "Name"
-msgstr ""
-
 #: template-admin/partials/languages.php:99
 msgid "Locales"
 msgstr ""
@@ -5141,11 +6487,6 @@ msgstr ""
 
 #: template-admin/partials/languages.php:101
 msgid "Enabled"
-msgstr ""
-
-#: template-admin/partials/languages.php:102
-#: template-admin/partials/seo-settings.php:650
-msgid "Actions"
 msgstr ""
 
 #: template-admin/partials/languages.php:131
@@ -5258,28 +6599,12 @@ msgstr ""
 msgid "Migration"
 msgstr ""
 
-#: template-admin/partials/migrations.php:50
-#: template-admin/partials/seo-settings.php:97
-#: template-admin/partials/seo-settings.php:631
-#: template-admin/partials/seo-settings.php:648
-msgid "Type"
-msgstr ""
-
-#: template-admin/partials/migrations.php:51
-#: template-admin/partials/security-settings.php:51
-msgid "Status"
-msgstr ""
-
 #: template-admin/partials/migrations.php:52
 msgid "Batch"
 msgstr ""
 
 #: template-admin/partials/migrations.php:53
 msgid "Ran at"
-msgstr ""
-
-#: template-admin/partials/migrations.php:54
-msgid "Action"
 msgstr ""
 
 #: template-admin/partials/migrations.php:59
@@ -5769,15 +7094,6 @@ msgstr ""
 msgid "Remove the saved username, password and API key"
 msgstr ""
 
-#: template-admin/partials/search-settings.php:71
-#: template-admin/partials/security-settings.php:81
-#: template-admin/partials/seo-settings.php:589
-#: template-admin/partials/seo-settings.php:609
-#: template-admin/partials/seo-settings.php:715
-#: template-parts/gdpr/cookie-consent.php:86
-msgid "Save"
-msgstr ""
-
 #: template-admin/partials/search-settings.php:79
 msgid "Search Index"
 msgstr ""
@@ -5902,10 +7218,6 @@ msgstr ""
 #: template-admin/partials/seo-settings.php:53
 #: template-admin/partials/seo-settings.php:692
 msgid "Hreflang"
-msgstr ""
-
-#: template-admin/partials/seo-settings.php:55
-msgid "Dashboard"
 msgstr ""
 
 #: template-admin/partials/seo-settings.php:60
@@ -6165,10 +7477,6 @@ msgstr ""
 msgid "Summary with Large Image"
 msgstr ""
 
-#: template-admin/partials/seo-settings.php:298
-msgid "Other"
-msgstr ""
-
 #: template-admin/partials/seo-settings.php:301
 msgid "Pinterest Verification Code"
 msgstr ""
@@ -6417,14 +7725,6 @@ msgstr ""
 msgid "Add Redirect"
 msgstr ""
 
-#: template-admin/partials/seo-settings.php:646
-msgid "From"
-msgstr ""
-
-#: template-admin/partials/seo-settings.php:647
-msgid "To"
-msgstr ""
-
 #: template-admin/partials/seo-settings.php:655
 msgid "Loading redirects..."
 msgstr ""
@@ -6623,57 +7923,57 @@ msgid "Username or Email"
 msgstr ""
 
 #: template-parts/auth/login.php:27
-#: template-parts/auth/register.php:62
+#: template-parts/auth/register.php:64
 msgid "Password"
 msgstr ""
 
 #: template-parts/auth/login.php:33
-#: template-parts/auth/profile.php:112
-#: template-parts/auth/profile.php:131
-#: template-parts/auth/profile.php:154
-#: template-parts/auth/register.php:68
-#: template-parts/auth/register.php:88
+#: template-parts/auth/profile.php:113
+#: template-parts/auth/profile.php:132
+#: template-parts/auth/profile.php:155
+#: template-parts/auth/register.php:70
+#: template-parts/auth/register.php:90
 #: template-parts/auth/reset-password.php:27
 #: template-parts/auth/reset-password.php:47
 msgid "Toggle password visibility"
 msgstr ""
 
 #: template-parts/auth/login.php:39
-#: template-parts/auth/profile.php:118
-#: template-parts/auth/profile.php:137
-#: template-parts/auth/register.php:74
+#: template-parts/auth/profile.php:119
+#: template-parts/auth/profile.php:138
+#: template-parts/auth/register.php:76
 #: template-parts/auth/reset-password.php:33
 msgid "At least 8 characters"
 msgstr ""
 
 #: template-parts/auth/login.php:40
-#: template-parts/auth/profile.php:119
-#: template-parts/auth/profile.php:138
-#: template-parts/auth/register.php:75
+#: template-parts/auth/profile.php:120
+#: template-parts/auth/profile.php:139
+#: template-parts/auth/register.php:77
 #: template-parts/auth/reset-password.php:34
 msgid "One lowercase letter"
 msgstr ""
 
 #: template-parts/auth/login.php:41
-#: template-parts/auth/profile.php:120
-#: template-parts/auth/profile.php:139
-#: template-parts/auth/register.php:76
+#: template-parts/auth/profile.php:121
+#: template-parts/auth/profile.php:140
+#: template-parts/auth/register.php:78
 #: template-parts/auth/reset-password.php:35
 msgid "One uppercase letter"
 msgstr ""
 
 #: template-parts/auth/login.php:42
-#: template-parts/auth/profile.php:121
-#: template-parts/auth/profile.php:140
-#: template-parts/auth/register.php:77
+#: template-parts/auth/profile.php:122
+#: template-parts/auth/profile.php:141
+#: template-parts/auth/register.php:79
 #: template-parts/auth/reset-password.php:36
 msgid "One digit"
 msgstr ""
 
 #: template-parts/auth/login.php:43
-#: template-parts/auth/profile.php:122
-#: template-parts/auth/profile.php:141
-#: template-parts/auth/register.php:78
+#: template-parts/auth/profile.php:123
+#: template-parts/auth/profile.php:142
+#: template-parts/auth/register.php:80
 #: template-parts/auth/reset-password.php:37
 msgid "One special character"
 msgstr ""
@@ -6690,13 +7990,9 @@ msgstr ""
 msgid "Return to Sign In"
 msgstr ""
 
-#: template-parts/auth/profile-hub.php:25
-msgid "Overview"
-msgstr ""
-
 #: template-parts/auth/profile-hub.php:33
 #: template-parts/auth/profile-hub.php:35
-#: template-parts/auth/profile.php:22
+#: template-parts/auth/profile.php:23
 msgid "My Account"
 msgstr ""
 
@@ -6706,165 +8002,295 @@ msgstr ""
 msgid "Hello, %s. Choose what you would like to see or change."
 msgstr ""
 
-#: template-parts/auth/profile.php:26
+#: template-parts/auth/profile.php:27
 msgid "User profile"
 msgstr ""
 
-#: template-parts/auth/profile.php:43
+#: template-parts/auth/profile.php:44
 msgid "Privacy"
 msgstr ""
 
-#: template-parts/auth/profile.php:59
+#: template-parts/auth/profile.php:60
 msgid "Change Photo"
 msgstr ""
 
-#: template-parts/auth/profile.php:71
-#: template-parts/auth/register.php:20
+#: template-parts/auth/profile.php:72
+#: template-parts/auth/register.php:22
 msgid "Username"
 msgstr ""
 
-#: template-parts/auth/profile.php:76
-#: template-parts/auth/register.php:43
+#: template-parts/auth/profile.php:77
+#: template-parts/auth/register.php:45
 #: includes/Blocks/team-members/editor.js:143
 msgid "First Name"
 msgstr ""
 
-#: template-parts/auth/profile.php:81
-#: template-parts/auth/register.php:52
+#: template-parts/auth/profile.php:82
+#: template-parts/auth/register.php:54
 #: includes/Blocks/team-members/editor.js:148
 msgid "Last Name"
 msgstr ""
 
-#: template-parts/auth/profile.php:89
+#: template-parts/auth/profile.php:90
 msgid "Save Profile"
 msgstr ""
 
-#: template-parts/auth/profile.php:101
-#: template-parts/auth/profile.php:167
+#: template-parts/auth/profile.php:102
+#: template-parts/auth/profile.php:168
 msgid "Change Password"
 msgstr ""
 
-#: template-parts/auth/profile.php:107
-#: template-parts/auth/profile.php:200
+#: template-parts/auth/profile.php:108
+#: template-parts/auth/profile.php:303
 msgid "Current Password"
 msgstr ""
 
-#: template-parts/auth/profile.php:126
+#: template-parts/auth/profile.php:127
 #: template-parts/auth/reset-password.php:21
 msgid "New Password"
 msgstr ""
 
-#: template-parts/auth/profile.php:143
+#: template-parts/auth/profile.php:144
 msgid "Must be different from current password"
 msgstr ""
 
-#: template-parts/auth/profile.php:144
+#: template-parts/auth/profile.php:145
 msgid "This is your current password — no need to change it"
 msgstr ""
 
-#: template-parts/auth/profile.php:149
+#: template-parts/auth/profile.php:150
 msgid "Confirm New Password"
 msgstr ""
 
-#: template-parts/auth/profile.php:160
-#: template-parts/auth/register.php:94
+#: template-parts/auth/profile.php:161
+#: template-parts/auth/register.php:96
 #: template-parts/auth/reset-password.php:53
 msgid "Passwords match"
 msgstr ""
 
-#: template-parts/auth/profile.php:161
-#: template-parts/auth/register.php:95
+#: template-parts/auth/profile.php:162
+#: template-parts/auth/register.php:97
 #: template-parts/auth/reset-password.php:54
 msgid "Passwords do not match"
 msgstr ""
 
-#: template-parts/auth/profile.php:183
+#: template-parts/auth/profile.php:184
 msgid "Your data"
 msgstr ""
 
-#: template-parts/auth/profile.php:184
+#: template-parts/auth/profile.php:185
 msgid "Everything this site stores that is linked to your account."
 msgstr ""
 
-#: template-parts/auth/profile.php:186
+#: template-parts/auth/profile.php:187
 msgid "Loading your data..."
 msgstr ""
 
-#: template-parts/auth/profile.php:188
+#: template-parts/auth/profile.php:192
+msgid "Correct or complete your details at any time."
+msgstr ""
+
+#: template-parts/auth/profile.php:207
+msgid "Additional information (for example for prize delivery)"
+msgstr ""
+
+#: template-parts/auth/profile.php:213
+msgid "Send me news and offers by email"
+msgstr ""
+
+#. translators: %s: date and time (UTC)
+#: template-parts/auth/profile.php:216
+#, php-format
+msgid "Choice made on %s (UTC)"
+msgstr ""
+
+#: template-parts/auth/profile.php:221
+msgid "Save details"
+msgstr ""
+
+#: template-parts/auth/profile.php:225
+#: template-parts/auth/profile.php:227
 msgid "Download my data"
 msgstr ""
 
-#: template-parts/auth/profile.php:192
+#: template-parts/auth/profile.php:226
+msgid "A ZIP file with your data in a machine-readable file (JSON) and a page you can open in any browser (HTML)."
+msgstr ""
+
+#: template-parts/auth/profile.php:230
+msgid "Consents"
+msgstr ""
+
+#: template-parts/auth/profile.php:231
 msgid "Review or withdraw the cookie permissions you gave."
 msgstr ""
 
-#: template-parts/auth/profile.php:193
-#: template-parts/gdpr/cookie-consent.php:41
+#: template-parts/auth/profile.php:232
+#: template-parts/gdpr/cookie-consent.php:42
 msgid "Cookie settings"
 msgstr ""
 
-#: template-parts/auth/profile.php:196
+#: template-parts/auth/profile.php:233
+msgid "Your cookie choices"
+msgstr ""
+
+#: template-parts/auth/profile.php:240
+msgid "Accepted all"
+msgstr ""
+
+#: template-parts/auth/profile.php:241
+msgid "Rejected all"
+msgstr ""
+
+#: template-parts/auth/profile.php:242
+msgid "Saved choices"
+msgstr ""
+
+#: template-parts/auth/profile.php:243
+msgid "Withdrew consent"
+msgstr ""
+
+#: template-parts/auth/profile.php:244
+msgid "Browser privacy signal"
+msgstr ""
+
+#: template-parts/auth/profile.php:250
+msgid "No cookie choices recorded while you were signed in."
+msgstr ""
+
+#: template-parts/auth/profile.php:254
+msgid "No policy acceptances recorded."
+msgstr ""
+
+#: template-parts/auth/profile.php:259
+msgid "Ask us for something you cannot do here yourself. Downloading and deleting your data need no request: use the buttons on this page. We answer within one month."
+msgstr ""
+
+#: template-parts/auth/profile.php:262
+msgid "Type of request"
+msgstr ""
+
+#: template-parts/auth/profile.php:264
+msgid "Correction of data I cannot edit myself"
+msgstr ""
+
+#: template-parts/auth/profile.php:271
+msgid "Describe your request"
+msgstr ""
+
+#: template-parts/auth/profile.php:275
+#: template-parts/gdpr/privacy-request.php:52
+msgid "Send request"
+msgstr ""
+
+#: template-parts/auth/profile.php:277
+msgid "Your requests"
+msgstr ""
+
+#: template-parts/auth/profile.php:284
+msgid "Not confirmed"
+msgstr ""
+
+#: template-parts/auth/profile.php:295
+msgid "You have not sent any requests."
+msgstr ""
+
+#: template-parts/auth/profile.php:296
+msgid "Sent (UTC)"
+msgstr ""
+
+#: template-parts/auth/profile.php:296
+msgid "Answer due (UTC)"
+msgstr ""
+
+#: template-parts/auth/profile.php:296
+msgid "Answer"
+msgstr ""
+
+#: template-parts/auth/profile.php:299
 msgid "Delete account"
 msgstr ""
 
-#: template-parts/auth/profile.php:197
-msgid "Deletes your account, your messages, your profile photo and your consent records. This cannot be undone."
+#: template-parts/auth/profile.php:300
+msgid "Deletes your account, your messages, your profile photo and your details. Your cookie and policy consent records are kept as proof but no longer linked to you. This cannot be undone."
 msgstr ""
 
-#: template-parts/auth/profile.php:205
+#: template-parts/auth/profile.php:308
 msgid "I understand that my account and data will be permanently deleted."
 msgstr ""
 
-#: template-parts/auth/profile.php:208
-msgid "Something went wrong. Please try again."
-msgstr ""
-
-#: template-parts/auth/profile.php:209
+#: template-parts/auth/profile.php:312
 msgid "Delete my account"
 msgstr ""
 
-#: template-parts/auth/register.php:11
+#: template-parts/auth/register.php:13
 msgid "Registration form"
 msgstr ""
 
-#: template-parts/auth/register.php:13
-#: template-parts/auth/register.php:124
+#: template-parts/auth/register.php:15
+#: template-parts/auth/register.php:178
 msgid "Create Account"
 msgstr ""
 
-#: template-parts/auth/register.php:26
+#: template-parts/auth/register.php:28
 msgid "At least 4 characters"
 msgstr ""
 
-#: template-parts/auth/register.php:27
+#: template-parts/auth/register.php:29
 msgid "Only letters, numbers, -, _, ."
 msgstr ""
 
-#: template-parts/auth/register.php:28
+#: template-parts/auth/register.php:30
 msgid "Max 2 special characters (-, _, .)"
 msgstr ""
 
-#: template-parts/auth/register.php:38
+#: template-parts/auth/register.php:40
 msgid "Please enter a valid email address"
 msgstr ""
 
-#: template-parts/auth/register.php:48
-#: template-parts/auth/register.php:57
+#: template-parts/auth/register.php:50
+#: template-parts/auth/register.php:59
 msgid "This field is required"
 msgstr ""
 
-#: template-parts/auth/register.php:82
+#: template-parts/auth/register.php:84
 #: template-parts/auth/reset-password.php:41
 msgid "Confirm Password"
 msgstr ""
 
+#. translators: 1: opening <a> tag for the terms link, 2: closing </a>, 3: terms version such as " (v2)" or empty, 4: opening <a> tag for the privacy policy link, 5: privacy policy version such as " (v3)" or empty
+#: template-parts/auth/register.php:119
+#, php-format
+msgid "I accept the %1$sTerms and Conditions%2$s%3$s and the %4$sPrivacy Policy%2$s%5$s"
+msgstr ""
+
+#: template-parts/auth/register.php:130
+msgid "You must accept the Terms and Conditions and the Privacy Policy"
+msgstr ""
+
+#. translators: %d: minimum age in years
+#: template-parts/auth/register.php:139
+#, php-format
+msgid "I am at least %d years old"
+msgstr ""
+
+#. translators: %d: minimum age in years
+#: template-parts/auth/register.php:143
+#, php-format
+msgid "You must be at least %d years old to register"
+msgstr ""
+
+#: template-parts/auth/register.php:149
+msgid "Send me news and offers by email (optional)"
+msgstr ""
+
 #. translators: %s: opening and closing <a> tag for terms link
-#: template-parts/auth/register.php:109
+#: template-parts/auth/register.php:162
 #, php-format
 msgid "I agree to the %1$sTerms and Conditions%2$s"
 msgstr ""
 
-#: template-parts/auth/register.php:117
+#: template-parts/auth/register.php:170
 msgid "You must agree to the Terms and Conditions"
 msgstr ""
 
@@ -6892,31 +8318,27 @@ msgstr ""
 msgid "Set New Password"
 msgstr ""
 
-#: template-parts/contact-form.php:65
-msgid "Contact form"
-msgstr ""
-
-#: template-parts/contact-form.php:232
+#: template-parts/contact-form.php:223
 msgid "Preview will appear here."
 msgstr ""
 
-#: template-parts/contact-form.php:254
+#: template-parts/contact-form.php:245
 msgid "Captcha"
 msgstr ""
 
-#: template-parts/contact-form.php:259
+#: template-parts/contact-form.php:250
 msgid "Captcha challenge"
 msgstr ""
 
-#: template-parts/contact-form.php:261
+#: template-parts/contact-form.php:251
 msgid "Refresh captcha"
 msgstr ""
 
-#: template-parts/contact-form.php:266
+#: template-parts/contact-form.php:256
 msgid "Enter the code"
 msgstr ""
 
-#: template-parts/contact-form.php:276
+#: template-parts/contact-form.php:267
 msgid "Send Message"
 msgstr ""
 
@@ -6960,48 +8382,47 @@ msgstr ""
 msgid "Reject all"
 msgstr ""
 
-#: template-parts/gdpr/cookie-consent.php:35
+#: template-parts/gdpr/cookie-consent.php:36
 msgid "Show this content. It comes from another site, which may set cookies."
 msgstr ""
 
-#: template-parts/gdpr/cookie-consent.php:45
+#: template-parts/gdpr/cookie-consent.php:46
 msgid "Cookie notice"
 msgstr ""
 
-#: template-parts/gdpr/cookie-consent.php:49
-#: template-parts/gdpr/privacy-notice.php:20
-msgid "Privacy policy"
-msgstr ""
-
-#: template-parts/gdpr/cookie-consent.php:53
+#: template-parts/gdpr/cookie-consent.php:54
 msgid "Options"
 msgstr ""
 
-#: template-parts/gdpr/cookie-consent.php:55
-#: template-parts/gdpr/cookie-consent.php:85
+#: template-parts/gdpr/cookie-consent.php:56
+#: template-parts/gdpr/cookie-consent.php:86
 msgid "Accept all"
 msgstr ""
 
-#: template-parts/gdpr/cookie-consent.php:62
+#: template-parts/gdpr/cookie-consent.php:63
 msgid "Cookie options"
 msgstr ""
 
-#: template-parts/gdpr/cookie-consent.php:65
+#: template-parts/gdpr/cookie-consent.php:66
 msgid "Choose which cookies and scripts you allow. You can change this at any time."
 msgstr ""
 
 #. translators: %s: cookie category name
-#: template-parts/gdpr/cookie-consent.php:73
+#: template-parts/gdpr/cookie-consent.php:74
 #, php-format
 msgid "About %s"
 msgstr ""
 
-#: template-parts/gdpr/cookie-consent.php:114
+#: template-parts/gdpr/cookie-consent.php:87
+msgid "Save choices"
+msgstr ""
+
+#: template-parts/gdpr/cookie-consent.php:115
 #: template-parts/gdpr/cookie-declaration.php:22
 msgid "Nothing in this category is in use right now."
 msgstr ""
 
-#: template-parts/gdpr/cookie-consent.php:119
+#: template-parts/gdpr/cookie-consent.php:120
 msgid "Back"
 msgstr ""
 
@@ -7009,12 +8430,70 @@ msgstr ""
 msgid "Change your cookie choices"
 msgstr ""
 
-#: template-parts/gdpr/cookie-declaration.php:31
-msgid "Purpose"
-msgstr ""
-
 #: template-parts/gdpr/privacy-notice.php:19
 msgid "We use the details you enter here only to handle your request."
+msgstr ""
+
+#: template-parts/gdpr/privacy-request.php:21
+msgid "Thank you, your request is confirmed. We have emailed you its reference and the date by which we will answer."
+msgstr ""
+
+#: template-parts/gdpr/privacy-request.php:22
+msgid "This confirmation link is not valid any more. It works once and for 48 hours; please send your request again."
+msgstr ""
+
+#: template-parts/gdpr/privacy-request.php:26
+msgid "Use this form to ask for access to, a copy, correction or deletion of your personal data, or to restrict or object to its use. We will email you a link to confirm the request, and answer within one month."
+msgstr ""
+
+#: template-parts/gdpr/privacy-request.php:28
+msgid "With an account you can also see, download, correct and delete your data yourself on your profile page."
+msgstr ""
+
+#: template-parts/gdpr/privacy-request.php:32
+msgid "What would you like?"
+msgstr ""
+
+#: template-parts/gdpr/privacy-request.php:40
+msgid "Email address"
+msgstr ""
+
+#: template-parts/gdpr/privacy-request.php:44
+msgid "Name (optional)"
+msgstr ""
+
+#: template-parts/gdpr/reconsent.php:27
+msgid "Terms and Conditions"
+msgstr ""
+
+#: template-parts/gdpr/reconsent.php:28
+msgid "Privacy Policy"
+msgstr ""
+
+#: template-parts/gdpr/reconsent.php:39
+msgid "We have updated our terms"
+msgstr ""
+
+#: template-parts/gdpr/reconsent.php:40
+msgid "Please read and accept the new versions to continue using your account."
+msgstr ""
+
+#. translators: 1: document name, 2: version number
+#: template-parts/gdpr/reconsent.php:47
+#, php-format
+msgid "%1$s, version %2$d"
+msgstr ""
+
+#: template-parts/gdpr/reconsent.php:64
+msgid "I have read and accept the new versions."
+msgstr ""
+
+#: template-parts/gdpr/reconsent.php:67
+msgid "Sign out"
+msgstr ""
+
+#: template-parts/gdpr/reconsent.php:68
+msgid "Accept and continue"
 msgstr ""
 
 #: template-parts/language-switcher.php:41
@@ -9376,4 +10855,16 @@ msgstr ""
 #: theme.json
 msgctxt "Custom template name"
 msgid "Shop: My account"
+msgstr ""
+
+#: template-parts/gdpr/cookie-consent.php:53 template-parts/gdpr/cookie-consent.php:85
+msgid "Your choice could not be saved. Please try again."
+msgstr ""
+
+#: includes/Gdpr/Admin/GdprRecordsController.php:127
+msgid "The email address of this request is not verified yet."
+msgstr ""
+
+#: includes/Gdpr/Admin/GdprRecordsController.php:144
+msgid "The export could not be created."
 msgstr ""

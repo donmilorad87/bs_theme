@@ -5,14 +5,18 @@ declare(strict_types=1);
 namespace BlazingSun\Tests\Foundation\Gdpr;
 
 use BlazingSun\Cpt\ContactMessageCpt;
-use BlazingSun\Gdpr\ConsentLog;
 use BlazingSun\Gdpr\PersonalData;
+use BlazingSun\Gdpr\ProfileDetails;
 use PHPUnit\Framework\TestCase;
+
+require_once __DIR__ . '/GdprFakes.php';
 
 final class PersonalDataTest extends TestCase {
 
 	private PersonalData $personal_data;
-	private ConsentLog $consents;
+	private FakeConsentLog $consents;
+	private FakePolicies $policies;
+	private FakeRequestStore $requests;
 	private int $user_id;
 
 	protected function setUp(): void {
@@ -24,23 +28,11 @@ final class PersonalDataTest extends TestCase {
 		$GLOBALS['bs_test_deleted_attachments'] = array();
 		$GLOBALS['bs_test_next_user_id']        = 1;
 
-		/* In-memory stand-in for the consent table. */
-		$this->consents = new class() extends ConsentLog {
-			/** @var array<int,array<string,string>> */
-			public array $rows = array();
+		$this->consents = new FakeConsentLog();
+		$this->policies = new FakePolicies();
+		$this->requests = new FakeRequestStore();
 
-			public function for_user( int $user_id ): array {
-				return array_values( array_filter( $this->rows, static fn( array $row ): bool => (int) $row['user_id'] === $user_id ) );
-			}
-
-			public function delete_for_user( int $user_id ): int {
-				$before     = count( $this->rows );
-				$this->rows = array_filter( $this->rows, static fn( array $row ): bool => (int) $row['user_id'] !== $user_id );
-				return $before - count( $this->rows );
-			}
-		};
-
-		$this->personal_data = new PersonalData( $this->consents );
+		$this->personal_data = new PersonalData( $this->consents, $this->policies, $this->requests );
 		$this->user_id       = \wp_insert_user(
 			array(
 				'user_login' => 'ana',
@@ -92,14 +84,29 @@ final class PersonalDataTest extends TestCase {
 		$this->assertContains( 'bs-consents', $groups );
 	}
 
-	public function test_erase_deletes_messages_files_avatar_and_consents_but_nothing_of_others(): void {
+	public function test_erase_deletes_messages_files_avatar_and_details_and_anonymises_consent_proof(): void {
 		$this->addMessage( 10, 'ana@example.com', $this->user_id, '[{"id":77,"url":"x"}]' );
 		$this->addMessage( 12, 'stranger@example.com', 99 );
 		\update_user_meta( $this->user_id, 'bs_avatar_id', 55 );
-		$this->consents->rows[] = array(
-			'id'      => '1',
-			'user_id' => (string) $this->user_id,
+		ProfileDetails::save(
+			$this->user_id,
+			array(
+				'phone'            => '+381 11 123',
+				'marketing_opt_in' => true,
+			)
 		);
+		$this->consents->rows[] = array(
+			'id'         => '1',
+			'consent_id' => 'proof',
+			'user_id'    => $this->user_id,
+			'ip'         => '10.0.0.0',
+		);
+		$this->consents->rows[] = array(
+			'id'      => '2',
+			'user_id' => 99,
+			'ip'      => '10.0.0.0',
+		);
+		$this->policies->accept( $this->user_id, 'terms', 2, '10.0.0.1', 'UA' );
 
 		$result = $this->personal_data->erase_theme_data( 'ana@example.com' );
 
@@ -109,7 +116,45 @@ final class PersonalDataTest extends TestCase {
 		$this->assertSame( array( 12 ), array_values( array_map( static fn( object $post ): int => $post->ID, $GLOBALS['bs_test_posts'] ) ) );
 		$this->assertSame( array( 77, 55 ), $GLOBALS['bs_test_deleted_attachments'] );
 		$this->assertSame( '', \get_user_meta( $this->user_id, 'bs_avatar_id', true ) );
-		$this->assertSame( array(), $this->consents->rows );
+		$this->assertSame( '', ProfileDetails::get( $this->user_id )['phone'] );
+		$this->assertFalse( ProfileDetails::get( $this->user_id )['marketing_opt_in'] );
+		$this->assertCount( 2, $this->consents->rows, 'Consent proof is kept.' );
+		$this->assertNull( $this->consents->rows[0]['user_id'] );
+		$this->assertNull( $this->consents->rows[0]['ip'] );
+		$this->assertSame( 'proof', $this->consents->rows[0]['consent_id'] );
+		$this->assertSame( 99, $this->consents->rows[1]['user_id'], "Someone else's proof is untouched." );
+		$this->assertSame( 0, $this->policies->accepted[0]['user_id'] );
+	}
+
+	public function test_export_includes_details_acceptances_and_requests(): void {
+		ProfileDetails::save(
+			$this->user_id,
+			array(
+				'full_name' => 'Ana <b>Anić</b>',
+				'phone'     => '+381 (11) 123-45 <x>',
+				'info'      => "Ring twice\nThanks",
+			)
+		);
+		$this->policies->accept( $this->user_id, 'privacy', 3, '10.0.0.1', 'UA' );
+		$this->requests->insert(
+			array(
+				'uuid'       => 'r1',
+				'type'       => 'objection',
+				'status'     => 'received',
+				'user_id'    => $this->user_id,
+				'details'    => 'x',
+				'created_at' => '2026-12-01 10:00:00',
+			)
+		);
+
+		$items  = $this->personal_data->export_theme_data( 'ana@example.com' )['data'];
+		$groups = array_column( $items, 'group_id' );
+
+		$this->assertContains( 'bs-profile-details', $groups );
+		$this->assertContains( 'bs-acceptances', $groups );
+		$this->assertContains( 'bs-requests', $groups );
+		$this->assertSame( 'Ana Anić', ProfileDetails::get( $this->user_id )['full_name'] );
+		$this->assertSame( '+381 (11) 123-45', ProfileDetails::get( $this->user_id )['phone'] );
 	}
 
 	public function test_erase_for_unknown_email_removes_nothing(): void {

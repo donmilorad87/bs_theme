@@ -46,6 +46,16 @@ final class EmailTemplates {
 			'contact_notification'          => self::event( __( 'Contact form: message for the site team', 'blazing-sun' ), array( 'sender_name', 'sender_email', 'sender_phone', 'message', 'department' ) ),
 			'contact_confirmation'          => self::event( __( 'Contact form: confirmation for the sender', 'blazing-sun' ), array( 'sender_name', 'department' ) ),
 			'contact_reply'                 => self::event( __( 'Contact form: reply to the sender', 'blazing-sun' ), array( 'subject', 'reply', 'admin_name' ) ),
+			'gdpr_request_verify'           => self::event( __( 'Privacy request: confirm the email address', 'blazing-sun' ), array( 'link', 'type' ) ),
+			'gdpr_request_received'         => self::event( __( 'Privacy request: receipt for the person', 'blazing-sun' ), array( 'reference', 'type', 'due_date' ) ),
+			'gdpr_request_admin'            => self::event( __( 'Privacy request: new request for the site team', 'blazing-sun' ), array( 'reference', 'type', 'email', 'due_date', 'link' ) ),
+			'gdpr_request_extended'         => self::event( __( 'Privacy request: deadline extended', 'blazing-sun' ), array( 'reference', 'due_date', 'reason' ) ),
+			'gdpr_request_completed'        => self::event( __( 'Privacy request: completed', 'blazing-sun' ), array( 'reference', 'response' ) ),
+			'gdpr_request_rejected'         => self::event( __( 'Privacy request: refused', 'blazing-sun' ), array( 'reference', 'response' ) ),
+			'gdpr_overdue_digest'           => self::event( __( 'GDPR: overdue requests and breach deadlines (site team)', 'blazing-sun' ), array( 'summary' ) ),
+			'gdpr_account_deleted'          => self::event( __( 'Account deleted', 'blazing-sun' ) ),
+			'gdpr_inactive_warning'         => self::event( __( 'Inactive account will be deleted', 'blazing-sun' ), array( 'date', 'login_url' ) ),
+			'gdpr_breach_notice'            => self::event( __( 'Personal data breach: notice to the people affected', 'blazing-sun' ), array( 'message' ) ),
 		);
 	}
 
@@ -149,6 +159,16 @@ final class EmailTemplates {
 			'contact_notification'          => array( 'New Contact Message', $small( 'Via: {department}' ), $text( '<strong>Name:</strong> {sender_name}<br><strong>Email:</strong> {sender_email}<br><strong>Phone:</strong> {sender_phone}' ), $quote( '{message}' ) ),
 			'contact_confirmation'          => array( 'Message Received', $text( 'Hi {sender_name},' ), $text( 'Thank you for contacting us. Your message has been received and our team will review it shortly.' ), $small( 'Department: {department}' ), $small( 'You will receive a reply at this email address. Please do not reply to this automated message.' ) ),
 			'contact_reply'                 => array( 'Reply to Your Message', $text( 'You have received a reply to your message:' ), $small( 'Re: {subject}' ), $quote( '{reply}' ), $small( 'Replied by: {admin_name}' ) ),
+			'gdpr_request_verify'           => array( 'Confirm Your Privacy Request', $text( 'We received a privacy request ({type}) for this email address. Open this link within 48 hours to confirm it:' ), $quote( '{link}' ), $small( 'If you did not send this request, ignore this email.' ) ),
+			'gdpr_request_received'         => array( 'Privacy Request Received', $text( 'Your request ({type}) has been received.' ), $text( 'Reference: <strong>{reference}</strong><br>We will answer by: <strong>{due_date}</strong>' ) ),
+			'gdpr_request_admin'            => array( 'New Privacy Request', $text( 'Type: {type}<br>From: {email}<br>Reference: {reference}<br>Answer by: <strong>{due_date}</strong>' ), $text( '{link}' ) ),
+			'gdpr_request_extended'         => array( 'Privacy Request: More Time Needed', $text( 'We need more time to answer your request {reference}. New date: <strong>{due_date}</strong>.' ), $quote( '{reason}' ) ),
+			'gdpr_request_completed'        => array( 'Privacy Request Completed', $text( 'Your request {reference} has been completed.' ), $quote( '{response}' ) ),
+			'gdpr_request_rejected'         => array( 'Privacy Request Refused', $text( 'We cannot carry out your request {reference}.' ), $quote( '{response}' ), $small( 'You may lodge a complaint with a supervisory authority.' ) ),
+			'gdpr_overdue_digest'           => array( 'GDPR Deadlines', $quote( '{summary}' ) ),
+			'gdpr_account_deleted'          => array( 'Account Deleted', $text( 'Your account and the personal data linked to it have been deleted.' ), $small( 'If you did not ask for this, contact us.' ) ),
+			'gdpr_inactive_warning'         => array( 'Your Account Will Be Deleted', $text( 'You have not signed in for a long time. Your account and its data will be deleted on {date}.' ), $text( 'To keep it, sign in before then: {login_url}' ) ),
+			'gdpr_breach_notice'            => array( 'Important Notice About Your Data', $quote( '{message}' ) ),
 		);
 		if ( ! isset( $starters[ $event ] ) ) {
 			return '';

@@ -4,8 +4,11 @@
  * sub-options ("services": one cookie or script each), the popup options
  * and the reader for the visitor's consent cookie.
  *
- * Consent cookie format: `<version>~<consent id>~<unix time>~<key>.<key>…`
- * where a key is a category id or a service id the visitor allowed.
+ * Consent cookie format: `<version>~<consent id>~<unix time>~<key>.<key>…~<signature>`
+ * where a key is a service id the visitor allowed or a category whose
+ * services are all allowed, the consent id and time are issued by the
+ * server and the signature is sign() of the four; a cookie that does not
+ * verify, is older than cookie_days or dated in the future counts as no choice.
  *
  * @package BlazingSun\Gdpr
  */
@@ -26,16 +29,25 @@ final class GdprSettings {
 	/** optin: nothing optional runs before consent (GDPR, UK, LGPD). optout: runs until refused (CCPA / CPRA). */
 	public const MODES = array( 'optin', 'optout' );
 
-	private const DEFAULT_CATEGORIES = array( 'necessary', 'preferences', 'statistics', 'marketing', 'third_party' );
-	private const MAX_SCRIPT_BYTES   = 20000;
-	private const MAX_COOKIE_DAYS    = 395;
+	public const DOCUMENTS = array( 'privacy', 'terms', 'cookies' );
 
+	private const DEFAULT_CATEGORIES = array( 'necessary', 'preferences', 'statistics', 'marketing', 'third_party' );
+	/** Text settings: controller, DPO (Art. 37–39), supervisory authority, notification addresses. */
+	private const CONTACT_FIELDS   = array( 'controller_name', 'controller_address', 'controller_email', 'controller_phone', 'dpo_name', 'dpo_email', 'dpo_phone', 'authority_name', 'authority_url', 'notify_emails' );
+	private const MAX_SCRIPT_BYTES = 20000;
+	private const MAX_COOKIE_DAYS  = 395;
+	/** Clock skew allowed for a cookie dated in the future. */
+	private const MAX_FUTURE_SEC = 300;
+
+	/** On unless the admin switched it off (privacy by default, Art. 25). */
 	public static function enabled(): bool {
-		return '1' === (string) get_option( self::OPTION_ENABLED, '0' );
+		return '1' === (string) get_option( self::OPTION_ENABLED, '1' );
 	}
 
 	/**
-	 * @return array{banner_text:string,position:string,cookie_days:int,mode:string,respect_gpc:bool,consent_mode:bool,block_external:bool,version:int,retention_months:int,categories:array<int,array<string,string>>,services:array<int,array<string,string>>}
+	 * @return array<string,mixed> banner_text, position, cookie_days, mode, respect_gpc, consent_mode, block_external, version,
+	 *                             consent_months, closed_request_months, inactive_account_months, inactive_warning_days, minimum_age,
+	 *                             the CONTACT_FIELDS, categories, services.
 	 */
 	public static function get(): array {
 		$stored = get_option( self::OPTION, array() );
@@ -54,19 +66,30 @@ final class GdprSettings {
 			}
 		}
 
-		return array(
-			'banner_text'      => isset( $stored['banner_text'] ) ? (string) $stored['banner_text'] : '',
-			'position'         => in_array( $stored['position'] ?? '', self::POSITIONS, true ) ? $stored['position'] : 'bottom',
-			'cookie_days'      => min( self::MAX_COOKIE_DAYS, max( 1, (int) ( $stored['cookie_days'] ?? 180 ) ) ),
-			'mode'             => in_array( $stored['mode'] ?? '', self::MODES, true ) ? $stored['mode'] : 'optin',
-			'respect_gpc'      => ! isset( $stored['respect_gpc'] ) || ! empty( $stored['respect_gpc'] ),
-			'consent_mode'     => ! empty( $stored['consent_mode'] ),
-			'block_external'   => ! isset( $stored['block_external'] ) || ! empty( $stored['block_external'] ),
-			'version'          => max( 1, (int) ( $stored['version'] ?? 1 ) ),
-			'retention_months' => max( 1, (int) ( $stored['retention_months'] ?? 24 ) ),
-			'categories'       => $categories,
-			'services'         => isset( $stored['services'] ) && is_array( $stored['services'] ) ? array_values( $stored['services'] ) : array(),
+		$settings = array(
+			'banner_text'             => isset( $stored['banner_text'] ) ? (string) $stored['banner_text'] : '',
+			'position'                => in_array( $stored['position'] ?? '', self::POSITIONS, true ) ? $stored['position'] : 'bottom',
+			'cookie_days'             => min( self::MAX_COOKIE_DAYS, max( 1, (int) ( $stored['cookie_days'] ?? 180 ) ) ),
+			'mode'                    => in_array( $stored['mode'] ?? '', self::MODES, true ) ? $stored['mode'] : 'optin',
+			'respect_gpc'             => ! isset( $stored['respect_gpc'] ) || ! empty( $stored['respect_gpc'] ),
+			'consent_mode'            => ! isset( $stored['consent_mode'] ) || ! empty( $stored['consent_mode'] ),
+			'block_external'          => ! isset( $stored['block_external'] ) || ! empty( $stored['block_external'] ),
+			'version'                 => max( 1, (int) ( $stored['version'] ?? 1 ) ),
+			// retention_months is the name used before v1 of the spec.
+			'consent_months'          => max( 1, (int) ( $stored['consent_months'] ?? $stored['retention_months'] ?? 24 ) ),
+			'closed_request_months'   => max( 1, (int) ( $stored['closed_request_months'] ?? 36 ) ),
+			'inactive_account_months' => max( 0, (int) ( $stored['inactive_account_months'] ?? 0 ) ),
+			'inactive_warning_days'   => max( 1, (int) ( $stored['inactive_warning_days'] ?? 30 ) ),
+			'minimum_age'             => min( 21, max( 13, (int) ( $stored['minimum_age'] ?? 16 ) ) ),
+			'categories'              => $categories,
+			'services'                => isset( $stored['services'] ) && is_array( $stored['services'] ) ? array_values( $stored['services'] ) : array(),
 		);
+		foreach ( self::CONTACT_FIELDS as $field ) {
+			$settings[ $field ] = (string) ( $stored[ $field ] ?? '' );
+		}
+		$settings['consent_months'] = self::proof_months( $settings['consent_months'], $settings['cookie_days'] );
+
+		return $settings;
 	}
 
 	/**
@@ -81,20 +104,35 @@ final class GdprSettings {
 	 * @return array<string,mixed> Same shape as get().
 	 */
 	public static function sanitize( array $raw, bool $allow_scripts ): array {
-		$current = self::get();
-		$clean   = array(
-			'banner_text'      => sanitize_textarea_field( (string) ( $raw['banner_text'] ?? '' ) ),
-			'position'         => in_array( $raw['position'] ?? '', self::POSITIONS, true ) ? $raw['position'] : 'bottom',
-			'cookie_days'      => min( self::MAX_COOKIE_DAYS, max( 1, (int) ( $raw['cookie_days'] ?? 180 ) ) ),
-			'mode'             => in_array( $raw['mode'] ?? '', self::MODES, true ) ? $raw['mode'] : 'optin',
-			'respect_gpc'      => ! empty( $raw['respect_gpc'] ),
-			'consent_mode'     => ! empty( $raw['consent_mode'] ),
-			'block_external'   => ! empty( $raw['block_external'] ),
-			'version'          => $current['version'] + ( empty( $raw['reset_consents'] ) ? 0 : 1 ),
-			'retention_months' => min( 120, max( 1, (int) ( $raw['retention_months'] ?? 24 ) ) ),
-			'categories'       => $current['categories'],
-			'services'         => $current['services'],
+		$current                 = self::get();
+		$clean                   = array(
+			'banner_text'             => sanitize_textarea_field( (string) ( $raw['banner_text'] ?? '' ) ),
+			'position'                => in_array( $raw['position'] ?? '', self::POSITIONS, true ) ? $raw['position'] : 'bottom',
+			'cookie_days'             => min( self::MAX_COOKIE_DAYS, max( 1, (int) ( $raw['cookie_days'] ?? 180 ) ) ),
+			'mode'                    => in_array( $raw['mode'] ?? '', self::MODES, true ) ? $raw['mode'] : 'optin',
+			'respect_gpc'             => ! empty( $raw['respect_gpc'] ),
+			'consent_mode'            => ! empty( $raw['consent_mode'] ),
+			'block_external'          => ! empty( $raw['block_external'] ),
+			'version'                 => $current['version'] + ( empty( $raw['reset_consents'] ) ? 0 : 1 ),
+			'consent_months'          => min( 120, max( 1, (int) ( $raw['consent_months'] ?? 24 ) ) ),
+			'closed_request_months'   => min( 120, max( 1, (int) ( $raw['closed_request_months'] ?? 36 ) ) ),
+			'inactive_account_months' => min( 120, max( 0, (int) ( $raw['inactive_account_months'] ?? 0 ) ) ),
+			'inactive_warning_days'   => min( 365, max( 1, (int) ( $raw['inactive_warning_days'] ?? 30 ) ) ),
+			'minimum_age'             => min( 21, max( 13, (int) ( $raw['minimum_age'] ?? 16 ) ) ),
+			'categories'              => $current['categories'],
+			'services'                => $current['services'],
 		);
+		$clean['consent_months'] = self::proof_months( $clean['consent_months'], $clean['cookie_days'] );
+		foreach ( self::CONTACT_FIELDS as $field ) {
+			$value           = (string) ( $raw[ $field ] ?? '' );
+			$clean[ $field ] = match ( $field ) {
+				'controller_email', 'dpo_email' => sanitize_email( $value ),
+				'authority_url'                 => 1 === preg_match( '#^https?://#i', $value ) ? esc_url_raw( $value ) : '',
+				'controller_address'            => sanitize_textarea_field( $value ),
+				'notify_emails'                 => implode( ',', array_map( 'sanitize_email', array_filter( array_map( 'trim', explode( ',', $value ) ), 'is_email' ) ) ),
+				default                         => sanitize_text_field( $value ),
+			};
+		}
 		if ( ! isset( $raw['categories'] ) || ! is_array( $raw['categories'] ) ) {
 			return $clean;
 		}
@@ -102,8 +140,41 @@ final class GdprSettings {
 		$nested              = array();
 		$clean['categories'] = self::sanitize_categories( $raw['categories'], $nested );
 		$clean['services']   = self::sanitize_services( $nested, array_column( $clean['categories'], 'id' ), $allow_scripts ? null : array_column( $current['services'], 'script', 'id' ) );
+		// Earlier choices do not cover a category or service that was added, removed or moved (§3.5).
+		if ( empty( $raw['reset_consents'] ) && self::consent_shape( $clean ) !== self::consent_shape( $current ) ) {
+			++$clean['version'];
+		}
 
 		return $clean;
+	}
+
+	/** Proof of a consent is kept at least as long as the cookie that relies on it lives (spec §3.4). */
+	private static function proof_months( int $months, int $cookie_days ): int {
+		return max( $months, (int) ceil( $cookie_days * DAY_IN_SECONDS / MONTH_IN_SECONDS ) );
+	}
+
+	/**
+	 * What a consent covers: category ids and service id => category.
+	 *
+	 * @param array<string,mixed> $settings Same shape as get().
+	 */
+	private static function consent_shape( array $settings ): string {
+		$services = array();
+		foreach ( (array) $settings['services'] as $service ) {
+			$services[ (string) ( $service['id'] ?? '' ) ] = (string) ( $service['category'] ?? '' );
+		}
+		ksort( $services );
+
+		return (string) wp_json_encode( array( array_column( (array) $settings['categories'], 'id' ), $services ) );
+	}
+
+	/** Bumps the consent version: every visitor is asked again. */
+	public static function bump_version(): void {
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) ? $stored : array();
+
+		$stored['version'] = self::get()['version'] + 1;
+		update_option( self::OPTION, $stored );
 	}
 
 	/**
@@ -382,9 +453,82 @@ final class GdprSettings {
 			return array();
 		}
 
-		$keys = array_map( 'sanitize_key', array_slice( explode( '.', $parts[3] ), 0, self::MAX_KEYS ) );
+		return self::cookie_keys( $parts[3] );
+	}
+
+	/**
+	 * @return array<int,string>
+	 */
+	private static function cookie_keys( string $joined ): array {
+		$keys = array_map( 'sanitize_key', array_slice( explode( '.', $joined ), 0, self::MAX_KEYS ) );
 
 		return array_values( array_filter( $keys ) );
+	}
+
+	/**
+	 * Proof that the server issued this consent id, at this time, for these keys:
+	 * HMAC-SHA256(site secret, id|version|issued_at|sorted keys), first 32 hex characters.
+	 *
+	 * @param array<int,string> $keys Allowed keys.
+	 * @throws \RuntimeException When the site has no secret to sign with.
+	 */
+	public static function sign( string $consent_id, int $version, int $issued_at, array $keys ): string {
+		sort( $keys );
+		$secret = (string) wp_salt( 'auth' );
+		if ( '' === $secret ) {
+			// Signing with an empty key would let anyone forge consent cookies.
+			throw new \RuntimeException( 'Blazing Sun GDPR: consent signing needs the auth salt (AUTH_KEY / AUTH_SALT).' );
+		}
+
+		return substr( hash_hmac( 'sha256', $consent_id . '|' . $version . '|' . $issued_at . '|' . implode( '.', $keys ), $secret ), 0, 32 );
+	}
+
+	/**
+	 * Splits submitted keys into the services the visitor allowed and the
+	 * categories that are allowed as a whole: a category counts only when
+	 * every service in it is allowed (a category without services when its
+	 * own key was sent). Unknown and necessary keys are dropped.
+	 *
+	 * @param array<int,mixed> $submitted Keys from the browser.
+	 * @return array{services:array<int,string>,categories:array<int,string>,keys:array<int,string>}
+	 */
+	public static function resolve( array $submitted ): array {
+		$submitted  = array_map( 'sanitize_key', array_filter( array_slice( $submitted, 0, self::MAX_KEYS ), 'is_string' ) );
+		$services   = array();
+		$categories = array();
+
+		foreach ( self::categories() as $id => $category ) {
+			if ( 'necessary' === $id ) {
+				continue;
+			}
+			$ids     = array_column( $category['services'], 'id' );
+			$allowed = array_values( array_intersect( $ids, $submitted ) );
+			$whole   = array() === $ids ? in_array( $id, $submitted, true ) : count( $allowed ) === count( $ids );
+
+			$services = array_merge( $services, $allowed );
+			if ( $whole ) {
+				$categories[] = (string) $id;
+			}
+		}
+
+		return array(
+			'services'   => $services,
+			'categories' => $categories,
+			'keys'       => array_merge( $categories, $services ),
+		);
+	}
+
+	/**
+	 * Hash of every text the banner and dialog show, stored with each consent
+	 * so it can be shown later what the visitor saw.
+	 */
+	public static function banner_hash(): string {
+		$categories = array();
+		foreach ( self::categories() as $id => $category ) {
+			$categories[ $id ] = array( $category['label'], $category['description'], array_map( static fn( array $service ): array => array( $service['id'], $service['name'], $service['description'] ), $category['services'] ) );
+		}
+
+		return hash( 'sha256', (string) wp_json_encode( array( self::get()['banner_text'], self::get()['mode'], $categories ) ) );
 	}
 
 	/**
@@ -407,11 +551,23 @@ final class GdprSettings {
 		return in_array( $key, self::granted( $cookie, $settings['version'] ), true );
 	}
 
-	/** Whether the cookie holds a choice made for the current consent version. */
+	/** Whether the cookie holds a server-signed choice made for the current consent version, at most cookie_days old. */
 	private static function has_choice( string $cookie, int $version ): bool {
 		$parts = explode( '~', $cookie );
-
-		return 4 === count( $parts ) && (int) $parts[0] === $version;
+		if ( 5 !== count( $parts ) || (int) $parts[0] !== $version || 1 !== preg_match( '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/', $parts[1] ) || 1 !== preg_match( '/^\d{1,12}$/', $parts[2] ) ) {
+			return false;
+		}
+		$issued_at = (int) $parts[2];
+		if ( $issued_at < time() - self::get()['cookie_days'] * DAY_IN_SECONDS || $issued_at > time() + self::MAX_FUTURE_SEC ) {
+			return false;
+		}
+		try {
+			return hash_equals( self::sign( $parts[1], $version, $issued_at, self::cookie_keys( $parts[3] ) ), $parts[4] );
+		} catch ( \RuntimeException $error ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- a site that cannot verify consent must know; no personal data.
+			error_log( $error->getMessage() );
+			return false;
+		}
 	}
 
 	/**
@@ -422,7 +578,7 @@ final class GdprSettings {
 		if ( ! self::enabled() ) {
 			return 'true';
 		}
-		$allowed = '/(?:^|;\s*)bs_consent=[^;]*[~.]' . sanitize_key( $key ) . '(?:\.|;|$)/.test(document.cookie)';
+		$allowed = '/(?:^|;\s*)bs_consent=[^;]*[~.]' . sanitize_key( $key ) . '[.~]/.test(document.cookie)';
 
 		return 'optout' === self::get()['mode'] ? '(!/(?:^|;\s*)bs_consent=/.test(document.cookie)||' . $allowed . ')' : $allowed;
 	}
