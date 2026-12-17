@@ -1,0 +1,118 @@
+{
+	"groups": {
+		"auth": {
+			"description": "Login, registration, activation, password reset, JWT, rate limits, hidden login (login gate)",
+			"php": [
+				"wp-content/themes/blazing-sun/tests/auth/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Security/*Test.php"
+			],
+			"vitest": [
+				"wp-content/themes/blazing-sun/assets/frontend/vite/src/js/auth-*.test.js",
+				"wp-content/themes/blazing-sun/assets/frontend/vite/src/js/auth/*.test.js"
+			]
+		},
+		"profile": {
+			"description": "Profile page: details, password, avatar, plugin sections",
+			"php": [
+				"wp-content/themes/blazing-sun/tests/auth/Profile*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Profile/*Test.php"
+			],
+			"vitest": [
+				"wp-content/themes/blazing-sun/assets/frontend/vite/src/js/profile-*.test.js",
+				"wp-content/themes/blazing-sun/assets/frontend/vite/src/js/auth/auth-profile.test.js"
+			]
+		},
+		"gdpr": {
+			"description": "GDPR: cookie consent, script blocker, privacy requests, records, retention, GDPR emails",
+			"php": [
+				"wp-content/themes/blazing-sun/tests/foundation/Gdpr/*Test.php",
+				"wp-content/themes/blazing-sun/tests/auth/GdprEndpointsTest.php"
+			],
+			"vitest": [
+				"wp-content/themes/blazing-sun/assets/frontend/vite/src/js/cookie-consent.test.js",
+				"wp-content/themes/blazing-sun/assets/frontend/vite/src/js/gdpr-profile-register.test.js",
+				"wp-content/themes/blazing-sun/assets/frontend/vite/src/js/privacy-forms.test.js",
+				"wp-content/themes/blazing-sun/assets/frontend/vite/src/js/theme-switcher.test.js"
+			]
+		},
+		"multilang": {
+			"description": "Languages, translations, plural rules, language prefixes",
+			"php": [
+				"wp-content/themes/blazing-sun/tests/multilang/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Language/*Test.php"
+			]
+		},
+		"seo": {
+			"description": "Meta tags, Open Graph, breadcrumbs, redirects, sitemaps, hreflang, llms.txt",
+			"php": [
+				"wp-content/themes/blazing-sun/tests/seo/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Seo/*Test.php"
+			]
+		},
+		"design": {
+			"description": "Look and layout: blocks, patterns, dynamic CSS, Customizer, sidebars, header, popups, email blocks, theme switcher",
+			"php": [
+				"wp-content/themes/blazing-sun/tests/foundation/Blocks/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Patterns/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Css/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Customizer/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Sidebar/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Template/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Theme/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Email/*Test.php"
+			],
+			"vitest": [
+				"wp-content/themes/blazing-sun/assets/frontend/vite/src/js/popup.test.js",
+				"wp-content/themes/blazing-sun/assets/frontend/vite/src/js/theme-switcher.test.js"
+			]
+		},
+		"performance": {
+			"description": "Object/page cache, static cache, media CDN, image conversion",
+			"php": [
+				"wp-content/themes/blazing-sun/tests/foundation/Cache/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Cdn/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Optimization/*Test.php"
+			]
+		},
+		"search": {
+			"description": "Site search: engines (Elasticsearch), documents, settings",
+			"php": ["wp-content/themes/blazing-sun/tests/foundation/Search/*Test.php"]
+		},
+		"core": {
+			"description": "Theme foundation: container, hooks, migrations, HTTP, filesystem, logger, repositories, value objects",
+			"php": [
+				"wp-content/themes/blazing-sun/tests/foundation/Container/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Hooks/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Database/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Http/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Filesystem/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Logger/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Repository/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/ValueObjects/*Test.php"
+			]
+		},
+		"store": {
+			"description": "BS Store and its extensions: booking, marketplace, cart recovery",
+			"php": [
+				"wp-content/plugins/bs-store/tests/**/*Test.php",
+				"wp-content/plugins/bs-store-booking/tests/**/*Test.php",
+				"wp-content/plugins/bs-store-marketplace/tests/**/*Test.php",
+				"wp-content/plugins/bs-store-recovery/tests/**/*Test.php"
+			]
+		},
+		"plugins": {
+			"description": "The other bs-* plugins: AI summary, authors, blackjack calculator, exit popup, media cleanup, mega menu, read page, related pages, abcx-test",
+			"php": [
+				"wp-content/plugins/bs-ai-summary/tests/**/*Test.php",
+				"wp-content/plugins/bs-authors/tests/**/*Test.php",
+				"wp-content/plugins/bs-blackjack-calculator/tests/**/*Test.php",
+				"wp-content/plugins/bs-exit-popup/tests/**/*Test.php",
+				"wp-content/plugins/bs-media-cleanup/tests/**/*Test.php",
+				"wp-content/plugins/bs-mega-menu/tests/**/*Test.php",
+				"wp-content/plugins/bs-read-page/tests/**/*Test.php",
+				"wp-content/plugins/bs-related-pages/tests/**/*Test.php",
+				"wp-content/plugins/bs-abcx-test/tests/**/*Test.php"
+			]
+		}
+	}
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ctwptest",
+  "private": true,
+  "description": "Repo-level scripts only (the theme's Node tooling lives in wp-content/themes/blazing-sun/assets)",
+  "scripts": {
+    "test:groups": "node scripts/test-groups.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
