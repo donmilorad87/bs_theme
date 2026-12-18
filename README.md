@@ -324,6 +324,7 @@ git tag v1.2.3 && git push origin v1.2.3     # tests → release check → bundl
 
 - The tag is the version (written into the theme's `style.css` in the bundle); it must be higher than the last release and its commit must be on `master`.
 - Pushes and pull requests only run the tests. `[deploy-only]` in the release commit's message skips the tests.
+- Test groups (`tests/groups.json`): a push or PR picks its groups with a flag: `[test: seo]` or `[test: auth,gdpr]` in the head commit message (push) or the PR title (PR); `[test: all]` or no flag runs all, and an unknown name fails the run with the list of valid names. Release tags always run all. A manual run (Actions → Run workflow) takes **Test groups** instead. The 🧭 Test groups job (`scripts/ci/pick-groups.mjs`) decides and shows the groups and why in the run summary.
 - `scripts/build-release.sh` builds the bundle (theme + every `bs-*` plugin, git-known files only, no tests or asset sources, `composer install --no-dev`). The built `assets/*/js` and `assets/*/css` are taken as committed: build and commit them before tagging.
 - `scripts/deploy.sh` installs WordPress on the first deploy, then on every deploy: maintenance on, core update, rsync of `wp-content/themes/blazing-sun` and `wp-content/plugins/bs-*` (nothing else is touched; the theme's `translations/` only receives new files), static page cache emptied, maintenance off, `docker/smoke-test.sh`.
 - Not done by the deploy: switching plugins on (Blazing Sun Theme → Add-ons) and theme migrations (Blazing Sun Theme → Migrations).

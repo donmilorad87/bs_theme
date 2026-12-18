@@ -50,8 +50,8 @@ node scripts/test-groups.mjs --check           # fails when a test file is in no
 ```
 Groups follow the features (auth, profile, gdpr, multilang, seo, design, performance, search, core, store, plugins) and
 live in `tests/groups.json` (a file may be in several; a new test file must be added to one). Runner tests:
-`node --test tests/ci/test-groups.test.mjs`. Manual CI run: Actions → Run workflow → "Test groups" (default `all`;
-push / PR / tag runs always run all); each job runs only the selected files and skips its tests when none are selected.
+`node --test tests/ci/test-groups.test.mjs`. CI: `[test: auth,gdpr]` in the commit message (push) or PR title picks
+groups (no flag = all, tags always all); a manual run takes "Test groups" (default `all`); each job runs only the selected files and skips its tests when none are selected.
 
 ### Frontend Builds (4 site Vite configs + 11 admin page bundles)
 ```bash
