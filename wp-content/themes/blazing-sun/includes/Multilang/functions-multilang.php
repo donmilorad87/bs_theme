@@ -53,18 +53,6 @@ function bs_translate( string $key, array $args = array(), string|int|null $coun
 }
 
 /**
- * Echo a translated key (HTML-escaped).
- *
- * @param string          $key   Translation key.
- * @param array           $args  Placeholder arguments.
- * @param string|int|null $count Count for CLDR resolution, or form name (e.g. "one", "few").
- * @return void
- */
-function bs_translate_echo( string $key, array $args = array(), string|int|null $count = null ): void {
-	MultilangService::instance()->translate_echo( $key, $args, $count );
-}
-
-/**
  * Get the language manager singleton.
  *
  * @return LanguageManager
