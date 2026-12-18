@@ -38,6 +38,11 @@ class ContactFormCpt {
 	}
 
 	private function maybe_seed_default_form() {
+		// Only wp-admin: keeps the "any form yet?" query off every public page view.
+		if ( ! is_admin() ) {
+			return;
+		}
+
 		$existing = get_posts(
 			array(
 				'post_type'      => self::POST_TYPE,

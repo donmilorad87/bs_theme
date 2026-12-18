@@ -22,7 +22,7 @@ final class RobotsTxtAjaxController {
 		$raw     = $input['content'] ?? '';
 		$content = is_string( $raw ) ? wp_strip_all_tags( $raw ) : '';
 
-		update_option( RobotsTxt::CONTENT_OPTION, $content );
+		update_option( RobotsTxt::CONTENT_OPTION, $content, false ); // Read only by /robots.txt.
 
 		wp_send_json_success( array( 'message' => __( 'Robots.txt saved.', 'blazing-sun' ) ) );
 	}

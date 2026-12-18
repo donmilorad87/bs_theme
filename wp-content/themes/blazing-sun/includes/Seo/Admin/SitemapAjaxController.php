@@ -204,7 +204,7 @@ final class SitemapAjaxController {
 			}
 		}
 
-		update_option( 'bs_seo_sitemap_order_' . $type . '_' . $lang, wp_json_encode( $ids ) );
+		update_option( 'bs_seo_sitemap_order_' . $type . '_' . $lang, wp_json_encode( $ids ), false ); // Read only by the sitemaps.
 		delete_transient( 'bs_sitemap_' . $type );
 		SitemapIndex::clear_cache();
 

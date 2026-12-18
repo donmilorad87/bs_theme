@@ -44,7 +44,6 @@ class AssetOptimizer {
 			return;
 		}
 
-		add_action( 'wp_print_scripts', array( __CLASS__, 'capture_registered_assets' ), 999 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'process_assets' ), 9999 );
 		add_action( 'wp_head', array( __CLASS__, 'output_inline_css' ), 1 );
 		add_action( 'wp_footer', array( __CLASS__, 'output_inline_js' ), 9998 );
@@ -54,43 +53,6 @@ class AssetOptimizer {
 			add_action( 'wp_head', array( __CLASS__, 'output_debug_styles' ), 99 );
 			add_action( 'wp_footer', array( __CLASS__, 'output_debug_bar' ), 99999 );
 		}
-	}
-
-	/**
-	 * Capture all registered script/style handles into a transient for admin UI discovery.
-	 */
-	public static function capture_registered_assets() {
-		assert( isset( $GLOBALS['wp_scripts'] ), 'wp_scripts global must exist' );
-		assert( isset( $GLOBALS['wp_styles'] ), 'wp_styles global must exist' );
-
-		$scripts = $GLOBALS['wp_scripts'];
-		$styles  = $GLOBALS['wp_styles'];
-
-		$registered = array(
-			'scripts' => array(),
-			'styles'  => array(),
-		);
-
-		$max_items = 500;
-		$count     = 0;
-		foreach ( $scripts->registered as $handle => $dep ) {
-			if ( $count >= $max_items ) {
-				break;
-			}
-			$registered['scripts'][ $handle ] = isset( $dep->src ) ? $dep->src : '';
-			++$count;
-		}
-
-		$count = 0;
-		foreach ( $styles->registered as $handle => $dep ) {
-			if ( $count >= $max_items ) {
-				break;
-			}
-			$registered['styles'][ $handle ] = isset( $dep->src ) ? $dep->src : '';
-			++$count;
-		}
-
-		set_transient( 'bs_optimize_registered_assets', wp_json_encode( $registered ), DAY_IN_SECONDS );
 	}
 
 	/**

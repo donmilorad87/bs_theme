@@ -27,7 +27,7 @@ final class LlmsAjaxController {
 
 		$raw     = $input['llms_content'] ?? '';
 		$content = is_string( $raw ) ? wp_strip_all_tags( $raw ) : '';
-		update_option( LlmsTxt::CONTENT_OPTION, $content );
+		update_option( LlmsTxt::CONTENT_OPTION, $content, false ); // Read only by /llms.txt.
 
 		wp_send_json_success( array( 'message' => __( 'LLMs.txt saved.', 'blazing-sun' ) ) );
 	}
@@ -36,7 +36,7 @@ final class LlmsAjaxController {
 		$this->parser->verify();
 
 		$content = LlmsTxt::generate();
-		update_option( LlmsTxt::CONTENT_OPTION, $content );
+		update_option( LlmsTxt::CONTENT_OPTION, $content, false ); // Read only by /llms.txt.
 
 		wp_send_json_success(
 			array(

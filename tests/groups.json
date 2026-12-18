@@ -82,6 +82,7 @@
 			"description": "Theme foundation: container, hooks, migrations, HTTP, filesystem, logger, repositories, value objects",
 			"php": [
 				"wp-content/themes/blazing-sun/tests/foundation/Container/*Test.php",
+				"wp-content/themes/blazing-sun/tests/foundation/Cpt/*Test.php",
 				"wp-content/themes/blazing-sun/tests/foundation/Hooks/*Test.php",
 				"wp-content/themes/blazing-sun/tests/foundation/Database/*Test.php",
 				"wp-content/themes/blazing-sun/tests/foundation/Http/*Test.php",
