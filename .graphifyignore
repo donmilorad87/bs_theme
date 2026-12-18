@@ -1,0 +1,11 @@
+# graphify: our theme + bs-* plugins only (no vendored themes or libraries)
+docker/phpmyadmin/
+wp-content/themes/ipsum/
+**/vendor/
+**/node_modules/
+**/assets/*/js/
+**/assets/*/css/
+*.min.js
+*.po
+*.mo
+*.pot

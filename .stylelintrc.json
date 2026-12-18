@@ -1,0 +1,41 @@
+{
+  "extends": "stylelint-config-standard-scss",
+  "ignoreFiles": [
+    "**/node_modules/**",
+    "**/vendor/**",
+    "wp-content/themes/ipsum/**",
+    "docker/**",
+    "wp-content/themes/blazing-sun/assets/*/css/**",
+    "**/*.min.css"
+  ],
+  "rules": {
+    "selector-id-pattern": null,
+    "no-descending-specificity": null,
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Use BEM class names: block__element--modifier (kebab-case parts)"
+      }
+    ],
+    "declaration-block-single-line-max-declarations": null,
+    "color-function-notation": null,
+    "color-function-alias-notation": null,
+    "alpha-value-notation": null,
+    "media-feature-range-notation": null,
+    "scss/load-partial-extension": null,
+    "scss/no-global-function-names": null,
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": [
+          "global",
+          "deep"
+        ]
+      }
+    ],
+    "property-no-vendor-prefix": null,
+    "value-no-vendor-prefix": null,
+    "property-no-deprecated": null,
+    "declaration-property-value-keyword-no-deprecated": null
+  }
+}

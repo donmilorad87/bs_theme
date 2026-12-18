@@ -35,3 +35,6 @@ release/
 
 # PHPUnit result cache
 .phpunit.cache/
+
+# graphify knowledge graph (local)
+.graphify/

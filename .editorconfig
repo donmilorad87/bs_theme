@@ -1,0 +1,25 @@
+# Blazing Sun family standard: UTF-8, LF, final newline, trimmed whitespace.
+# WordPress repo: PHP, JS and (S)CSS use tabs (WPCS); YAML, JSON and Markdown use 2 spaces.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = tab
+
+[*.{yml,yaml,json,md,MD}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[{composer.lock,package-lock.json}]
+indent_size = 4
+
+# The Vite builds' sources are Prettier-formatted (.prettierrc.json, checked in CI): 4 spaces.
+[wp-content/themes/blazing-sun/assets/{*/vite/src,_admin-shared,_shared}/**.{ts,js,scss,css}]
+indent_style = space
+indent_size = 4

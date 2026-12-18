@@ -13,7 +13,7 @@ release_dir="${RELEASE_DIR:-release}"
 theme_src=wp-content/themes/blazing-sun
 theme="$release_dir/themes/blazing-sun"
 # Development-only paths, relative to the theme's or a plugin's folder.
-dev_only='^(tests/|Documentation/|docs/|wp-content/|\.phpunit\.cache/|phpunit\.xml$|package(-lock)?\.json$|vitest\.config\.js$|\.gitignore$|assets/[^/]+/vite/|assets/_(admin-)?shared/|assets/(package[^/]*\.json|eslint\.config\.mjs|tsconfig\.base\.json|\.stylelintrc\.json)$)'
+dev_only='^(tests/|Documentation/|docs/|wp-content/|\.phpunit\.cache/|phpunit\.xml$|package(-lock)?\.json$|vitest\.config\.js$|\.gitignore$|assets/[^/]+/vite/|assets/_(admin-)?shared/|assets/(package[^/]*\.json|eslint\.config\.mjs|tsconfig\.base\.json)$)'
 
 [[ -f "$theme_src/composer.lock" ]] || { echo "$theme_src/composer.lock is missing: run composer install there and commit it" >&2; exit 1; }
 [[ -f "$theme_src/assets/frontend/js/app.js" ]] || { echo "Built assets are missing ($theme_src/assets/frontend/js/app.js): build and commit them" >&2; exit 1; }

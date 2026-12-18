@@ -1,11 +1,25 @@
 {
   "name": "ctwptest",
   "private": true,
-  "description": "Repo-level scripts only (the theme's Node tooling lives in wp-content/themes/blazing-sun/assets)",
+  "description": "Repo-level scripts and lint tooling (each Vite build of the theme keeps its own Node tooling under wp-content/themes/blazing-sun/assets)",
   "scripts": {
+    "lint": "npm run lint:php && npm run lint:phpstan && npm run lint:js && npm run lint:css",
+    "lint:php": "vendor/bin/phpcs --report=summary",
+    "lint:phpstan": "vendor/bin/phpstan analyse --no-progress --memory-limit=2G",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"wp-content/themes/blazing-sun/**/*.{scss,css}\" \"wp-content/plugins/bs-*/**/*.{scss,css}\"",
+    "lint:fix": "vendor/bin/phpcbf; eslint . --fix && stylelint \"wp-content/themes/blazing-sun/**/*.{scss,css}\" \"wp-content/plugins/bs-*/**/*.{scss,css}\" --fix",
     "test:groups": "node scripts/test-groups.mjs"
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard-scss": "^17.0.0"
+  },
+  "type": "module"
 }
