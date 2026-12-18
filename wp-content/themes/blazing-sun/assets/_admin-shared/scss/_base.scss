@@ -58,7 +58,7 @@
             font-size: 17px;
             font-weight: 700;
             color: $bs-dark;
-            margin: 0 0 $bs-admin-spacing 0;
+            margin: 0 0 $bs-admin-spacing;
             padding-bottom: $bs-admin-spacing-sm;
             border-bottom: 1px solid $bs-border-light;
             letter-spacing: -0.2px;
@@ -77,7 +77,7 @@
             font-size: 13px;
             color: $bs-gray;
             line-height: 1.6;
-            margin: 0 0 $bs-admin-spacing 0;
+            margin: 0 0 $bs-admin-spacing;
         }
 
         hr,

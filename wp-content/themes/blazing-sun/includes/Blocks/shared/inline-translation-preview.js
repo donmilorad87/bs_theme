@@ -15,25 +15,25 @@
 (function (wp) {
 	'use strict';
 
-	var MARKER        = 'bs_translate(';
-	var CHIP_CLASS    = 'bs-inline-tp';
-	var STYLE_ID      = 'bs-inline-tp-styles';
-	var DEBOUNCE_MS   = 250;
-	var MAX_NODES     = 500;
-	var MAX_CHIPS     = 50;
-	var MAX_ATTRS     = 20;
-	var POLL_INTERVAL = 200;
-	var POLL_MAX      = 50;
+	const MARKER        = 'bs_translate(';
+	const CHIP_CLASS    = 'bs-inline-tp';
+	const STYLE_ID      = 'bs-inline-tp-styles';
+	const DEBOUNCE_MS   = 250;
+	const MAX_NODES     = 500;
+	const MAX_CHIPS     = 50;
+	const MAX_ATTRS     = 20;
+	const POLL_INTERVAL = 200;
+	const POLL_MAX      = 50;
 
 	/** Regex matching complete bs_translate() calls. */
-	var PATTERN_RE = /bs_translate\(\s*['"]([A-Z][A-Z0-9_]*)['"]\s*(?:,\s*(?:\[(.*?)\]|\{(.*?)\})\s*(?:,\s*(?:['"]([a-z]+)['"]|(\d+))\s*)?)?\)/g;
+	const PATTERN_RE = /bs_translate\(\s*['"]([A-Z][A-Z0-9_]*)['"]\s*(?:,\s*(?:\[(.*?)\]|\{(.*?)\})\s*(?:,\s*(?:['"]([a-z]+)['"]|(\d+))\s*)?)?\)/g;
 
 	/* ── State ──────────────────────────────────────────── */
 
-	var isApplying      = false;
-	var debounceTimer   = null;
-	var editorObserver  = null;
-	var lastSelectedId  = '';
+	let isApplying      = false;
+	let debounceTimer   = null;
+	let editorObserver  = null;
+	let lastSelectedId  = '';
 
 	/* ── Editor iframe helpers ──────────────────────────── */
 
@@ -45,12 +45,12 @@
 	 */
 	function getEditorDocument() {
 		try {
-			var iframe = document.querySelector('iframe[name="editor-canvas"]');
+			const iframe = document.querySelector('iframe[name="editor-canvas"]');
 
 			if (iframe && iframe.contentDocument) {
 				return iframe.contentDocument;
 			}
-		} catch (e) {
+		} catch {
 			/* iframe not ready or cross-origin */
 		}
 
@@ -64,7 +64,7 @@
 	 * @return {Element|null}
 	 */
 	function getEditorRoot() {
-		var doc = getEditorDocument();
+		const doc = getEditorDocument();
 
 		return doc.querySelector('.editor-styles-wrapper') ||
 		       doc.querySelector('.block-editor-block-list__layout') ||
@@ -77,14 +77,14 @@
 	 * @return {Element|null}
 	 */
 	function getSelectedBlockElement() {
-		var store    = wp.data.select('core/block-editor');
-		var clientId = store.getSelectedBlockClientId();
+		const store    = wp.data.select('core/block-editor');
+		const clientId = store.getSelectedBlockClientId();
 
 		if (!clientId) {
 			return null;
 		}
 
-		var doc = getEditorDocument();
+		const doc = getEditorDocument();
 
 		return doc.querySelector('[data-block="' + clientId + '"]') || null;
 	}
@@ -102,7 +102,7 @@
 			return;
 		}
 
-		var css =
+		const css =
 			'.bs-inline-tp{' +
 				'display:inline-flex;align-items:center;gap:4px;' +
 				'padding:2px 8px 2px 8px;margin:1px 2px;border-radius:4px;' +
@@ -128,7 +128,7 @@
 				'background:rgba(0,0,0,0.18);color:#333;' +
 			'}';
 
-		var style  = doc.createElement('style');
+		const style  = doc.createElement('style');
 		style.id   = STYLE_ID;
 		style.type = 'text/css';
 		style.textContent = css;
@@ -146,20 +146,20 @@
 	 * @return {Element}
 	 */
 	function createChip(patternText, resolvedText, doc) {
-		var chip = doc.createElement('span');
+		const chip = doc.createElement('span');
 		chip.className       = CHIP_CLASS;
 		chip.contentEditable = 'false';
 		chip.setAttribute('data-bs-pattern', patternText);
 
-		var arrow       = doc.createElement('span');
+		const arrow       = doc.createElement('span');
 		arrow.className = 'bs-inline-tp__arrow';
 		arrow.textContent = '\u2192';
 
-		var label       = doc.createElement('span');
+		const label       = doc.createElement('span');
 		label.className = 'bs-inline-tp__label';
 		label.textContent = resolvedText;
 
-		var close       = doc.createElement('span');
+		const close       = doc.createElement('span');
 		close.className = 'bs-inline-tp__close';
 		close.textContent = '\u00D7';
 		close.title     = 'Remove translation';
@@ -169,8 +169,8 @@
 			e.stopPropagation();
 
 			/* Find block clientId before detaching */
-			var blockEl = findAncestorBlock(chip);
-			var cid     = blockEl ? blockEl.getAttribute('data-block') : null;
+			const blockEl = findAncestorBlock(chip);
+			const cid     = blockEl ? blockEl.getAttribute('data-block') : null;
 
 			/* Remove chip from DOM immediately */
 			if (chip.parentNode) {
@@ -197,7 +197,7 @@
 	 * @return {Element|null}
 	 */
 	function findAncestorBlock(el) {
-		var node = el;
+		let node = el;
 
 		while (node && node.nodeType === 1) {
 			if (node.hasAttribute && node.hasAttribute('data-block')) {
@@ -219,21 +219,21 @@
 	 * @param {string} patternText Raw bs_translate(...) string.
 	 */
 	function removePatternFromBlock(clientId, patternText) {
-		var block = wp.data.select('core/block-editor').getBlock(clientId);
+		const block = wp.data.select('core/block-editor').getBlock(clientId);
 
 		if (!block || !block.attributes) {
 			return;
 		}
 
-		var keys    = Object.keys(block.attributes);
-		var limit   = Math.min(keys.length, MAX_ATTRS);
-		var updated = {};
-		var found   = false;
+		const keys    = Object.keys(block.attributes);
+		const limit   = Math.min(keys.length, MAX_ATTRS);
+		const updated = {};
+		let found   = false;
 
-		for (var i = 0; i < limit; i++) {
-			var key = keys[i];
-			var val = block.attributes[key];
-			var str = attrToString(val);
+		for (let i = 0; i < limit; i++) {
+			const key = keys[i];
+			const val = block.attributes[key];
+			const str = attrToString(val);
 
 			if (str && str.indexOf(patternText) !== -1) {
 				updated[key] = str.replace(patternText, '').trim();
@@ -274,21 +274,21 @@
 	 * Remove all chip elements, restoring original pattern text.
 	 */
 	function clearAllChips() {
-		var doc      = getEditorDocument();
-		var chips    = doc.querySelectorAll('.' + CHIP_CLASS);
-		var limit    = Math.min(chips.length, MAX_CHIPS * 2);
-		var parents  = [];
+		const doc      = getEditorDocument();
+		const chips    = doc.querySelectorAll('.' + CHIP_CLASS);
+		const limit    = Math.min(chips.length, MAX_CHIPS * 2);
+		const parents  = [];
 
-		for (var i = 0; i < limit; i++) {
-			var chip   = chips[i];
-			var parent = chip.parentNode;
+		for (let i = 0; i < limit; i++) {
+			const chip   = chips[i];
+			const parent = chip.parentNode;
 
 			if (!parent) {
 				continue;
 			}
 
 			/* Re-insert pattern text before removing chip */
-			var pat = chip.getAttribute('data-bs-pattern');
+			const pat = chip.getAttribute('data-bs-pattern');
 
 			if (pat) {
 				parent.insertBefore(doc.createTextNode(pat), chip);
@@ -302,7 +302,7 @@
 		}
 
 		/* Merge adjacent text nodes */
-		for (var j = 0; j < parents.length; j++) {
+		for (let j = 0; j < parents.length; j++) {
 			if (parents[j].normalize) {
 				parents[j].normalize();
 			}
@@ -316,16 +316,16 @@
 	 * replace them with chip elements.
 	 */
 	function scanAndInsertChips() {
-		var root = getEditorRoot();
+		const root = getEditorRoot();
 
 		if (!root || !window.bsEditorTranslator) {
 			return;
 		}
 
-		var doc = getEditorDocument();
+		const doc = getEditorDocument();
 		ensureStyles(doc);
 
-		var selectedEl = getSelectedBlockElement();
+		const selectedEl = getSelectedBlockElement();
 
 		isApplying = true;
 
@@ -340,16 +340,16 @@
 		}
 
 		/* Collect text nodes containing patterns */
-		var walker    = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-		var node;
-		var count     = 0;
-		var chipCount = 0;
-		var toReplace = [];
+		const walker    = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+		let node;
+		let count     = 0;
+		let chipCount = 0;
+		const toReplace = [];
 
 		while ((node = walker.nextNode()) !== null && count < MAX_NODES) {
 			count++;
 
-			var text = node.textContent;
+			const text = node.textContent;
 
 			if (!text || text.indexOf(MARKER) === -1) {
 				continue;
@@ -367,12 +367,12 @@
 			/* Find all complete patterns in this text node */
 			PATTERN_RE.lastIndex = 0;
 
-			var matches = [];
-			var match;
+			const matches = [];
+			let match;
 
 			while ((match = PATTERN_RE.exec(text)) !== null) {
-				var fullMatch = match[0];
-				var resolved  = window.bsEditorTranslator.resolve(fullMatch);
+				const fullMatch = match[0];
+				const resolved  = window.bsEditorTranslator.resolve(fullMatch);
 
 				if (resolved !== fullMatch) {
 					matches.push({
@@ -391,7 +391,7 @@
 		}
 
 		/* Replace text nodes with chips */
-		for (var i = 0; i < toReplace.length; i++) {
+		for (let i = 0; i < toReplace.length; i++) {
 			replaceTextNodeWithChips(
 				toReplace[i].node,
 				toReplace[i].matches,
@@ -411,18 +411,18 @@
 	 * @param {Document} doc      Target document.
 	 */
 	function replaceTextNodeWithChips(textNode, matches, doc) {
-		var parent = textNode.parentNode;
+		const parent = textNode.parentNode;
 
 		if (!parent) {
 			return;
 		}
 
-		var text    = textNode.textContent;
-		var frag    = doc.createDocumentFragment();
-		var lastEnd = 0;
+		const text    = textNode.textContent;
+		const frag    = doc.createDocumentFragment();
+		let lastEnd = 0;
 
-		for (var i = 0; i < matches.length; i++) {
-			var m = matches[i];
+		for (let i = 0; i < matches.length; i++) {
+			const m = matches[i];
 
 			/* Text before this match */
 			if (m.start > lastEnd) {
@@ -476,7 +476,7 @@
 			return;
 		}
 
-		var attempts = 0;
+		let attempts = 0;
 
 		function poll() {
 			attempts++;
@@ -498,12 +498,11 @@
 	 * Start watching for editor changes.
 	 */
 	function startObserving() {
-		var root = getEditorRoot();
-		var doc  = getEditorDocument();
+		const root = getEditorRoot();
 
 		/* Re-scan when block selection changes */
 		wp.data.subscribe(function () {
-			var cid = wp.data.select('core/block-editor')
+			const cid = wp.data.select('core/block-editor')
 			              .getSelectedBlockClientId() || '';
 
 			if (cid !== lastSelectedId) {

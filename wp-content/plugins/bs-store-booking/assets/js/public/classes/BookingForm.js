@@ -112,7 +112,7 @@ export default class BookingForm {
 	async add() {
 		this.submit.disabled = true;
 		this.say(this.i18n.adding);
-		let message = this.i18n.failed;
+		let message;
 		try {
 			const cart = await this.request('POST', 'booking/cart', {
 				id_product: this.id,

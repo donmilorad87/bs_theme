@@ -6,24 +6,24 @@
 (function (wp) {
     'use strict';
 
-    var el = wp.element.createElement;
-    var Fragment = wp.element.Fragment;
-    var registerBlockType = wp.blocks.registerBlockType;
-    var useBlockProps = wp.blockEditor.useBlockProps;
-    var InspectorControls = wp.blockEditor.InspectorControls;
-    var PanelBody = wp.components.PanelBody;
-    var RangeControl = wp.components.RangeControl;
-    var Disabled = wp.components.Disabled;
-    var ServerSideRender = wp.serverSideRender;
-    var __ = wp.i18n.__;
+    const el = wp.element.createElement;
+    const Fragment = wp.element.Fragment;
+    const registerBlockType = wp.blocks.registerBlockType;
+    const useBlockProps = wp.blockEditor.useBlockProps;
+    const InspectorControls = wp.blockEditor.InspectorControls;
+    const PanelBody = wp.components.PanelBody;
+    const RangeControl = wp.components.RangeControl;
+    const Disabled = wp.components.Disabled;
+    const ServerSideRender = wp.serverSideRender;
+    const __ = wp.i18n.__;
 
     registerBlockType('blazing-sun/blog-filter', {
         edit: function (props) {
-            var attrs = props.attributes;
-            var setAttributes = props.setAttributes;
-            var itemsPerPage = attrs.itemsPerPage || 16;
+            const attrs = props.attributes;
+            const setAttributes = props.setAttributes;
+            const itemsPerPage = attrs.itemsPerPage || 16;
 
-            var blockProps = useBlockProps({
+            const blockProps = useBlockProps({
                 className: 'bs-blog-block-editor',
             });
 

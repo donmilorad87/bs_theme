@@ -10,15 +10,15 @@
 (function (wp) {
 	'use strict';
 
-	var el                = wp.element.createElement;
-	var registerBlockType = wp.blocks.registerBlockType;
-	var useBlockProps     = wp.blockEditor.useBlockProps;
-	var InnerBlocks       = wp.blockEditor.InnerBlocks;
-	var __                = wp.i18n.__;
+	const el                = wp.element.createElement;
+	const registerBlockType = wp.blocks.registerBlockType;
+	const useBlockProps     = wp.blockEditor.useBlockProps;
+	const InnerBlocks       = wp.blockEditor.InnerBlocks;
+	const __                = wp.i18n.__;
 
 	registerBlockType('blazing-sun/sidebar', {
 		edit: function (props) {
-			var label = props.attributes.position === 'right'
+			const label = props.attributes.position === 'right'
 				? __('Right sidebar', 'blazing-sun')
 				: __('Left sidebar', 'blazing-sun');
 

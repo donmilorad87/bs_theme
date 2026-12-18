@@ -80,7 +80,7 @@ export default class CartClient {
 		if (fresh) {
 			this.nonce = fresh;
 		}
-		let data = null;
+		let data;
 		try {
 			data = await response.json();
 		} catch {

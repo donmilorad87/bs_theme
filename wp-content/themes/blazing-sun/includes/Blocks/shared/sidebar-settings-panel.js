@@ -12,27 +12,27 @@
 (function (wp, data) {
 	'use strict';
 
-	var el                         = wp.element.createElement;
-	var registerPlugin             = wp.plugins.registerPlugin;
-	var PluginDocumentSettingPanel = (wp.editor && wp.editor.PluginDocumentSettingPanel) || wp.editPost.PluginDocumentSettingPanel;
-	var SelectControl              = wp.components.SelectControl;
-	var ToggleControl              = wp.components.ToggleControl;
-	var Notice                     = wp.components.Notice;
-	var useSelect                  = wp.data.useSelect;
-	var useDispatch                = wp.data.useDispatch;
-	var createBlock                = wp.blocks.createBlock;
-	var __                         = wp.i18n.__;
+	const el                         = wp.element.createElement;
+	const registerPlugin             = wp.plugins.registerPlugin;
+	const PluginDocumentSettingPanel = (wp.editor && wp.editor.PluginDocumentSettingPanel) || wp.editPost.PluginDocumentSettingPanel;
+	const SelectControl              = wp.components.SelectControl;
+	const ToggleControl              = wp.components.ToggleControl;
+	const Notice                     = wp.components.Notice;
+	const useSelect                  = wp.data.useSelect;
+	const useDispatch                = wp.data.useDispatch;
+	const createBlock                = wp.blocks.createBlock;
+	const __                         = wp.i18n.__;
 
-	var BLOCK_NAME = 'blazing-sun/sidebar-content';
-	var MAX_BLOCKS = 200;
+	const BLOCK_NAME = 'blazing-sun/sidebar-content';
+	const MAX_BLOCKS = 200;
 
 	if (!data || !data.sides) {
 		return;
 	}
 
 	function hasOwnBlock(blocks, side) {
-		for (var i = 0; i < blocks.length && i < MAX_BLOCKS; i++) {
-			var position = (blocks[i].attributes && blocks[i].attributes.position) || 'left';
+		for (let i = 0; i < blocks.length && i < MAX_BLOCKS; i++) {
+			const position = (blocks[i].attributes && blocks[i].attributes.position) || 'left';
 			if (blocks[i].name === BLOCK_NAME && position === side) {
 				return true;
 			}
@@ -55,7 +55,7 @@
 		if (override === 'show' || override === 'hide') {
 			return override === 'show';
 		}
-		var global = data.sides[side];
+		const global = data.sides[side];
 		return !fullWidth && global.enabled && global.types.indexOf(type) !== -1;
 	}
 
@@ -70,12 +70,12 @@
 	}
 
 	function SideControls(props) {
-		var side    = props.side;
-		var meta    = props.meta;
-		var key     = 'bs_layout_' + side;
-		var inherit = visible(side, props.type, '', props.fullWidth);
+		const side    = props.side;
+		const meta    = props.meta;
+		const key     = 'bs_layout_' + side;
+		const inherit = visible(side, props.type, '', props.fullWidth);
 
-		var children = [
+		const children = [
 			el(SelectControl, {
 				key:      'show',
 				label:    side === 'left' ? __('Left sidebar', 'blazing-sun') : __('Right sidebar', 'blazing-sun'),
@@ -115,8 +115,8 @@
 	}
 
 	function PageLayoutPanel() {
-		var state = useSelect(function (select) {
-			var editor = select('core/editor');
+		const state = useSelect(function (select) {
+			const editor = select('core/editor');
 			return {
 				meta:     editor.getEditedPostAttribute('meta') || {},
 				postType: editor.getCurrentPostType(),
@@ -125,15 +125,15 @@
 				blocks:   select('core/block-editor').getBlocks(),
 			};
 		}, []);
-		var editPost    = useDispatch('core/editor').editPost;
-		var insertBlock = useDispatch('core/block-editor').insertBlock;
+		const editPost    = useDispatch('core/editor').editPost;
+		const insertBlock = useDispatch('core/block-editor').insertBlock;
 
-		var meta      = state.meta;
-		var fullWidth = meta.bs_layout_full_width === 'on';
-		var type      = pageType(state.postType, state.template, state.postId);
+		const meta      = state.meta;
+		const fullWidth = meta.bs_layout_full_width === 'on';
+		const type      = pageType(state.postType, state.template, state.postId);
 
 		function setMeta(key, value) {
-			var update  = {};
+			const update  = {};
 			update[key] = value;
 			editPost({ meta: update });
 		}
@@ -142,9 +142,9 @@
 			insertBlock(createBlock(BLOCK_NAME, { position: side }));
 		}
 
-		var lines = ['left', 'right'].map(function (side) {
-			var key = 'bs_layout_' + side;
-			var label = side === 'left' ? __('Left sidebar', 'blazing-sun') : __('Right sidebar', 'blazing-sun');
+		const lines = ['left', 'right'].map(function (side) {
+			const key = 'bs_layout_' + side;
+			const label = side === 'left' ? __('Left sidebar', 'blazing-sun') : __('Right sidebar', 'blazing-sun');
 			return el('li', { key: side }, label + ': ' + summary(side, visible(side, type, meta[key] || '', fullWidth), meta[key + '_content'] || '', hasOwnBlock(state.blocks, side)));
 		});
 

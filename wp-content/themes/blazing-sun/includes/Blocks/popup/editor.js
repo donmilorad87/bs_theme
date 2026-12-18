@@ -9,17 +9,17 @@
 (function (wp) {
 	'use strict';
 
-	var el                = wp.element.createElement;
-	var registerBlockType = wp.blocks.registerBlockType;
-	var useBlockProps     = wp.blockEditor.useBlockProps;
-	var InnerBlocks       = wp.blockEditor.InnerBlocks;
-	var InspectorControls = wp.blockEditor.InspectorControls;
-	var PanelBody         = wp.components.PanelBody;
-	var TextControl       = wp.components.TextControl;
-	var SelectControl     = wp.components.SelectControl;
-	var __                = wp.i18n.__;
+	const el                = wp.element.createElement;
+	const registerBlockType = wp.blocks.registerBlockType;
+	const useBlockProps     = wp.blockEditor.useBlockProps;
+	const InnerBlocks       = wp.blockEditor.InnerBlocks;
+	const InspectorControls = wp.blockEditor.InspectorControls;
+	const PanelBody         = wp.components.PanelBody;
+	const TextControl       = wp.components.TextControl;
+	const SelectControl     = wp.components.SelectControl;
+	const __                = wp.i18n.__;
 
-	var POSITIONS = [
+	const POSITIONS = [
 		{ value: 'center', label: __('Centre (blurs the page, blocks scrolling)', 'blazing-sun') },
 		{ value: 'top-left', label: __('Top left', 'blazing-sun') },
 		{ value: 'top-right', label: __('Top right', 'blazing-sun') },
@@ -29,15 +29,15 @@
 
 	registerBlockType('blazing-sun/popup', {
 		edit: function (props) {
-			var attributes = props.attributes;
-			var set        = function (key) {
+			const attributes = props.attributes;
+			const set        = function (key) {
 				return function (value) {
-					var next  = {};
+					const next  = {};
 					next[key] = value;
 					props.setAttributes(next);
 				};
 			};
-			var blockProps = useBlockProps({
+			const blockProps = useBlockProps({
 				style: { border: '1px dashed #949494', borderRadius: '8px', padding: '12px' },
 			});
 

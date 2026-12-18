@@ -1,8 +1,5 @@
 @use "variables" as *;
 
-.bs-cf-f {
-}
-
 .bs-cf-l {
     font-weight: 600;
     color: var(--bs-paragraph-color, #666);
@@ -91,9 +88,6 @@
     word-break: break-word;
 }
 
-.bs-cf-cap {
-}
-
 .bs-cf-cap-row {
     gap: $space-sm;
 }
@@ -166,8 +160,6 @@
 }
 
 /* ── Messages (success/error) ── */
-.bs-cf-msgs {
-}
 
 .bs-cf-msg {
     padding: 10px 14px;

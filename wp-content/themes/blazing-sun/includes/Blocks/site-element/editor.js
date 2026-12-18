@@ -10,16 +10,16 @@
 (function (wp) {
 	'use strict';
 
-	var el                = wp.element.createElement;
-	var registerBlockType = wp.blocks.registerBlockType;
-	var useBlockProps     = wp.blockEditor.useBlockProps;
-	var InspectorControls = wp.blockEditor.InspectorControls;
-	var PanelBody         = wp.components.PanelBody;
-	var ServerSideRender  = wp.serverSideRender;
-	var SelectControl     = wp.components.SelectControl;
-	var __                = wp.i18n.__;
+	const el                = wp.element.createElement;
+	const registerBlockType = wp.blocks.registerBlockType;
+	const useBlockProps     = wp.blockEditor.useBlockProps;
+	const InspectorControls = wp.blockEditor.InspectorControls;
+	const PanelBody         = wp.components.PanelBody;
+	const ServerSideRender  = wp.serverSideRender;
+	const SelectControl     = wp.components.SelectControl;
+	const __                = wp.i18n.__;
 
-	var ELEMENTS = [
+	const ELEMENTS = [
 		{ value: 'logo', label: __('Logo', 'blazing-sun') },
 		{ value: 'topbar-contact', label: __('Top bar text and phone', 'blazing-sun') },
 		{ value: 'main-menu', label: __('Main menu', 'blazing-sun') },
@@ -38,8 +38,8 @@
 
 	registerBlockType('blazing-sun/site-element', {
 		edit: function (props) {
-			var element = props.attributes.element;
-			var label   = ELEMENTS.filter(function (item) {
+			const element = props.attributes.element;
+			const label   = ELEMENTS.filter(function (item) {
 				return item.value === element;
 			})[0];
 

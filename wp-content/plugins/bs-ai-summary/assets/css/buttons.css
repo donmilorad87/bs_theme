@@ -53,7 +53,7 @@ html[data-theme="dark"] .bs-ai-summary {
 
 .bs-ai-summary__link:hover,
 .bs-ai-summary__link:focus-visible {
-	border-color: currentColor;
+	border-color: currentcolor;
 	text-decoration: underline;
 }
 

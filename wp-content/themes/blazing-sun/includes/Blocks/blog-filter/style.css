@@ -1,10 +1,11 @@
 .bs-blog-filter {
     --bs-blog-border: rgba(15, 23, 42, 0.12);
     --bs-blog-accent: #ff6b35;
-    --bs-blog-bg: #ffffff;
+    --bs-blog-bg: #fff;
     --bs-blog-muted: #64748b;
-    --bs-blog-card-bg: #ffffff;
+    --bs-blog-card-bg: #fff;
     --bs-blog-card-hover: #fff7f2;
+
     font-family: inherit;
 }
 

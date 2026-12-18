@@ -14,39 +14,37 @@
 	'use strict';
 
 	/* ── WordPress Dependencies ───────────────────────────────────── */
-	var el               = wp.element.createElement;
-	var Fragment         = wp.element.Fragment;
-	var useState         = wp.element.useState;
-	var useEffect        = wp.element.useEffect;
-	var useCallback      = wp.element.useCallback;
-	var useMemo          = wp.element.useMemo;
-	var registerPlugin   = wp.plugins.registerPlugin;
+	const el               = wp.element.createElement;
+	const Fragment         = wp.element.Fragment;
+	const useState         = wp.element.useState;
+	const useEffect        = wp.element.useEffect;
+	const registerPlugin   = wp.plugins.registerPlugin;
 	/* WP 6.6+: PluginSidebar moved from wp.editPost to wp.editor */
-	var PluginSidebar = (wp.editor && wp.editor.PluginSidebar) || (wp.editPost && wp.editPost.PluginSidebar);
-	var PluginSidebarMoreMenuItem = (wp.editor && wp.editor.PluginSidebarMoreMenuItem) || (wp.editPost && wp.editPost.PluginSidebarMoreMenuItem);
-	var TextControl      = wp.components.TextControl;
-	var TextareaControl  = wp.components.TextareaControl;
-	var SelectControl    = wp.components.SelectControl;
-	var ToggleControl    = wp.components.ToggleControl;
-	var PanelBody        = wp.components.PanelBody;
-	var Button           = wp.components.Button;
-	var useSelect        = wp.data.useSelect;
-	var useDispatch      = wp.data.useDispatch;
-	var __               = wp.i18n.__;
-	var MediaUpload      = wp.blockEditor.MediaUpload;
+	const PluginSidebar = (wp.editor && wp.editor.PluginSidebar) || (wp.editPost && wp.editPost.PluginSidebar);
+	const PluginSidebarMoreMenuItem = (wp.editor && wp.editor.PluginSidebarMoreMenuItem) || (wp.editPost && wp.editPost.PluginSidebarMoreMenuItem);
+	const TextControl      = wp.components.TextControl;
+	const TextareaControl  = wp.components.TextareaControl;
+	const SelectControl    = wp.components.SelectControl;
+	const ToggleControl    = wp.components.ToggleControl;
+	const PanelBody        = wp.components.PanelBody;
+	const Button           = wp.components.Button;
+	const useSelect        = wp.data.useSelect;
+	const useDispatch      = wp.data.useDispatch;
+	const __               = wp.i18n.__;
+	const MediaUpload      = wp.blockEditor.MediaUpload;
 
 	/* ── Constants ────────────────────────────────────────────────── */
-	var MAX_CHECKS       = 20;
-	var MAX_IMAGES       = 5000;
-	var MAX_BLOCKS       = 5000;
-	var TITLE_MIN        = 30;
-	var TITLE_MAX        = 60;
-	var DESC_MIN         = 120;
-	var DESC_MAX         = 160;
-	var SIDEBAR_NAME     = 'bs-seo-sidebar';
+	const MAX_CHECKS       = 20;
+	const MAX_IMAGES       = 5000;
+	const MAX_BLOCKS       = 5000;
+	const TITLE_MIN        = 30;
+	const TITLE_MAX        = 60;
+	const DESC_MIN         = 120;
+	const DESC_MAX         = 160;
+	const SIDEBAR_NAME     = 'bs-seo-sidebar';
 
 	/* ── Meta Keys (must match SeoMeta.php) ───────────────────────── */
-	var META = {
+	const META = {
 		title:           'bs_seo_title',
 		description:     'bs_seo_description',
 		keywords:        'bs_seo_keywords',
@@ -99,7 +97,7 @@
 	 */
 	function getMetaInt(meta, key, fallback) {
 		if (meta && typeof meta[key] !== 'undefined') {
-			var val = parseInt(meta[key], 10);
+			const val = parseInt(meta[key], 10);
 			return isNaN(val) ? (fallback || 0) : val;
 		}
 		return fallback || 0;
@@ -112,20 +110,20 @@
 	 * @return {Array<{alt: string}>}
 	 */
 	function extractImages(blocks) {
-		var images = [];
-		var stack  = blocks.slice(0);
-		var iter   = 0;
+		const images = [];
+		const stack  = blocks.slice(0);
+		let iter   = 0;
 
 		while (stack.length > 0 && iter < MAX_BLOCKS) {
 			iter++;
-			var block = stack.shift();
+			const block = stack.shift();
 
 			if (!block) {
 				continue;
 			}
 
 			if (block.name === 'core/image') {
-				var alt = (block.attributes && block.attributes.alt) ? block.attributes.alt : '';
+				const alt = (block.attributes && block.attributes.alt) ? block.attributes.alt : '';
 				images.push({ alt: alt });
 
 				if (images.length >= MAX_IMAGES) {
@@ -135,9 +133,9 @@
 
 			/* Push inner blocks onto stack */
 			if (block.innerBlocks && block.innerBlocks.length > 0) {
-				var innerMax = block.innerBlocks.length < 500 ? block.innerBlocks.length : 500;
+				const innerMax = block.innerBlocks.length < 500 ? block.innerBlocks.length : 500;
 
-				for (var j = 0; j < innerMax; j++) {
+				for (let j = 0; j < innerMax; j++) {
 					stack.push(block.innerBlocks[j]);
 				}
 			}
@@ -174,15 +172,15 @@
 	 * @return {Object} React element.
 	 */
 	function ScoreCircle(props) {
-		var score  = props.score || 0;
-		var size   = 80;
-		var stroke = 6;
-		var radius = (size - stroke) / 2;
-		var circumference = 2 * Math.PI * radius;
-		var progress      = circumference - (score / 100) * circumference;
+		const score  = props.score || 0;
+		const size   = 80;
+		const stroke = 6;
+		const radius = (size - stroke) / 2;
+		const circumference = 2 * Math.PI * radius;
+		const progress      = circumference - (score / 100) * circumference;
 
 		/* Color based on score */
-		var color = '#DC2626'; /* red < 40 */
+		let color = '#DC2626'; /* red < 40 */
 		if (score >= 70) {
 			color = '#059669'; /* green */
 		} else if (score >= 40) {
@@ -190,7 +188,7 @@
 		}
 
 		/* Label text */
-		var label = 'Poor';
+		let label = 'Poor';
 		if (score >= 70) {
 			label = 'Good';
 		} else if (score >= 40) {
@@ -244,10 +242,10 @@
 	/* ── Character Counter Component ─────────────────────────────── */
 
 	function CharCounter(props) {
-		var len      = props.length || 0;
-		var min      = props.min || 0;
-		var max      = props.max || 999;
-		var cssClass = 'bs-seo-char-counter ' + charCounterClass(len, min, max);
+		const len      = props.length || 0;
+		const min      = props.min || 0;
+		const max      = props.max || 999;
+		const cssClass = 'bs-seo-char-counter ' + charCounterClass(len, min, max);
 
 		return el('div', { className: cssClass },
 			len + ' / ' + min + '-' + max + ' ' + __('characters', 'blazing-sun')
@@ -257,19 +255,19 @@
 	/* ── Analysis Checklist Component ────────────────────────────── */
 
 	function AnalysisChecklist(props) {
-		var checks = props.checks || [];
-		var max    = checks.length < MAX_CHECKS ? checks.length : MAX_CHECKS;
+		const checks = props.checks || [];
+		const max    = checks.length < MAX_CHECKS ? checks.length : MAX_CHECKS;
 
-		var statusIcons = {
+		const statusIcons = {
 			good:    '\u2713',  /* checkmark */
 			warning: '!',
 			bad:     '\u2717',  /* cross */
 		};
 
-		var items = [];
+		const items = [];
 
-		for (var i = 0; i < max; i++) {
-			var check = checks[i];
+		for (let i = 0; i < max; i++) {
+			const check = checks[i];
 
 			items.push(
 				el('li', {
@@ -293,9 +291,9 @@
 	/* ── SERP Preview Component ──────────────────────────────────── */
 
 	function SerpPreview(props) {
-		var title       = props.title || __('Page Title', 'blazing-sun');
-		var url         = props.url || 'https://example.com/page';
-		var description = props.description || __('Add a meta description to see a preview.', 'blazing-sun');
+		const title       = props.title || __('Page Title', 'blazing-sun');
+		const url         = props.url || 'https://example.com/page';
+		const description = props.description || __('Add a meta description to see a preview.', 'blazing-sun');
 
 		return el('div', { className: 'bs-seo-serp-preview' },
 			el('p', { className: 'bs-seo-serp-preview__title' }, title),
@@ -307,18 +305,18 @@
 	/* ── Social Preview Component ────────────────────────────────── */
 
 	function SocialPreview(props) {
-		var imageUrl    = props.imageUrl || '';
-		var title       = props.title || __('Social Share Title', 'blazing-sun');
-		var description = props.description || '';
-		var domain      = props.domain || 'example.com';
-		var variant     = props.variant || '';
+		const imageUrl    = props.imageUrl || '';
+		const title       = props.title || __('Social Share Title', 'blazing-sun');
+		const description = props.description || '';
+		const domain      = props.domain || 'example.com';
+		const variant     = props.variant || '';
 
-		var wrapperClass = 'bs-seo-social-preview';
+		let wrapperClass = 'bs-seo-social-preview';
 		if (variant) {
 			wrapperClass += ' bs-seo-social-preview--' + variant;
 		}
 
-		var imageStyle = {};
+		const imageStyle = {};
 		if (imageUrl) {
 			imageStyle.backgroundImage = 'url(' + imageUrl + ')';
 		}
@@ -339,11 +337,11 @@
 	/* ── Image Upload Component ──────────────────────────────────── */
 
 	function ImageUploadField(props) {
-		var imageUrl  = props.imageUrl || '';
-		var imageId   = props.imageId || 0;
-		var onSelect  = props.onSelect;
-		var onRemove  = props.onRemove;
-		var label     = props.label || __('Image', 'blazing-sun');
+		const imageUrl  = props.imageUrl || '';
+		const imageId   = props.imageId || 0;
+		const onSelect  = props.onSelect;
+		const onRemove  = props.onRemove;
+		const label     = props.label || __('Image', 'blazing-sun');
 
 		return el('div', { className: 'components-base-control' },
 			el('label', { className: 'components-base-control__label' }, label),
@@ -387,25 +385,25 @@
 	/* ── TAB 1: SEO Tab ──────────────────────────────────────────── */
 
 	function SeoTab(props) {
-		var meta      = props.meta;
-		var editPost  = props.editPost;
-		var postTitle = props.postTitle;
-		var postUrl   = props.postUrl;
-		var content   = props.content;
-		var blocks    = props.blocks;
+		const meta      = props.meta;
+		const editPost  = props.editPost;
+		const postTitle = props.postTitle;
+		const postUrl   = props.postUrl;
+		const content   = props.content;
+		const blocks    = props.blocks;
 
-		var focusKeyword = getMeta(meta, META.focusKeyword, '');
-		var seoTitle     = getMeta(meta, META.title, '');
-		var description  = getMeta(meta, META.description, '');
-		var keywords     = getMeta(meta, META.keywords, '');
-		var canonical    = getMeta(meta, META.canonical, '');
+		const focusKeyword = getMeta(meta, META.focusKeyword, '');
+		const seoTitle     = getMeta(meta, META.title, '');
+		const description  = getMeta(meta, META.description, '');
+		const keywords     = getMeta(meta, META.keywords, '');
+		const canonical    = getMeta(meta, META.canonical, '');
 
 		/* Effective title for SERP preview */
-		var displayTitle = seoTitle || postTitle || '';
+		const displayTitle = seoTitle || postTitle || '';
 
 		/* Run analysis */
-		var images   = extractImages(blocks);
-		var analysis = null;
+		const images   = extractImages(blocks);
+		let analysis = null;
 
 		if (typeof window.bsSeoAnalysis !== 'undefined' && typeof window.bsSeoAnalysis.analyze === 'function') {
 			analysis = window.bsSeoAnalysis.analyze({
@@ -420,22 +418,22 @@
 			});
 		}
 
-		var score  = analysis ? analysis.score : 0;
-		var checks = analysis ? analysis.checks : [];
+		const score  = analysis ? analysis.score : 0;
+		const checks = analysis ? analysis.checks : [];
 
 		/* Save score to meta */
 		useEffect(function () {
-			var currentScore = getMetaInt(meta, META.score, 0);
+			const currentScore = getMetaInt(meta, META.score, 0);
 
 			if (currentScore !== score) {
-				var update = {};
+				const update = {};
 				update[META.score] = score;
 				editPost.editPost({ meta: update });
 			}
 		}, [score]);
 
 		function updateMeta(key, value) {
-			var update = {};
+			const update = {};
 			update[key] = value;
 			editPost.editPost({ meta: update });
 		}
@@ -511,26 +509,26 @@
 	/* ── TAB 2: Social Tab ───────────────────────────────────────── */
 
 	function SocialTab(props) {
-		var meta      = props.meta;
-		var editPost  = props.editPost;
-		var postTitle = props.postTitle;
-		var siteUrl   = props.siteUrl || '';
-		var seoDefaults = (typeof window !== 'undefined' && window.bsSeoSidebarData) ? window.bsSeoSidebarData : {};
-		var defaultOgImage = seoDefaults.defaultOgImage || '';
-		var siteLogo = seoDefaults.siteLogo || '';
+		const meta      = props.meta;
+		const editPost  = props.editPost;
+		const postTitle = props.postTitle;
+		const siteUrl   = props.siteUrl || '';
+		const seoDefaults = (typeof window !== 'undefined' && window.bsSeoSidebarData) ? window.bsSeoSidebarData : {};
+		const defaultOgImage = seoDefaults.defaultOgImage || '';
+		const siteLogo = seoDefaults.siteLogo || '';
 
-		var featuredMediaId = useSelect(function (select) {
+		const featuredMediaId = useSelect(function (select) {
 			return select('core/editor').getEditedPostAttribute('featured_media') || 0;
 		}, []);
 
-		var featuredMedia = useSelect(function (select) {
+		const featuredMedia = useSelect(function (select) {
 			if (!featuredMediaId) {
 				return null;
 			}
 			return select('core').getMedia(featuredMediaId);
 		}, [featuredMediaId]);
 
-		var featuredImageUrl = '';
+		let featuredImageUrl = '';
 		if (featuredMedia) {
 			if (featuredMedia.source_url) {
 				featuredImageUrl = featuredMedia.source_url;
@@ -540,39 +538,39 @@
 		}
 
 		/* Facebook OG */
-		var ogTitle       = getMeta(meta, META.ogTitle, '');
-		var ogDescription = getMeta(meta, META.ogDescription, '');
-		var ogImage       = getMeta(meta, META.ogImage, '');
-		var ogImageId     = getMetaInt(meta, META.ogImageId, 0);
-		var ogType        = getMeta(meta, META.ogType, 'website');
+		const ogTitle       = getMeta(meta, META.ogTitle, '');
+		const ogDescription = getMeta(meta, META.ogDescription, '');
+		const ogImage       = getMeta(meta, META.ogImage, '');
+		const ogImageId     = getMetaInt(meta, META.ogImageId, 0);
+		const ogType        = getMeta(meta, META.ogType, 'website');
 
 		/* Twitter */
-		var twitterCard   = getMeta(meta, META.twitterCard, 'summary');
-		var twitterTitle  = getMeta(meta, META.twitterTitle, '');
-		var twitterDesc   = getMeta(meta, META.twitterDescription, '');
-		var twitterImage  = getMeta(meta, META.twitterImage, '');
-		var twitterImageId = getMetaInt(meta, META.twitterImageId, 0);
+		const twitterCard   = getMeta(meta, META.twitterCard, 'summary');
+		const twitterTitle  = getMeta(meta, META.twitterTitle, '');
+		const twitterDesc   = getMeta(meta, META.twitterDescription, '');
+		const twitterImage  = getMeta(meta, META.twitterImage, '');
+		const twitterImageId = getMetaInt(meta, META.twitterImageId, 0);
 
-		var ogPreviewImage = ogImage || featuredImageUrl || defaultOgImage || siteLogo || '';
-		var twitterPreviewImage = twitterImage || ogPreviewImage;
+		const ogPreviewImage = ogImage || featuredImageUrl || defaultOgImage || siteLogo || '';
+		const twitterPreviewImage = twitterImage || ogPreviewImage;
 
 		/* Domain from site URL */
-		var domain = '';
+		let domain = '';
 		if (siteUrl) {
-			var match = siteUrl.match(/\/\/([^/]+)/);
+			const match = siteUrl.match(/\/\/([^/]+)/);
 			if (match) {
 				domain = match[1];
 			}
 		}
 
 		function updateMeta(key, value) {
-			var update = {};
+			const update = {};
 			update[key] = value;
 			editPost.editPost({ meta: update });
 		}
 
 		function updateMetaPair(key1, val1, key2, val2) {
-			var update = {};
+			const update = {};
 			update[key1] = val1;
 			update[key2] = val2;
 			editPost.editPost({ meta: update });
@@ -692,14 +690,14 @@
 	/* ── TAB 3: Schema Tab ───────────────────────────────────────── */
 
 	function SchemaTab(props) {
-		var meta     = props.meta;
-		var editPost = props.editPost;
+		const meta     = props.meta;
+		const editPost = props.editPost;
 
-		var schemaType = getMeta(meta, META.schemaType, '');
-		var schemaData = getMeta(meta, META.schemaData, '');
+		const schemaType = getMeta(meta, META.schemaType, '');
+		const schemaData = getMeta(meta, META.schemaData, '');
 
 		function updateMeta(key, value) {
-			var update = {};
+			const update = {};
 			update[key] = value;
 			editPost.editPost({ meta: update });
 		}
@@ -710,7 +708,7 @@
 
 			/* Only auto-generate if schemaData is empty or was auto-generated */
 			if (schemaData.trim() === '' || schemaData.indexOf('"@type"') !== -1) {
-				var template = '';
+				let template = '';
 
 				if (val && val !== 'none' && val !== '') {
 					template = JSON.stringify({
@@ -719,7 +717,7 @@
 					}, null, 2);
 				}
 
-				var dataUpdate = {};
+				const dataUpdate = {};
 				dataUpdate[META.schemaData] = template;
 				editPost.editPost({ meta: dataUpdate });
 			}
@@ -766,17 +764,17 @@
 	/* ── TAB 4: Advanced Tab ─────────────────────────────────────── */
 
 	function AdvancedTab(props) {
-		var meta     = props.meta;
-		var editPost = props.editPost;
+		const meta     = props.meta;
+		const editPost = props.editPost;
 
-		var robotsIndex     = getMeta(meta, META.robotsIndex, '');
-		var robotsFollow    = getMeta(meta, META.robotsFollow, '');
-		var robotsAdvanced  = getMeta(meta, META.robotsAdvanced, '');
-		var breadcrumbHide  = getMeta(meta, META.breadcrumbHide, '');
-		var sitemapExcluded = getMeta(meta, META.sitemapExcluded, '');
+		const robotsIndex     = getMeta(meta, META.robotsIndex, '');
+		const robotsFollow    = getMeta(meta, META.robotsFollow, '');
+		const robotsAdvanced  = getMeta(meta, META.robotsAdvanced, '');
+		const breadcrumbHide  = getMeta(meta, META.breadcrumbHide, '');
+		const sitemapExcluded = getMeta(meta, META.sitemapExcluded, '');
 
 		function updateMeta(key, value) {
-			var update = {};
+			const update = {};
 			update[key] = value;
 			editPost.editPost({ meta: update });
 		}
@@ -844,63 +842,60 @@
 	/* ── Main Sidebar Component ──────────────────────────────────── */
 
 	function SeoSidebarPanel() {
-		var meta = useSelect(function (select) {
-			var postMeta = select('core/editor').getEditedPostAttribute('meta');
+		const meta = useSelect(function (select) {
+			const postMeta = select('core/editor').getEditedPostAttribute('meta');
 			return postMeta || {};
 		}, []);
 
-		var postTitle = useSelect(function (select) {
+		const postTitle = useSelect(function (select) {
 			return select('core/editor').getEditedPostAttribute('title') || '';
 		}, []);
 
-		var postSlug = useSelect(function (select) {
+		const postSlug = useSelect(function (select) {
 			return select('core/editor').getEditedPostAttribute('slug') || '';
 		}, []);
 
-		var postLink = useSelect(function (select) {
+		const postLink = useSelect(function (select) {
 			return select('core/editor').getEditedPostAttribute('link') || '';
 		}, []);
 
-		var content = useSelect(function (select) {
+		const content = useSelect(function (select) {
 			return select('core/editor').getEditedPostAttribute('content') || '';
 		}, []);
 
-		var blocks = useSelect(function (select) {
+		const blocks = useSelect(function (select) {
 			return select('core/block-editor').getBlocks() || [];
 		}, []);
 
-		var editPost = useDispatch('core/editor');
+		const editPost = useDispatch('core/editor');
 
 		/* Site URL for social previews */
-		var siteUrl = useSelect(function (select) {
-			var site = select('core').getSite();
+		const siteUrl = useSelect(function (select) {
+			const site = select('core').getSite();
 			return site ? site.url : '';
 		}, []);
 
 		/* Post URL for SERP preview */
-		var postUrl = postLink || (siteUrl + '/' + postSlug + '/');
-
-		/* Current score for the sidebar icon badge */
-		var currentScore = getMetaInt(meta, META.score, 0);
+		const postUrl = postLink || (siteUrl + '/' + postSlug + '/');
 
 		/* Active tab state */
-		var tabState     = useState('seo');
-		var activeTab    = tabState[0];
-		var setActiveTab = tabState[1];
+		const tabState     = useState('seo');
+		const activeTab    = tabState[0];
+		const setActiveTab = tabState[1];
 
 		/* Tab definitions (bounded) */
-		var TAB_DEFS = [
+		const TAB_DEFS = [
 			{ name: 'seo',      label: __('SEO',      'blazing-sun') },
 			{ name: 'social',   label: __('Social',   'blazing-sun') },
 			{ name: 'schema',   label: __('Schema',   'blazing-sun') },
 			{ name: 'advanced', label: __('Advanced', 'blazing-sun') },
 		];
 
-		var MAX_TABS = 10;
-		var tabBtns  = [];
-		var tabCount = 0;
+		const MAX_TABS = 10;
+		const tabBtns  = [];
+		let tabCount = 0;
 
-		for (var t = 0; t < TAB_DEFS.length && tabCount < MAX_TABS; t++) {
+		for (let t = 0; t < TAB_DEFS.length && tabCount < MAX_TABS; t++) {
 			tabCount++;
 			(function (def) {
 				tabBtns.push(
@@ -915,7 +910,7 @@
 		}
 
 		/* Active tab content */
-		var tabContent = null;
+		let tabContent = null;
 
 		if (activeTab === 'seo') {
 			tabContent = el(SeoTab, {

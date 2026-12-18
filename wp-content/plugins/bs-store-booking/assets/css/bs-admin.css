@@ -18,6 +18,7 @@
 	--bs-success-light: #ecfdf5;
 	--bs-error: #dc2626;
 	--bs-error-light: #fef2f2;
+
 	padding: 28px 0;
 	color: var(--bs-dark);
 }
@@ -28,6 +29,7 @@
 	border-bottom: 2px solid var(--bs-primary);
 }
 .bs-admin-page .bs-admin-header h1 { margin: 0; padding: 0; color: var(--bs-dark); font-size: 26px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.2; }
+
 .bs-admin-page .bs-admin-header h1::before {
 	content: ""; display: inline-block; position: relative; top: -1px;
 	width: 4px; height: 22px; margin-right: 12px;
@@ -54,6 +56,7 @@
 .bs-admin-page .button.button-primary:hover { background: var(--bs-primary-dark); color: #fff; box-shadow: 0 4px 14px -3px rgba(255, 107, 53, 0.35); }
 .bs-admin-page .button.button-link-delete { border-color: var(--bs-border); color: var(--bs-error); }
 .bs-admin-page .button.button-link-delete:hover { border-color: var(--bs-error); background: var(--bs-error-light); color: var(--bs-error); }
+
 .bs-admin-page .button:disabled,
 .bs-admin-page .button[disabled] { opacity: 0.5; cursor: not-allowed; }
 
@@ -69,6 +72,7 @@
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .bs-admin-page select { padding-right: 32px; }
+
 .bs-admin-page input[type="text"]:focus,
 .bs-admin-page input[type="password"]:focus,
 .bs-admin-page input[type="number"]:focus,
@@ -80,11 +84,13 @@
 /* Tables */
 .bs-admin-page .bs-admin-table-wrap { position: relative; overflow-x: auto; contain: inline-size; } /* a wide table scrolls here instead of stretching the page */
 .bs-admin-page .bs-admin-table { width: 100%; border-collapse: collapse; }
+
 .bs-admin-page .bs-admin-table th,
 .bs-admin-page .bs-admin-table td { padding: 12px; border-bottom: 1px solid var(--bs-border-light); text-align: left; vertical-align: middle; font-size: 13px; }
 .bs-admin-page .bs-admin-table thead th { background: var(--bs-off-white); color: var(--bs-dark-soft); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; white-space: nowrap; }
 .bs-admin-page .bs-admin-table tbody th { font-weight: 600; }
 .bs-admin-page .bs-admin-table a { color: var(--bs-dark); font-weight: 600; text-decoration: none; }
+
 .bs-admin-page .bs-admin-table a:hover,
 .bs-admin-page .bs-admin-table a:focus { color: var(--bs-primary-text); text-decoration: underline; }
 .bs-admin-page .bs-admin-table .bs-admin-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }

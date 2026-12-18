@@ -14,14 +14,14 @@
 (function () {
 	'use strict';
 
-	var MAX_PATTERN_MATCHES = 200;
-	var MAX_ARGS            = 50;
+	const MAX_PATTERN_MATCHES = 200;
+	const MAX_ARGS            = 50;
 
 	/**
 	 * Regex matching bs_translate('KEY', [.../{...}], 'form'|N) patterns.
 	 * Mirrors the PHP regex in Translator::parse_bs_translate_internal().
 	 */
-	var PATTERN = /bs_translate\(\s*['"]([A-Z][A-Z0-9_]*)['"]\s*(?:,\s*(?:\[(.*?)\]|\{(.*?)\})\s*(?:,\s*(?:['"]([a-z]+)['"]|(\d+))\s*)?)?\)/g;
+	const PATTERN = /bs_translate\(\s*['"]([A-Z][A-Z0-9_]*)['"]\s*(?:,\s*(?:\[(.*?)\]|\{(.*?)\})\s*(?:,\s*(?:['"]([a-z]+)['"]|(\d+))\s*)?)?\)/g;
 
 	/**
 	 * Parse key-value pairs from inline args string.
@@ -38,12 +38,12 @@
 			return {};
 		}
 
-		var args     = {};
-		var argCount = 0;
+		const args     = {};
+		let argCount = 0;
 
 		/* Try PHP arrow syntax first: 'key' => 'value' or 'key' => 5 */
-		var arrowPattern = /['"]([\w]+)['"]\s*=>\s*(?:['"]([^'"]*)['"']|(\d+))/g;
-		var arrowMatch;
+		const arrowPattern = /['"]([\w]+)['"]\s*=>\s*(?:['"]([^'"]*)['"']|(\d+))/g;
+		let arrowMatch;
 
 		while ((arrowMatch = arrowPattern.exec(argsStr)) !== null) {
 			if (argCount >= MAX_ARGS) { break; }
@@ -56,8 +56,8 @@
 
 		/* If no arrow matches, try JSON colon syntax: "key": "value" or "key": 5 */
 		if (argCount === 0) {
-			var colonPattern = /['"]([\w]+)['"]\s*:\s*(?:['"]([^'"]*)['"']|(\d+))/g;
-			var colonMatch;
+			const colonPattern = /['"]([\w]+)['"]\s*:\s*(?:['"]([^'"]*)['"']|(\d+))/g;
+			let colonMatch;
 
 			while ((colonMatch = colonPattern.exec(argsStr)) !== null) {
 				if (argCount >= MAX_ARGS) { break; }
@@ -81,28 +81,28 @@
 	 * @return {string} Plural category.
 	 */
 	function resolvePluralCategory(iso2, count) {
-		var n      = Math.abs(count);
-		var mod10  = n % 10;
-		var mod100 = n % 100;
+		const n      = Math.abs(count);
+		const mod10  = n % 10;
+		const mod100 = n % 100;
 
-		var noPluralLangs = ['ja', 'zh', 'ko', 'tr', 'vi', 'th', 'id', 'ms'];
+		const noPluralLangs = ['ja', 'zh', 'ko', 'tr', 'vi', 'th', 'id', 'ms'];
 		if (noPluralLangs.indexOf(iso2) !== -1) {
 			return 'other';
 		}
 
-		var frenchLangs = ['fr', 'hi', 'fa'];
+		const frenchLangs = ['fr', 'hi', 'fa'];
 		if (frenchLangs.indexOf(iso2) !== -1) {
 			return n <= 1 ? 'one' : 'other';
 		}
 
-		var eastSlavicLangs = ['sr', 'ru', 'uk', 'be', 'hr', 'bs'];
+		const eastSlavicLangs = ['sr', 'ru', 'uk', 'be', 'hr', 'bs'];
 		if (eastSlavicLangs.indexOf(iso2) !== -1) {
 			if (mod10 === 1 && mod100 !== 11) { return 'one'; }
 			if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) { return 'few'; }
 			return 'other';
 		}
 
-		var westSlavicLangs = ['cs', 'sk'];
+		const westSlavicLangs = ['cs', 'sk'];
 		if (westSlavicLangs.indexOf(iso2) !== -1) {
 			if (n === 1) { return 'one'; }
 			if (n >= 2 && n <= 4) { return 'few'; }
@@ -140,24 +140,24 @@
 	 * @return {string}
 	 */
 	function resolveKey(translations, iso2, key, args, count) {
-		var validForms = ['singular', 'zero', 'one', 'two', 'few', 'many', 'other'];
+		const validForms = ['singular', 'zero', 'one', 'two', 'few', 'many', 'other'];
 
 		if (!translations[key]) {
 			return key;
 		}
 
-		var value = translations[key];
+		let value = translations[key];
 
 		/* Plural handling */
 		if (typeof value === 'object' && value !== null) {
-			var singularFallback = value.singular || key;
+			const singularFallback = value.singular || key;
 
 			if (count === null || count === undefined) {
 				value = singularFallback;
 			} else if (typeof count === 'string' && validForms.indexOf(count) !== -1) {
 				value = value[count] || singularFallback;
 			} else {
-				var category = resolvePluralCategory(iso2, Number(count));
+				const category = resolvePluralCategory(iso2, Number(count));
 				value = value[category] || value.other || singularFallback;
 			}
 		}
@@ -167,13 +167,13 @@
 		}
 
 		/* Placeholder replacement */
-		var argCount = 0;
-		for (var placeholder in args) {
-			if (!args.hasOwnProperty(placeholder)) { continue; }
+		let argCount = 0;
+		for (const placeholder in args) {
+			if (!Object.hasOwn(args, placeholder)) { continue; }
 			if (argCount >= MAX_ARGS) { break; }
 			argCount++;
 
-			var search = '##' + placeholder + '##';
+			const search = '##' + placeholder + '##';
 			while (value.indexOf(search) !== -1) {
 				value = value.replace(search, String(args[placeholder]));
 			}
@@ -194,8 +194,8 @@
 	 * @return {string}
 	 */
 	function resolveMatch(match, translations, iso2) {
-		var key     = match[1];
-		var argsStr = '';
+		const key     = match[1];
+		let argsStr = '';
 
 		if (match[2] && match[2] !== '') {
 			argsStr = match[2];
@@ -203,8 +203,8 @@
 			argsStr = match[3];
 		}
 
-		var args  = parseInlineArgs(argsStr);
-		var count = null;
+		const args  = parseInlineArgs(argsStr);
+		let count = null;
 
 		if (match[4] && match[4] !== '') {
 			count = match[4]; /* string form name */
@@ -221,7 +221,7 @@
 	 * @return {{iso2: string, translations: Object}}
 	 */
 	function getData() {
-		var data = window.bsTranslationPreviewData || {};
+		const data = window.bsTranslationPreviewData || {};
 		return {
 			iso2:         data.iso2 || 'en',
 			translations: data.translations || {}
@@ -243,11 +243,11 @@
 			return text;
 		}
 
-		var d          = getData();
-		var matchCount = 0;
-		var regex      = new RegExp(PATTERN.source, 'g');
+		const d          = getData();
+		let matchCount = 0;
+		const regex      = new RegExp(PATTERN.source, 'g');
 
-		var result = text.replace(regex, function (fullMatch, p1, p2, p3, p4, p5) {
+		const result = text.replace(regex, function (fullMatch, p1, p2, p3, p4, p5) {
 			if (matchCount >= MAX_PATTERN_MATCHES) {
 				return fullMatch;
 			}
@@ -274,10 +274,10 @@
 			return [];
 		}
 
-		var d       = getData();
-		var results = [];
-		var regex   = new RegExp(PATTERN.source, 'g');
-		var m;
+		const d       = getData();
+		const results = [];
+		const regex   = new RegExp(PATTERN.source, 'g');
+		let m;
 
 		while ((m = regex.exec(text)) !== null) {
 			if (results.length >= MAX_PATTERN_MATCHES) {

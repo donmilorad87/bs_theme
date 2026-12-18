@@ -25,7 +25,7 @@ export class AjaxClient {
 			json = await response.json();
 		} catch (error) {
 			console.error('bs-mega-menu:', error);
-			throw new Error('');
+			throw new Error('', { cause: error });
 		}
 		if (!json || !json.success) {
 			throw new Error(json?.data?.message || '');

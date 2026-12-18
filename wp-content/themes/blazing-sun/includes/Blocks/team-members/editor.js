@@ -7,25 +7,25 @@
 (function (wp) {
     'use strict';
 
-    var el = wp.element.createElement;
-    var Fragment = wp.element.Fragment;
-    var registerBlockType = wp.blocks.registerBlockType;
-    var useBlockProps = wp.blockEditor.useBlockProps;
-    var InspectorControls = wp.blockEditor.InspectorControls;
-    var MediaUpload = wp.blockEditor.MediaUpload;
-    var MediaUploadCheck = wp.blockEditor.MediaUploadCheck;
-    var PanelBody = wp.components.PanelBody;
-    var TextControl = wp.components.TextControl;
-    var RangeControl = wp.components.RangeControl;
-    var Button = wp.components.Button;
-    var ColorPalette = wp.components.ColorPalette;
-    var ToggleControl = wp.components.ToggleControl;
-    var SelectControl = wp.components.SelectControl;
-    var __ = wp.i18n.__;
+    const el = wp.element.createElement;
+    const Fragment = wp.element.Fragment;
+    const registerBlockType = wp.blocks.registerBlockType;
+    const useBlockProps = wp.blockEditor.useBlockProps;
+    const InspectorControls = wp.blockEditor.InspectorControls;
+    const MediaUpload = wp.blockEditor.MediaUpload;
+    const MediaUploadCheck = wp.blockEditor.MediaUploadCheck;
+    const PanelBody = wp.components.PanelBody;
+    const TextControl = wp.components.TextControl;
+    const RangeControl = wp.components.RangeControl;
+    const Button = wp.components.Button;
+    const ColorPalette = wp.components.ColorPalette;
+    const ToggleControl = wp.components.ToggleControl;
+    const SelectControl = wp.components.SelectControl;
+    const __ = wp.i18n.__;
 
-    var MAX_MEMBERS = 100;
+    const MAX_MEMBERS = 100;
 
-    var EMPTY_MEMBER = {
+    const EMPTY_MEMBER = {
         imageId: 0,
         imageUrl: '',
         firstName: '',
@@ -33,7 +33,7 @@
         position: ''
     };
 
-    var TRANSFORM_OPTIONS = [
+    const TRANSFORM_OPTIONS = [
         { label: __('None', 'blazing-sun'), value: 'none' },
         { label: __('Uppercase', 'blazing-sun'), value: 'uppercase' },
         { label: __('Lowercase', 'blazing-sun'), value: 'lowercase' },
@@ -43,11 +43,11 @@
     /* ── Helper: build a single member card ── */
 
     function memberCard(member, index, total, updateMember, removeMember, moveMember, visibleCount) {
-        var hasImage = member.imageUrl && member.imageId > 0;
-        var isBeyond = index >= visibleCount;
+        const hasImage = member.imageUrl && member.imageId > 0;
+        const isBeyond = index >= visibleCount;
 
         /* Image section */
-        var imageSection;
+        let imageSection;
 
         if (hasImage) {
             imageSection = el('div', { className: 'bs-team-member-editor__image-wrap' },
@@ -56,7 +56,7 @@
                     el(MediaUploadCheck, null,
                         el(MediaUpload, {
                             onSelect: function (media) {
-                                var url = media.sizes && media.sizes.medium
+                                const url = media.sizes && media.sizes.medium
                                     ? media.sizes.medium.url
                                     : media.url;
                                 updateMember(index, { imageId: media.id, imageUrl: url });
@@ -85,7 +85,7 @@
             imageSection = el(MediaUploadCheck, null,
                 el(MediaUpload, {
                     onSelect: function (media) {
-                        var url = media.sizes && media.sizes.medium
+                        const url = media.sizes && media.sizes.medium
                             ? media.sizes.medium.url
                             : media.url;
                         updateMember(index, { imageId: media.id, imageUrl: url });
@@ -168,11 +168,11 @@
     registerBlockType('blazing-sun/team-members', {
 
         edit: function (props) {
-            var attrs = props.attributes;
-            var members = attrs.members || [];
-            var visibleCount = attrs.visibleCount || 8;
-            var buttonText = attrs.buttonText || __('Meet Our Team', 'blazing-sun');
-            var blockProps = useBlockProps({ className: 'bs-team-members-editor' });
+            const attrs = props.attributes;
+            const members = attrs.members || [];
+            const visibleCount = attrs.visibleCount || 8;
+            const buttonText = attrs.buttonText || __('Meet Our Team', 'blazing-sun');
+            const blockProps = useBlockProps({ className: 'bs-team-members-editor' });
 
             /* ── Mutators ── */
 
@@ -181,7 +181,7 @@
             }
 
             function updateMember(index, updates) {
-                var newMembers = members.map(function (m, i) {
+                const newMembers = members.map(function (m, i) {
                     return i === index ? Object.assign({}, m, updates) : m;
                 });
                 setMembers(newMembers);
@@ -198,18 +198,18 @@
 
             function moveMember(from, to) {
                 if (to < 0 || to >= members.length) { return; }
-                var arr = members.slice();
-                var item = arr.splice(from, 1)[0];
+                const arr = members.slice();
+                const item = arr.splice(from, 1)[0];
                 arr.splice(to, 0, item);
                 setMembers(arr);
             }
 
             /* ── Build member cards ── */
 
-            var cards = [];
-            var limit = Math.min(members.length, MAX_MEMBERS);
+            const cards = [];
+            const limit = Math.min(members.length, MAX_MEMBERS);
 
-            for (var i = 0; i < limit; i++) {
+            for (let i = 0; i < limit; i++) {
                 cards.push(
                     memberCard(members[i], i, members.length, updateMember, removeMember, moveMember, visibleCount)
                 );
@@ -217,7 +217,7 @@
 
             /* ── Sidebar ── */
 
-            var sidebar = el(InspectorControls, null,
+            const sidebar = el(InspectorControls, null,
 
                 /* Panel 1: Display Settings */
                 el(PanelBody, { title: __('Display Settings', 'blazing-sun'), initialOpen: true },

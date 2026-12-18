@@ -119,7 +119,7 @@ export class SpeechPlayer {
 		utterance.onerror = (event) => {
 			// stop() cancels the queue on purpose; anything else is a real failure.
 			if (event.error !== 'canceled' && event.error !== 'interrupted') {
-				// eslint-disable-next-line no-console
+				 
 				console.error('[bs-read-page] Speech failed:', event.error);
 				this.stop();
 			}

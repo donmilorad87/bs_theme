@@ -6,38 +6,38 @@
 (function (wp) {
     'use strict';
 
-    var el = wp.element.createElement;
-    var Fragment = wp.element.Fragment;
-    var useState = wp.element.useState;
-    var useEffect = wp.element.useEffect;
-    var registerBlockType = wp.blocks.registerBlockType;
-    var useBlockProps = wp.blockEditor.useBlockProps;
-    var InspectorControls = wp.blockEditor.InspectorControls;
-    var PanelBody = wp.components.PanelBody;
-    var RangeControl = wp.components.RangeControl;
-    var Disabled = wp.components.Disabled;
-    var ServerSideRender = wp.serverSideRender;
-    var SelectControl = wp.components.SelectControl;
-    var Spinner = wp.components.Spinner;
-    var __ = wp.i18n.__;
-    var apiFetch = wp.apiFetch;
+    const el = wp.element.createElement;
+    const Fragment = wp.element.Fragment;
+    const useState = wp.element.useState;
+    const useEffect = wp.element.useEffect;
+    const registerBlockType = wp.blocks.registerBlockType;
+    const useBlockProps = wp.blockEditor.useBlockProps;
+    const InspectorControls = wp.blockEditor.InspectorControls;
+    const PanelBody = wp.components.PanelBody;
+    const RangeControl = wp.components.RangeControl;
+    const Disabled = wp.components.Disabled;
+    const ServerSideRender = wp.serverSideRender;
+    const SelectControl = wp.components.SelectControl;
+    const Spinner = wp.components.Spinner;
+    const __ = wp.i18n.__;
+    const apiFetch = wp.apiFetch;
 
     registerBlockType('blazing-sun/blog-category', {
         edit: function (props) {
-            var attrs = props.attributes;
-            var setAttributes = props.setAttributes;
-            var itemsPerPage = attrs.itemsPerPage || 16;
-            var fixedCategoryId = attrs.fixedCategoryId || 0;
+            const attrs = props.attributes;
+            const setAttributes = props.setAttributes;
+            const itemsPerPage = attrs.itemsPerPage || 16;
+            const fixedCategoryId = attrs.fixedCategoryId || 0;
 
-            var _useState = useState([]);
-            var categories = _useState[0];
-            var setCategories = _useState[1];
-            var _useState2 = useState(true);
-            var loading = _useState2[0];
-            var setLoading = _useState2[1];
+            const _useState = useState([]);
+            const categories = _useState[0];
+            const setCategories = _useState[1];
+            const _useState2 = useState(true);
+            const loading = _useState2[0];
+            const setLoading = _useState2[1];
 
             useEffect(function () {
-                var isMounted = true;
+                let isMounted = true;
                 apiFetch({ path: '/wp/v2/categories?per_page=100&orderby=name&order=asc' })
                     .then(function (data) {
                         if (!isMounted) {
@@ -56,14 +56,14 @@
                 return function () { isMounted = false; };
             }, []);
 
-            var options = [{ label: __('Select category', 'blazing-sun'), value: 0 }];
+            const options = [{ label: __('Select category', 'blazing-sun'), value: 0 }];
             if (Array.isArray(categories)) {
                 categories.forEach(function (term) {
                     options.push({ label: term.name, value: term.id });
                 });
             }
 
-            var blockProps = useBlockProps({
+            const blockProps = useBlockProps({
                 className: 'bs-blog-block-editor',
             });
 

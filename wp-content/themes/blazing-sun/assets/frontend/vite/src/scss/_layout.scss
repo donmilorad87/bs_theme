@@ -167,15 +167,9 @@
     padding-bottom: $space-lg;
 }
 
-.bs-ct .entry-content {
-}
-
 // --- Homepage: Hero Section ---
 .bs-hr {
     padding: $space-xxl 0 $space-xl;
-}
-
-.bs-hr-t {
 }
 
 .bs-hr-d {
@@ -219,9 +213,6 @@ a.bs-ig-card:hover {
 // --- Homepage: Content Section ---
 .bs-cs {
     padding: $space-xl 0 $space-xxl;
-}
-
-.bs-cs-t {
 }
 
 .bs-cs-d {
@@ -312,16 +303,9 @@ a.bs-ig-card:hover {
 }
 
 // --- Reach Us ---
-.bs-ru-co {
-}
-
-.bs-ru-ad {
-}
 
 .bs-ru-ph,
 .bs-ru-fx,
-.bs-ru-em {
-}
 
 // --- Site Content ---
 .bs-sc {
@@ -354,17 +338,8 @@ a.bs-ig-card:hover {
     grid-template-columns: repeat(5, 1fr);
 }
 
-.bs-fw {
-}
-
-.bs-fw-t {
-}
-
 .bs-fw .menu {
     list-style: none;
-}
-
-.bs-fw .menu li {
 }
 
 .bs-fw .menu li a {
@@ -381,23 +356,14 @@ a.bs-ig-card:hover {
     padding-left: $space-md;
 }
 
-.bs-wci-lg {
-}
-
 .bs-wci-lg img {
     max-width: 200px;
     height: auto;
 }
 
-.bs-wci-dl {
-}
-
 .bs-wci-dl dt {
     float: left;
     margin-right: $space-sm;
-}
-
-.bs-wci-dl dd {
 }
 
 .bs-wci-ds {
@@ -418,9 +384,6 @@ a.bs-ig-card:hover {
     list-style: none;
 }
 
-.bs-wcp-it {
-}
-
 .bs-cp-h {
     display: none;
 }
@@ -432,9 +395,6 @@ a.bs-ig-card:hover {
 .bs-ft-copy {
     padding: $space-md 0;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.bs-ft-nav {
 }
 
 .bs-ft-menu {

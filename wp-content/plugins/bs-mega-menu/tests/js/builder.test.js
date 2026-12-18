@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { TreeStore } from '../../assets/js/admin/classes/TreeStore.js';
 import { AjaxClient } from '../../assets/js/admin/classes/AjaxClient.js';
 import { Builder } from '../../assets/js/admin/classes/Builder.js';

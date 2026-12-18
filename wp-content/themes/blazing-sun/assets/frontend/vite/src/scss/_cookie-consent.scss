@@ -90,6 +90,7 @@
 .bs-ck-dlg {
     width: min(480px, calc(100vw - 32px));
     max-height: calc(100vh - 32px);
+
     // The theme reset zeroes margins; a modal dialog is centred by its auto margin.
     margin: auto;
     padding: $space-lg;

@@ -10,40 +10,38 @@
 (function (wp) {
 	'use strict';
 
-	var el                = wp.element.createElement;
-	var registerBlockType = wp.blocks.registerBlockType;
-	var InnerBlocks       = wp.blockEditor.InnerBlocks;
-	var InspectorControls = wp.blockEditor.InspectorControls;
-	var useBlockProps      = wp.blockEditor.useBlockProps;
-	var PanelBody         = wp.components.PanelBody;
-	var SelectControl     = wp.components.SelectControl;
-	var Notice            = wp.components.Notice;
-	var useSelect         = wp.data.useSelect;
-	var __                = wp.i18n.__;
+	const el                = wp.element.createElement;
+	const registerBlockType = wp.blocks.registerBlockType;
+	const InnerBlocks       = wp.blockEditor.InnerBlocks;
+	const InspectorControls = wp.blockEditor.InspectorControls;
+	const useBlockProps      = wp.blockEditor.useBlockProps;
+	const PanelBody         = wp.components.PanelBody;
+	const SelectControl     = wp.components.SelectControl;
+	const Notice            = wp.components.Notice;
+	const useSelect         = wp.data.useSelect;
+	const __                = wp.i18n.__;
 
-	var POSITION_OPTIONS = [
+	const POSITION_OPTIONS = [
 		{ label: __('Left Sidebar', 'blazing-sun'),  value: 'left' },
 		{ label: __('Right Sidebar', 'blazing-sun'), value: 'right' },
 	];
 
-	var MAX_BLOCKS_SCAN = 200;
+	const MAX_BLOCKS_SCAN = 200;
 
 	registerBlockType('blazing-sun/sidebar-content', {
 		edit: function (props) {
-			var position = props.attributes.position;
-			var clientId = props.clientId;
+			const position = props.attributes.position;
 
-			var blockProps = useBlockProps({
+			const blockProps = useBlockProps({
 				className: 'bs-sb-content-editor bs-sb-content-editor--' + position,
 			});
 
-			var hasDuplicate = useSelect(function (select) {
-				var blocks = select('core/block-editor').getBlocks();
-				var count  = 0;
-				var found  = 0;
-				var limit  = Math.min(blocks.length, MAX_BLOCKS_SCAN);
+			const hasDuplicate = useSelect(function (select) {
+				const blocks = select('core/block-editor').getBlocks();
+				let found  = 0;
+				const limit  = Math.min(blocks.length, MAX_BLOCKS_SCAN);
 
-				for (var i = 0; i < limit; i++) {
+				for (let i = 0; i < limit; i++) {
 					if (blocks[i].name !== 'blazing-sun/sidebar-content') {
 						continue;
 					}
@@ -59,11 +57,11 @@
 				return false;
 			}, [position]);
 
-			var positionLabel = position === 'left'
+			const positionLabel = position === 'left'
 				? __('Left Sidebar', 'blazing-sun')
 				: __('Right Sidebar', 'blazing-sun');
 
-			var duplicateNotice = null;
+			let duplicateNotice = null;
 			if (hasDuplicate) {
 				duplicateNotice = el(Notice, {
 					status:      'warning',

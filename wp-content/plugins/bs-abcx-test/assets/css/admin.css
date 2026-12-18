@@ -6,6 +6,7 @@
 .bs-abcx-actions { display: flex; justify-content: flex-end; gap: 6px; }
 .bs-abcx-actions form { margin: 0; }
 .bs-abcx-empty { margin: 0; padding: 12px 0; color: var(--bs-gray); text-align: center; }
+
 .bs-abcx-chip {
 	display: inline-flex; align-items: center; justify-content: center;
 	width: 28px; height: 28px; margin-right: 6px; border-radius: 6px;
@@ -15,6 +16,7 @@
 
 /* List of tests: the four buttons sit two by two so the whole table fits the page without scrolling. */
 .bs-abcx-tests tbody th { min-width: 120px; }
+
 .bs-admin-page .bs-abcx-tests th,
 .bs-admin-page .bs-abcx-tests td { padding-left: 8px; padding-right: 8px; }
 .bs-abcx-tests .bs-abcx-address { flex-wrap: nowrap; }
@@ -30,6 +32,7 @@
 .bs-abcx-report-table strong { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .bs-abcx-report-table .bs-abcx-best > * { background: var(--bs-success-light); }
 .bs-abcx-rate { min-width: 150px; }
+
 /* Bars are <progress>, so their length needs no inline style. */
 .bs-abcx-bar { display: block; width: 100%; height: 6px; margin-top: 6px; border: 0; border-radius: 3px; overflow: hidden; background: var(--bs-light-gray); color: var(--bs-primary); appearance: none; }
 .bs-abcx-bar::-webkit-progress-bar { background: var(--bs-light-gray); }
@@ -47,11 +50,13 @@
 .bs-abcx-field__address { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .bs-abcx-field__address code { padding: 9px 10px; overflow-wrap: anywhere; }
 .bs-abcx-field__address input[type="text"] { flex: 1 1 180px; width: auto; }
+
 .bs-abcx-variants select,
 .bs-abcx-variants input[type="text"] { width: 100%; max-width: 360px; }
 .bs-abcx-variants__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
 .bs-abcx-variants__foot .description { margin: 0; }
 .bs-abcx-submit { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+
 @media (min-width: 1200px) {
 	.bs-abcx-tests .bs-abcx-address code { white-space: nowrap; }
 }

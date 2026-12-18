@@ -9,14 +9,14 @@
 (function (wp) {
 	'use strict';
 
-	var el                = wp.element.createElement;
-	var registerBlockType = wp.blocks.registerBlockType;
-	var useBlockProps     = wp.blockEditor.useBlockProps;
-	var __                = wp.i18n.__;
+	const el                = wp.element.createElement;
+	const registerBlockType = wp.blocks.registerBlockType;
+	const useBlockProps     = wp.blockEditor.useBlockProps;
+	const __                = wp.i18n.__;
 
 	registerBlockType('blazing-sun/protected-page', {
 		edit: function () {
-			var blockProps = useBlockProps({
+			const blockProps = useBlockProps({
 				className: 'bs-access-block bs-access-block--protected',
 				style: {
 					padding:      '16px 20px',

@@ -13,25 +13,25 @@
 (function (wp, library) {
 	'use strict';
 
-	var el                = wp.element.createElement;
-	var Fragment          = wp.element.Fragment;
-	var __                = wp.i18n.__;
-	var blockEditor       = wp.blockEditor;
-	var components        = wp.components;
-	var ServerSideRender  = wp.serverSideRender;
-	var MAX_REPEATER_ROWS = 100;
+	const el                = wp.element.createElement;
+	const Fragment          = wp.element.Fragment;
+	const __                = wp.i18n.__;
+	const blockEditor       = wp.blockEditor;
+	const components        = wp.components;
+	const ServerSideRender  = wp.serverSideRender;
+	const MAX_REPEATER_ROWS = 100;
 
 	function patch(key, value) {
-		var out  = {};
+		const out  = {};
 		out[key] = value;
 		return out;
 	}
 
 	function imageControl(field, values, change) {
-		var url = values[field.key + 'Url'] || '';
+		const url = values[field.key + 'Url'] || '';
 
 		function set(id, src) {
-			var next                 = {};
+			const next                 = {};
 			next[field.key + 'Id']  = id;
 			next[field.key + 'Url'] = src;
 			change(next);
@@ -62,15 +62,15 @@
 	}
 
 	function repeaterControl(field, values, change) {
-		var rows = Array.isArray(values[field.key]) ? values[field.key] : [];
+		const rows = Array.isArray(values[field.key]) ? values[field.key] : [];
 
 		function setRows(next) {
 			change(patch(field.key, next));
 		}
 
 		function move(index, delta) {
-			var next            = rows.slice();
-			var item            = next[index];
+			const next            = rows.slice();
+			const item            = next[index];
 			next[index]         = next[index + delta];
 			next[index + delta] = item;
 			setRows(next);
@@ -104,7 +104,7 @@
 	}
 
 	function control(field, values, change) {
-		var common = {
+		const common = {
 			key:                     field.key,
 			label:                   field.label,
 			help:                    field.help,
@@ -113,7 +113,7 @@
 				change(patch(field.key, value));
 			},
 		};
-		var value  = values[field.key];
+		const value  = values[field.key];
 
 		switch (field.type) {
 			case 'textarea':
@@ -146,11 +146,11 @@
 	}
 
 	Object.keys(library).forEach(function (name) {
-		var fields    = library[name];
-		var simple    = fields.filter(function (field) {
+		const fields    = library[name];
+		const simple    = fields.filter(function (field) {
 			return field.type !== 'repeater';
 		});
-		var repeaters = fields.filter(function (field) {
+		const repeaters = fields.filter(function (field) {
 			return field.type === 'repeater';
 		});
 

@@ -17,21 +17,21 @@
 		return;
 	}
 
-	var el             = wp.element.createElement;
-	var Fragment       = wp.element.Fragment;
-	var useRef         = wp.element.useRef;
-	var useEffect      = wp.element.useEffect;
-	var registerPlugin = wp.plugins.registerPlugin;
+	const el             = wp.element.createElement;
+	const Fragment       = wp.element.Fragment;
+	const useRef         = wp.element.useRef;
+	const useEffect      = wp.element.useEffect;
+	const registerPlugin = wp.plugins.registerPlugin;
 	/* WP 6.6+: PluginSidebar moved from wp.editPost to wp.editor */
-	var PluginSidebar = (wp.editor && wp.editor.PluginSidebar) || (wp.editPost && wp.editPost.PluginSidebar);
-	var PluginSidebarMoreMenuItem = (wp.editor && wp.editor.PluginSidebarMoreMenuItem) || (wp.editPost && wp.editPost.PluginSidebarMoreMenuItem);
-	var useSelect   = wp.data.useSelect;
-	var useDispatch = wp.data.useDispatch;
-	var __          = wp.i18n.__;
+	const PluginSidebar = (wp.editor && wp.editor.PluginSidebar) || (wp.editPost && wp.editPost.PluginSidebar);
+	const PluginSidebarMoreMenuItem = (wp.editor && wp.editor.PluginSidebarMoreMenuItem) || (wp.editPost && wp.editPost.PluginSidebarMoreMenuItem);
+	const useSelect   = wp.data.useSelect;
+	const useDispatch = wp.data.useDispatch;
+	const __          = wp.i18n.__;
 
-	var SIDEBAR_NAME = 'bs-custom-assets-sidebar';
-	var META_CSS     = '_bs_post_custom_css';
-	var META_JS      = '_bs_post_custom_js';
+	const SIDEBAR_NAME = 'bs-custom-assets-sidebar';
+	const META_CSS     = '_bs_post_custom_css';
+	const META_JS      = '_bs_post_custom_js';
 
 	function getMeta(meta, key) {
 		if (meta && typeof meta[key] === 'string') {
@@ -51,34 +51,35 @@
 	 *   unmount -> cm.toTextArea()
 	 */
 	function CodeEditor(props) {
-		var type     = props.type;
-		var value    = props.value || '';
-		var onChange = props.onChange;
+		const type     = props.type;
+		const value    = props.value || '';
+		const onChange = props.onChange;
 
-		var textareaRef = useRef(null);
-		var cmRef       = useRef(null);
-		var handlerRef  = useRef(onChange);
+		const textareaRef = useRef(null);
+		const cmRef       = useRef(null);
+		const handlerRef  = useRef(onChange);
 
 		handlerRef.current = onChange;
 
 		useEffect(function () {
-			var ta = textareaRef.current;
+			const ta = textareaRef.current;
 			if (!ta || !window.wp || !window.wp.codeEditor || typeof window.wp.codeEditor.initialize !== 'function') {
 				return;
 			}
 
-			var all = window.bsCustomAssetsEditor || {};
-			var settings = all[type];
+			const all = window.bsCustomAssetsEditor || {};
+			const settings = all[type];
 			if (!settings) {
 				return;
 			}
 
 			ta.value = value;
 
-			var inst;
+			let inst;
 			try {
 				inst = wp.codeEditor.initialize(ta, settings);
-			} catch (e) {
+			} catch (error) {
+				console.error('bs-custom-assets: code editor failed to start', error);
 				return;
 			}
 			if (!inst || !inst.codemirror) {
@@ -113,7 +114,7 @@
 			if (!cmRef.current) {
 				return;
 			}
-			var current = cmRef.current.codemirror.getValue();
+			const current = cmRef.current.codemirror.getValue();
 			if (current !== value) {
 				cmRef.current.codemirror.setValue(value);
 			}
@@ -127,17 +128,17 @@
 	}
 
 	function CustomAssetsSidebarPanel() {
-		var meta = useSelect(function (select) {
+		const meta = useSelect(function (select) {
 			return select('core/editor').getEditedPostAttribute('meta') || {};
 		}, []);
 
-		var editPost = useDispatch('core/editor');
+		const editPost = useDispatch('core/editor');
 
-		var css = getMeta(meta, META_CSS);
-		var js  = getMeta(meta, META_JS);
+		const css = getMeta(meta, META_CSS);
+		const js  = getMeta(meta, META_JS);
 
 		function updateMeta(key, value) {
-			var update = {};
+			const update = {};
 			update[key] = value;
 			editPost.editPost({ meta: update });
 		}

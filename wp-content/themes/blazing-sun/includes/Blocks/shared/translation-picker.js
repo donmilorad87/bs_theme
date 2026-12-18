@@ -18,17 +18,17 @@
 (function (wp) {
     'use strict';
 
-    var el            = wp.element.createElement;
-    var Fragment      = wp.element.Fragment;
-    var useState      = wp.element.useState;
-    var TextControl   = wp.components.TextControl;
-    var SelectControl = wp.components.SelectControl;
-    var Button        = wp.components.Button;
-    var Modal         = wp.components.Modal;
-    var __            = wp.i18n.__;
+    const el            = wp.element.createElement;
+    const Fragment      = wp.element.Fragment;
+    const useState      = wp.element.useState;
+    const TextControl   = wp.components.TextControl;
+    const SelectControl = wp.components.SelectControl;
+    const Button        = wp.components.Button;
+    const Modal         = wp.components.Modal;
+    const __            = wp.i18n.__;
 
-    var MAX_DISPLAY_KEYS = 200;
-    var MAX_PLACEHOLDERS = 10;
+    const MAX_DISPLAY_KEYS = 200;
+    const MAX_PLACEHOLDERS = 10;
 
     /* ── Data helpers ──────────────────────────────── */
 
@@ -67,7 +67,7 @@
      * @return {boolean}
      */
     function keyHasForms(key) {
-        var val = getTranslations()[key];
+        const val = getTranslations()[key];
 
         return typeof val === 'object' && val !== null;
     }
@@ -79,7 +79,7 @@
      * @return {string[]}
      */
     function getAvailableForms(key) {
-        var val = getTranslations()[key];
+        const val = getTranslations()[key];
 
         if (typeof val !== 'object' || val === null) {
             return [];
@@ -95,27 +95,27 @@
      * @return {string[]} Unique placeholder names.
      */
     function detectPlaceholders(key) {
-        var val     = getTranslations()[key];
-        var strings = [];
-        var seen    = {};
-        var result  = [];
+        const val     = getTranslations()[key];
+        const strings = [];
+        const seen    = {};
+        const result  = [];
 
         if (typeof val === 'string') {
             strings.push(val);
         } else if (typeof val === 'object' && val !== null) {
-            var keys = Object.keys(val);
+            const keys = Object.keys(val);
 
-            for (var i = 0; i < keys.length; i++) {
+            for (let i = 0; i < keys.length; i++) {
                 if (typeof val[keys[i]] === 'string') {
                     strings.push(val[keys[i]]);
                 }
             }
         }
 
-        var re = /##([a-zA-Z0-9_]+)##/g;
+        const re = /##([a-zA-Z0-9_]+)##/g;
 
-        for (var j = 0; j < strings.length; j++) {
-            var match;
+        for (let j = 0; j < strings.length; j++) {
+            let match;
             re.lastIndex = 0;
 
             while ((match = re.exec(strings[j])) !== null) {
@@ -142,19 +142,19 @@
      * @return {string}
      */
     function buildPattern(key, args, form) {
-        var parts = ["bs_translate('", key, "'"];
+        const parts = ["bs_translate('", key, "'"];
 
         /* Collect non-empty args */
-        var argKeys  = Object.keys(args);
-        var argParts = [];
+        const argKeys  = Object.keys(args);
+        const argParts = [];
 
-        for (var i = 0; i < argKeys.length; i++) {
+        for (let i = 0; i < argKeys.length; i++) {
             if (args[argKeys[i]] !== '') {
                 argParts.push("'" + argKeys[i] + "'=>'" + args[argKeys[i]] + "'");
             }
         }
 
-        var hasArgs = argParts.length > 0;
+        const hasArgs = argParts.length > 0;
 
         if (hasArgs || form) {
             parts.push(",[");
@@ -201,10 +201,10 @@
                 : allKeys.slice(0, MAX_DISPLAY_KEYS);
         }
 
-        var lower  = term.toLowerCase();
-        var result = [];
+        const lower  = term.toLowerCase();
+        const result = [];
 
-        for (var i = 0; i < allKeys.length; i++) {
+        for (let i = 0; i < allKeys.length; i++) {
             if (allKeys[i].toLowerCase().indexOf(lower) !== -1) {
                 result.push(allKeys[i]);
 
@@ -226,35 +226,35 @@
      * @return {Object} React element.
      */
     function ConfigPanel(opts) {
-        var key     = opts.configKey;
-        var form    = opts.configForm;
-        var args    = opts.configArgs;
-        var setForm = opts.setForm;
-        var setArgs = opts.setArgs;
+        const key     = opts.configKey;
+        const form    = opts.configForm;
+        const args    = opts.configArgs;
+        const setForm = opts.setForm;
+        const setArgs = opts.setArgs;
 
-        var forms        = getAvailableForms(key);
-        var placeholders = detectPlaceholders(key);
+        const forms        = getAvailableForms(key);
+        const placeholders = detectPlaceholders(key);
 
         /* Form dropdown options */
-        var formOptions = [
+        const formOptions = [
             { label: __('Default (singular)', 'blazing-sun'), value: '' }
         ];
 
-        for (var i = 0; i < forms.length; i++) {
+        for (let i = 0; i < forms.length; i++) {
             formOptions.push({ label: forms[i], value: forms[i] });
         }
 
         /* Live preview */
-        var pattern     = buildPattern(key, args, form);
-        var resolved    = resolvePattern(pattern);
-        var previewText = (resolved !== pattern)
+        const pattern     = buildPattern(key, args, form);
+        const resolved    = resolvePattern(pattern);
+        const previewText = (resolved !== pattern)
             ? resolved
             : __('(no translation found)', 'blazing-sun');
 
         /* Arg text inputs */
-        var argInputs = [];
+        const argInputs = [];
 
-        for (var j = 0; j < placeholders.length; j++) {
+        for (let j = 0; j < placeholders.length; j++) {
             (function (name) {
                 argInputs.push(
                     el(TextControl, {
@@ -263,10 +263,10 @@
                         value:       args[name] || '',
                         placeholder: __('Value for ##', 'blazing-sun') + name + '##',
                         onChange:     function (val) {
-                            var updated    = {};
-                            var existKeys  = Object.keys(args);
+                            const updated    = {};
+                            const existKeys  = Object.keys(args);
 
-                            for (var x = 0; x < existKeys.length; x++) {
+                            for (let x = 0; x < existKeys.length; x++) {
                                 updated[existKeys[x]] = args[existKeys[x]];
                             }
 
@@ -341,24 +341,24 @@
     /* ── Main component ────────────────────────────── */
 
     function TranslationPickerControl(props) {
-        var stOpen    = useState(false);
-        var stSearch  = useState('');
-        var stCfgKey  = useState(null);
-        var stCfgForm = useState('');
-        var stCfgArgs = useState({});
+        const stOpen    = useState(false);
+        const stSearch  = useState('');
+        const stCfgKey  = useState(null);
+        const stCfgForm = useState('');
+        const stCfgArgs = useState({});
 
-        var modalOpen   = stOpen[0];
-        var setOpen     = stOpen[1];
-        var searchTerm  = stSearch[0];
-        var setSearch   = stSearch[1];
-        var activeKey   = stCfgKey[0];
-        var setKey      = stCfgKey[1];
-        var activeForm  = stCfgForm[0];
-        var setForm     = stCfgForm[1];
-        var activeArgs  = stCfgArgs[0];
-        var setArgs     = stCfgArgs[1];
+        const modalOpen   = stOpen[0];
+        const setOpen     = stOpen[1];
+        const searchTerm  = stSearch[0];
+        const setSearch   = stSearch[1];
+        const activeKey   = stCfgKey[0];
+        const setKey      = stCfgKey[1];
+        const activeForm  = stCfgForm[0];
+        const setForm     = stCfgForm[1];
+        const activeArgs  = stCfgArgs[0];
+        const setArgs     = stCfgArgs[1];
 
-        var hasTranslation = typeof props.value === 'string' &&
+        const hasTranslation = typeof props.value === 'string' &&
                              props.value.indexOf('bs_translate(') !== -1;
 
         /* ── Actions ── */
@@ -386,8 +386,8 @@
         }
 
         function onPickKey(key) {
-            var hasPlural = keyHasForms(key);
-            var hasArgs   = detectPlaceholders(key).length > 0;
+            const hasPlural = keyHasForms(key);
+            const hasArgs   = detectPlaceholders(key).length > 0;
 
             if (hasPlural || hasArgs) {
                 setKey(key);
@@ -414,10 +414,10 @@
 
         /* ── Preview below input ── */
 
-        var previewEl = null;
+        let previewEl = null;
 
         if (hasTranslation && window.bsEditorTranslator) {
-            var resolved = resolvePattern(props.value);
+            const resolved = resolvePattern(props.value);
 
             if (resolved !== props.value) {
                 previewEl = el('div', { className: 'bs-translation-picker__preview' },
@@ -429,10 +429,10 @@
 
         /* ── Modal ── */
 
-        var modalEl = null;
+        let modalEl = null;
 
         if (modalOpen) {
-            var innerContent;
+            let innerContent;
 
             if (activeKey) {
                 /* Configuration panel for plural/argumented key */
@@ -447,14 +447,14 @@
                 });
             } else {
                 /* Key search & list */
-                var allKeys      = getKeys();
-                var filtered     = filterKeys(allKeys, searchTerm);
-                var translations = getTranslations();
-                var keyItems     = [];
+                const allKeys      = getKeys();
+                const filtered     = filterKeys(allKeys, searchTerm);
+                const translations = getTranslations();
+                const keyItems     = [];
 
-                for (var k = 0; k < filtered.length; k++) {
+                for (let k = 0; k < filtered.length; k++) {
                     (function (key) {
-                        var isPlural = typeof translations[key] === 'object' &&
+                        const isPlural = typeof translations[key] === 'object' &&
                                        translations[key] !== null;
 
                         keyItems.push(

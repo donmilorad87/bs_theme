@@ -48,7 +48,7 @@ html[data-theme="dark"] .bs-exit-popup {
 }
 
 .bs-exit-popup__close:focus-visible {
-	outline: 2px solid currentColor;
+	outline: 2px solid currentcolor;
 	outline-offset: -4px;
 }
 
@@ -58,6 +58,7 @@ html[data-theme="dark"] .bs-exit-popup {
 
 .bs-exit-popup__content > :first-child {
 	margin-top: 0;
+
 	/* Room for the close button. */
 	padding-right: 32px;
 }

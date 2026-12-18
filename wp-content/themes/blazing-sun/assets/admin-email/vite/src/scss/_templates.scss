@@ -3,6 +3,7 @@
 /* Email Templates list (edit.php?post_type=bs_email_template): WordPress'
  * own list screen, dressed like the other Blazing Sun pages. Only looks
  * change; the markup and behaviour stay WordPress'. */
+/* stylelint-disable-next-line selector-class-pattern -- WordPress admin body class */
 body.post-type-bs_email_template.edit-php .wrap {
     padding: $bs-admin-spacing-lg 0;
 
@@ -204,6 +205,7 @@ body.post-type-bs_email_template.edit-php .wrap {
 }
 
 /* On the list screen the tabs are printed above WordPress' .wrap. */
+/* stylelint-disable-next-line selector-class-pattern -- WordPress admin body class */
 body.post-type-bs_email_template.edit-php .bs-email-tabs {
     margin: $bs-admin-spacing-lg 20px 0 0;
 }

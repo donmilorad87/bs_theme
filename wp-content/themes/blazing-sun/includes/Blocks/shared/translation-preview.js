@@ -15,16 +15,16 @@
 		return;
 	}
 
-	var el                        = wp.element.createElement;
-	var useMemo                   = wp.element.useMemo;
-	var useSelect                 = wp.data.useSelect;
-	var registerPlugin            = wp.plugins.registerPlugin;
-	var PluginDocumentSettingPanel = wp.editPost.PluginDocumentSettingPanel;
-	var __                        = wp.i18n.__;
+	const el                        = wp.element.createElement;
+	const useMemo                   = wp.element.useMemo;
+	const useSelect                 = wp.data.useSelect;
+	const registerPlugin            = wp.plugins.registerPlugin;
+	const PluginDocumentSettingPanel = wp.editPost.PluginDocumentSettingPanel;
+	const __                        = wp.i18n.__;
 
-	var MAX_BLOCKS_SCAN    = 500;
-	var MAX_PATTERNS_BLOCK = 50;
-	var MAX_ATTR_SCAN      = 20;
+	const MAX_BLOCKS_SCAN    = 500;
+	const MAX_PATTERNS_BLOCK = 50;
+	const MAX_ATTR_SCAN      = 20;
 
 	/**
 	 * Coerce an attribute value to a plain string.
@@ -62,12 +62,12 @@
 			return '';
 		}
 
-		var parts = [];
-		var keys  = Object.keys(attributes);
-		var limit = Math.min(keys.length, MAX_ATTR_SCAN);
+		const parts = [];
+		const keys  = Object.keys(attributes);
+		const limit = Math.min(keys.length, MAX_ATTR_SCAN);
 
-		for (var i = 0; i < limit; i++) {
-			var str = attrToString(attributes[keys[i]]);
+		for (let i = 0; i < limit; i++) {
+			const str = attrToString(attributes[keys[i]]);
 			if (str && str.indexOf('bs_translate(') !== -1) {
 				parts.push(str);
 			}
@@ -79,38 +79,38 @@
 	/* ── Sidebar panel: list all translations ──────────────── */
 
 	function TranslationPreviewPanel() {
-		var blocks = useSelect(function (select) {
+		const blocks = useSelect(function (select) {
 			return select('core/block-editor').getBlocks();
 		}, []);
 
-		var allPatterns = useMemo(function () {
+		const allPatterns = useMemo(function () {
 			if (!window.bsEditorTranslator || !blocks) {
 				return [];
 			}
 
-			var results = [];
-			var scanned = 0;
-			var stack   = blocks.slice();
+			const results = [];
+			let scanned = 0;
+			const stack   = blocks.slice();
 
 			while (stack.length > 0 && scanned < MAX_BLOCKS_SCAN) {
-				var block = stack.shift();
+				const block = stack.shift();
 				scanned++;
 
-				var text = extractText(block.name, block.attributes);
+				const text = extractText(block.name, block.attributes);
 
 				if (text && text.indexOf('bs_translate(') !== -1) {
-					var found = window.bsEditorTranslator.findPatterns(text);
-					var limit = Math.min(found.length, MAX_PATTERNS_BLOCK);
+					const found = window.bsEditorTranslator.findPatterns(text);
+					const limit = Math.min(found.length, MAX_PATTERNS_BLOCK);
 
-					for (var j = 0; j < limit; j++) {
+					for (let j = 0; j < limit; j++) {
 						results.push(found[j]);
 					}
 				}
 
 				/* Add inner blocks to scan */
 				if (block.innerBlocks && block.innerBlocks.length > 0) {
-					var innerLimit = Math.min(block.innerBlocks.length, MAX_BLOCKS_SCAN - scanned);
-					for (var k = 0; k < innerLimit; k++) {
+					const innerLimit = Math.min(block.innerBlocks.length, MAX_BLOCKS_SCAN - scanned);
+					for (let k = 0; k < innerLimit; k++) {
 						stack.push(block.innerBlocks[k]);
 					}
 				}
@@ -124,9 +124,9 @@
 			return null;
 		}
 
-		var items = [];
+		const items = [];
 
-		for (var i = 0; i < allPatterns.length; i++) {
+		for (let i = 0; i < allPatterns.length; i++) {
 			items.push(
 				el('li', {
 					key:       'item-' + i,

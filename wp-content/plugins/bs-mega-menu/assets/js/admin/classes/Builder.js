@@ -203,7 +203,7 @@ export class Builder {
 			try {
 				const { results } = await this.client.send('bs_mega_menu_search', { q: query });
 				this.suggestions.replaceChildren(...results.map((result) => new Option(`${result.title} — ${result.url}`, result.url)));
-			} catch (error) {
+			} catch {
 				// Suggestions are a convenience; the URL can still be typed. AjaxClient already logged the cause.
 				this.suggestions.replaceChildren();
 			}

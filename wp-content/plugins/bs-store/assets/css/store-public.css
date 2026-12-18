@@ -14,6 +14,7 @@
 	--bs-store-ok: #1f7a3a;
 	--bs-store-warn: #8a5a00;
 	--bs-store-bad: #b42318;
+
 	color: var(--bs-store-fg);
 }
 
@@ -251,15 +252,18 @@
 	font-weight: 600;
 }
 
+/* stylelint-disable-next-line selector-class-pattern -- modifier is the stock status key from the database */
 .bs-store-availability--in_stock {
 	color: var(--bs-store-ok);
 }
 
+/* stylelint-disable-next-line selector-class-pattern -- modifier is the stock status key from the database */
 .bs-store-availability--last_items,
 .bs-store-availability--backorder {
 	color: var(--bs-store-warn);
 }
 
+/* stylelint-disable-next-line selector-class-pattern -- modifier is the stock status key from the database */
 .bs-store-availability--out_of_stock,
 .bs-store-availability--unavailable {
 	color: var(--bs-store-bad);

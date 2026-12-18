@@ -17,7 +17,7 @@ const { state } = store('bs/read-page', {
 			}
 			getContext().started = true;
 			audio.play().catch((error) => {
-				// eslint-disable-next-line no-console
+				 
 				console.error('[bs-read-page] Playback failed:', error);
 			});
 		},

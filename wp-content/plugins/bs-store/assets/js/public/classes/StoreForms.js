@@ -69,7 +69,7 @@ export default class StoreForms {
 		if (button) {
 			button.setAttribute('aria-busy', 'true');
 		}
-		let data = null;
+		let data;
 		try {
 			const response = await this.fetchFn(this.api + form.dataset.bsStoreForm, {
 				method: 'POST',

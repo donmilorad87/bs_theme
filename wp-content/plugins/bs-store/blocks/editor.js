@@ -7,13 +7,13 @@
 (function (wp) {
 	'use strict';
 
-	var el = wp.element.createElement;
-	var Fragment = wp.element.Fragment;
-	var __ = wp.i18n.__;
-	var c = wp.components;
-	var be = wp.blockEditor;
-	var ServerSideRender = wp.serverSideRender;
-	var data = window.bsStoreBlocks || { blocks: [], products: [], categories: [] };
+	const el = wp.element.createElement;
+	const Fragment = wp.element.Fragment;
+	const __ = wp.i18n.__;
+	const c = wp.components;
+	const be = wp.blockEditor;
+	const ServerSideRender = wp.serverSideRender;
+	const data = window.bsStoreBlocks || { blocks: [], products: [], categories: [] };
 
 	function choices(list, emptyLabel) {
 		return [{ value: 0, label: emptyLabel }].concat(list);
@@ -36,7 +36,7 @@
 		];
 	}
 
-	var orderOptions = [
+	const orderOptions = [
 		{ value: '', label: __('Shop default', 'bs-store') },
 		{ value: 'position', label: __('Featured', 'bs-store') },
 		{ value: 'name:asc', label: __('Name: A to Z', 'bs-store') },
@@ -48,9 +48,9 @@
 
 	/** One control per attribute; null when the attribute does not apply with the current settings. */
 	function control(key, name, a, set) {
-		var isProduct = name.indexOf('bs-store/product-') === 0;
-		var own = a.source && a.source !== 'current';
-		var number = function (v) {
+		const isProduct = name.indexOf('bs-store/product-') === 0;
+		const own = a.source && a.source !== 'current';
+		const number = function (v) {
 			return parseInt(v, 10) || 0;
 		};
 		switch (key) {
@@ -86,13 +86,13 @@
 	}
 
 	function edit(props) {
-		var type = wp.blocks.getBlockType(props.name);
-		var controls = Object.keys(type.attributes || {})
+		const type = wp.blocks.getBlockType(props.name);
+		const controls = Object.keys(type.attributes || {})
 			.map(function (key) {
 				return control(key, props.name, props.attributes, props.setAttributes);
 			})
 			.filter(Boolean);
-		var blockProps = be.useBlockProps({ className: 'bs-store' });
+		const blockProps = be.useBlockProps({ className: 'bs-store' });
 
 		return el(
 			Fragment,

@@ -2,6 +2,7 @@
 .bs-store-mini-cart {
 	--bs-store-accent: var(--bs-topbar-bg-color, #ff6b35);
 	--bs-store-fg: var(--bs-paragraph-color, #172b4d);
+
 	display: inline-flex;
 }
 

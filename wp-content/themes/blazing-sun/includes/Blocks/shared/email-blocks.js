@@ -15,28 +15,28 @@
 		return;
 	}
 
-	var el                = wp.element.createElement;
-	var registerBlockType = wp.blocks.registerBlockType;
-	var useBlockProps     = wp.blockEditor.useBlockProps;
-	var RichText          = wp.blockEditor.RichText;
-	var BlockControls     = wp.blockEditor.BlockControls;
-	var AlignmentToolbar  = wp.blockEditor.AlignmentToolbar;
-	var InspectorControls = wp.blockEditor.InspectorControls;
-	var MediaUpload       = wp.blockEditor.MediaUpload;
-	var MediaUploadCheck  = wp.blockEditor.MediaUploadCheck;
-	var PanelBody         = wp.components.PanelBody;
-	var TextControl       = wp.components.TextControl;
-	var SelectControl     = wp.components.SelectControl;
-	var RangeControl      = wp.components.RangeControl;
-	var Button            = wp.components.Button;
-	var __                = wp.i18n.__;
-	var look              = window.bsEmailBlocks || {};
-	var accent            = look.accent || '#ff6b35';
-	var TEXT_FORMATS      = ['core/bold', 'core/italic', 'core/link'];
+	const el                = wp.element.createElement;
+	const registerBlockType = wp.blocks.registerBlockType;
+	const useBlockProps     = wp.blockEditor.useBlockProps;
+	const RichText          = wp.blockEditor.RichText;
+	const BlockControls     = wp.blockEditor.BlockControls;
+	const AlignmentToolbar  = wp.blockEditor.AlignmentToolbar;
+	const InspectorControls = wp.blockEditor.InspectorControls;
+	const MediaUpload       = wp.blockEditor.MediaUpload;
+	const MediaUploadCheck  = wp.blockEditor.MediaUploadCheck;
+	const PanelBody         = wp.components.PanelBody;
+	const TextControl       = wp.components.TextControl;
+	const SelectControl     = wp.components.SelectControl;
+	const RangeControl      = wp.components.RangeControl;
+	const Button            = wp.components.Button;
+	const __                = wp.i18n.__;
+	const look              = window.bsEmailBlocks || {};
+	const accent            = look.accent || '#ff6b35';
+	const TEXT_FORMATS      = ['core/bold', 'core/italic', 'core/link'];
 
 	function setter(props, key) {
 		return function (value) {
-			var next  = {};
+			const next  = {};
 			next[key] = value;
 			props.setAttributes(next);
 		};
@@ -54,7 +54,7 @@
 	}
 
 	function panel(title) {
-		var controls = Array.prototype.slice.call(arguments, 1);
+		const controls = Array.prototype.slice.call(arguments, 1);
 		return el(InspectorControls, null, el.apply(null, [PanelBody, { title: title }].concat(controls)));
 	}
 
@@ -68,7 +68,7 @@
 	}
 
 	register('heading', function (props) {
-		var level = props.attributes.level;
+		const level = props.attributes.level;
 		return el('div', useBlockProps({ style: { textAlign: props.attributes.align } }),
 			alignment(props),
 			panel(__('Heading', 'blazing-sun'),
@@ -142,8 +142,8 @@
 	});
 
 	register('image', function (props) {
-		var attributes = props.attributes;
-		var picker     = el(MediaUploadCheck, null,
+		const attributes = props.attributes;
+		const picker     = el(MediaUploadCheck, null,
 			el(MediaUpload, {
 				allowedTypes: ['image'],
 				onSelect:     function (media) {
@@ -189,8 +189,8 @@
 	});
 
 	register('box', function (props) {
-		var isQuote = props.attributes.variant === 'quote';
-		var style   = isQuote
+		const isQuote = props.attributes.variant === 'quote';
+		const style   = isQuote
 			? { background: '#f8f8f8', borderLeft: '4px solid ' + accent, padding: '16px', borderRadius: '4px', whiteSpace: 'pre-wrap' }
 			: {
 				display:       'inline-block',

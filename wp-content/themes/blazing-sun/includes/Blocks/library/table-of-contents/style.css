@@ -6,7 +6,8 @@ main :where(h2, h3) {
 .bs-toc {
 	position: fixed;
 	z-index: 90;
-	top: var(--wp-admin--admin-bar--height, 0px);
+	/* stylelint-disable-next-line custom-property-pattern -- WordPress core custom property */
+	top: var(--wp-admin--admin-bar--height, 0);
 	right: 0;
 	left: 0;
 	border-bottom: 1px solid var(--bs-header-border-color);

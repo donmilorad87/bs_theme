@@ -6,7 +6,7 @@ document.addEventListener('click', (event) => {
 	}
 
 	const link = target.closest('[data-bs-store-confirm]');
-	// eslint-disable-next-line no-alert -- a native confirm is enough for a delete link.
+	 
 	if (link && !window.confirm(link.getAttribute('data-bs-store-confirm'))) {
 		event.preventDefault();
 		return;
