@@ -105,6 +105,16 @@ final class TestServiceTest extends TestCase {
 		);
 	}
 
+	public function testOnlyASignedVisitorCookieIsTrusted(): void {
+		$id     = $this->service->new_visitor_id();
+		$cookie = $this->service->sign_visitor_id( $id );
+
+		$this->assertSame( $id, $this->service->verified_visitor_id( $cookie ) );
+		$this->assertNull( $this->service->verified_visitor_id( $id ), 'an unsigned (self-made) id is refused' );
+		$this->assertNull( $this->service->verified_visitor_id( $this->service->new_visitor_id() . substr( $cookie, 32 ) ), 'a signature of another id is refused' );
+		$this->assertNull( $this->service->verified_visitor_id( '' ) );
+	}
+
 	public function testVisitorIdValidation(): void {
 		$this->assertTrue( $this->service->is_valid_visitor_id( str_repeat( 'a1', 16 ) ) );
 		$this->assertFalse( $this->service->is_valid_visitor_id( str_repeat( 'a1', 15 ) ) );

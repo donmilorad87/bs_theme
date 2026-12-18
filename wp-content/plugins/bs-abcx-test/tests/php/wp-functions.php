@@ -27,3 +27,7 @@ function get_post_status( int $post_id ) {
 	}
 	return $post_id <= 199 ? 'draft' : false;
 }
+
+function wp_salt( string $scheme = 'auth' ): string {
+	return 'test-salt-' . $scheme;
+}

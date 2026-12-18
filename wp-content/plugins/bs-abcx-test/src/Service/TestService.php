@@ -73,6 +73,38 @@ final class TestService {
 	}
 
 	/**
+	 * Cookie value for a visitor id: the id plus an HMAC, so nobody can make up ids to fake unique visitors.
+	 *
+	 * @param string $visitor_id Visitor id (32 hex characters).
+	 */
+	public function sign_visitor_id( string $visitor_id ): string {
+		return $visitor_id . $this->visitor_signature( $visitor_id );
+	}
+
+	/**
+	 * The visitor id inside a signed cookie value, null when the value was not signed by this site.
+	 *
+	 * @param string $cookie Cookie value.
+	 */
+	public function verified_visitor_id( string $cookie ): ?string {
+		$visitor_id = substr( $cookie, 0, 32 );
+		if ( ! $this->is_valid_visitor_id( $visitor_id ) ) {
+			return null;
+		}
+
+		return hash_equals( $this->visitor_signature( $visitor_id ), substr( $cookie, 32 ) ) ? $visitor_id : null;
+	}
+
+	/**
+	 * 16 hex characters of HMAC-SHA256 over the id.
+	 *
+	 * @param string $visitor_id Visitor id.
+	 */
+	private function visitor_signature( string $visitor_id ): string {
+		return substr( hash_hmac( 'sha256', 'bs-abcx-visitor|' . $visitor_id, wp_salt( 'auth' ) ), 0, 16 );
+	}
+
+	/**
 	 * A new random, anonymous visitor id.
 	 */
 	public function new_visitor_id(): string {

@@ -92,7 +92,7 @@ final class PublicController {
 		}
 
 		if ( $test->is_running() ) {
-			$this->set_cookie( self::VISITOR_COOKIE, $this->visitor_id() ?? $this->service->new_visitor_id(), self::VISITOR_TTL, true );
+			$this->set_cookie( self::VISITOR_COOKIE, $this->service->sign_visitor_id( $this->visitor_id() ?? $this->service->new_visitor_id() ), self::VISITOR_TTL, true );
 			$this->set_cookie( $cookie_name, (string) $variant->get_id(), self::ASSIGNMENT_TTL, false );
 		}
 		nocache_headers();
@@ -203,13 +203,13 @@ final class PublicController {
 	}
 
 	/**
-	 * The visitor id from the cookie, null when missing or malformed.
+	 * The visitor id from the cookie, null when missing, malformed or not signed by this site.
 	 */
 	private function visitor_id(): ?string {
 		// phpcs:ignore WordPressVIPMinimum.Variables.RestrictedVariables.cache_constraints___COOKIE -- read only on uncached responses (redirect, POST endpoint).
 		$value = isset( $_COOKIE[ self::VISITOR_COOKIE ] ) ? sanitize_key( wp_unslash( $_COOKIE[ self::VISITOR_COOKIE ] ) ) : '';
 
-		return $this->service->is_valid_visitor_id( $value ) ? $value : null;
+		return $this->service->verified_visitor_id( $value );
 	}
 
 	/**
