@@ -224,6 +224,34 @@ class ResetPasswordEndpointTest extends AuthTestCase {
 		$this->assertFalse( \wp_check_password( $oldPassword, $updated->user_pass, $updated->ID ) );
 	}
 
+	public function test_reset_token_works_only_once(): void {
+		$email = 'once@example.com';
+		$this->registerUser( 'onceuser', $email, 'OldPass1!' );
+		$token = $this->issueResetToken( $email );
+
+		$first  = $this->endpoint->handle(
+			$this->makeRequest(
+				array(
+					'reset_token'          => $token,
+					'new_password'         => 'NewPass1!',
+					'new_password_confirm' => 'NewPass1!',
+				)
+			)
+		);
+		$second = $this->endpoint->handle(
+			$this->makeRequest(
+				array(
+					'reset_token'          => $token,
+					'new_password'         => 'Other2@pass',
+					'new_password_confirm' => 'Other2@pass',
+				)
+			)
+		);
+
+		$this->assertSame( 200, $first->get_status() );
+		$this->assertSame( 401, $second->get_status() );
+	}
+
 	public function test_expired_token_returns_401(): void {
 		$email = 'expired@example.com';
 		$this->registerUser( 'expuser', $email, 'OldPass1!' );

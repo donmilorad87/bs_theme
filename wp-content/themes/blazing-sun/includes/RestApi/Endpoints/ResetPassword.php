@@ -154,6 +154,18 @@ class ResetPassword {
 			);
 		}
 
+		$fragment = isset( $decoded->pwf ) ? (string) $decoded->pwf : '';
+		if ( '' === $fragment || ! hash_equals( $jwt_service->password_fragment( $user->ID ), $fragment ) ) {
+			$this->log( 'Auth failed: reset token already used or issued before a password change, user=' . $user->ID );
+			return new \WP_REST_Response(
+				array(
+					'success' => false,
+					'message' => __( 'Invalid or expired reset token. Please request a new code.', 'blazing-sun' ),
+				),
+				401
+			);
+		}
+
 		/* Reject reuse of current password */
 		if ( wp_check_password( $new_password, $user->user_pass, $user->ID ) ) {
 			$this->log( 'Validation failed: new password same as current for user=' . $user->ID );

@@ -121,7 +121,8 @@ class JwtService {
 			return false;
 		}
 
-		$now = time();
+		$now  = time();
+		$user = get_user_by( 'email', $email );
 
 		$payload = array(
 			'iss'     => get_site_url(),
@@ -129,6 +130,8 @@ class JwtService {
 			'exp'     => $now + ( $ttl_minutes * 60 ),
 			'email'   => $email,
 			'purpose' => 'password_reset',
+			// Bound to the current password hash: the token dies with the first successful reset.
+			'pwf'     => $user ? $this->password_fragment( (int) $user->ID ) : '',
 		);
 
 		return JWT::encode( $payload, $secret, self::ALGORITHM );
