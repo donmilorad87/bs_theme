@@ -1187,6 +1187,34 @@ if ( ! function_exists( 'wp_check_filetype' ) ) {
     }
 }
 
+if ( ! function_exists( 'wp_check_filetype_and_ext' ) ) {
+    // Real WordPress reads the file; the stub trusts the extension map of wp_check_filetype() only.
+    function wp_check_filetype_and_ext( $file, $filename ) {
+        $check = wp_check_filetype( $filename );
+        return array( 'ext' => $check['type'] ? $check['ext'] : false, 'type' => $check['type'], 'proper_filename' => false );
+    }
+}
+
+if ( ! function_exists( 'wp_remote_request' ) ) {
+    function wp_remote_request( $url, $args = array() ) {
+        $GLOBALS['bs_test_http_requests'][] = array( 'url' => $url, 'args' => $args );
+        return array( 'response' => array( 'code' => 200 ), 'body' => '' );
+    }
+}
+
+if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
+    function wp_remote_retrieve_response_code( $response ) {
+        return is_array( $response ) ? (int) ( $response['response']['code'] ?? 0 ) : 0;
+    }
+}
+
+if ( ! function_exists( 'wp_insert_attachment' ) ) {
+    function wp_insert_attachment( $attachment, $file = false ) {
+        $GLOBALS['bs_test_attachments'][] = $attachment;
+        return count( $GLOBALS['bs_test_attachments'] );
+    }
+}
+
 if ( ! function_exists( 'wp_mkdir_p' ) ) {
     function wp_mkdir_p( $target ) {
         if ( ! is_dir( $target ) ) {

@@ -27,6 +27,8 @@ class ContactSubmit {
 	const ROUTE           = '/contact/submit';
 	const MAX_FILE_SIZE   = 5242880; /* 5 MB */
 	const MAX_ATTACHMENTS = 10;
+	const MAX_SUBMISSIONS = 5; /* per IP per WINDOW_SEC; every attempt counts */
+	const WINDOW_SEC      = HOUR_IN_SECONDS;
 
 	const ALLOWED_TYPES = array(
 		'image/jpeg',
@@ -89,6 +91,23 @@ class ContactSubmit {
 		assert( $request instanceof \WP_REST_Request, 'Request must be WP_REST_Request' );
 
 		$ip = $this->get_client_ip();
+
+		// Without a limit the form is a free mail relay (confirmation to any address) and a disk filler.
+		if ( $this->is_rate_limited_by_ip( 'bs_contact_', $this->ip_limit_key( $ip ), self::MAX_SUBMISSIONS ) ) {
+			$this->log( 'Rate limited: IP=' . $ip );
+			return new \WP_REST_Response(
+				array(
+					'success' => false,
+					'message' => sprintf(
+						/* translators: %s: wait time */
+						__( 'Too many messages. Please try again in %s.', 'blazing-sun' ),
+						$this->format_wait_time( $this->get_rate_limit_remaining( 'bs_contact_', $this->ip_limit_key( $ip ) ) )
+					),
+				),
+				429
+			);
+		}
+		$this->increment_rate_limit( 'bs_contact_', $this->ip_limit_key( $ip ), self::WINDOW_SEC );
 
 		$form_id = absint( $request->get_param( 'form_id' ) );
 
@@ -499,6 +518,13 @@ class ContactSubmit {
 	 * @return array|\WP_Error
 	 */
 	private function upload_file( array $file, array $settings, int $form_id, string $accept = '' ) {
+		// The browser's type is attacker-controlled; S3 would serve it back as-is (e.g. an SVG with script).
+		$real = wp_check_filetype_and_ext( $file['tmp_name'], $file['name'] );
+		if ( empty( $real['type'] ) ) {
+			return new \WP_Error( 'invalid_type', __( 'File type not allowed.', 'blazing-sun' ) );
+		}
+		$file['type'] = $real['type'];
+
 		$validation = $this->validate_file( $file, $accept );
 		if ( is_wp_error( $validation ) ) {
 			return $validation;
